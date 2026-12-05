@@ -1,3 +1,6 @@
 audio/
 results/
 __pycache__/
+eleven_audio/
+eleven_agents.local.json
+results_eleven/
