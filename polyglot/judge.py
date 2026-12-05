@@ -1,4 +1,6 @@
+import base64
 import json
+from pathlib import Path
 from typing import Dict, Literal
 
 from pydantic import BaseModel
@@ -66,8 +68,30 @@ async def judge(record: CallRecord, answer: str, model: str) -> JudgeResult:
     return parse_judge_response(response.choices[0].message.content)
 
 
-async def transcribe(wav_path, model: str = "gpt-4o-mini-transcribe") -> str:
+TRANSCRIBE_MODEL = "openai/gpt-audio-mini"
+TRANSCRIBE_PROMPT = "Transcribe this audio verbatim in the language spoken. Output only the transcript."
+
+
+async def transcribe(wav_path, model: str = TRANSCRIBE_MODEL) -> str:
+    """Speech-to-text. Dedicated ASR models use /audio/transcriptions; audio-input chat models (the only option on
+    Vercel AI Gateway, which has no transcription endpoint) get the WAV as an `input_audio` message."""
     client = async_client()
-    with open(wav_path, "rb") as f:
-        result = await client.audio.transcriptions.create(model=model_id(model), file=f)
-    return result.text
+    if "transcribe" in model or "whisper" in model:
+        with open(wav_path, "rb") as f:
+            result = await client.audio.transcriptions.create(model=model_id(model), file=f)
+        return result.text
+    audio = base64.b64encode(Path(wav_path).read_bytes()).decode()
+    response = await client.chat.completions.create(
+        model=model_id(model),
+        modalities=["text"],
+        messages=[
+            {
+                "role": "user",
+                "content": [
+                    {"type": "text", "text": TRANSCRIBE_PROMPT},
+                    {"type": "input_audio", "input_audio": {"data": audio, "format": "wav"}},
+                ],
+            }
+        ],
+    )
+    return response.choices[0].message.content or ""

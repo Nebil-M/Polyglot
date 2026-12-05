@@ -7,7 +7,7 @@ import os
 from pathlib import Path
 from typing import Awaitable, Callable, Optional
 
-from polyglot.judge import JudgeResult, judge, transcribe
+from polyglot.judge import TRANSCRIBE_MODEL, JudgeResult, judge, transcribe
 from polyglot.record import FIELDS, CallRecord
 
 Judge = Callable[[CallRecord, str], Awaitable[JudgeResult]]
@@ -70,7 +70,7 @@ def main() -> None:
     parser.add_argument("--out-dir", type=Path, default=Path("/logs/verifier"))
     parser.add_argument("--judge-model", default=os.environ.get("JUDGE_MODEL", "openai/gpt-5-mini"))
     parser.add_argument(
-        "--transcribe-model", default=os.environ.get("TRANSCRIBE_MODEL", "openai/gpt-4o-mini-transcribe")
+        "--transcribe-model", default=os.environ.get("TRANSCRIBE_MODEL", TRANSCRIBE_MODEL)
     )
     args = parser.parse_args()
     record = CallRecord.model_validate_json(args.record.read_text(encoding="utf-8"))

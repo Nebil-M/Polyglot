@@ -12,6 +12,7 @@ from pathlib import Path
 
 import yaml
 
+from polyglot.judge import TRANSCRIBE_MODEL
 from polyglot.record import load_records
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -146,7 +147,7 @@ def main() -> None:
     parser.add_argument("--out", type=Path, default=ROOT / "build/valkyrie")
     parser.add_argument("--judge-via", choices=["vercel", "valkyrie", "mock"], default="vercel")
     parser.add_argument("--judge-model", default="openai/gpt-5-mini")
-    parser.add_argument("--transcribe-model", default="openai/gpt-4o-mini-transcribe")
+    parser.add_argument("--transcribe-model", default=TRANSCRIBE_MODEL)
     args = parser.parse_args()
     if args.judge_via == "mock":
         args.judge_model, args.transcribe_model = "mock", "none"

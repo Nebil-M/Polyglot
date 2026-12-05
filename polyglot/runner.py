@@ -46,7 +46,10 @@ async def run_record(
         result["answer_seconds"] = round(duration_seconds(answer.audio_pcm), 2)
         if judge_model:
             # Judge what the model actually said, not its own transcript of it.
-            answer_text = result["asr_transcript"] = await transcribe(wav_path)
+            try:
+                answer_text = result["asr_transcript"] = await transcribe(wav_path)
+            except Exception as error:
+                result["asr_error"] = f"{type(error).__name__}: {error}"[:500]
 
     if judge_model and answer_text and not answer.error:
         scores = await judge(record, answer_text, judge_model)
