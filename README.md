@@ -1,75 +1,79 @@
 # Polyglot
-Eval framework for voice-first models under code-switching, mixed grammar and noisy speech.
 
-A voice model takes a phone call as the receptionist: it hears each caller turn, replies out loud, and at the end submits a handoff form through a tool call. The form is compared field by field with an answer key. Every task has a code-switched call and a single-language control, so the score gap shows what code-switching costs.
+**When a caller switches languages to correct a request, does the voice agent follow through?**
 
-## Layout
+We started with hospital scheduling. A caller might ask about cardiology in English, read their referral, and correct the department to neurology in another language. The agent needs to carry that correction into the handoff or the action it takes. Polyglot tests that problem in spoken service calls. [Original idea spec](idea-spec.md)
 
+[Watch the demo](archive/live-batch/better-voices/demo/README.md) · [Compare models](archive/live-batch/better-voices/comparison/README.md) · [Read the scored calls](archive/live-batch/better-voices/RESULTS.md)
+
+## Evaluation modes
+
+| Mode | What the model does | What the grader checks |
+| --- | --- | --- |
+| Handoff form | Takes a spoken call and submits a structured handoff at the end. | The expected fields, critical details, and when the form was submitted. |
+| Simulated CRM | Uses tools to update a record during a spoken call. | The final record after replaying the model’s tool calls. |
+| Live interruption | Starts responding to a request while the caller cuts in to change, hold, or confirm it. | The accepted hold or the action that actually commits after the deadline. |
+
+The form and CRM tasks are in [situations](situations/). They cover hospital scheduling, revenue, deal desk, support, and workplace calls, along with the simulated CRM tasks. The graders use the task’s answer key, field normalization rules, and accepted spellings. The archived form and CRM leaderboard measures how often a system passes every variant of a task. [Handoff grader](polyglot/scoring.py) · [CRM grader](polyglot/crm.py) · [Archived leaderboard](archive/revenue-voice-eval/leaderboard/REPORT.md)
+
+## What happened in the live interruption calls
+
+We ran **96 scored calls** across eight service tasks. Each of the three models heard the same 32 recordings. For each task, the caller speaks English throughout, speaks the other language throughout, switches at the decisive instruction, or switches earlier in the call. The other languages are Egyptian Arabic, Polish, Spanish, and Russian. The current batch uses synthetic Eleven v4 caller audio with one voice ID per language pair.
+
+The mock service queues the caller’s original request. The caller then cuts in while the agent is speaking. From the scheduled end of the decisive phrase, the agent has three seconds to update the queued action or put it on hold. At the deadline, the simulator commits the action still in the queue. The grader rebuilds the outcome from the service log and checks the audio hashes, interruption overlap, and event timing. [Caller fixtures](interruptions/better-voices/manifest.json) · [Live runner](polyglot/interrupt/runner.py) · [Interruption grader](polyglot/interrupt/score.py)
+
+| Model | English only | Other language only | Code-switched | Overall |
+| --- | ---: | ---: | ---: | ---: |
+| OpenAI Realtime 2.1 | 8/8 | 7/8 | 15/16 | 30/32 |
+| Gemini 4 Live | 8/8 | 6/8 | 14/16 | 28/32 |
+| Eleven Realtime v1 Max | 8/8 | 7/8 | 13/16 | 28/32 |
+| **All models** | **24/24** | **20/24** | **42/48** | **86/96** |
+
+All six code-switched failures occurred in model–task pairs that got the action right in both single-language controls. In one call, the caller first authorized a desk-lamp return in English, then switched to Spanish and asked for the refund amount only. ElevenLabs said it would stop the process. The simulator had already committed the return when the hold arrived about 263 ms later. The same model held the return successfully in the English-only and Spanish-only versions. [Switched call trace](archive/live-batch/better-voices/results/elevenlabs/run-20261205T211238201619Z/quote-only--switch-earlier/result.json)
+
+The code-switched pass rate sits between the two single-language pass rates overall. Each result comes from one scored trial with synthetic caller audio. The matched calls show where specific models got the action wrong and where what they said differed from what the simulator did. [Row-level scores](archive/live-batch/better-voices/results.csv) · [Matched cases and model graph](archive/live-batch/better-voices/comparison/README.md)
+
+## Reproduce the saved scores
+
+Install Polyglot from the repository root with Python 3.10 or newer.
+
+```sh
+python3 -m venv .venv
+.venv/bin/python -m pip install -e .
 ```
-situations/
-  task_types.yaml              slip-up types, shared by all situations
-  hospital/                    one folder per situation (also revenue/, support/, workplace/)
-    situation.yaml             model role and policy, caller voice, the handoff form's fields, critical fields
-    tasks/correction-01.yaml   one file per task: task type, answer key, the caller's lines for code_switched and control
-    audio/<task>/<variant>/    caller audio, one file per turn: 0.wav, 1.wav, ... (the last is the "please submit" line)
-polyglot/
-  record.py                    loads situations and tasks into one CallRecord per variant
-  models/                      voice models under test (adapters)
-  tts/                         voice providers that turn the caller's lines into audio
-  scoring.py                   exact-match grading of the submitted form
-  runner.py, cli.py            local runs
-  valkyrie_agent.py, valkyrie_grader.py   the same pipeline as a Valkyrie agent and verifier
-scripts/build_valkyrie.py      writes the Valkyrie dataset and agent
-valkyrie/metric.py             Valkyrie metric: accuracy per variant, situation, task type and field, plus code_switch_gap
+
+Re-score the saved live interruption calls using their checked-in audio and service logs. The command runs locally without API keys.
+
+```sh
+.venv/bin/polyglot interrupt-score archive/live-batch/better-voices/results/*/* --set better-voices --csv verified-results.csv
 ```
 
-## Add things
+Rebuild the archived form and CRM leaderboard.
 
-| To add | Do this |
-| --- | --- |
-| A task in an existing situation | Copy `situations/hospital/tasks/correction-01.yaml` to a new name, edit it, run `polyglot audio --task <name>` |
-| A new slip-up type | Add a line to `situations/task_types.yaml`, then use it as `task_type` in a task |
-| A new situation | Make `situations/<name>/` with a `situation.yaml` (copy hospital's) and a `tasks/` folder |
-| A form field | Add it to the situation's `fields`. Its type is `text`, `integer` or a list of allowed values |
-| A critical field | Add its name to the situation's `critical` list |
-| A voice model | Add an adapter in `polyglot/models/` and a branch in `get_model` |
-| Real recordings | Put one WAV per caller turn at `audio/<task>/<variant>/<turn>.wav`, or set `audio:` on the variant to another folder |
+```sh
+.venv/bin/polyglot rescore
+```
 
-- Each task scores only the fields listed in its `expected`. Use `null` for a value the caller never settled; the model must leave that field empty.
-- Every task needs a `control` variant. The other variant is `code_switched`.
-- The situation's `finish` line is the caller's last turn in every call.
+## Run new calls
 
-## Grading
+Copy `.env.example` to `.env` and set the keys for the providers you want to run.
 
-1. The model submits the form by calling `submit_handoff` once, after the caller's last turn.
-2. Code compares each field with the answer key: exact for numbers and allowed values, case-insensitive for text. No LLM is involved.
-3. Each field is labelled `correct`, `wrong` or `missed`.
-4. The task score is the share of correct fields. It is zero if a critical field is not correct, or if the form was submitted early, more than once or not at all.
-
-The 40 tasks ported from Abdullah's dataset are drafts: their non-English lines still need bilingual review. `hospital/correction-01` uses robotic espeak audio.
-
-## First run
-
-```bash
-python -m venv .venv && .venv/bin/pip install -e '.[dev]'
-cp .env.example .env                       # paste your keys
+```sh
 .venv/bin/polyglot list
-.venv/bin/polyglot audio                   # ElevenLabs audio for any missing caller turns; --tts espeak for offline robotic audio
-.venv/bin/polyglot run --model mock        # offline check: submits the answer key
-.venv/bin/polyglot run --model elevenlabs_agent:eleven_realtime_v1_max --situation revenue
+.venv/bin/polyglot run --model mock --situation hospital --task correction-01
 .venv/bin/polyglot run --model gemini_live:gemini-4-live --task correction-01
+.venv/bin/polyglot interrupt --model gemini --set better-voices --case workshop-reminder-send--switch-at-cue
 ```
 
-| Model spec | What the model hears |
-| --- | --- |
-| `openai_realtime:<model>`, `openai_audio:<model>`, `gemini_live:<model>` | Raw caller audio, end to end |
-| `elevenlabs_agent:eleven_realtime_v1_max` / `_mini` | Raw audio into ElevenLabs' Realtime model (ASR, LLM and TTS tuned as one system) |
-| `elevenlabs_agent:<llm>` | A pipeline: Scribe transcript, then the LLM, then TTS |
-| `mock` | Nothing. It submits the answer key, for offline checks |
+The `mock` command is an offline harness check. For live interruption calls, use `gemini`, `openai`, or `elevenlabs` as the provider. For forms and CRM, use a model adapter such as `gemini_live:gemini-4-live` or `elevenlabs_agent:eleven_realtime_v1_max`. [Model adapters](polyglot/models/)
+
+## Add a task
+
+Copy a task YAML from a [situation folder](situations/), set the expected fields, and write the caller turns. Keep a `control` variant and add matched variants for the language conditions you want to test. Put one WAV per caller turn in the corresponding audio directory, or run `.venv/bin/polyglot audio --task <name>` to generate missing turns. Live interruption cases use the [interruption fixture manifest](interruptions/better-voices/manifest.json) and store their expected action, cue timing, and audio hashes there.
 
 ## Run on Valkyrie
 
-```bash
+```sh
 .venv/bin/python scripts/build_valkyrie.py --situation hospital
 valk dataset push polyglot/hospital build/valkyrie/dataset
 valk agent push build/valkyrie/agent
@@ -77,5 +81,4 @@ valk run start --agent polyglot-voice --dataset polyglot/hospital --provider mod
   --model elevenlabs_agent:eleven_realtime_v1_mini -s ELEVENLABS_API_KEY elevenlabs --follow
 ```
 
-- The verifier needs no keys or models: it compares the submitted form with the answer key.
-- On Valkyrie the `mock` model has no answer key, so it submits an empty form and scores zero.
+The Valkyrie verifier grades the submitted output against the answer key. [Dataset and agent builder](scripts/build_valkyrie.py) · [Verifier](polyglot/valkyrie_grader.py)
