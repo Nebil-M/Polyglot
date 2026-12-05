@@ -23,22 +23,21 @@
     "currency": "wrong",
     "budget_amount": "correct",
     "budget_status": "correct",
-    "close_date": "wrong",
+    "close_date": "correct",
     "next_action": "correct"
   },
   "unexpected_fields": [],
-  "raw_score": 0.7777777777777778,
+  "raw_score": 0.8888888888888888,
   "gated_score": 0.0,
   "all_pass": false,
   "critical_failures": [
-    "currency",
-    "close_date"
+    "currency"
   ],
   "target_fields": [
     "close_date"
   ],
-  "target_score": 0.0,
-  "target_pass": false,
+  "target_score": 1.0,
+  "target_pass": true,
   "action_correct": true,
   "prediction": {
     "account_id": "AF9327",

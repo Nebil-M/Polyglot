@@ -29,7 +29,7 @@ Agent clips marked "starts ≈Ns" jump to the agent's reply to the critical turn
 > "Polyglot is one benchmark: 52 tasks of three types: exact values, semantic instructions, and final CRM state. Each is a three-turn call in four conditions: all English, the critical turn in Arabic, French or Polish, a mid-sentence switch, and fully native. Grading is deterministic, on the tool call."
 
 ### 0:36–0:55 · Slide 4: Leaderboard (headline)
-> "The Polyglot score is the share of the 52 tasks an agent passes in all four conditions. Gemini 3.1 Flash Live leads at 76.9 percent, then Gemini 4 Live at 63.5, Gemini 3.8 Live at 55.8, and the Deepgram cascade at 25. A text-only control, not a voice system, scores 80.4."
+> "The Polyglot score is the share of the 52 tasks an agent passes in all four conditions. Gemini 3.1 Flash Live leads at 76.9 percent, then Gemini 4 Live at 63.5, Gemini 3.8 Live at 55.8, and the Deepgram cascade at 25. A text-only control, not a voice system, scores 82.6."
 
 ### 0:55–1:22 · Slide 5: Mechanism ▶ audio
 > "Here's why. A caller corrects a phone number mid-sentence, in Gulf Arabic:"
@@ -90,7 +90,7 @@ Agent WAVs hold all of the agent's replies in the call, concatenated. The "≈" 
 |---|---|---|
 | 52 tasks, 4 conditions | `leaderboard.cases_per_system` 52, `calls_per_system` 208 | `benchmark/leaderboard/results.json` |
 | 76.9 / 63.5 / 55.8 / 25 | `leaderboard.systems[].score` 0.769 (40/52), 0.635 (33/52), 0.558 (29/52), 0.250 (13/52) | `benchmark/leaderboard/REPORT.md` § Leaderboard |
-| text control 80.4 (non-voice) | `leaderboard.systems[text-control].score` 0.804 (37/46) | `benchmark/leaderboard/results.json` |
+| text control 82.6 (non-voice) | `leaderboard.systems[text-control].score` 0.826 (38/46) | `benchmark/leaderboard/results.json` |
 | WER 5.5 → 26.3, correctness 95.9 vs 94.6 | `v1.*` | `benchmark/full_results/REPORT.md` |
 | 22 of 26 | `attribution.text_control_passes` / `voice_failures` | `benchmark/hard_v3_results/REPORT.md` § Attribution |
 | 95 of 96 (optional) | `revenue.distractor.untouched` | `benchmark/revenue_state_results/results.json` |

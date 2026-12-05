@@ -68,7 +68,7 @@ class HardTests(unittest.TestCase):
         bad = [dict(calls[0], parameters={"record_json": json.dumps(
             dict(pred, phone="15550102298"))})]
         self.assertEqual(hr.evaluate_submissions(bad, case, spec)[1]["checks"]["phone"], "wrong")
-        self.assertEqual(hr.normalize_value("date", "on 2026-12-06 please"), "2026-12-06")
+        self.assertEqual(hr.normalize_value("date", "on 2026-12-06 please"), "12-06")
         self.assertIsNone(hr.normalize_value("digits", None))
 
     def test_domains_override(self):
@@ -151,6 +151,13 @@ class HardTests(unittest.TestCase):
         self.assertTrue(rep.all_pass_normalized(mark, {"caller": ["Marc Evans"]}))
         self.assertFalse(rep.all_pass_normalized(dict(base, checks={"company": "wrong", "seats": "wrong"})))
         self.assertFalse(rep.all_pass_normalized(dict(base, critical_failures=["submission_protocol"])))
+
+    def test_date_rule_is_year_insensitive(self):
+        self.assertEqual(hr.normalize_value("date", "2027-04-27"), "04-27")
+        self.assertEqual(hr.normalize_value("date", "2026-04-27"), hr.normalize_value("date", "2027-04-27"))
+        self.assertEqual(hr.normalize_value("date", "on 2025-12-03 please"), "12-03")
+        self.assertNotEqual(hr.normalize_value("date", "2027-04-27"), hr.normalize_value("date", "2027-04-24"))
+        self.assertEqual(hr.normalize_value("date", "04-27"), "04-27")
 
     def test_wilson(self):
         from benchmark import leaderboard as lb

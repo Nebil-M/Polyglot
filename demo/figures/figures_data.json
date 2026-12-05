@@ -22,16 +22,16 @@
       "reasoning": 3
      },
      "native": {
-      "hearing": 10,
+      "hearing": 11,
       "protocol": 3,
-      "reasoning": 2
+      "reasoning": 1
      }
     },
     "text_control": "text-control-gemini-3.8-live",
     "total": {
-     "hearing": 44,
+     "hearing": 45,
      "protocol": 3,
-     "reasoning": 7
+     "reasoning": 6
     }
    },
    "gemini-live-gemini-3.1-flash-live-preview": {
@@ -99,7 +99,7 @@
     },
     "per_condition": {
      "english": {
-      "hearing": 4
+      "hearing": 3
      },
      "intra": {
       "hearing": 6,
@@ -110,15 +110,14 @@
       "protocol": 1
      },
      "native": {
-      "hearing": 2,
-      "reasoning": 1
+      "hearing": 3
      }
     },
     "text_control": "text-control-gemini-3.8-live",
     "total": {
      "hearing": 13,
      "protocol": 1,
-     "reasoning": 2
+     "reasoning": 1
     }
    }
   }
@@ -244,12 +243,12 @@
    "gemini-live-gemini-4-live": {
     "english": {
      "ci95": [
-      0.7338,
-      0.9533
+      0.7704,
+      0.9695
      ],
-     "k": 30,
+     "k": 31,
      "n": 34,
-     "rate": 0.8823529411764706
+     "rate": 0.9117647058823529
     },
     "intra": {
      "ci95": [
@@ -381,17 +380,17 @@
    },
    "gemini-live-gemini-4-live": {
     "digit_corruption": 2,
-    "dropped_correction": 12,
+    "dropped_correction": 13,
     "protocol_failure": 1,
     "value_omitted": 1,
-    "wrong_date": 10
+    "wrong_date": 8
    },
    "text-control-gemini-3.8-live": {
     "digit_corruption": 3,
     "dropped_correction": 1,
     "protocol_failure": 2,
     "spliced_repair": 1,
-    "wrong_date": 5
+    "wrong_date": 4
    }
   },
   "dataset": "polyglot-hard-v3-exact + polyglot-hard-v3b-exact + polyglot-hard-v4-stacked",
@@ -418,17 +417,15 @@
    },
    "gemini-live-gemini-4-live": {
     "digit_corruption": 2,
-    "dropped_correction": 12,
+    "dropped_correction": 13,
     "protocol_failure": 1,
-    "value_omitted": 1,
-    "wrong_date": 2
+    "value_omitted": 1
    },
    "text-control-gemini-3.8-live": {
     "digit_corruption": 3,
     "dropped_correction": 1,
     "protocol_failure": 2,
-    "spliced_repair": 1,
-    "wrong_date": 1
+    "spliced_repair": 1
    }
   },
   "headline_target_fields_scored": {
@@ -509,9 +506,9 @@
    },
    "gemini-live-gemini-4-live": {
     "english": {
-     "k": 30,
+     "k": 31,
      "n": 34,
-     "rate": 0.8823529411764706
+     "rate": 0.9117647058823529
     },
     "intra": {
      "k": 27,
@@ -546,9 +543,9 @@
      "rate": 0.9117647058823529
     },
     "native": {
-     "k": 32,
+     "k": 33,
      "n": 34,
-     "rate": 0.9411764705882353
+     "rate": 0.9705882352941176
     }
    }
   },
@@ -927,12 +924,12 @@
     "kind": "voice",
     "per_call_all_pass": {
      "ci95": [
-      0.7962,
-      0.893
+      0.8016,
+      0.8971
      ],
-     "k": 177,
+     "k": 178,
      "n": 208,
-     "rate": 0.8509615384615384
+     "rate": 0.8557692307692307
     },
     "polyglot_score": {
      "ci95": [
@@ -947,7 +944,7 @@
     "rank": 2,
     "slices": {
      "exact": {
-      "k": 116,
+      "k": 117,
       "n": 136
      },
      "revenue": {
@@ -962,12 +959,12 @@
     "variants": {
      "english": {
       "ci95": [
-       0.7473,
-       0.9332
+       0.7703,
+       0.946
       ],
-      "k": 45,
+      "k": 46,
       "n": 52,
-      "rate": 0.8653846153846154
+      "rate": 0.8846153846153846
      },
      "intra": {
       "ci95": [
@@ -1004,27 +1001,27 @@
     "kind": "text",
     "per_call_all_pass": {
      "ci95": [
-      0.8895,
-      0.9623
+      0.8961,
+      0.9663
      ],
-     "k": 172,
+     "k": 173,
      "n": 184,
-     "rate": 0.9347826086956522
+     "rate": 0.9402173913043478
     },
     "polyglot_score": {
      "ci95": [
-      0.6683,
-      0.8935
+      0.6928,
+      0.9091
      ],
-     "k": 37,
+     "k": 38,
      "n": 46,
-     "rate": 0.8043478260869565,
+     "rate": 0.8260869565217391,
      "unit": "cases"
     },
     "rank": null,
     "slices": {
      "exact": {
-      "k": 128,
+      "k": 129,
       "n": 136
      },
      "revenue": {
@@ -1066,12 +1063,12 @@
      },
      "native": {
       "ci95": [
-       0.7968,
-       0.9657
+       0.825,
+       0.9776
       ],
-      "k": 42,
+      "k": 43,
       "n": 46,
-      "rate": 0.9130434782608695
+      "rate": 0.9347826086956522
      }
     }
    }
@@ -1426,21 +1423,21 @@
    "gemini-live-gemini-4-live": {
     "all_slices_per_call": {
      "ci95": [
-      0.7962,
-      0.893
+      0.8016,
+      0.8971
      ],
-     "k": 177,
+     "k": 178,
      "n": 208,
-     "rate": 0.8509615384615384
+     "rate": 0.8557692307692307
     },
     "exact": {
      "ci95": [
-      0.7838,
-      0.9027
+      0.7921,
+      0.9087
      ],
-     "k": 116,
+     "k": 117,
      "n": 136,
-     "rate": 0.8529411764705882
+     "rate": 0.8602941176470589
     },
     "polyglot_score_robust_cases": {
      "ci95": [
@@ -1473,30 +1470,30 @@
    "text-control-gemini-3.8-live": {
     "all_slices_per_call": {
      "ci95": [
-      0.8895,
-      0.9623
+      0.8961,
+      0.9663
      ],
-     "k": 172,
+     "k": 173,
      "n": 184,
-     "rate": 0.9347826086956522
+     "rate": 0.9402173913043478
     },
     "exact": {
      "ci95": [
-      0.8882,
-      0.9699
+      0.8976,
+      0.9748
      ],
-     "k": 128,
+     "k": 129,
      "n": 136,
-     "rate": 0.9411764705882353
+     "rate": 0.9485294117647058
     },
     "polyglot_score_robust_cases": {
      "ci95": [
-      0.6683,
-      0.8935
+      0.6928,
+      0.9091
      ],
-     "k": 37,
+     "k": 38,
      "n": 46,
-     "rate": 0.8043478260869565
+     "rate": 0.8260869565217391
     },
     "revenue": {
      "ci95": null,

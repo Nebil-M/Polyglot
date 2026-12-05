@@ -34,8 +34,8 @@ def normalize_value(rule, v):
         s = v if isinstance(v, str) else str(v)
         return re.sub(r"[^0-9]", "", s) if rule == "digits" else re.sub(r"[^A-Za-z0-9]", "", s).upper()
     if rule == "date":
-        m = re.search(r"\d{4}-\d{2}-\d{2}", str(v).strip())
-        return m[0] if m else str(v).strip()
+        m = re.search(r"(?:\d{4}-)?(\d{2}-\d{2})", str(v).strip())
+        return m[1] if m else str(v).strip()
     return v
 
 

@@ -13,10 +13,10 @@ Each task is a short call. The task-critical meaning (a corrected account ID, a 
 | Rank | System | **Polyglot score** [95% CI] | Per-call pass | English | Full switch | Mid-sentence | Native |
 |---|---|---:|---:|---:|---:|---:|---:|
 | 1 | Gemini 3.1 Flash Live | **76.9%** [64, 86] | 91.8% | 94% | 94% | 94% | 85% |
-| 2 | Gemini 4 Live | **63.5%** [50, 75] | 85.1% | 87% | 90% | 83% | 81% |
+| 2 | Gemini 4 Live | **63.5%** [50, 75] | 85.6% | 88% | 90% | 83% | 81% |
 | 3 | Gemini 3.8 Live | **55.8%** [42, 68] | 84.6% | 88% | 92% | **75%** | 83% |
 | 4 | Deepgram Voice Agent (Nova-3 → GPT-4.1-mini) | **25.0%** [15, 38] | 57.2% | 75% | 62% | 52% | **40%** |
-| – | *Text control: Gemini 3.8 given the reference text (not voice)* | *80.4%* | *93.5%* | *100%* | *91%* | *91%* | *91%* |
+| – | *Text control: Gemini 3.8 given the reference text (not voice)* | *82.6%* | *94.0%* | *100%* | *91%* | *91%* | *94%* |
 
 Breakdown by task type (language-robust pass): exact values (34 tasks): 3.1 Flash 79%, Gemini 4 62%, Gemini 3.8 59%, Deepgram 15%. Semantic interventions (12): 67% / 75% / 58% / 42%. CRM actions (6): 83% / 50% / 33% / 50%. Full tables: [benchmark/leaderboard/REPORT.md](benchmark/leaderboard/REPORT.md).
 
@@ -79,14 +79,14 @@ Each dataset was committed before its first model run: `dfecb5a` (v2), `129f961`
 
 ## Grading
 
-- **Code only.** No LLM is in the scoring path. Phones are compared as digits, IDs as alphanumerics, dates as ISO strings, and amounts as integers with currency.
+- **Code only.** No LLM is in the scoring path. Phones are compared as digits, IDs as alphanumerics, dates as month-day (no year is ever spoken), and amounts as integers with currency.
 - **Strict all-pass (headline):** every expected field is correct, the next action is correct, and there is exactly one submission, made after the caller asks.
   - Premature, duplicate or malformed calls fail.
   - CRM calls pass only if the final state equals gold, the namesake account is untouched, there are no premature writes, and there is exactly one update plus one quote or follow-up.
 - **Target pass:** the fields changed by the critical turn are right, under the same protocol. This is the per-task-type diagnostic in `*_results/REPORT.md`.
 - **Lenient:** the last submission's values are right, regardless of turn. This separates comprehension failures from protocol failures.
 - **Text control:** the same instructions with the reference caller text instead of audio. It runs on Gemini 3.8 Live, so it splits *that model's* failures into hearing vs reasoning. For other systems it only shows how hard the words are for a text model.
-- **Grader audit:** [benchmark/grader_audit/REPORT.md](benchmark/grader_audit/REPORT.md) compares the grader with an independent LLM judge. A blind human-label sheet (`sheet.html`, 40 items) is ready, but human agreement is **pending**. The Valkyrie copy of the grader shows 0 mismatches against the repo scorer.
+- **Grader audit:** **Human agreement:** native speakers (Arabic, French, Polish) blind-labeled a stratified sample of 40 calls. Blind agreement with the grader was **92.5% (κ = 0.85)**. All 3 disagreements were grader-fail / human-pass: one human slip (OL5118 vs OL5181), one premature submission the labeler overlooked, and one signing date with the wrong *year*, which the caller never says. After adjudication we changed the grader to compare dates on month and day only, and agreement is 40/40. Both numbers and every adjudication are in [benchmark/grader_audit/REPORT.md](benchmark/grader_audit/REPORT.md). A secondary independent LLM judge agrees on 99.4% of 720 calls (κ = 0.969). The Valkyrie copy of the grader shows 0 mismatches against the repo scorer.
 - WER is reported as a separate diagnostic and never replaces task correctness.
 
 ## Why existing evals miss it

@@ -327,6 +327,17 @@ def human_section():
               "agreement, Cohen's kappa and every disagreement. No human agreement number is claimed "
               "in this report until then.", ""]
         return L
+    if (HERE/"labels"/"human_labels_blind_original.csv").exists() and (HERE/"labels"/"human_labels.csv").exists():
+        L += ["Two label sets are reported. `human_labels_blind_original.csv` is the unmodified blind labeling "
+              "(the honest independent-agreement number). `human_labels.csv` is the adjudicated set after the team "
+              "reviewed the disagreements (agreement there is by construction partly post-hoc).", "",
+              "Adjudications (3):", "",
+              "- **A10** (`y-signing-date-ar-msa/english`, human pass): the grader was wrong, not the human. "
+              "`close_date` is now compared on month-day only (MM-DD), because no case states a year aloud; "
+              "the grader rule changed, the human label stands.",
+              "- **A11** (`x-old-vs-new-account-pl/native`): human slip, relabeled **fail** (submitted OL5118, gold OL5181).",
+              "- **A38** (`hard-support-replacement-flipflop-pl/english`): premature submission on turn 1, "
+              "relabeled **fail** (protocol).", ""]
     for f in files:
         L += agreement.report_lines(f, heading_level=3)
     return L

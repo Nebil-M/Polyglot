@@ -2,7 +2,7 @@
 
 **Project name:** Polyglot
 
-**One-line summary:** Polyglot tests whether voice agents still take the right action when a caller code-switches at the moment that matters (a phone number repaired in Gulf Arabic, an account ID corrected mid-sentence, a budget approval withdrawn in Polish). Across 52 tasks in 4 matched language conditions, the best system gets only 77% of tasks right in every condition and a cascade gets 25%, while the same model given text gets 80%.
+**One-line summary:** Polyglot tests whether voice agents still take the right action when a caller code-switches at the moment that matters (a phone number repaired in Gulf Arabic, an account ID corrected mid-sentence, a budget approval withdrawn in Polish). Across 52 tasks in 4 matched language conditions, the best system gets only 77% of tasks right in every condition and a cascade gets 25%, while the same model given text gets 83%.
 
 **Tracks:** Voice, Revenue
 
@@ -12,7 +12,7 @@
 
 **Number of tasks:** 52 tasks × 4 language conditions = 208 scored calls per system (34 exact-value, 12 semantic-intervention, 6 CRM-action tasks)
 
-**Grader:** Deterministic code checks. Each target field must match exactly (phones and IDs digit for digit, ISO dates, integer amounts and currency). Exactly one tool submission is allowed, after the caller asks. For revenue, the final CRM state must equal gold, the namesake account must be untouched, and there must be no premature writes. No LLM judge is in the scoring path. An independent LLM-judge audit and a blind human-label sheet check the grader.
+**Grader:** Deterministic code checks. Each target field must match exactly (phones and IDs digit for digit, dates by month and day, integer amounts and currency). Exactly one tool submission is allowed, after the caller asks. For revenue, the final CRM state must equal gold, the namesake account must be untouched, and there must be no premature writes. No LLM judge is in the scoring path. Checked against blind native-speaker labels on 40 calls: 92.5% agreement (κ = 0.85) before adjudication, 40/40 after. An independent LLM judge agrees on 99.4% of 720 calls.
 
 **Valkyrie org and run ID:** polyglot / cb569e9b-0786-4471-a5d4-068ed0dbc975 (hosted Modal run, 96 exact-value tasks, Gemini 3.8 Live: 85.4% target pass vs 86.5% locally)
 
@@ -37,7 +37,7 @@ ASR is scored on words, and WER near 2% looks solved. Yet a call fails on the on
 
 ## Grader
 
-Code only: exact field match on the target fields, one submission on the final turn, and for revenue a full CRM-state diff. We also report a lenient score (correct value on any turn) to separate comprehension failures from protocol failures; on the headline set they almost never differ. Grader checks: unit tests, a Valkyrie-vendored copy with 0 mismatches against the repo scorer, an independent LLM-judge audit (99.7% agreement, κ = 0.985 on 720 calls; the only 2 disagreements are tool-schema violations), and a blind human-label sheet (`benchmark/grader_audit/sheet.html`).
+Code only: exact field match on the target fields, one submission on the final turn, and for revenue a full CRM-state diff. We also report a lenient score (correct value on any turn) to separate comprehension failures from protocol failures; on the headline set they almost never differ. Grader checks: unit tests, a Valkyrie-vendored copy with 0 mismatches against the repo scorer, an independent LLM-judge audit (99.4% agreement, κ = 0.969 on 720 calls), and a blind native-speaker audit of 40 calls (92.5% agreement, κ = 0.85 blind; 40/40 after adjudicating 3 items, one of which changed the date rule to month-day).
 
 ## Results
 
@@ -46,10 +46,10 @@ Code only: exact field match on the target fields, one submission on the final t
 | Rank | System | **Polyglot score** [95% CI] | Per-call pass | English | Full switch | Mid-sentence | Native |
 |---|---|---:|---:|---:|---:|---:|---:|
 | 1 | Gemini 3.1 Flash Live | **76.9%** [64, 86] | 91.8% | 94% | 94% | 94% | 85% |
-| 2 | Gemini 4 Live | **63.5%** [50, 75] | 85.1% | 87% | 90% | 83% | 81% |
+| 2 | Gemini 4 Live | **63.5%** [50, 75] | 85.6% | 88% | 90% | 83% | 81% |
 | 3 | Gemini 3.8 Live | **55.8%** [42, 68] | 84.6% | 88% | 92% | **75%** | 83% |
 | 4 | Deepgram Voice Agent (Nova-3 → GPT-4.1-mini) | **25.0%** [15, 38] | 57.2% | 75% | 62% | 52% | **40%** |
-| – | *Text control: Gemini 3.8 given the reference text (not voice)* | *80.4%* | *93.5%* | *100%* | *91%* | *91%* | *91%* |
+| – | *Text control: Gemini 3.8 given the reference text (not voice)* | *82.6%* | *94.0%* | *100%* | *91%* | *91%* | *94%* |
 
 Breakdown by task type (language-robust pass): exact values (34 tasks): 3.1 Flash 79%, Gemini 4 62%, Gemini 3.8 59%, Deepgram 15%. Semantic interventions (12): 67% / 75% / 58% / 42%. CRM actions (6): 83% / 50% / 33% / 50%. Full tables: [benchmark/leaderboard/REPORT.md](benchmark/leaderboard/REPORT.md).
 
@@ -58,5 +58,5 @@ Breakdown by task type (language-robust pass): exact values (34 tasks): 3.1 Flas
 - **Transcript metrics miss these failures.** Half of all task failures happen on turns transcribed with WER ≤ 10%, and 29 failing calls have the correct value in the system's own transcript (`benchmark/wer_results/REPORT.md`).
 - **CRM actions:** a withdrawn Egyptian product switch is written as premium, a Gulf seat correction is quoted at 85 instead of 72, quotes go out before the caller asks, and one write goes to the namesake account (Birchwood Dental).
 - **Reliability:** over 3 trials, Gemini 3.8 Live drops from 85% pass@1 to 75% pass^3 on v3.
-- **Even the best model is not robust.** Gemini 3.1 Flash Live drops to 85% fully native, and 23% of tasks fail in at least one language condition. The text control's 80% shows part of the remaining difficulty is reasoning over stacked corrections, not hearing.
+- **Even the best model is not robust.** Gemini 3.1 Flash Live drops to 85% fully native, and 23% of tasks fail in at least one language condition. The text control's 83% shows part of the remaining difficulty is reasoning over stacked corrections, not hearing.
 - Intervals are wide (52 tasks), so we lead with mechanisms that can be checked in the transcripts and audio of every call.

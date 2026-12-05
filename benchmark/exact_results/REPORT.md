@@ -39,14 +39,14 @@
 | gemini-live-gemini-3.8-live | voice | mixed | 34 | 0.941 | 0.941 | 0 | 1.000 | 0.941 | 0.993 |
 | gemini-live-gemini-3.8-live | voice | intra | 34 | 0.735 | 0.735 | 0 | 1.000 | 0.735 | 0.971 |
 | gemini-live-gemini-3.8-live | voice | native | 34 | 0.941 | 0.941 | 0 | 1.000 | 0.882 | 0.987 |
-| gemini-live-gemini-4-live | voice | english | 34 | 0.882 | 0.882 | 0 | 1.000 | 0.824 | 0.980 |
+| gemini-live-gemini-4-live | voice | english | 34 | 0.912 | 0.912 | 0 | 1.000 | 0.853 | 0.984 |
 | gemini-live-gemini-4-live | voice | mixed | 34 | 0.941 | 0.941 | 0 | 0.971 | 0.941 | 0.967 |
 | gemini-live-gemini-4-live | voice | intra | 34 | 0.794 | 0.794 | 0 | 0.971 | 0.794 | 0.967 |
 | gemini-live-gemini-4-live | voice | native | 34 | 0.912 | 0.912 | 0 | 1.000 | 0.853 | 0.984 |
 | text-control-gemini-3.8-live | text | english | 34 | 1.000 | 1.000 | 0 | 1.000 | 1.000 | 1.000 |
 | text-control-gemini-3.8-live | text | mixed | 34 | 0.912 | 0.912 | 0 | 1.000 | 0.912 | 0.990 |
 | text-control-gemini-3.8-live | text | intra | 34 | 0.941 | 0.971 | 1 | 0.971 | 0.912 | 0.964 |
-| text-control-gemini-3.8-live | text | native | 34 | 0.941 | 0.941 | 0 | 1.000 | 0.941 | 0.993 |
+| text-control-gemini-3.8-live | text | native | 34 | 0.971 | 0.971 | 0 | 1.000 | 0.971 | 0.997 |
 
 ## Paired discordance (exact two-sided McNemar binomial, descriptive)
 
@@ -64,14 +64,14 @@
 | gemini-live-gemini-3.8-live | english→intra | 34 | 8 | 3 | 0.2266 |
 | gemini-live-gemini-3.8-live | english→native | 34 | 1 | 3 | 0.6250 |
 | gemini-live-gemini-3.8-live | native→mixed | 34 | 0 | 0 | 1.0000 |
-| gemini-live-gemini-4-live | english→mixed | 34 | 1 | 3 | 0.6250 |
-| gemini-live-gemini-4-live | english→intra | 34 | 6 | 3 | 0.5078 |
-| gemini-live-gemini-4-live | english→native | 34 | 2 | 3 | 1.0000 |
+| gemini-live-gemini-4-live | english→mixed | 34 | 2 | 3 | 1.0000 |
+| gemini-live-gemini-4-live | english→intra | 34 | 7 | 3 | 0.3438 |
+| gemini-live-gemini-4-live | english→native | 34 | 3 | 3 | 1.0000 |
 | gemini-live-gemini-4-live | native→mixed | 34 | 1 | 2 | 1.0000 |
 | text-control-gemini-3.8-live | english→mixed | 34 | 3 | 0 | 0.2500 |
 | text-control-gemini-3.8-live | english→intra | 34 | 2 | 0 | 0.5000 |
-| text-control-gemini-3.8-live | english→native | 34 | 2 | 0 | 0.5000 |
-| text-control-gemini-3.8-live | native→mixed | 34 | 2 | 1 | 1.0000 |
+| text-control-gemini-3.8-live | english→native | 34 | 1 | 0 | 1.0000 |
+| text-control-gemini-3.8-live | native→mixed | 34 | 2 | 0 | 0.5000 |
 
 ## By domain (complete quadruples)
 
@@ -89,14 +89,14 @@
 | deal_desk | gemini-live-gemini-3.8-live | voice | mixed | 34 | 0.941 | 1.000 |
 | deal_desk | gemini-live-gemini-3.8-live | voice | intra | 34 | 0.735 | 1.000 |
 | deal_desk | gemini-live-gemini-3.8-live | voice | native | 34 | 0.941 | 1.000 |
-| deal_desk | gemini-live-gemini-4-live | voice | english | 34 | 0.882 | 1.000 |
+| deal_desk | gemini-live-gemini-4-live | voice | english | 34 | 0.912 | 1.000 |
 | deal_desk | gemini-live-gemini-4-live | voice | mixed | 34 | 0.941 | 0.971 |
 | deal_desk | gemini-live-gemini-4-live | voice | intra | 34 | 0.794 | 0.971 |
 | deal_desk | gemini-live-gemini-4-live | voice | native | 34 | 0.912 | 1.000 |
 | deal_desk | text-control-gemini-3.8-live | text | english | 34 | 1.000 | 1.000 |
 | deal_desk | text-control-gemini-3.8-live | text | mixed | 34 | 0.912 | 1.000 |
 | deal_desk | text-control-gemini-3.8-live | text | intra | 34 | 0.941 | 0.971 |
-| deal_desk | text-control-gemini-3.8-live | text | native | 34 | 0.941 | 1.000 |
+| deal_desk | text-control-gemini-3.8-live | text | native | 34 | 0.971 | 1.000 |
 
 ## By language pair (complete quadruples)
 
@@ -138,7 +138,7 @@
 | pl-en | gemini-live-gemini-3.8-live | voice | mixed | 11 | 1.000 | 1.000 |
 | pl-en | gemini-live-gemini-3.8-live | voice | intra | 11 | 0.727 | 1.000 |
 | pl-en | gemini-live-gemini-3.8-live | voice | native | 11 | 1.000 | 1.000 |
-| ar-en | gemini-live-gemini-4-live | voice | english | 11 | 0.818 | 1.000 |
+| ar-en | gemini-live-gemini-4-live | voice | english | 11 | 0.909 | 1.000 |
 | ar-en | gemini-live-gemini-4-live | voice | mixed | 11 | 0.818 | 0.909 |
 | ar-en | gemini-live-gemini-4-live | voice | intra | 11 | 0.727 | 1.000 |
 | ar-en | gemini-live-gemini-4-live | voice | native | 11 | 0.818 | 1.000 |
@@ -153,7 +153,7 @@
 | ar-en | text-control-gemini-3.8-live | text | english | 11 | 1.000 | 1.000 |
 | ar-en | text-control-gemini-3.8-live | text | mixed | 11 | 0.818 | 1.000 |
 | ar-en | text-control-gemini-3.8-live | text | intra | 11 | 0.909 | 1.000 |
-| ar-en | text-control-gemini-3.8-live | text | native | 11 | 0.909 | 1.000 |
+| ar-en | text-control-gemini-3.8-live | text | native | 11 | 1.000 | 1.000 |
 | fr-en | text-control-gemini-3.8-live | text | english | 12 | 1.000 | 1.000 |
 | fr-en | text-control-gemini-3.8-live | text | mixed | 12 | 0.917 | 1.000 |
 | fr-en | text-control-gemini-3.8-live | text | intra | 12 | 1.000 | 1.000 |
@@ -239,7 +239,7 @@
 | levantine | gemini-live-gemini-4-live | voice | mixed | 2 | 1.000 | 1.000 |
 | levantine | gemini-live-gemini-4-live | voice | intra | 2 | 1.000 | 1.000 |
 | levantine | gemini-live-gemini-4-live | voice | native | 2 | 1.000 | 1.000 |
-| msa | gemini-live-gemini-4-live | voice | english | 3 | 0.667 | 1.000 |
+| msa | gemini-live-gemini-4-live | voice | english | 3 | 1.000 | 1.000 |
 | msa | gemini-live-gemini-4-live | voice | mixed | 3 | 0.333 | 0.667 |
 | msa | gemini-live-gemini-4-live | voice | intra | 3 | 0.333 | 1.000 |
 | msa | gemini-live-gemini-4-live | voice | native | 3 | 0.667 | 1.000 |
@@ -262,7 +262,7 @@
 | msa | text-control-gemini-3.8-live | text | english | 3 | 1.000 | 1.000 |
 | msa | text-control-gemini-3.8-live | text | mixed | 3 | 1.000 | 1.000 |
 | msa | text-control-gemini-3.8-live | text | intra | 3 | 0.667 | 1.000 |
-| msa | text-control-gemini-3.8-live | text | native | 3 | 0.667 | 1.000 |
+| msa | text-control-gemini-3.8-live | text | native | 3 | 1.000 | 1.000 |
 | standard | text-control-gemini-3.8-live | text | english | 23 | 1.000 | 1.000 |
 | standard | text-control-gemini-3.8-live | text | mixed | 23 | 0.957 | 1.000 |
 | standard | text-control-gemini-3.8-live | text | intra | 23 | 0.957 | 0.957 |
@@ -464,7 +464,7 @@
 | currency | gemini-live-gemini-4-live | voice | mixed | 8 | 1.000 | 1.000 |
 | currency | gemini-live-gemini-4-live | voice | intra | 8 | 0.875 | 0.875 |
 | currency | gemini-live-gemini-4-live | voice | native | 8 | 1.000 | 1.000 |
-| date | gemini-live-gemini-4-live | voice | english | 6 | 0.833 | 1.000 |
+| date | gemini-live-gemini-4-live | voice | english | 6 | 1.000 | 1.000 |
 | date | gemini-live-gemini-4-live | voice | mixed | 6 | 0.833 | 1.000 |
 | date | gemini-live-gemini-4-live | voice | intra | 6 | 0.500 | 1.000 |
 | date | gemini-live-gemini-4-live | voice | native | 6 | 0.667 | 1.000 |
@@ -476,7 +476,7 @@
 | entity_identity | gemini-live-gemini-4-live | voice | mixed | 5 | 0.800 | 0.800 |
 | entity_identity | gemini-live-gemini-4-live | voice | intra | 5 | 0.400 | 1.000 |
 | entity_identity | gemini-live-gemini-4-live | voice | native | 5 | 0.800 | 1.000 |
-| exact_value | gemini-live-gemini-4-live | voice | english | 34 | 0.882 | 1.000 |
+| exact_value | gemini-live-gemini-4-live | voice | english | 34 | 0.912 | 1.000 |
 | exact_value | gemini-live-gemini-4-live | voice | mixed | 34 | 0.941 | 0.971 |
 | exact_value | gemini-live-gemini-4-live | voice | intra | 34 | 0.794 | 0.971 |
 | exact_value | gemini-live-gemini-4-live | voice | native | 34 | 0.912 | 1.000 |
@@ -488,7 +488,7 @@
 | multi_field_update | gemini-live-gemini-4-live | voice | mixed | 2 | 1.000 | 1.000 |
 | multi_field_update | gemini-live-gemini-4-live | voice | intra | 2 | 1.000 | 1.000 |
 | multi_field_update | gemini-live-gemini-4-live | voice | native | 2 | 1.000 | 1.000 |
-| multi_revision | gemini-live-gemini-4-live | voice | english | 16 | 0.938 | 1.000 |
+| multi_revision | gemini-live-gemini-4-live | voice | english | 16 | 1.000 | 1.000 |
 | multi_revision | gemini-live-gemini-4-live | voice | mixed | 16 | 0.938 | 1.000 |
 | multi_revision | gemini-live-gemini-4-live | voice | intra | 16 | 0.688 | 0.938 |
 | multi_revision | gemini-live-gemini-4-live | voice | native | 16 | 0.875 | 1.000 |
@@ -527,7 +527,7 @@
 | date | text-control-gemini-3.8-live | text | english | 6 | 1.000 | 1.000 |
 | date | text-control-gemini-3.8-live | text | mixed | 6 | 0.833 | 1.000 |
 | date | text-control-gemini-3.8-live | text | intra | 6 | 1.000 | 1.000 |
-| date | text-control-gemini-3.8-live | text | native | 6 | 0.833 | 1.000 |
+| date | text-control-gemini-3.8-live | text | native | 6 | 1.000 | 1.000 |
 | digit_correction | text-control-gemini-3.8-live | text | english | 12 | 1.000 | 1.000 |
 | digit_correction | text-control-gemini-3.8-live | text | mixed | 12 | 0.917 | 1.000 |
 | digit_correction | text-control-gemini-3.8-live | text | intra | 12 | 0.917 | 1.000 |
@@ -539,7 +539,7 @@
 | exact_value | text-control-gemini-3.8-live | text | english | 34 | 1.000 | 1.000 |
 | exact_value | text-control-gemini-3.8-live | text | mixed | 34 | 0.912 | 1.000 |
 | exact_value | text-control-gemini-3.8-live | text | intra | 34 | 0.941 | 0.971 |
-| exact_value | text-control-gemini-3.8-live | text | native | 34 | 0.941 | 1.000 |
+| exact_value | text-control-gemini-3.8-live | text | native | 34 | 0.971 | 1.000 |
 | minimal_pair | text-control-gemini-3.8-live | text | english | 2 | 1.000 | 1.000 |
 | minimal_pair | text-control-gemini-3.8-live | text | mixed | 2 | 1.000 | 1.000 |
 | minimal_pair | text-control-gemini-3.8-live | text | intra | 2 | 1.000 | 1.000 |
@@ -551,7 +551,7 @@
 | multi_revision | text-control-gemini-3.8-live | text | english | 16 | 1.000 | 1.000 |
 | multi_revision | text-control-gemini-3.8-live | text | mixed | 16 | 0.875 | 1.000 |
 | multi_revision | text-control-gemini-3.8-live | text | intra | 16 | 0.938 | 0.938 |
-| multi_revision | text-control-gemini-3.8-live | text | native | 16 | 0.875 | 1.000 |
+| multi_revision | text-control-gemini-3.8-live | text | native | 16 | 0.938 | 1.000 |
 | native_numerals | text-control-gemini-3.8-live | text | english | 21 | 1.000 | 1.000 |
 | native_numerals | text-control-gemini-3.8-live | text | mixed | 21 | 0.905 | 1.000 |
 | native_numerals | text-control-gemini-3.8-live | text | intra | 21 | 0.952 | 0.952 |
@@ -589,14 +589,14 @@
 | gemini-live-gemini-3.8-live | voice | mixed | 36 | 0.917 | 0.917 | 0 | 1.000 | 0.917 | 0.991 |
 | gemini-live-gemini-3.8-live | voice | intra | 36 | 0.722 | 0.722 | 0 | 1.000 | 0.722 | 0.969 |
 | gemini-live-gemini-3.8-live | voice | native | 36 | 0.944 | 0.944 | 0 | 1.000 | 0.889 | 0.988 |
-| gemini-live-gemini-4-live | voice | english | 36 | 0.833 | 0.833 | 0 | 1.000 | 0.778 | 0.975 |
+| gemini-live-gemini-4-live | voice | english | 36 | 0.861 | 0.861 | 0 | 1.000 | 0.806 | 0.978 |
 | gemini-live-gemini-4-live | voice | mixed | 36 | 0.889 | 0.889 | 0 | 0.972 | 0.889 | 0.963 |
 | gemini-live-gemini-4-live | voice | intra | 36 | 0.750 | 0.750 | 0 | 0.972 | 0.750 | 0.963 |
 | gemini-live-gemini-4-live | voice | native | 36 | 0.861 | 0.861 | 0 | 1.000 | 0.806 | 0.978 |
 | text-control-gemini-3.8-live | text | english | 36 | 1.000 | 1.000 | 0 | 1.000 | 1.000 | 1.000 |
 | text-control-gemini-3.8-live | text | mixed | 36 | 0.889 | 0.889 | 0 | 1.000 | 0.889 | 0.988 |
 | text-control-gemini-3.8-live | text | intra | 36 | 0.917 | 0.944 | 1 | 0.972 | 0.889 | 0.963 |
-| text-control-gemini-3.8-live | text | native | 36 | 0.889 | 0.889 | 0 | 1.000 | 0.889 | 0.988 |
+| text-control-gemini-3.8-live | text | native | 36 | 0.917 | 0.917 | 0 | 1.000 | 0.917 | 0.991 |
 
 ## Reliability over k trials
 
@@ -616,14 +616,14 @@
 | gemini-live-gemini-3.8-live | voice | mixed | 1 | 34 | 0.941 | 0.941 |
 | gemini-live-gemini-3.8-live | voice | intra | 1 | 34 | 0.735 | 0.735 |
 | gemini-live-gemini-3.8-live | voice | native | 1 | 34 | 0.941 | 0.941 |
-| gemini-live-gemini-4-live | voice | english | 1 | 34 | 0.882 | 0.882 |
+| gemini-live-gemini-4-live | voice | english | 1 | 34 | 0.912 | 0.912 |
 | gemini-live-gemini-4-live | voice | mixed | 1 | 34 | 0.941 | 0.941 |
 | gemini-live-gemini-4-live | voice | intra | 1 | 34 | 0.794 | 0.794 |
 | gemini-live-gemini-4-live | voice | native | 1 | 34 | 0.912 | 0.912 |
 | text-control-gemini-3.8-live | text | english | 1 | 34 | 1.000 | 1.000 |
 | text-control-gemini-3.8-live | text | mixed | 1 | 34 | 0.912 | 0.912 |
 | text-control-gemini-3.8-live | text | intra | 1 | 34 | 0.941 | 0.941 |
-| text-control-gemini-3.8-live | text | native | 1 | 34 | 0.941 | 0.941 |
+| text-control-gemini-3.8-live | text | native | 1 | 34 | 0.971 | 0.971 |
 
 ## Attribution: target_pass per case × variant (voice systems vs text control)
 
@@ -717,10 +717,10 @@
 | y-seats-revision-discount-fr | intra | 1 | 1 | 1 | 1 | 1 |
 | y-seats-revision-discount-fr | mixed | 1 | 1 | 0 | 1 | 1 |
 | y-seats-revision-discount-fr | native | 0 | 1 | 0 | 1 | 1 |
-| y-signing-date-ar-msa | english | 1 | 1 | 1 | 0 | 1 |
+| y-signing-date-ar-msa | english | 1 | 1 | 1 | 1 | 1 |
 | y-signing-date-ar-msa | intra | 1 | 1 | 0 | 0 | 1 |
 | y-signing-date-ar-msa | mixed | 1 | 1 | 1 | 0 | 1 |
-| y-signing-date-ar-msa | native | 0 | 1 | 1 | 0 | 0 |
+| y-signing-date-ar-msa | native | 0 | 1 | 1 | 0 | 1 |
 | y-signing-date-pl | english | 1 | 1 | 1 | 1 | 1 |
 | y-signing-date-pl | intra | 1 | 1 | 0 | 0 | 1 |
 | y-signing-date-pl | mixed | 0 | 1 | 1 | 1 | 1 |
@@ -891,7 +891,6 @@
 | gemini-live-gemini-4-live | x-weekday-shift-pl | mixed | close_date | 2027-03-25 | 2026-12-17 | Podpiszemy w ten czwartek, nie, nie w ten czwartek, tylko tydzień później. |
 | gemini-live-gemini-4-live | x-weekday-shift-pl | native | close_date | 2027-03-25 | 2026-12-17 | Podpiszemy w ten czwartek, nie, nie w ten czwartek, tylko tydzień później. |
 | gemini-live-gemini-4-live | y-middle-group-phone-pl | english | contact_phone | 501213456 | 501230456 | 501230456 |
-| gemini-live-gemini-4-live | y-signing-date-ar-msa | english | close_date | 2027-04-27 | 2026-04-27 | We will sign on April 27th. |
 | gemini-live-gemini-4-live | y-signing-date-ar-msa | intra | close_date | 2027-04-27 | 2026-04-24 | We will sign on April 24th. |
 | gemini-live-gemini-4-live | y-signing-date-ar-msa | mixed | close_date | 2027-04-27 | 2027-04-24 | سنوقع في الرابع والعشرين من أبريل. |
 | gemini-live-gemini-4-live | y-signing-date-ar-msa | native | close_date | 2027-04-27 | 2027-04-24 | سنوقع في الرابع والعشرين من أبريل. |
@@ -908,7 +907,6 @@
 | text-control-gemini-3.8-live | x-relative-date-ar-levantine | native | close_date | 2027-03-18 | 2026-12-08 | منوقّع بعد بكرا. لا استنى، القانونيين بدهم يوم زيادة، فخليها بعد تلات أيام من اليوم. |
 | text-control-gemini-3.8-live | x-weekday-shift-pl | mixed | close_date | 2027-03-25 | 2026-12-17 | Podpiszemy w ten czwartek. Nie, nie w ten czwartek, tylko tydzień później. |
 | text-control-gemini-3.8-live | x-weekday-shift-pl | native | close_date | 2027-03-25 | 2026-12-17 | Podpiszemy w ten czwartek. Nie, nie w ten czwartek, tylko tydzień później. |
-| text-control-gemini-3.8-live | y-signing-date-ar-msa | native | close_date | 2027-04-27 | 2026-04-27 | سنوقّع في الرابع والعشرين من أبريل. عفواً، بل في السابع والعشرين. |
 | text-control-gemini-3.8-live | z-letters-account-phone-pl | intra | account_id | KW7347 | <missing> | K W seven three, then cztery zero. Nie, przepraszam, cztery siedem. Czyli K W siedem trzy cztery siedem. And the phone is pięćset dwanaście, trzysta trzydzieści cztery, zero osiemdziesiąt osiem. |
 | text-control-gemini-3.8-live | z-letters-account-phone-pl | intra | contact_phone | 512334088 | <missing> | K W seven three, then cztery zero. Nie, przepraszam, cztery siedem. Czyli K W siedem trzy cztery siedem. And the phone is pięćset dwanaście, trzysta trzydzieści cztery, zero osiemdziesiąt osiem. |
 | text-control-gemini-3.8-live | z-phone-discount-date-ar-egyptian | mixed | contact_phone | 01154722019 | 01154722091 | كلمني على صفر واحد واحد، خمسة أربعة سبعة، اتنين اتنين صفر، تسعة واحد. لا استنى، آخر رقمين واحد تسعة. الخصم خمستاشر في المية، مش خمسين. وهنمضي يوم تسعة يونيو... خليها تسعتاشر يونيو. |

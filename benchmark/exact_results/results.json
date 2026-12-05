@@ -45610,15 +45610,15 @@
       "currency": "correct",
       "budget_amount": "correct",
       "budget_status": "correct",
-      "close_date": "wrong",
+      "close_date": "correct",
       "next_action": "correct"
     },
     "target_fields": [
       "close_date"
     ],
-    "target_pass": false,
+    "target_pass": true,
     "action_correct": true,
-    "all_pass": false,
+    "all_pass": true,
     "switch_transcript": "We will sign on April 27th.",
     "agent_text": {
       "0": "Got it, I have those initial details recorded. Is there anything else you would like to add?",
@@ -47078,13 +47078,13 @@
       "currency": "wrong",
       "budget_amount": "correct",
       "budget_status": "correct",
-      "close_date": "wrong",
+      "close_date": "correct",
       "next_action": "correct"
     },
     "target_fields": [
       "close_date"
     ],
-    "target_pass": false,
+    "target_pass": true,
     "action_correct": true,
     "all_pass": false,
     "switch_transcript": "We will sign on April 27th.",
@@ -49949,15 +49949,15 @@
       "currency": "correct",
       "budget_amount": "correct",
       "budget_status": "correct",
-      "close_date": "wrong",
+      "close_date": "correct",
       "next_action": "correct"
     },
     "target_fields": [
       "close_date"
     ],
-    "target_pass": false,
+    "target_pass": true,
     "action_correct": true,
-    "all_pass": false,
+    "all_pass": true,
     "switch_transcript": "سنوقّع في الرابع والعشرين من أبريل. عفواً، بل في السابع والعشرين.",
     "agent_text": {
       "0": "أهلاً بك، تم تسجيل بيانات الحساب AF9327، ثمانين مستخدماً، والميزانية المعتمدة البالغة 24,000 دولار.",

@@ -64,7 +64,7 @@ The grader is code only; no LLM is in the scoring path.
 - **Text control.** The same instructions, with the reference caller text in place of audio. It uses Gemini 3.8 Live, so it attributes failures to hearing vs reasoning only for Gemini 3.8 Live. For the other systems it only tells us whether the words alone are hard for a text model.
 - **Grader audit** ([benchmark/grader_audit/REPORT.md](benchmark/grader_audit/REPORT.md)).
   - An independent LLM judge sees the reference dialogue, the gold values and the raw tool calls, but never the grader's verdict. It is a secondary, non-human check.
-  - A blind 40-item human-label sheet is ready, but human agreement is pending, so we claim no human agreement number.
+  - **Human agreement:** native speakers (Arabic, French, Polish) blind-labeled a stratified sample of 40 calls. Blind agreement with the grader was **92.5% (κ = 0.85)**. All 3 disagreements were grader-fail / human-pass: one human slip (OL5118 vs OL5181), one premature submission the labeler overlooked, and one signing date with the wrong *year*, which the caller never says. After adjudication we changed the grader to compare dates on month and day only, and agreement is 40/40. Both numbers and every adjudication are in [benchmark/grader_audit/REPORT.md](benchmark/grader_audit/REPORT.md).
   - The grader copy vendored into Valkyrie has 0 mismatches against the repo scorer.
 
 ## Results
@@ -74,10 +74,10 @@ The grader is code only; no LLM is in the scoring path.
 | Rank | System | **Polyglot score** [95% CI] | Per-call pass | English | Full switch | Mid-sentence | Native |
 |---|---|---:|---:|---:|---:|---:|---:|
 | 1 | Gemini 3.1 Flash Live | **76.9%** [64, 86] | 91.8% | 94% | 94% | 94% | 85% |
-| 2 | Gemini 4 Live | **63.5%** [50, 75] | 85.1% | 87% | 90% | 83% | 81% |
+| 2 | Gemini 4 Live | **63.5%** [50, 75] | 85.6% | 88% | 90% | 83% | 81% |
 | 3 | Gemini 3.8 Live | **55.8%** [42, 68] | 84.6% | 88% | 92% | **75%** | 83% |
 | 4 | Deepgram Voice Agent (Nova-3 → GPT-4.1-mini) | **25.0%** [15, 38] | 57.2% | 75% | 62% | 52% | **40%** |
-| – | *Text control: Gemini 3.8 given the reference text (not voice)* | *80.4%* | *93.5%* | *100%* | *91%* | *91%* | *91%* |
+| – | *Text control: Gemini 3.8 given the reference text (not voice)* | *82.6%* | *94.0%* | *100%* | *91%* | *91%* | *94%* |
 
 Breakdown by task type (language-robust pass): exact values (34 tasks): 3.1 Flash 79%, Gemini 4 62%, Gemini 3.8 59%, Deepgram 15%. Semantic interventions (12): 67% / 75% / 58% / 42%. CRM actions (6): 83% / 50% / 33% / 50%. Full tables: [benchmark/leaderboard/REPORT.md](benchmark/leaderboard/REPORT.md).
 
@@ -145,6 +145,6 @@ The three systems pass 17/18 calls in English combined and 37/54 under switched 
   - Technical failures are reported separately and never scored as semantic failures. Protocol failures (premature calls) are scored, and they may partly reflect endpointing rather than understanding.
 - **Relative-date exclusion.** Two v3 cases are excluded symmetrically for all systems because of the fixed-date policy confound. Raw results are retained. v4 avoids relative dates.
 - **Slice overlap.** The revenue task type reuses the v2 revenue audio, so task types (b) and (c) are not independent samples.
-- **Grader audit is incomplete.** The LLM-judge comparison is not a human agreement measure, and the judge is from the same model family as two of the evaluated systems. The human labels are pending.
+- **Grader audit size.** The human audit has 40 items (one labeler per language), and the date rule was changed after adjudication. The blind pre-adjudication number (92.5%) is the conservative figure. The LLM judge is from the same model family as two evaluated systems.
 - **Dataset commitment, not pre-registration.** Each dataset was committed before its first model run, which the git history shows. Analysis choices, including the relative-date exclusion, were made after v3's first run and are documented in `analysis.json`.
 - **Earlier pilot.** The v1 ElevenAgents pilot (40 × 2) is kept unchanged in `benchmark/full_results/REPORT.md`. It is not part of the Polyglot score.
