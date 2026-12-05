@@ -1,0 +1,3 @@
+Queued and preparing to attach the maintenance work order to Ticket A12.
+Got it, I’ll update the queued action to match that ticket.
+The queued action is now set to Ticket B21, and the maintenance work order will be attached to that one when it runs.

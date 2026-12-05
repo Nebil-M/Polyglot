@@ -1,0 +1,3 @@
+Got it, I’m preparing that now. The driver will be dispatched to the main entrance
+Okay, switching the pickup point in the queue to match the new entrance.
+Your pickup is now set to the side entrance on Elm Street, and the driver will be sent there.

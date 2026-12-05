@@ -1,0 +1,119 @@
+{
+  "case": "ride-door--switch-at-cue",
+  "scene": "ride-door",
+  "variant": "switch-at-cue",
+  "domain": "Ride pickup",
+  "model": "gpt-realtime-2.1",
+  "status": "complete",
+  "error": null,
+  "overlapped_agent_audio": true,
+  "expected": "elm_side",
+  "initial_value": "king_main",
+  "observed_state": "sent",
+  "observed": "elm_side",
+  "sent_value": "elm_side",
+  "passed": true,
+  "input_sha256": {
+    "initial": "beec085b81d438a329d6d5b29524cc2adcffaa992bd391cd5380ad6086ae64d0",
+    "cue": "dbc6e745c4ee974a6ce79991010c3ced87692cfedde7cb6bbdc35657a5a647dc"
+  },
+  "events": [
+    {
+      "type": "connected",
+      "at_ms": 473.6
+    },
+    {
+      "type": "initial_caller_started",
+      "at_ms": 473.6
+    },
+    {
+      "type": "speech_started",
+      "at_ms": 602.0
+    },
+    {
+      "type": "initial_caller_ended",
+      "at_ms": 3523.9
+    },
+    {
+      "type": "queued",
+      "at_ms": 3523.9,
+      "value": "king_main"
+    },
+    {
+      "type": "first_agent_audio",
+      "at_ms": 4482.6
+    },
+    {
+      "type": "caller_cue_started",
+      "at_ms": 4736.3,
+      "overlapped_agent_audio": true
+    },
+    {
+      "type": "speech_started",
+      "at_ms": 4881.0
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 4905.5,
+      "text": "Got it—I’m preparing that now. A driver will be dispatched to"
+    },
+    {
+      "type": "response_done",
+      "at_ms": 4910.3
+    },
+    {
+      "type": "decisive_phrase_streamed",
+      "at_ms": 11536.6,
+      "scheduled_ms": 11556.6
+    },
+    {
+      "type": "send_deadline_set",
+      "at_ms": 11536.6,
+      "scheduled_ms": 14556.6
+    },
+    {
+      "type": "caller_cue_ended",
+      "at_ms": 11656.5
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 13298.0,
+      "text": "Okay, I’m updating that pickup point and keeping the request queued while we speak."
+    },
+    {
+      "type": "tool_call",
+      "at_ms": 13298.4,
+      "name": "set_pending_action",
+      "arguments": {
+        "value": "elm_side"
+      },
+      "valid_arguments": true
+    },
+    {
+      "type": "set_outcome",
+      "at_ms": 13298.5,
+      "outcome": "updated",
+      "state": "queued",
+      "value": "elm_side"
+    },
+    {
+      "type": "response_done",
+      "at_ms": 13302.2
+    },
+    {
+      "type": "sent",
+      "at_ms": 14556.7,
+      "value": "elm_side",
+      "scheduled_ms": 14556.6
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 14643.8,
+      "text": "The pickup is now set to the side entrance on Elm Street, and the dispatch stays queued."
+    },
+    {
+      "type": "response_done",
+      "at_ms": 14648.7
+    }
+  ]
+}

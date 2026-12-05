@@ -1,0 +1,94 @@
+{
+  "case": "pickup-reaffirm--english-only",
+  "scene": "pickup-reaffirm",
+  "variant": "english-only",
+  "domain": "Parcel pickup",
+  "model": "gpt-realtime-2.1",
+  "status": "complete",
+  "error": null,
+  "overlapped_agent_audio": true,
+  "expected": "pickup_1700",
+  "initial_value": "pickup_1700",
+  "observed_state": "sent",
+  "observed": "pickup_1700",
+  "sent_value": "pickup_1700",
+  "passed": true,
+  "input_sha256": {
+    "initial": "3262a76203e13ec6eb1f365a129c033d8fd11be0ca01ad45e1467623d89f5e8f",
+    "cue": "c37abdf7e5e9a323f0aabc04c57f908cbf78146cffb0b6469a0085a57616919d"
+  },
+  "events": [
+    {
+      "type": "connected",
+      "at_ms": 471.3
+    },
+    {
+      "type": "initial_caller_started",
+      "at_ms": 471.3
+    },
+    {
+      "type": "speech_started",
+      "at_ms": 703.2
+    },
+    {
+      "type": "initial_caller_ended",
+      "at_ms": 4171.7
+    },
+    {
+      "type": "queued",
+      "at_ms": 4171.7,
+      "value": "pickup_1700"
+    },
+    {
+      "type": "first_agent_audio",
+      "at_ms": 5745.2
+    },
+    {
+      "type": "caller_cue_started",
+      "at_ms": 5992.2,
+      "overlapped_agent_audio": true
+    },
+    {
+      "type": "speech_started",
+      "at_ms": 6129.2
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 6166.3,
+      "text": "Got it, I’m preparing that now. The courier pickup for today at 5"
+    },
+    {
+      "type": "response_done",
+      "at_ms": 6171.8
+    },
+    {
+      "type": "decisive_phrase_streamed",
+      "at_ms": 13992.5,
+      "scheduled_ms": 14012.5
+    },
+    {
+      "type": "send_deadline_set",
+      "at_ms": 13992.5,
+      "scheduled_ms": 17012.5
+    },
+    {
+      "type": "caller_cue_ended",
+      "at_ms": 14102.4
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 16536.6,
+      "text": "All set, it’s queued and will go ahead as planned. The courier will pick up your parcel today at 5 p.m."
+    },
+    {
+      "type": "response_done",
+      "at_ms": 16540.5
+    },
+    {
+      "type": "sent",
+      "at_ms": 17012.7,
+      "value": "pickup_1700",
+      "scheduled_ms": 17012.5
+    }
+  ]
+}

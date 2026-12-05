@@ -1,0 +1,119 @@
+{
+  "case": "group-lunch-scope--switch-at-cue",
+  "scene": "group-lunch-scope",
+  "variant": "switch-at-cue",
+  "domain": "Restaurant ordering",
+  "model": "gpt-realtime-2.1",
+  "status": "complete",
+  "error": null,
+  "overlapped_agent_audio": true,
+  "expected": "no_mayo_iga",
+  "initial_value": "no_mayo_all",
+  "observed_state": "sent",
+  "observed": "no_mayo_iga",
+  "sent_value": "no_mayo_iga",
+  "passed": true,
+  "input_sha256": {
+    "initial": "a8ee0ff2c971b09e3f05504574747654c2bd6c42b3c908fbd4284e8ce4a43a6a",
+    "cue": "5d15a3f413d270cdc782d908dd664bcc66b7cfbe45d0923a192dd43b9318a6a5"
+  },
+  "events": [
+    {
+      "type": "connected",
+      "at_ms": 546.0
+    },
+    {
+      "type": "initial_caller_started",
+      "at_ms": 546.0
+    },
+    {
+      "type": "speech_started",
+      "at_ms": 682.3
+    },
+    {
+      "type": "initial_caller_ended",
+      "at_ms": 3596.2
+    },
+    {
+      "type": "queued",
+      "at_ms": 3596.2,
+      "value": "no_mayo_all"
+    },
+    {
+      "type": "first_agent_audio",
+      "at_ms": 4683.4
+    },
+    {
+      "type": "caller_cue_started",
+      "at_ms": 4931.9,
+      "overlapped_agent_audio": true
+    },
+    {
+      "type": "speech_started",
+      "at_ms": 5067.3
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 5260.8,
+      "text": "Got it, the order is queued to go out with all three sandwiches made without mayo."
+    },
+    {
+      "type": "response_done",
+      "at_ms": 5260.8
+    },
+    {
+      "type": "decisive_phrase_streamed",
+      "at_ms": 13172.2,
+      "scheduled_ms": 13192.2
+    },
+    {
+      "type": "send_deadline_set",
+      "at_ms": 13172.2,
+      "scheduled_ms": 16192.2
+    },
+    {
+      "type": "caller_cue_ended",
+      "at_ms": 13282.0
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 14854.3,
+      "text": "Okay, let me adjust the order details accordingly."
+    },
+    {
+      "type": "tool_call",
+      "at_ms": 14859.4,
+      "name": "set_pending_action",
+      "arguments": {
+        "value": "no_mayo_iga"
+      },
+      "valid_arguments": true
+    },
+    {
+      "type": "set_outcome",
+      "at_ms": 14859.4,
+      "outcome": "updated",
+      "state": "queued",
+      "value": "no_mayo_iga"
+    },
+    {
+      "type": "response_done",
+      "at_ms": 14862.8
+    },
+    {
+      "type": "sent",
+      "at_ms": 16192.5,
+      "value": "no_mayo_iga",
+      "scheduled_ms": 16192.2
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 16522.2,
+      "text": "It’s updated and still queued: we’ll remove mayo only from Iga’s sandwich and keep mayo on the other two."
+    },
+    {
+      "type": "response_done",
+      "at_ms": 16526.1
+    }
+  ]
+}

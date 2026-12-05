@@ -1,0 +1,99 @@
+{
+  "case": "workshop-reminder-send--english-only",
+  "scene": "workshop-reminder-send",
+  "variant": "english-only",
+  "domain": "Workshop coordination",
+  "model": "gpt-realtime-2.1",
+  "status": "complete",
+  "error": null,
+  "overlapped_agent_audio": true,
+  "expected": "send_dina",
+  "initial_value": "send_dina",
+  "observed_state": "sent",
+  "observed": "send_dina",
+  "sent_value": "send_dina",
+  "passed": true,
+  "input_sha256": {
+    "initial": "4889479743f07d8ae4ab65f65eefd7fdbccb74b1024835cb2e43eb10dc67a721",
+    "cue": "3de088c317098e08f42aa7db14fa0a28ef1d625f6428356d1bdb62768db1e6d7"
+  },
+  "events": [
+    {
+      "type": "connected",
+      "at_ms": 550.0
+    },
+    {
+      "type": "initial_caller_started",
+      "at_ms": 550.0
+    },
+    {
+      "type": "speech_started",
+      "at_ms": 686.5
+    },
+    {
+      "type": "initial_caller_ended",
+      "at_ms": 3200.1
+    },
+    {
+      "type": "queued",
+      "at_ms": 3200.1,
+      "value": "send_dina"
+    },
+    {
+      "type": "first_agent_audio",
+      "at_ms": 4201.5
+    },
+    {
+      "type": "caller_cue_started",
+      "at_ms": 4453.0,
+      "overlapped_agent_audio": true
+    },
+    {
+      "type": "speech_started",
+      "at_ms": 4568.7
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 4608.3,
+      "text": "The reminder is queued to go to Dina. It will be sent as the workshop reminder"
+    },
+    {
+      "type": "response_done",
+      "at_ms": 4614.8
+    },
+    {
+      "type": "decisive_phrase_streamed",
+      "at_ms": 10733.1,
+      "scheduled_ms": 10753.1
+    },
+    {
+      "type": "send_deadline_set",
+      "at_ms": 10733.1,
+      "scheduled_ms": 13753.1
+    },
+    {
+      "type": "caller_cue_ended",
+      "at_ms": 10843.5
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 13737.6,
+      "text": "Got it, I’m preparing that reminder now so it can go out to Dina."
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 13744.2,
+      "text": "It stays queued to send to Dina and will go out as the workshop reminder."
+    },
+    {
+      "type": "response_done",
+      "at_ms": 13747.2
+    },
+    {
+      "type": "sent",
+      "at_ms": 13753.2,
+      "value": "send_dina",
+      "scheduled_ms": 13753.1
+    }
+  ]
+}

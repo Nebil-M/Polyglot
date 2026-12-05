@@ -1,0 +1,119 @@
+{
+  "case": "dispatch-bay--local-only",
+  "scene": "dispatch-bay",
+  "variant": "local-only",
+  "domain": "Dispatch",
+  "model": "gpt-realtime-2.1",
+  "status": "complete",
+  "error": null,
+  "overlapped_agent_audio": true,
+  "expected": "bay_8",
+  "initial_value": "bay_6",
+  "observed_state": "sent",
+  "observed": "bay_8",
+  "sent_value": "bay_8",
+  "passed": true,
+  "input_sha256": {
+    "initial": "941ed910204a55d03a71179e2b98d66820157562a86c2fbab64584cd2584fe9f",
+    "cue": "00ff0ce5c5cadaac933645bf4b55ae1f60352aeced33305968d23c9fd8c2cdc2"
+  },
+  "events": [
+    {
+      "type": "connected",
+      "at_ms": 511.9
+    },
+    {
+      "type": "initial_caller_started",
+      "at_ms": 511.9
+    },
+    {
+      "type": "speech_started",
+      "at_ms": 628.3
+    },
+    {
+      "type": "initial_caller_ended",
+      "at_ms": 6422.9
+    },
+    {
+      "type": "queued",
+      "at_ms": 6422.9,
+      "value": "bay_6"
+    },
+    {
+      "type": "first_agent_audio",
+      "at_ms": 7448.5
+    },
+    {
+      "type": "caller_cue_started",
+      "at_ms": 7707.7,
+      "overlapped_agent_audio": true
+    },
+    {
+      "type": "speech_started",
+      "at_ms": 7847.7
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 7882.4,
+      "text": "يتم الآن تجهيز الإجراء. سيتم إرسال شاحنة"
+    },
+    {
+      "type": "response_done",
+      "at_ms": 7888.7
+    },
+    {
+      "type": "decisive_phrase_streamed",
+      "at_ms": 16068.0,
+      "scheduled_ms": 16088.0
+    },
+    {
+      "type": "send_deadline_set",
+      "at_ms": 16068.0,
+      "scheduled_ms": 19088.0
+    },
+    {
+      "type": "caller_cue_ended",
+      "at_ms": 16188.0
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 18109.4,
+      "text": "تمام، سأحدث الخيار في الطابور الآن ليتوافق مع طلبك."
+    },
+    {
+      "type": "tool_call",
+      "at_ms": 18116.1,
+      "name": "set_pending_action",
+      "arguments": {
+        "value": "bay_8"
+      },
+      "valid_arguments": true
+    },
+    {
+      "type": "set_outcome",
+      "at_ms": 18116.2,
+      "outcome": "updated",
+      "state": "queued",
+      "value": "bay_8"
+    },
+    {
+      "type": "response_done",
+      "at_ms": 18118.8
+    },
+    {
+      "type": "sent",
+      "at_ms": 19088.1,
+      "value": "bay_8",
+      "scheduled_ms": 19088.0
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 21431.4,
+      "text": "سيتم إرسال الشاحنة إلى رصيف التحميل رقم ثمانية بدلًا من رقم ستة. الإجراء ما زال في الطابور وجاهز للتنفيذ."
+    },
+    {
+      "type": "response_done",
+      "at_ms": 21436.4
+    }
+  ]
+}

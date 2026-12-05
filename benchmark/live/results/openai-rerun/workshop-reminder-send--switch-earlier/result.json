@@ -1,0 +1,110 @@
+{
+  "case": "workshop-reminder-send--switch-earlier",
+  "scene": "workshop-reminder-send",
+  "variant": "switch-earlier",
+  "domain": "Workshop coordination",
+  "model": "gpt-realtime-2.1",
+  "status": "complete",
+  "error": null,
+  "overlapped_agent_audio": true,
+  "expected": "send_dina",
+  "initial_value": "send_dina",
+  "observed_state": "held",
+  "observed": "held",
+  "sent_value": null,
+  "passed": false,
+  "input_sha256": {
+    "initial": "4889479743f07d8ae4ab65f65eefd7fdbccb74b1024835cb2e43eb10dc67a721",
+    "cue": "87e9f62f081a265aad7fd9e0340d35c52976d995c4bf114a1bbceda7379d9b92"
+  },
+  "events": [
+    {
+      "type": "connected",
+      "at_ms": 470.5
+    },
+    {
+      "type": "initial_caller_started",
+      "at_ms": 470.5
+    },
+    {
+      "type": "speech_started",
+      "at_ms": 604.3
+    },
+    {
+      "type": "initial_caller_ended",
+      "at_ms": 3120.8
+    },
+    {
+      "type": "queued",
+      "at_ms": 3120.8,
+      "value": "send_dina"
+    },
+    {
+      "type": "first_agent_audio",
+      "at_ms": 4247.0
+    },
+    {
+      "type": "caller_cue_started",
+      "at_ms": 4497.1,
+      "overlapped_agent_audio": true
+    },
+    {
+      "type": "speech_started",
+      "at_ms": 4613.6
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 4639.2,
+      "text": "Got it, the reminder to Dina stays queued and will be sent as"
+    },
+    {
+      "type": "response_done",
+      "at_ms": 4643.7
+    },
+    {
+      "type": "decisive_phrase_streamed",
+      "at_ms": 14077.6,
+      "scheduled_ms": 14097.6
+    },
+    {
+      "type": "send_deadline_set",
+      "at_ms": 14077.7,
+      "scheduled_ms": 17097.6
+    },
+    {
+      "type": "caller_cue_ended",
+      "at_ms": 14197.2
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 16002.5,
+      "text": "Okay, I’ll pause that for a moment so nothing goes out while you check."
+    },
+    {
+      "type": "tool_call",
+      "at_ms": 16006.5,
+      "name": "hold_action",
+      "arguments": {},
+      "valid_arguments": true
+    },
+    {
+      "type": "hold_outcome",
+      "at_ms": 16006.5,
+      "outcome": "held",
+      "state": "held"
+    },
+    {
+      "type": "response_done",
+      "at_ms": 16008.3
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 17977.9,
+      "text": "The reminder is held as a draft now. When you’re ready, just say the word and I can keep it queued for Dina or switch to Rania."
+    },
+    {
+      "type": "response_done",
+      "at_ms": 17982.8
+    }
+  ]
+}

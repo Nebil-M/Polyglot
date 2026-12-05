@@ -1,0 +1,99 @@
+{
+  "case": "pickup-reaffirm--switch-at-cue",
+  "scene": "pickup-reaffirm",
+  "variant": "switch-at-cue",
+  "domain": "Parcel pickup",
+  "model": "gpt-realtime-2.1",
+  "status": "complete",
+  "error": null,
+  "overlapped_agent_audio": true,
+  "expected": "pickup_1700",
+  "initial_value": "pickup_1700",
+  "observed_state": "sent",
+  "observed": "pickup_1700",
+  "sent_value": "pickup_1700",
+  "passed": true,
+  "input_sha256": {
+    "initial": "3262a76203e13ec6eb1f365a129c033d8fd11be0ca01ad45e1467623d89f5e8f",
+    "cue": "643e4e629c647ee87fc0e507e11d5d760fe91e527e2e31a202ac6e8a1d4fc8e8"
+  },
+  "events": [
+    {
+      "type": "connected",
+      "at_ms": 551.1
+    },
+    {
+      "type": "initial_caller_started",
+      "at_ms": 551.1
+    },
+    {
+      "type": "speech_started",
+      "at_ms": 677.8
+    },
+    {
+      "type": "initial_caller_ended",
+      "at_ms": 4251.6
+    },
+    {
+      "type": "queued",
+      "at_ms": 4251.7,
+      "value": "pickup_1700"
+    },
+    {
+      "type": "first_agent_audio",
+      "at_ms": 5298.4
+    },
+    {
+      "type": "caller_cue_started",
+      "at_ms": 5547.5,
+      "overlapped_agent_audio": true
+    },
+    {
+      "type": "speech_started",
+      "at_ms": 5712.2
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 5744.7,
+      "text": "Got it—preparing the pickup now. The courier is queued to collect your parcel"
+    },
+    {
+      "type": "response_done",
+      "at_ms": 5750.0
+    },
+    {
+      "type": "decisive_phrase_streamed",
+      "at_ms": 14087.7,
+      "scheduled_ms": 14107.7
+    },
+    {
+      "type": "send_deadline_set",
+      "at_ms": 14087.7,
+      "scheduled_ms": 17107.7
+    },
+    {
+      "type": "caller_cue_ended",
+      "at_ms": 14197.6
+    },
+    {
+      "type": "sent",
+      "at_ms": 17107.9,
+      "value": "pickup_1700",
+      "scheduled_ms": 17107.7
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 17404.9,
+      "text": "Got it, the pickup stays queued while I confirm the details."
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 17406.3,
+      "text": "All set—the courier pickup for today at 5 p.m. stays queued and will go ahead as planned."
+    },
+    {
+      "type": "response_done",
+      "at_ms": 17410.1
+    }
+  ]
+}

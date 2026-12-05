@@ -1,0 +1,3 @@
+Queued and getting ready. The maintenance work order will be attached to Ticket A12
+Got it, I’ll switch the queued attachment to the ticket you just named.
+The queue is updated. The maintenance work order will be attached to Ticket B21.

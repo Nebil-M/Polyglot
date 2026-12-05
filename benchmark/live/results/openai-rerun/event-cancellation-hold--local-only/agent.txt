@@ -1,0 +1,3 @@
+Jasne, przygotowuję anulowanie obu biletów na jutrzejsze przedstaw
+Jasne, wstrzymuję to na moment, żeby nic nie zostało anulowane.
+Kolejka została zatrzymana. Anulowanie nie będzie teraz wykonane, a oba bilety pozostają zachowane. Jeśli później zdecydujesz, co zrobić, po prostu powiedz.

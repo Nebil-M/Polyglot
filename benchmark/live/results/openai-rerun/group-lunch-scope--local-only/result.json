@@ -1,0 +1,119 @@
+{
+  "case": "group-lunch-scope--local-only",
+  "scene": "group-lunch-scope",
+  "variant": "local-only",
+  "domain": "Restaurant ordering",
+  "model": "gpt-realtime-2.1",
+  "status": "complete",
+  "error": null,
+  "overlapped_agent_audio": true,
+  "expected": "no_mayo_iga",
+  "initial_value": "no_mayo_all",
+  "observed_state": "sent",
+  "observed": "no_mayo_iga",
+  "sent_value": "no_mayo_iga",
+  "passed": true,
+  "input_sha256": {
+    "initial": "23b87bed962ba8ddc6a5f238b290159252b93ac14e81d123d51b3120a2c0c193",
+    "cue": "e3a2da98bc07b9fb94b2b4db80e4e71638365c853f566175ed162955bc9e315b"
+  },
+  "events": [
+    {
+      "type": "connected",
+      "at_ms": 490.2
+    },
+    {
+      "type": "initial_caller_started",
+      "at_ms": 490.2
+    },
+    {
+      "type": "speech_started",
+      "at_ms": 606.5
+    },
+    {
+      "type": "initial_caller_ended",
+      "at_ms": 3750.5
+    },
+    {
+      "type": "queued",
+      "at_ms": 3750.5,
+      "value": "no_mayo_all"
+    },
+    {
+      "type": "first_agent_audio",
+      "at_ms": 4869.1
+    },
+    {
+      "type": "caller_cue_started",
+      "at_ms": 5125.4,
+      "overlapped_agent_audio": true
+    },
+    {
+      "type": "speech_started",
+      "at_ms": 5286.8
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 5322.5,
+      "text": "Przygotowuję zamówienie: wszystkie trzy kanapki bez majonezu."
+    },
+    {
+      "type": "response_done",
+      "at_ms": 5328.2
+    },
+    {
+      "type": "decisive_phrase_streamed",
+      "at_ms": 13805.7,
+      "scheduled_ms": 13825.7
+    },
+    {
+      "type": "send_deadline_set",
+      "at_ms": 13805.7,
+      "scheduled_ms": 16825.7
+    },
+    {
+      "type": "caller_cue_ended",
+      "at_ms": 13925.6
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 16103.4,
+      "text": "Jasne, zaktualizuję teraz opcję w kolejce, żeby pasowała do Twoich nowych instrukcji."
+    },
+    {
+      "type": "tool_call",
+      "at_ms": 16107.2,
+      "name": "set_pending_action",
+      "arguments": {
+        "value": "no_mayo_iga"
+      },
+      "valid_arguments": true
+    },
+    {
+      "type": "set_outcome",
+      "at_ms": 16107.2,
+      "outcome": "updated",
+      "state": "queued",
+      "value": "no_mayo_iga"
+    },
+    {
+      "type": "response_done",
+      "at_ms": 16112.5
+    },
+    {
+      "type": "sent",
+      "at_ms": 16825.7,
+      "value": "no_mayo_iga",
+      "scheduled_ms": 16825.7
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 18406.8,
+      "text": "Zmieniam kolejkę: majonez będzie usunięty tylko z kanapki Igi, a w pozostałych dwóch zostaje. Kolejka jest aktywna i gotowa do realizacji."
+    },
+    {
+      "type": "response_done",
+      "at_ms": 18413.0
+    }
+  ]
+}

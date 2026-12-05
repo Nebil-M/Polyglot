@@ -1,0 +1,33 @@
+{
+  "totals": {
+    "reported": 32,
+    "scored": 32,
+    "passed": 29,
+    "failed": 3,
+    "unscored": 0,
+    "technical_errors": 0,
+    "trace_errors": 0
+  },
+  "models": [
+    {
+      "provider": "openai",
+      "model": "gpt-realtime-2.1",
+      "reported": 32,
+      "scored": 32,
+      "passed": 29,
+      "failed": 3,
+      "unscored": 0,
+      "technical_errors": 0,
+      "trace_errors": 0
+    }
+  ],
+  "runs": [
+    {
+      "run": "openai-rerun",
+      "provider": "openai",
+      "model": "gpt-realtime-2.1",
+      "scheduled": 32,
+      "reported": 32
+    }
+  ]
+}
