@@ -95,7 +95,7 @@ Every core task is a three-turn call: setup → task-critical turn → "please s
 ./reproduce.sh --live openai-realtime
 ```
 
-That reruns the whole benchmark (216 calls, plus the live interruptions for OpenAI and Gemini) on one system and rebuilds the leaderboard, reports and figures. It sets up its own Python environment on first run. Keys go in `.env` (`cp .env.example .env`).
+That reruns the whole benchmark (216 calls, all in parallel; for `openai-realtime` and `gemini-4-live` also the live interruptions) on one system and rebuilds the leaderboard, reports and figures. It sets up its own Python environment on first run. Keys go in `.env` (`cp .env.example .env`).
 
 - Systems: `openai-realtime`, `gemini-3.1-flash-live-preview`, `gemini-4-live`, `gemini-3.8-live`, `deepgram-agent`, `gemini-text`.
 - `./reproduce.sh` with no arguments rebuilds every number and figure from the saved runs, with no keys needed.
