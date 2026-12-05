@@ -42,3 +42,4 @@ fields:
     description: "What the receptionist still needs to find out or resolve (items)."
     parts:
       items: list
+    allow_extra: [items]
