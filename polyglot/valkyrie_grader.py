@@ -52,7 +52,7 @@ async def grade(record: CallRecord, artifacts: Path, judge_fn: Judge, transcribe
 
 
 def error_output(record: CallRecord, reason: str) -> tuple:
-    rewards = {"reward": 0.0, f"variant/{record.variant}": 0.0}
+    rewards = {"reward": 0.0, f"variant/{record.variant}": 0.0, **{f"field/{f}": 0.0 for f in FIELDS}}
     details = {"status": "error", "scores": {}, "metadata": {"variant": record.variant, "error": reason}}
     return rewards, details
 
