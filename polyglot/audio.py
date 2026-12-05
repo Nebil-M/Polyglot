@@ -1,3 +1,4 @@
+import io
 import subprocess
 import wave
 from pathlib import Path
@@ -13,6 +14,27 @@ def load_pcm16(path: Path) -> bytes:
         capture_output=True,
     )
     return result.stdout
+
+
+def resample(pcm: bytes, src_rate: int, dst_rate: int) -> bytes:
+    if src_rate == dst_rate:
+        return pcm
+    result = subprocess.run(
+        ["ffmpeg", "-v", "error", "-f", "s16le", "-ar", str(src_rate), "-ac", "1", "-i", "-",
+         "-f", "s16le", "-ar", str(dst_rate), "-ac", "1", "-"],
+        input=pcm, check=True, capture_output=True,
+    )
+    return result.stdout
+
+
+def wav_bytes(pcm: bytes, sample_rate: int = SAMPLE_RATE) -> bytes:
+    buffer = io.BytesIO()
+    with wave.open(buffer, "wb") as f:
+        f.setnchannels(1)
+        f.setsampwidth(2)
+        f.setframerate(sample_rate)
+        f.writeframes(pcm)
+    return buffer.getvalue()
 
 
 def write_wav(path: Path, pcm: bytes, sample_rate: int = SAMPLE_RATE) -> None:

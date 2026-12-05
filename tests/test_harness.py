@@ -116,3 +116,11 @@ def test_judge_ignores_extra_fields():
     fields = {f: {"label": "correct", "reason": ""} for f in FIELDS}
     fields["extra"] = {"label": "wrong", "reason": ""}
     assert parse_judge_response(json.dumps({"fields": fields})).correct_fraction == 1.0
+
+
+def test_model_specs():
+    from polyglot.models import get_model
+
+    assert get_model("openai_audio").name == "openai_audio:gpt-audio-1.5"
+    assert get_model("gemini_live:gemini-4-live").name == "gemini_live:gemini-4-live"
+    assert get_model("gpt-realtime-2").name.startswith("openai_realtime:")

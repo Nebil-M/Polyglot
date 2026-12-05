@@ -1,5 +1,6 @@
 import argparse
 import json
+import os
 from pathlib import Path
 
 from polyglot.models import get_model
@@ -7,7 +8,18 @@ from polyglot.record import load_records
 from polyglot.runner import run_sync
 
 
+def load_env(path: Path = Path(".env")) -> None:
+    if not path.exists():
+        return
+    for line in path.read_text(encoding="utf-8").splitlines():
+        key, sep, value = line.partition("=")
+        value = value.split("#")[0].strip()
+        if sep and key.strip() and not key.lstrip().startswith("#") and value:
+            os.environ.setdefault(key.strip(), value)
+
+
 def main() -> None:
+    load_env()
     parser = argparse.ArgumentParser(prog="polyglot")
     sub = parser.add_subparsers(dest="command", required=True)
     p = sub.add_parser("run", help="Play each call plus the follow-up to a model and score its spoken answer")
