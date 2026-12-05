@@ -249,3 +249,14 @@ def test_metric_counts_failed_tasks_in_groups(tmp_path):
     output = json.loads((tmp_path / "o.json").read_text())
     assert output["situation_hospital"] == pytest.approx(50)
     assert output["situation_hospital_code_switch_gap"] == pytest.approx(100)
+
+
+def test_judge_base_url_only_affects_the_judge(monkeypatch):
+    from polyglot.client import async_client, text_client
+
+    monkeypatch.setenv("JUDGE_BASE_URL", "https://judge.example/v1")
+    monkeypatch.setenv("JUDGE_API_KEY", "k")
+    monkeypatch.setenv("OPENAI_API_KEY", "o")
+    client, name = text_client("openai/gpt-oss-120b")
+    assert name == "openai/gpt-oss-120b" and str(client.base_url).startswith("https://judge.example")
+    assert "judge.example" not in str(async_client().base_url)
