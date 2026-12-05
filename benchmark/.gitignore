@@ -5,3 +5,6 @@ eleven_audio/
 eleven_agents.local.json
 results_eleven/
 full_experiment/
+
+model_comparison/
+outreach_live/
