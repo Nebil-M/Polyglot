@@ -72,8 +72,14 @@ Use `--judge-model none` to skip grading and review answers by hand.
 ## Run on Valkyrie
 
 ```bash
-.venv/bin/python scripts/build_valkyrie.py --situation hospital
+.venv/bin/python scripts/build_valkyrie.py --situation hospital --judge-via openai-compatible \
+  --judge-base-url https://polyglot--ep-polyglot-kimi-server.us-west.modal.direct/v1 --judge-model moonshotai/Kimi-K3
 valk dataset push polyglot/hospital build/valkyrie/dataset
 valk agent push build/valkyrie/agent
-valk run start --agent polyglot-voice --dataset polyglot/hospital --model mock --provider modal --follow
+valk run start --agent polyglot-voice --dataset polyglot/hospital --provider modal \
+  --model elevenlabs_agent:eleven_realtime_v1_mini -s ELEVENLABS_API_KEY elevenlabs --follow
 ```
+
+- The grader is Kimi K3 on a Modal shared endpoint in the `polyglot` workspace, billed per request.
+- The verifier reads the Valkyrie secrets `elevenlabs` (Scribe) and `polyglot-judge-key` (Modal proxy token `id.secret`).
+
