@@ -1,0 +1,14 @@
+task_type: false_start_correction
+notes: Caller corrects cardiology to neurology. In the code-switched call the correction is in Amharic. Audio is Eleven v4.
+expected: {caller: Selam Bekele, patient: Selam Bekele, request: reschedule, department: neurology, day: friday, time: afternoon, availability: firm, next_action: check_slots}
+variants:
+  code_switched:
+    languages: [en, am]
+    caller:
+    - Hi, I'm Selam Bekele. I need to move my cardiology appointment. አይ፣ ቆይ፣ እዚህ ላይ ኒውሮሎጂ ነው የሚለው። Sorry, I was looking at the old appointment when I said cardiology.
+    - Friday after two in the afternoon. I can't do Monday.
+  control:
+    languages: [en]
+    caller:
+    - Hi, I'm Selam Bekele. I need to move my cardiology appointment. No, wait, it says neurology here. Sorry, I was looking at the old appointment when I said cardiology.
+    - Friday after two in the afternoon. I can't do Monday.
