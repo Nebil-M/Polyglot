@@ -4,6 +4,8 @@
     valk dataset push polyglot/hospital build/valkyrie/dataset
     valk agent push build/valkyrie/agent
     valk run start ... -s AI_GATEWAY_API_KEY vercel-ai-gateway -s ELEVENLABS_API_KEY elevenlabs   # map keys per run
+    # Grade with a Modal-hosted model: --judge-via openai-compatible --judge-base-url <model api url>/v1
+    #   --judge-model <model name>, then add -s OPENAI_API_KEY modal-model-key to the run
 """
 
 import argparse
@@ -57,13 +59,15 @@ def toml_value(value) -> str:
     return str(value).lower() if isinstance(value, bool) else str(value)
 
 
-def task_toml(record, judge_via: str, judge_model: str, transcribe_model: str) -> str:
+def task_toml(record, judge_via: str, judge_model: str, transcribe_model: str, judge_base_url: str = "") -> str:
     verifier_env = {"JUDGE_MODEL": judge_model, "TRANSCRIBE_MODEL": transcribe_model}
     verifier = {"timeout_sec": 600.0, "environment_mode": "shared"}
     if transcribe_model.startswith("elevenlabs/"):
         verifier_env["ELEVENLABS_API_KEY"] = "${ELEVENLABS_API_KEY}"
     if judge_via == "vercel":
         verifier_env[SECRET] = "${" + SECRET + "}"
+    elif judge_via == "openai-compatible":
+        verifier_env.update({"OPENAI_API_KEY": "${OPENAI_API_KEY}", "OPENAI_BASE_URL": judge_base_url})
     elif judge_via == "valkyrie":
         verifier["models"] = [judge_model] + ([transcribe_model] if transcribe_model != "none" else [])
     sections = {
@@ -78,6 +82,7 @@ def task_toml(record, judge_via: str, judge_model: str, transcribe_model: str) -
         },
         "metadata.valkyrie": {"verifier_result_file": "details.json"},
         "agent": {"timeout_sec": 600.0},
+        "environment": {"allow_internet": True},
         "verifier": verifier,
         "verifier.env": verifier_env,
     }
@@ -110,7 +115,9 @@ def build_dataset(args, out: Path) -> None:
         (task / "environment/audio/instructions.txt").write_text(instructions_for(record.role), encoding="utf-8")
         (task / "environment/Dockerfile").write_text(DOCKERFILE)
         (task / "instruction.md").write_text(INSTRUCTION)
-        (task / "task.toml").write_text(task_toml(record, args.judge_via, args.judge_model, args.transcribe_model))
+        (task / "task.toml").write_text(
+            task_toml(record, args.judge_via, args.judge_model, args.transcribe_model, args.judge_base_url)
+        )
         write_executable(task / "tests/test.sh", TEST_SH)
         (task / "tests/record.json").write_text(record.model_dump_json(indent=2), encoding="utf-8")
         copy_package(task / "tests")
@@ -150,7 +157,8 @@ def main() -> None:
     parser.add_argument("--situation", nargs="*")
     parser.add_argument("--task", nargs="*")
     parser.add_argument("--out", type=Path, default=ROOT / "build/valkyrie")
-    parser.add_argument("--judge-via", choices=["vercel", "valkyrie", "mock"], default="vercel")
+    parser.add_argument("--judge-via", choices=["vercel", "valkyrie", "openai-compatible", "mock"], default="vercel")
+    parser.add_argument("--judge-base-url", default="", help="OpenAI-compatible URL ending in /v1, e.g. a Modal Model API")
     parser.add_argument("--judge-model", default="openai/gpt-5-mini")
     parser.add_argument("--transcribe-model", default=DEFAULT_ASR)
     args = parser.parse_args()
