@@ -1,0 +1,16 @@
+task_type: language_switch_detail
+notes: 'Capture case; the caller''s second turn is in Polish in the code-switched call. Draft: needs bilingual review.'
+# The answer key: the form a correct handoff submits. Both variants share it.
+expected: {project: Atlas, owner: Marta, task: send_report, deadline: friday, commitment: confirmed, next_action: log_action}
+# What the caller says, one line per turn. The situation's `finish` line is added as the last turn.
+variants:
+  code_switched:
+    languages: [en, pl]
+    caller:
+    - For Atlas we need someone to send the report by Friday.
+    - Marta potwierdziła, że wyśle raport do piątku.
+  control:
+    languages: [en]
+    caller:
+    - For Atlas we need someone to send the report by Friday.
+    - Marta confirmed she'll send it by Friday.

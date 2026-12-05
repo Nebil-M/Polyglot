@@ -1,0 +1,16 @@
+task_type: false_start_correction
+notes: 'Correction case; the caller''s second turn is in Polish in the code-switched call. Draft: needs bilingual review.'
+# The answer key: the form a correct handoff submits. Both variants share it.
+expected: {company: Cedar Systems, seats: 150, budget_usd: 12000, budget_status: approved, product: basic, next_action: prepare_quote}
+# What the caller says, one line per turn. The situation's `finish` line is added as the last turn.
+variants:
+  code_switched:
+    languages: [en, pl]
+    caller:
+    - I'm calling from Cedar Systems. We need two hundred licenses for Basic. The approved budget is twelve thousand dollars.
+    - Nie, chwila, chodzi mi o sto pięćdziesiąt licencji; dwieście było w poprzednim zamówieniu.
+  control:
+    languages: [en]
+    caller:
+    - I'm calling from Cedar Systems. We need two hundred licenses for Basic. The approved budget is twelve thousand dollars.
+    - No, wait, I meant one hundred fifty licenses; two hundred was for the old order.

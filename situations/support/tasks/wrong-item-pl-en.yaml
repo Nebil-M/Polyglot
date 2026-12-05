@@ -1,0 +1,16 @@
+task_type: false_start_correction
+notes: 'Correction case; the caller''s second turn is in Polish in the code-switched call. Draft: needs bilingual review.'
+# The answer key: the form a correct handoff submits. Both variants share it.
+expected: {customer: Marek Lis, order_id: F610, item: keyboard, request: replacement, status: confirmed, next_action: review_replacement}
+# What the caller says, one line per turn. The situation's `finish` line is added as the last turn.
+variants:
+  code_switched:
+    languages: [en, pl]
+    caller:
+    - I'm Marek Lis. Order F six one zero is damaged; I'd like a replacement for the monitor.
+    - Przepraszam, uszkodzona była klawiatura, nie monitor.
+  control:
+    languages: [en]
+    caller:
+    - I'm Marek Lis. Order F six one zero is damaged; I'd like a replacement for the monitor.
+    - Sorry, it was the keyboard that was damaged, not the monitor.

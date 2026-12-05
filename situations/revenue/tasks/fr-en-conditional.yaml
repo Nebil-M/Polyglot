@@ -1,0 +1,16 @@
+task_type: tentative_option
+notes: 'Conditional case; the caller''s second turn is in French in the code-switched call. Draft: needs bilingual review.'
+# The answer key: the form a correct handoff submits. Both variants share it.
+expected: {company: Beacon Analytics, seats: 100, budget_usd: 50000, budget_status: pending, product: premium, next_action: confirm_budget}
+# What the caller says, one line per turn. The situation's `finish` line is added as the last turn.
+variants:
+  code_switched:
+    languages: [en, fr]
+    caller:
+    - We're Beacon Analytics. We need one hundred Premium licenses. We've discussed a fifty thousand dollars budget.
+    - Mais le budget n'est pas encore approuvé par le directeur ; il pourrait l'approuver la semaine prochaine.
+  control:
+    languages: [en]
+    caller:
+    - We're Beacon Analytics. We need one hundred Premium licenses. We've discussed a fifty thousand dollars budget.
+    - But the director hasn't approved the budget yet; they might approve it next week.

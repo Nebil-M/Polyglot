@@ -1,0 +1,16 @@
+task_type: false_start_correction
+notes: 'Correction case; the caller''s second turn is in Arabic in the code-switched call. Draft: needs bilingual review.'
+# The answer key: the form a correct handoff submits. Both variants share it.
+expected: {company: Northstar Media, seats: 60, budget_usd: 12000, budget_status: approved, product: basic, next_action: prepare_quote}
+# What the caller says, one line per turn. The situation's `finish` line is added as the last turn.
+variants:
+  code_switched:
+    languages: [en, ar]
+    caller:
+    - We're Northstar Media. We need sixty Basic licenses. The approved budget is fifteen thousand dollars.
+    - عفواً، الميزانية المعتمدة اثنا عشر ألف دولار، الرقم الأول كان للسنة الماضية.
+  control:
+    languages: [en]
+    caller:
+    - We're Northstar Media. We need sixty Basic licenses. The approved budget is fifteen thousand dollars.
+    - Sorry, the budget is actually twelve thousand dollars; the earlier figure was last year's.

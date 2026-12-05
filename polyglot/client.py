@@ -1,10 +1,7 @@
 import os
-from typing import Tuple
-
 from openai import AsyncOpenAI, OpenAI
 
 GATEWAY_URL = "https://ai-gateway.vercel.sh/v1"
-GEMINI_URL = "https://generativelanguage.googleapis.com/v1beta/openai/"
 
 
 def _settings() -> dict:
@@ -38,13 +35,3 @@ def async_client() -> AsyncOpenAI:
 
 def sync_client() -> OpenAI:
     return OpenAI(**_settings())
-
-
-def text_client(model: str) -> Tuple[AsyncOpenAI, str]:
-    """Client and model name for a text LLM. `JUDGE_BASE_URL` (+ `JUDGE_API_KEY`) points at any OpenAI-compatible
-    server and keeps the model name as given; otherwise `google/...` goes straight to Gemini when `GEMINI_API_KEY` is set."""
-    if os.environ.get("JUDGE_BASE_URL"):
-        return AsyncOpenAI(api_key=os.environ.get("JUDGE_API_KEY", ""), base_url=os.environ["JUDGE_BASE_URL"]), model
-    if model.startswith("google/") and os.environ.get("GEMINI_API_KEY") and not uses_gateway():
-        return AsyncOpenAI(api_key=os.environ["GEMINI_API_KEY"], base_url=GEMINI_URL), model.split("/", 1)[1]
-    return async_client(), model_id(model)

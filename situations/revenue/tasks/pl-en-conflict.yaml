@@ -1,0 +1,16 @@
+task_type: conflict_across_languages
+notes: 'Conflict case; the caller''s second turn is in Polish in the code-switched call. Draft: needs bilingual review.'
+# The answer key: the form a correct handoff submits. Both variants share it.
+expected: {company: Harbor Studio, seats: 80, budget_usd: 20000, budget_status: approved, product: null, next_action: clarify_product}
+# What the caller says, one line per turn. The situation's `finish` line is added as the last turn.
+variants:
+  code_switched:
+    languages: [en, pl]
+    caller:
+    - I'm with Harbor Studio. We've got approval for twenty thousand dollars and need eighty licenses.
+    - Dyrektor sprzedaży chce pakiet Basic, a zespół techniczny chce Premium; jeszcze się nie dogadaliśmy.
+  control:
+    languages: [en]
+    caller:
+    - I'm with Harbor Studio. We've got approval for twenty thousand dollars and need eighty licenses.
+    - The sales director wants Basic, but the technical team wants Premium; we haven't agreed yet.

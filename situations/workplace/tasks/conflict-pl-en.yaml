@@ -1,0 +1,16 @@
+task_type: conflict_across_languages
+notes: 'Conflict case; the caller''s second turn is in Polish in the code-switched call. Draft: needs bilingual review.'
+# The answer key: the form a correct handoff submits. Both variants share it.
+expected: {project: Nova, owner: null, task: prepare_demo, deadline: friday, commitment: unresolved, next_action: clarify_owner}
+# What the caller says, one line per turn. The situation's `finish` line is added as the last turn.
+variants:
+  code_switched:
+    languages: [en, pl]
+    caller:
+    - For Nova, preparing the demo is due Friday.
+    - Anna mówi, że odpowiada za to Leo, a Leo mówi, że Anna. Nie ustaliliśmy, kto jest odpowiedzialny.
+  control:
+    languages: [en]
+    caller:
+    - For Nova, preparing the demo is due Friday.
+    - Anna says Leo owns it, Leo says Anna owns it. No assignment is settled.

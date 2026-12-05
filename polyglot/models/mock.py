@@ -1,26 +1,17 @@
-from typing import Optional
+from typing import List, Optional
 
-from polyglot.models.base import ModelAnswer, VoiceModel
+from polyglot.models.base import CallResult, VoiceModel
 from polyglot.record import CallRecord
-
-CANNED = "Mock answer with no real model behind it."
-
-
-def spoken(value) -> str:
-    return ", ".join(value) if isinstance(value, list) else str(value)
 
 
 class MockModel(VoiceModel):
-    """Reads out the expected answer when given the record, for checking the harness offline."""
+    """Submits the answer key when given the record (an empty form otherwise), for checking the harness offline."""
 
     name = "mock"
 
-    async def answer(
-        self, call_pcm: bytes, follow_up_pcm: bytes, instructions: str, record: Optional[CallRecord] = None
-    ) -> ModelAnswer:
-        if record is None:
-            return ModelAnswer(audio_pcm=b"", transcript=CANNED, model=self.name)
-        text = " ".join(
-            f"{field} {part}: {spoken(v)}." for field, parts in record.expected.items() for part, v in parts.items() if v
-        )
-        return ModelAnswer(audio_pcm=b"", transcript=text, model=self.name)
+    async def take_call(
+        self, turns: List[bytes], instructions: str, tool: dict, record: Optional[CallRecord] = None
+    ) -> CallResult:
+        fields = {k: v for k, v in record.expected.items() if v is not None} if record else {}
+        replies = ["Okay."] * (len(turns) - 1) + ["Submitting the handoff."]
+        return CallResult([{"turn": len(turns) - 1, "fields": fields}], replies, b"", self.name)

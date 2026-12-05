@@ -1,4 +1,4 @@
-from polyglot.models.base import ModelAnswer, VoiceModel
+from polyglot.models.base import CallResult, VoiceModel
 
 PROVIDERS = ("openai_realtime", "openai_audio", "gemini_live", "elevenlabs_agent", "mock")
 
@@ -31,4 +31,4 @@ def get_model(spec: str) -> VoiceModel:
     raise ValueError(f"Unknown model provider: {provider}")
 
 
-__all__ = ["ModelAnswer", "VoiceModel", "get_model"]
+__all__ = ["CallResult", "VoiceModel", "get_model"]

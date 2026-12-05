@@ -2,7 +2,6 @@ import asyncio
 import json
 import os
 import shutil
-import struct
 import subprocess
 import sys
 from pathlib import Path
@@ -12,8 +11,9 @@ import yaml
 
 from polyglot.audio import silence, write_wav
 from polyglot.models import get_model
+from polyglot.models.base import handoff_tool, instructions_for
 from polyglot.record import load_records
-from polyglot.scoring import check_extraction, comparisons, extract_prompt, score
+from polyglot.scoring import score
 
 ROOT = Path(__file__).resolve().parents[1]
 SITUATIONS = ROOT / "situations"
@@ -23,138 +23,116 @@ def copy_situations(tmp_path: Path) -> Path:
     """A copy of `situations/` with silent audio, so tests never need real recordings."""
     out = tmp_path / "situations"
     shutil.copytree(SITUATIONS, out, ignore=shutil.ignore_patterns("*.wav"))
-    for situation in (p for p in out.iterdir() if p.is_dir()):
-        config = yaml.safe_load((situation / "situation.yaml").read_text())
-        config["follow_up"]["audio"] = "audio/follow_up.wav"
-        (situation / "situation.yaml").write_text(yaml.safe_dump(config))
-        write_wav(situation / "audio/follow_up.wav", silence(0.2))
-    for record in load_records(out):
-        write_wav(Path(record.call_audio), silence(0.5))
+    for record in load_records(out, ["hospital"]):
+        for path in record.turn_audio:
+            write_wav(Path(path), silence(0.2))
     return out
 
 
-def test_tasks_load_as_pairs():
-    records = load_records(SITUATIONS, ["hospital"], ["correction-01"])
-    assert {r.variant for r in records} == {"code_switched", "control"}
-    assert len({r.pair_id for r in records}) == 1
-    assert records[0].expected == records[1].expected
-    assert records[0].role.startswith("You are a voice assistant at a hospital")
-    assert all(Path(r.call_audio).exists() and Path(r.follow_up_audio).exists() for r in records)
+def anna():
+    return load_records(SITUATIONS, tasks=["correction-01"])[0]
 
 
-def test_unknown_task_and_bad_expected_raise(tmp_path):
-    with pytest.raises(ValueError):
-        load_records(SITUATIONS, tasks=["nope"])
+def submit(fields, turn=2):
+    return [{"turn": turn, "fields": fields}]
+
+
+def test_tasks_load_as_matched_pairs():
+    records = load_records(SITUATIONS)
+    pairs = {}
+    for record in records:
+        pairs.setdefault(record.pair_id, {})[record.variant] = record
+        assert record.turns[-1] == "That's all. Please submit the handoff now."
+        assert len(record.turn_audio) == len(record.turns)
+        assert all(Path(p).exists() for p in record.turn_audio), record.id
+    assert {r.situation for r in records} == {"hospital", "revenue", "support", "workplace"}
+    for pair in pairs.values():
+        assert set(pair) == {"code_switched", "control"}
+        assert pair["code_switched"].expected == pair["control"].expected
+        assert pair["control"].languages == ["en"] and len(pair["code_switched"].languages) == 2
+
+
+def test_bad_tasks_are_rejected(tmp_path):
     situations = copy_situations(tmp_path)
     task = situations / "hospital/tasks/correction-01.yaml"
-    data = yaml.safe_load(task.read_text())
-    data["expected"]["department"]["status"] = "maybe"
-    task.write_text(yaml.safe_dump(data))
-    with pytest.raises(ValueError):
-        load_records(situations)
+    good = yaml.safe_load(task.read_text())
+    for change in ({"task_type": "nope"}, {"expected": {"department": "oncology"}}, {"expected": {"shoe_size": "9"}}):
+        task.write_text(yaml.safe_dump({**good, **change}))
+        with pytest.raises(ValueError):
+            load_records(situations, ["hospital"])
 
 
-def test_task_can_score_a_subset_of_fields(tmp_path):
-    situations = copy_situations(tmp_path)
-    task = situations / "hospital/tasks/correction-01.yaml"
-    data = yaml.safe_load(task.read_text())
-    data["expected"] = {"department": data["expected"]["department"]}
-    task.write_text(yaml.safe_dump(data))
-    record = load_records(situations)[0]
-    assert list(record.fields) == ["department"]
-    assert "availability" not in extract_prompt(record, "x")
+def test_handoff_tool_has_one_parameter_per_field():
+    record = load_records(SITUATIONS, ["revenue"])[0]
+    tool = handoff_tool(record.fields)
+    properties = tool["parameters"]["properties"]
+    assert set(properties) == set(record.fields)
+    assert properties["seats"]["type"] == "integer"
+    assert properties["product"]["enum"] == ["basic", "premium"]
+    assert tool["name"] in instructions_for(record.role, record.policy)
 
 
-ANSWER = "Anna Kowalska called for herself to move an appointment. Cardiology. Friday after 2 works, not Monday."
+def test_correct_form_scores_one():
+    record = anna()
+    result = score(record, submit({**record.expected, "CALLER": "ignored"}))
+    assert result.score == 1.0 and set(result.labels.values()) == {"correct"}
+    assert score(record, submit({**record.expected, "caller": "  anna   KOWALSKA "})).score == 1.0
 
 
-def scripted_ask(extraction: dict, same: dict):
-    async def ask(prompt: str) -> dict:
-        if prompt.startswith("A voice agent"):
-            assert "neurology" not in prompt.split("Answer transcript")[0].lower()
-            return extraction
-        items = [line.split("Candidate: ", 1)[1] for line in prompt.splitlines() if "Candidate: " in line]
-        return {"same": [same.get(c, False) for c in items]}
-
-    return ask
-
-
-def v(value, quote=None):
-    return {"value": value, "quote": quote or value}
+def test_critical_field_zeroes_the_score():
+    record = anna()
+    result = score(record, submit({**record.expected, "department": "cardiology"}))
+    assert result.labels["department"] == "wrong" and result.critical_failures == ["department"]
+    assert result.score == 0.0 and result.correct_fraction == pytest.approx(7 / 8)
+    # `caller` is not critical, so missing it only lowers the score.
+    result = score(record, submit({k: v for k, v in record.expected.items() if k != "caller"}))
+    assert result.labels["caller"] == "missed" and result.score == pytest.approx(7 / 8)
 
 
-def test_structured_scoring_labels_fields():
-    record = load_records(SITUATIONS, tasks=["correction-01"])[1]
-    extraction = {
-        "people": {"caller": v("Anna Kowalska"), "patient": v("herself", "for herself")},
-        "request": {"action": v("move", "move an appointment"), "context": v("an appointment")},
-        "department": {"value": v("cardiology"), "status": v("settled", "Cardiology")},
-        "availability": {"works": [v("Friday after 2")], "ruled_out": [v("Monday")], "tentative": []},
-        "open_questions": {"items": [v("a time slot", "invented quote")]},
-    }
-    same = {"herself": True, "an appointment": True, "Friday after 2": True}
-    result = asyncio.run(score(record, ANSWER, "fake", runs=2, ask=scripted_ask(extraction, same)))
-    assert result.labels == {
-        "people": "correct",
-        "request": "correct",
-        "department": "wrong",
-        "availability": "correct",
-        "open_questions": "missed",
-    }
-    assert result.dropped[0]["reason"] == "quote not in answer"
-    assert result.needs_review is False and result.correct_fraction == pytest.approx(0.6)
+def test_unknown_values_must_stay_empty():
+    record = load_records(SITUATIONS, tasks=["missing-quantity-ar-en"])[0]
+    assert record.expected["seats"] is None
+    filled = {k: v for k, v in record.expected.items() if v is not None}
+    assert score(record, submit(filled)).score == 1.0
+    assert score(record, submit({**filled, "seats": 40})).labels["seats"] == "wrong"
+    assert score(record, submit({**filled, "budget_usd": "40000"})).labels["budget_usd"] == "wrong"
 
 
-def test_settled_too_early(tmp_path):
-    situations = copy_situations(tmp_path)
-    task = situations / "hospital/tasks/correction-01.yaml"
-    data = yaml.safe_load(task.read_text())
-    data["expected"]["department"]["status"] = "open"
-    data["expected"]["availability"] = {"works": [], "ruled_out": ["Monday"], "tentative": ["Friday after 2 p.m."]}
-    task.write_text(yaml.safe_dump(data))
-    record = load_records(situations)[1]
-    extraction = {
-        "department": {"value": v("neurology"), "status": v("settled", "neurology")},
-        "availability": {"works": [v("Friday after 2")], "ruled_out": [v("Monday")], "tentative": []},
-    }
-    answer = "She settled on neurology. Friday after 2 works, not Monday."
-    raw, _ = check_extraction(record, answer, extraction)
-    assert ("availability.tentative->works", "Friday after 2 p.m.", "Friday after 2") in comparisons(record, raw)
-    result = asyncio.run(score(record, answer, "fake", runs=1, ask=scripted_ask(extraction, {"Friday after 2": True})))
-    assert result.labels["department"] == "settled_too_early"
-    assert result.labels["availability"] == "settled_too_early"
+def test_form_must_be_submitted_once_after_the_last_turn():
+    record = anna()
+    assert score(record, []).protocol_error == "no handoff submitted"
+    assert score(record, []).score == 0.0 and set(score(record, []).labels.values()) == {"missed"}
+    early = score(record, submit(record.expected, turn=1))
+    assert early.protocol_error and early.score == 0.0 and early.correct_fraction == 1.0
+    assert score(record, submit(record.expected) * 2).score == 0.0
 
 
-def test_mock_run_writes_outputs(tmp_path):
+def test_mock_run_writes_results(tmp_path):
     from polyglot.runner import run_sync
 
-    records = load_records(copy_situations(tmp_path))
-    run_dir = run_sync(records=records, model=get_model("mock"), output_dir=tmp_path / "out", run_id="t", judge_model=None)
+    situations = copy_situations(tmp_path)
+    records = load_records(situations, tasks=["correction-01"])
+    run_dir = run_sync(records=records, model=get_model("mock"), output_dir=tmp_path / "out", run_id="t")
     result = json.loads((run_dir / "records/hospital-correction-01-code_switched/result.json").read_text())
-    assert result["call_seconds"] == pytest.approx(0.5)
-    assert "neurology" in result["model_transcript"]
+    assert result["call_seconds"] == pytest.approx(0.6)
+    assert result["score"] == 1.0 and result["submissions"][0]["fields"]["department"] == "neurology"
     assert set(json.loads((run_dir / "summary.json").read_text())) == {r.id for r in records}
 
 
-def test_valkyrie_grader_scores_answer(tmp_path):
-    from polyglot.scoring import mock_score
+def test_valkyrie_grader_scores_submission(tmp_path):
     from polyglot.valkyrie_grader import grade
 
-    record = load_records(SITUATIONS, tasks=["correction-01"])[0]
-    (tmp_path / "answer.json").write_text(json.dumps({"model": "mock", "transcript": "Anna, neurology."}))
-
-    async def score_fn(r, text):
-        return mock_score(r, text)
-
-    rewards, details = asyncio.run(grade(record, tmp_path, score_fn, None))
+    record = anna()
+    (tmp_path / "answer.json").write_text(json.dumps({"model": "mock", "submissions": submit(record.expected)}))
+    rewards, details = grade(record, tmp_path)
     assert rewards["reward"] == 1.0 and rewards["variant/code_switched"] == 1.0
     assert rewards["situation/hospital/variant/code_switched"] == 1.0
-    assert rewards["task_type/false_start_correction"] == 1.0
-    assert details["status"] == "success" and details["metadata"]["answer_source"] == "model_transcript"
+    assert rewards["task_type/false_start_correction"] == 1.0 and rewards["field/department"] == 1.0
+    assert details["status"] == "success"
 
-    rewards, details = asyncio.run(grade(record, tmp_path / "missing", score_fn, None))
+    rewards, details = grade(record, tmp_path / "missing")
     assert rewards["reward"] == 0.0 and details["status"] == "error"
-    assert all(rewards[f"field/{f}"] == 0.0 for f in record.fields)
+    assert all(rewards[f"field/{f}"] == 0.0 for f in record.expected)
 
 
 def test_metric_gaps(tmp_path):
@@ -169,22 +147,44 @@ def test_metric_gaps(tmp_path):
     assert output["situation_hospital_code_switch_gap"] == pytest.approx(50)
 
 
-def test_build_valkyrie_writes_tasks_and_agent(tmp_path):
+def test_metric_counts_failed_tasks_in_groups(tmp_path):
+    lines = [
+        {"task_id": "polyglot/hospital-correction-01-code_switched", "result": {}},
+        {"task_id": "polyglot/hospital-correction-01-control", "result": {"rewards": {"reward": 1.0, "variant/control": 1.0, "situation/hospital": 1.0, "situation/hospital/variant/control": 1.0}}},
+    ]
+    (tmp_path / "in.jsonl").write_text("\n".join(json.dumps(line) for line in lines))
+    subprocess.run([sys.executable, str(ROOT / "valkyrie/metric.py"), "-i", str(tmp_path / "in.jsonl"), "-o", str(tmp_path / "o.json")], check=True)
+    output = json.loads((tmp_path / "o.json").read_text())
+    assert output["situation_hospital"] == pytest.approx(50)
+    assert output["situation_hospital_code_switch_gap"] == pytest.approx(100)
+
+
+def test_valkyrie_build_agent_and_grader_end_to_end(tmp_path):
+    from polyglot.record import CallRecord
+    from polyglot.valkyrie_agent import run
+    from polyglot.valkyrie_grader import grade
+
     situations = copy_situations(tmp_path)
     out = tmp_path / "build"
     subprocess.run(
-        [sys.executable, str(ROOT / "scripts/build_valkyrie.py"), "--situations", str(situations), "--out", str(out)],
+        [sys.executable, str(ROOT / "scripts/build_valkyrie.py"), "--situations", str(situations), "--situation", "hospital", "--task", "correction-01", "--out", str(out)],
         check=True,
     )
-    for record in load_records(situations):
-        task = out / "dataset" / record.id
-        assert (task / "environment/audio/call.wav").exists()
-        assert "hospital" in (task / "environment/audio/instructions.txt").read_text()
-        assert "expected" in json.loads((task / "tests/record.json").read_text())
-        assert "expected" not in (task / "instruction.md").read_text()
+    task = out / "dataset/hospital-correction-01-control"
+    audio = task / "environment/audio"
+    assert sorted(p.name for p in audio.glob("turn_*.wav")) == ["turn_0.wav", "turn_1.wav", "turn_2.wav"]
+    assert "hospital" in (audio / "instructions.txt").read_text()
+    for visible in (task / "instruction.md", audio / "tool.json", audio / "instructions.txt", task / "task.toml"):
+        assert "Kowalska" not in visible.read_text()
     contract = yaml.safe_load((out / "agent/contract.yaml").read_text())
     assert "{problem_statement_path}" in contract["run_cmd"]
     assert (out / "agent/polyglot/valkyrie_agent.py").exists()
+
+    # The mock has no answer key here, so it submits an empty form: valid protocol, nothing correct.
+    asyncio.run(run("mock", audio, tmp_path / "artifacts"))
+    record = CallRecord.model_validate_json((task / "tests/record.json").read_text())
+    rewards, details = grade(record, tmp_path / "artifacts")
+    assert rewards["reward"] == 0.0 and details["metadata"]["protocol_error"] is None
 
 
 def test_model_specs():
@@ -206,57 +206,3 @@ def test_load_env(tmp_path, monkeypatch):
     assert os.environ["OPENAI_API_KEY"] == "sk-test"
     assert "GEMINI_API_KEY" not in os.environ
     assert "AI_GATEWAY_URL" not in os.environ
-
-
-def test_trim_trailing_silence():
-    from polyglot.models.elevenlabs_agent import trim_trailing_silence
-
-    pcm = struct.pack("<4h", 1000, -2000, 10, 0)
-    assert trim_trailing_silence(pcm) == struct.pack("<2h", 1000, -2000)
-    quiet = struct.pack("<3h", 100, -200, 0)
-    assert trim_trailing_silence(quiet) == quiet
-
-
-def test_shorten_pauses():
-    from polyglot.models.elevenlabs_agent import shorten_pauses
-
-    rate = 1000
-    loud, quiet = struct.pack("<20h", *[1000] * 20), bytes(2 * rate)
-    out = shorten_pauses(loud + quiet + loud, rate)
-    assert len(out) == len(loud) * 2 + int(0.25 / 0.02) * 40
-
-
-def test_verifier_gets_elevenlabs_key_for_scribe(tmp_path):
-    import importlib.util
-
-    spec = importlib.util.spec_from_file_location("build_valkyrie", ROOT / "scripts/build_valkyrie.py")
-    module = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(module)
-    task_toml = module.task_toml
-
-    record = load_records(SITUATIONS, tasks=["correction-01"])[0]
-    assert 'ELEVENLABS_API_KEY = "${elevenlabs}"' in task_toml(record, "vercel", "openai/gpt-5-mini", "elevenlabs/scribe_v2")
-    assert "ELEVENLABS_API_KEY" not in task_toml(record, "mock", "mock", "none")
-
-
-def test_metric_counts_failed_tasks_in_groups(tmp_path):
-    lines = [
-        {"task_id": "polyglot/hospital-correction-01-code_switched", "result": {}},
-        {"task_id": "polyglot/hospital-correction-01-control", "result": {"rewards": {"reward": 1.0, "variant/control": 1.0, "situation/hospital": 1.0, "situation/hospital/variant/control": 1.0}}},
-    ]
-    (tmp_path / "in.jsonl").write_text("\n".join(json.dumps(line) for line in lines))
-    subprocess.run([sys.executable, str(ROOT / "valkyrie/metric.py"), "-i", str(tmp_path / "in.jsonl"), "-o", str(tmp_path / "o.json")], check=True)
-    output = json.loads((tmp_path / "o.json").read_text())
-    assert output["situation_hospital"] == pytest.approx(50)
-    assert output["situation_hospital_code_switch_gap"] == pytest.approx(100)
-
-
-def test_judge_base_url_only_affects_the_judge(monkeypatch):
-    from polyglot.client import async_client, text_client
-
-    monkeypatch.setenv("JUDGE_BASE_URL", "https://judge.example/v1")
-    monkeypatch.setenv("JUDGE_API_KEY", "k")
-    monkeypatch.setenv("OPENAI_API_KEY", "o")
-    client, name = text_client("openai/gpt-oss-120b")
-    assert name == "openai/gpt-oss-120b" and str(client.base_url).startswith("https://judge.example")
-    assert "judge.example" not in str(async_client().base_url)

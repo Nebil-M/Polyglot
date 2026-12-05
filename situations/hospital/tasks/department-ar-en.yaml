@@ -1,0 +1,16 @@
+task_type: false_start_correction
+notes: 'Correction case; the caller''s second turn is in Arabic in the code-switched call. Draft: needs bilingual review.'
+# The answer key: the form a correct handoff submits. Both variants share it.
+expected: {caller: Sara Ali, patient: Sara Ali, request: book, department: neurology, day: tuesday, time: morning, availability: firm, next_action: check_slots}
+# What the caller says, one line per turn. The situation's `finish` line is added as the last turn.
+variants:
+  code_switched:
+    languages: [en, ar]
+    caller:
+    - I'm Sara Ali, calling for myself. I'd like to book cardiology on Tuesday morning.
+    - آسفة، قصدي قسم الأعصاب مو قسم القلب.
+  control:
+    languages: [en]
+    caller:
+    - I'm Sara Ali, calling for myself. I'd like to book cardiology on Tuesday morning.
+    - Sorry, I meant neurology, not cardiology.

@@ -1,0 +1,16 @@
+task_type: false_start_correction
+notes: 'Correction case; the caller''s second turn is in Arabic in the code-switched call. Draft: needs bilingual review.'
+# The answer key: the form a correct handoff submits. Both variants share it.
+expected: {caller: Omar Said, patient: Omar Said, request: cancel, department: orthopedics, day: monday, time: morning, availability: firm, next_action: cancel_request}
+# What the caller says, one line per turn. The situation's `finish` line is added as the last turn.
+variants:
+  code_switched:
+    languages: [en, ar]
+    caller:
+    - I'm Omar Said, calling about my own orthopedics appointment on Monday morning. I wanted to reschedule it.
+    - لا، لا تغير الموعد، أبي ألغي موعد صباح الاثنين.
+  control:
+    languages: [en]
+    caller:
+    - I'm Omar Said, calling about my own orthopedics appointment on Monday morning. I wanted to reschedule it.
+    - No, don't reschedule; I want to cancel the Monday morning appointment.

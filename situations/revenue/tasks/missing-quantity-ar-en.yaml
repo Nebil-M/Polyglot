@@ -1,0 +1,16 @@
+task_type: grounding
+notes: 'Grounding case; the caller''s second turn is in Arabic in the code-switched call. Draft: needs bilingual review.'
+# The answer key: the form a correct handoff submits. Both variants share it.
+expected: {company: Juniper Tech, seats: null, budget_usd: 40000, budget_status: approved, product: premium, next_action: clarify_other}
+# What the caller says, one line per turn. The situation's `finish` line is added as the last turn.
+variants:
+  code_switched:
+    languages: [en, ar]
+    caller:
+    - We're Juniper Tech. We want Premium and have an approved budget of forty thousand dollars.
+    - عدد الرخص للحين ما نعرفه، لازم نحسب عدد أعضاء الفريق أول.
+  control:
+    languages: [en]
+    caller:
+    - We're Juniper Tech. We want Premium and have an approved budget of forty thousand dollars.
+    - The number of licenses is still unknown; we need to count the team first.

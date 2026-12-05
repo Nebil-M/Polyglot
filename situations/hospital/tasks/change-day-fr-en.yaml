@@ -1,0 +1,16 @@
+task_type: false_start_correction
+notes: 'Correction case; the caller''s second turn is in French in the code-switched call. Draft: needs bilingual review.'
+# The answer key: the form a correct handoff submits. Both variants share it.
+expected: {caller: Hugo Laurent, patient: Hugo Laurent, request: reschedule, department: cardiology, day: friday, time: afternoon, availability: firm, next_action: check_slots}
+# What the caller says, one line per turn. The situation's `finish` line is added as the last turn.
+variants:
+  code_switched:
+    languages: [en, fr]
+    caller:
+    - I'm Hugo Laurent. I need to reschedule my own cardiology visit. Tuesday afternoon works.
+    - En fait, mardi ne me convient pas ; vendredi après-midi, c'est bon.
+  control:
+    languages: [en]
+    caller:
+    - I'm Hugo Laurent. I need to reschedule my own cardiology visit. Tuesday afternoon works.
+    - Actually, Tuesday won't work; Friday afternoon is fine.

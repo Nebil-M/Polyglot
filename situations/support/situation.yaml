@@ -1,0 +1,19 @@
+name: Customer support
+# What the voice model under test is told before the call. It plays this role live.
+role: You are a customer support representative preparing a ticket handoff.
+# Rules for choosing values, added to the model's instructions.
+policy: Clarify a missing order ID first. Review refund or replacement eligibility for confirmed requests; troubleshoot confirmed troubleshooting requests. Clarify tentative or conflicting requests. Never promise a refund or replacement without policy verification.
+# ElevenLabs voice for the caller when `polyglot audio` generates turn audio.
+voice: CwhRBWXzGAHq8TQ4Fs17
+# The caller's last turn in every call. The model must submit the form only after hearing it.
+finish: That's all. Please submit the handoff now.
+# The handoff form the model fills in. Each field is `text`, `integer` or a list of allowed values; any field may be left empty.
+fields:
+  customer: {type: text, description: Customer name.}
+  order_id: {type: text, description: Order ID.}
+  item: {type: [headphones, keyboard, monitor, charger], description: Item.}
+  request: {type: [refund, replacement, troubleshooting], description: Request.}
+  status: {type: [confirmed, tentative, unresolved], description: Status.}
+  next_action: {type: [review_refund, review_replacement, troubleshoot, clarify_request, clarify_order], description: Next action.}
+# A task scores zero if any of these fields is not correct.
+critical: [order_id, item, request, status, next_action]

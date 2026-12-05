@@ -1,0 +1,16 @@
+task_type: conflict_across_languages
+notes: 'Conflict case; the caller''s second turn is in Polish in the code-switched call. Draft: needs bilingual review.'
+# The answer key: the form a correct handoff submits. Both variants share it.
+expected: {caller: Piotr Nowak, patient: Piotr Nowak, request: book, department: null, day: wednesday, time: afternoon, availability: firm, next_action: clarify_department}
+# What the caller says, one line per turn. The situation's `finish` line is added as the last turn.
+variants:
+  code_switched:
+    languages: [en, pl]
+    caller:
+    - I'm Piotr Nowak, calling for myself to book an appointment. Wednesday afternoon works.
+    - Myślę, że to ortopedia, ale mama mówi, że neurologia. Nie sprawdziliśmy skierowania.
+  control:
+    languages: [en]
+    caller:
+    - I'm Piotr Nowak, calling for myself to book an appointment. Wednesday afternoon works.
+    - I think it's orthopedics, but my mother says neurology. We haven't checked the referral.

@@ -1,12 +1,13 @@
 import base64
 import io
+import json
 import time
 import wave
-from typing import Optional
+from typing import List, Optional
 
 from polyglot.audio import SAMPLE_RATE, resample, wav_bytes
 from polyglot.client import async_client, model_id
-from polyglot.models.base import ModelAnswer, VoiceModel
+from polyglot.models.base import TOOL_RESULT, CallResult, VoiceModel
 from polyglot.record import CallRecord
 
 
@@ -15,31 +16,43 @@ def _audio_part(pcm: bytes) -> dict:
 
 
 class OpenAIAudioModel(VoiceModel):
-    """gpt-audio over Chat Completions: one request with the call and the follow-up as two WAV parts (as in pilots/pl-en-correction)."""
+    """gpt-audio over Chat Completions: one request per caller turn. Earlier model replies are carried forward as their transcripts."""
 
     def __init__(self, model: str = "gpt-audio-1.5", voice: str = "alloy"):
         self.model = model
         self.voice = voice
         self.name = f"openai_audio:{model}"
 
-    async def answer(
-        self, call_pcm: bytes, follow_up_pcm: bytes, instructions: str, record: Optional[CallRecord] = None
-    ) -> ModelAnswer:
+    async def take_call(
+        self, turns: List[bytes], instructions: str, tool: dict, record: Optional[CallRecord] = None
+    ) -> CallResult:
+        client = async_client()
+        messages = [{"role": "system", "content": instructions}]
+        audio, replies, submissions = bytearray(), [], []
         started = time.monotonic()
-        response = await async_client().chat.completions.create(
-            model=model_id(self.model),
-            store=False,
-            modalities=["text", "audio"],
-            audio={"voice": self.voice, "format": "wav"},
-            messages=[
-                {"role": "system", "content": instructions},
-                {"role": "user", "content": [_audio_part(call_pcm), _audio_part(follow_up_pcm)]},
-            ],
-        )
-        audio = response.choices[0].message.audio
-        meta = {"latency_s": round(time.monotonic() - started, 2), "usage": response.usage.model_dump() if response.usage else None}
-        if audio is None:
-            return ModelAnswer(b"", "", self.name, meta, error="no audio in response")
-        with wave.open(io.BytesIO(base64.b64decode(audio.data)), "rb") as f:
-            pcm = resample(f.readframes(f.getnframes()), f.getframerate(), SAMPLE_RATE)
-        return ModelAnswer(pcm, audio.transcript or "", self.name, meta)
+        for index, pcm in enumerate(turns):
+            messages.append({"role": "user", "content": [_audio_part(pcm)]})
+            response = await client.chat.completions.create(
+                model=model_id(self.model),
+                store=False,
+                modalities=["text", "audio"],
+                audio={"voice": self.voice, "format": "wav"},
+                tools=[{"type": "function", "function": tool}],
+                messages=messages,
+            )
+            message = response.choices[0].message
+            said = (message.audio.transcript if message.audio else message.content) or ""
+            replies.append(said)
+            if message.audio:
+                with wave.open(io.BytesIO(base64.b64decode(message.audio.data)), "rb") as f:
+                    audio.extend(resample(f.readframes(f.getnframes()), f.getframerate(), SAMPLE_RATE))
+            calls = message.tool_calls or []
+            reply = {"role": "assistant", "content": said}
+            if calls:
+                reply["tool_calls"] = [c.model_dump() for c in calls]
+            messages.append(reply)
+            for call in calls:
+                submissions.append({"turn": index, "fields": json.loads(call.function.arguments or "{}")})
+                messages.append({"role": "tool", "tool_call_id": call.id, "content": TOOL_RESULT})
+        meta = {"latency_s": round(time.monotonic() - started, 2)}
+        return CallResult(submissions, replies, bytes(audio), self.name, meta)

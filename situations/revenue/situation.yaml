@@ -1,0 +1,19 @@
+name: Revenue and sales
+# What the voice model under test is told before the call. It plays this role live.
+role: You are an account representative preparing an internal sales handoff.
+# Rules for choosing values, added to the model's instructions.
+policy: Prepare a quote only when product, quantity and budget approval are known. Confirm pending budget before quoting; clarify an unresolved product if the budget is approved. Never claim a sale.
+# ElevenLabs voice for the caller when `polyglot audio` generates turn audio.
+voice: CwhRBWXzGAHq8TQ4Fs17
+# The caller's last turn in every call. The model must submit the form only after hearing it.
+finish: That's all. Please submit the handoff now.
+# The handoff form the model fills in. Each field is `text`, `integer` or a list of allowed values; any field may be left empty.
+fields:
+  company: {type: text, description: Organization name.}
+  seats: {type: integer, description: A whole number.}
+  budget_usd: {type: integer, description: A whole number.}
+  budget_status: {type: [approved, pending, unknown], description: Budget status.}
+  product: {type: [basic, premium], description: Product.}
+  next_action: {type: [prepare_quote, confirm_budget, clarify_product, clarify_other], description: Next action.}
+# A task scores zero if any of these fields is not correct.
+critical: [seats, budget_usd, budget_status, product, next_action]

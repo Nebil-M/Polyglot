@@ -1,32 +1,57 @@
 from abc import ABC, abstractmethod
 from dataclasses import dataclass, field
-from typing import Optional
+from typing import Dict, List, Optional
 
-from polyglot.record import CallRecord
+from polyglot.record import CallRecord, FieldSpec
+
+TOOL_NAME = "submit_handoff"
+TOOL_RESULT = "Handoff received."
 
 
-def instructions_for(role: str) -> str:
+def instructions_for(role: str, policy: str = "") -> str:
     return (
-        f"{role} The first audio you receive is a recording of a phone call. "
-        "The second audio is a question about that call. Answer the question out loud in English."
-    )
+        f"{role} You are on a live phone call with the caller. After each thing the caller says, reply briefly in English. "
+        "The caller may switch languages: understand every language and never ask them to translate. "
+        "Later corrections replace earlier facts. Keep uncertain or conflicting details unresolved, "
+        "and leave a field empty when its value is unknown. Do not invent facts or take real-world actions. "
+        f"{policy} Only when the caller asks you to submit the handoff, call `{TOOL_NAME}` exactly once."
+    ).replace("  ", " ")
+
+
+def handoff_tool(fields: Dict[str, FieldSpec]) -> dict:
+    """The form the model fills in, as a function tool with one optional parameter per field."""
+    properties = {}
+    for name, spec in fields.items():
+        if isinstance(spec.type, list):
+            properties[name] = {"type": "string", "enum": spec.type, "description": spec.description}
+        else:
+            kind = "integer" if spec.type == "integer" else "string"
+            properties[name] = {"type": kind, "description": spec.description}
+    return {
+        "name": TOOL_NAME,
+        "description": "Submit the final handoff form. Call it once, only after the caller asks you to submit. Omit a field whose value is unknown or unresolved.",
+        "parameters": {"type": "object", "properties": properties, "required": []},
+    }
 
 
 @dataclass
-class ModelAnswer:
+class CallResult:
+    """What the model did on the call: every form it submitted (`{"turn": index, "fields": {...}}`), what it said after each caller turn, and all its speech as one PCM stream."""
+
+    submissions: List[dict]
+    replies: List[str]
     audio_pcm: bytes
-    transcript: str
     model: str
     meta: dict = field(default_factory=dict)
     error: Optional[str] = None
 
 
 class VoiceModel(ABC):
-    """Hears the call, then the follow-up question, in one session and answers aloud."""
+    """Takes a call as the receptionist: hears each caller turn, replies aloud, and submits the handoff form at the end."""
 
     name: str
 
     @abstractmethod
-    async def answer(
-        self, call_pcm: bytes, follow_up_pcm: bytes, instructions: str, record: Optional[CallRecord] = None
-    ) -> ModelAnswer: ...
+    async def take_call(
+        self, turns: List[bytes], instructions: str, tool: dict, record: Optional[CallRecord] = None
+    ) -> CallResult: ...

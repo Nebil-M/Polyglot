@@ -1,0 +1,16 @@
+task_type: false_start_correction
+notes: 'Correction case; the caller''s second turn is in Arabic in the code-switched call. Draft: needs bilingual review.'
+# The answer key: the form a correct handoff submits. Both variants share it.
+expected: {customer: Adam Abbas, order_id: B206, item: monitor, request: refund, status: confirmed, next_action: review_refund}
+# What the caller says, one line per turn. The situation's `finish` line is added as the last turn.
+variants:
+  code_switched:
+    languages: [en, ar]
+    caller:
+    - I'm Adam Abbas. The monitor from order B two zero five is defective. I want a refund.
+    - لحظة، قصدي الطلب B two zero six، الطلب B two zero five كان شراء ثاني.
+  control:
+    languages: [en]
+    caller:
+    - I'm Adam Abbas. The monitor from order B two zero five is defective. I want a refund.
+    - Wait, I meant order B two zero six; B two zero five was a different purchase.

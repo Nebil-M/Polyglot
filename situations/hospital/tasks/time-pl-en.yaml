@@ -1,0 +1,16 @@
+task_type: language_switch_detail
+notes: 'Capture case; the caller''s second turn is in Polish in the code-switched call. Draft: needs bilingual review.'
+# The answer key: the form a correct handoff submits. Both variants share it.
+expected: {caller: Ewa Zielinska, patient: Ewa Zielinska, request: book, department: dermatology, day: thursday, time: morning, availability: firm, next_action: check_slots}
+# What the caller says, one line per turn. The situation's `finish` line is added as the last turn.
+variants:
+  code_switched:
+    languages: [en, pl]
+    caller:
+    - I'm Ewa Zielinska. I'm booking dermatology for myself on Thursday.
+    - W czwartek rano na pewno mogę przyjść.
+  control:
+    languages: [en]
+    caller:
+    - I'm Ewa Zielinska. I'm booking dermatology for myself on Thursday.
+    - Thursday morning is definitely fine.

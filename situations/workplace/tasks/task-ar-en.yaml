@@ -1,0 +1,16 @@
+task_type: false_start_correction
+notes: 'Correction case; the caller''s second turn is in Arabic in the code-switched call. Draft: needs bilingual review.'
+# The answer key: the form a correct handoff submits. Both variants share it.
+expected: {project: Zenith, owner: Hana, task: prepare_demo, deadline: monday, commitment: confirmed, next_action: log_action}
+# What the caller says, one line per turn. The situation's `finish` line is added as the last turn.
+variants:
+  code_switched:
+    languages: [en, ar]
+    caller:
+    - For Zenith, Hana confirmed she'll review the design by Monday.
+    - لا، هي أكدت إنها بتجهز العرض التجريبي مو تراجع التصميم، بحلول الاثنين.
+  control:
+    languages: [en]
+    caller:
+    - For Zenith, Hana confirmed she'll review the design by Monday.
+    - No, she confirmed she'll prepare the demo, not review the design, by Monday.

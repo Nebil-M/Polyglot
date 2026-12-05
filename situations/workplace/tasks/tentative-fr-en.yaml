@@ -1,0 +1,16 @@
+task_type: tentative_option
+notes: 'Uncertainty case; the caller''s second turn is in French in the code-switched call. Draft: needs bilingual review.'
+# The answer key: the form a correct handoff submits. Both variants share it.
+expected: {project: Vega, owner: Omar, task: update_budget, deadline: thursday, commitment: tentative, next_action: confirm_deadline}
+# What the caller says, one line per turn. The situation's `finish` line is added as the last turn.
+variants:
+  code_switched:
+    languages: [en, fr]
+    caller:
+    - For Vega, Omar owns the budget update. Thursday is the possible deadline.
+    - Jeudi n'est qu'une date provisoire ; Omar doit encore la confirmer.
+  control:
+    languages: [en]
+    caller:
+    - For Vega, Omar owns the budget update. Thursday is the possible deadline.
+    - Thursday is only tentative; Omar needs to confirm it.

@@ -1,0 +1,16 @@
+task_type: false_start_correction
+notes: 'Correction case; the caller''s second turn is in Arabic in the code-switched call. Draft: needs bilingual review.'
+# The answer key: the form a correct handoff submits. Both variants share it.
+expected: {customer: Leila Sami, order_id: E509, item: headphones, request: troubleshooting, status: confirmed, next_action: troubleshoot}
+# What the caller says, one line per turn. The situation's `finish` line is added as the last turn.
+variants:
+  code_switched:
+    languages: [en, ar]
+    caller:
+    - I'm Leila Sami. The headphones from E five zero nine have an issue. I said I wanted a refund.
+    - في الحقيقة، أبي أحاول أصلح المشكلة، مو أسترجع المبلغ.
+  control:
+    languages: [en]
+    caller:
+    - I'm Leila Sami. The headphones from E five zero nine have an issue. I said I wanted a refund.
+    - Actually, I'd rather troubleshoot them, not get a refund.

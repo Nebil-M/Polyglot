@@ -4,3 +4,4 @@ language_switch_detail: A key detail is only given after a switch into the other
 tentative_option: The caller offers an option as uncertain ("maybe", "może"), which must stay tentative.
 conflict_across_languages: Two statements in different languages conflict, and the conflict is never resolved.
 cancellation: The caller cancels or withdraws something said earlier in the call.
+grounding: The caller says a detail is unknown, unassigned or about someone else, so the form must hold only what was actually said.

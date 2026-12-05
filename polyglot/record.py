@@ -1,76 +1,75 @@
 from pathlib import Path
-from typing import Any, Dict, List, Literal, Optional, Union
+from typing import Any, Dict, List, Optional, Union
 
 import yaml
 from pydantic import BaseModel, model_validator
 
-Variant = Literal["code_switched", "control"]
-PartSpec = Union[Literal["text", "list"], List[str]]
+CONTROL = "control"
+FieldType = Union[str, List[str]]  # "text", "integer", or a list of allowed values
 
 
 class FieldSpec(BaseModel):
+    type: FieldType
     description: str
-    parts: Dict[str, PartSpec]
-    settled_value: Dict[str, str] = {}
-    tentative_of: Dict[str, str] = {}
-    allow_extra: List[str] = []
 
+    @model_validator(mode="after")
+    def _known_type(self) -> "FieldSpec":
+        if isinstance(self.type, str) and self.type not in ("text", "integer"):
+            raise ValueError(f"field type must be text, integer or a list of allowed values, got {self.type!r}")
+        return self
 
-class FollowUp(BaseModel):
-    text: str
-    audio: str
-    voice: Optional[str] = None
+    def fits(self, value: Any) -> bool:
+        if value is None:
+            return True
+        if self.type == "integer":
+            return type(value) is int
+        return isinstance(value, str) and (self.type == "text" or value in self.type)
 
 
 class Situation(BaseModel):
     name: str
-    speakers: Dict[str, str]
     role: str
-    follow_up: FollowUp
+    policy: str = ""
+    voice: str
+    finish: str
     fields: Dict[str, FieldSpec]
+    critical: List[str] = []
 
-
-class Turn(BaseModel):
-    speaker: str
-    text: str
+    @model_validator(mode="after")
+    def _critical_are_fields(self) -> "Situation":
+        unknown = set(self.critical) - set(self.fields)
+        if unknown:
+            raise ValueError(f"critical fields {sorted(unknown)} are not in fields")
+        return self
 
 
 class CallRecord(BaseModel):
-    """One call to play to a model: a task's code-switched or control variant, with everything needed to grade it."""
+    """One call for a model to take: a task's code-switched or control variant, with everything needed to grade it."""
 
     id: str
     situation: str
     task: str
     task_type: str
     pair_id: str
-    variant: Variant
+    variant: str
     languages: List[str]
-    turns: List[Turn]
-    call_audio: str
-    follow_up_audio: str
-    follow_up_text: str
+    turns: List[str]
+    turn_audio: List[str]
     role: str
+    policy: str
     fields: Dict[str, FieldSpec]
-    expected: Dict[str, Dict[str, Any]]
+    critical: List[str]
+    expected: Dict[str, Any]
     notes: Optional[str] = None
 
     @model_validator(mode="after")
-    def _expected_matches_fields(self) -> "CallRecord":
-        if set(self.expected) != set(self.fields):
-            raise ValueError(f"{self.id}: expected fields {sorted(self.expected)} != scored fields {sorted(self.fields)}")
-        for name, spec in self.fields.items():
-            value = self.expected[name]
-            if set(value) != set(spec.parts):
-                raise ValueError(f"{self.id}: {name} needs parts {sorted(spec.parts)}, got {sorted(value)}")
-            for part, kind in spec.parts.items():
-                v = value[part]
-                ok = (
-                    isinstance(v, list) and all(isinstance(i, str) for i in v)
-                    if kind == "list"
-                    else v in kind if isinstance(kind, list) else isinstance(v, str)
-                )
-                if not ok:
-                    raise ValueError(f"{self.id}: {name}.{part}={v!r} does not fit {kind}")
+    def _expected_fits_fields(self) -> "CallRecord":
+        unknown = set(self.expected) - set(self.fields)
+        if unknown:
+            raise ValueError(f"{self.id}: expected fields {sorted(unknown)} are not in the situation's fields")
+        for name, value in self.expected.items():
+            if not self.fields[name].fits(value):
+                raise ValueError(f"{self.id}: {name}={value!r} does not fit {self.fields[name].type}")
         return self
 
 
@@ -88,16 +87,12 @@ def load_task(situation_dir: Path, task_path: Path, task_types: Dict[str, str]) 
     name = situation_dir.name
     if task["task_type"] not in task_types:
         raise ValueError(f"{task_path}: unknown task_type {task['task_type']!r}; add it to task_types.yaml")
-    unknown = set(task["expected"]) - set(situation.fields)
-    if unknown:
-        raise ValueError(f"{task_path}: fields {sorted(unknown)} are not in {name}/situation.yaml")
+    if CONTROL not in task["variants"]:
+        raise ValueError(f"{task_path}: needs a `{CONTROL}` variant")
     records = []
     for variant, spec in task["variants"].items():
-        turns = [Turn(speaker=s, text=t) for turn in spec["turns"] for s, t in turn.items()]
-        bad = {t.speaker for t in turns} - set(situation.speakers)
-        if bad:
-            raise ValueError(f"{task_path}: speakers {sorted(bad)} are not in {name}/situation.yaml")
-        audio = spec.get("audio", f"audio/{task_path.stem}-{variant}.wav")
+        turns = [*spec["caller"], situation.finish]
+        audio = situation_dir / spec.get("audio", f"audio/{task_path.stem}/{variant}")
         records.append(
             CallRecord(
                 id=f"{name}-{task_path.stem}-{variant}",
@@ -108,11 +103,11 @@ def load_task(situation_dir: Path, task_path: Path, task_types: Dict[str, str]) 
                 variant=variant,
                 languages=spec["languages"],
                 turns=turns,
-                call_audio=str((situation_dir / audio).resolve()),
-                follow_up_audio=str((situation_dir / situation.follow_up.audio).resolve()),
-                follow_up_text=situation.follow_up.text,
+                turn_audio=[str((audio / f"{i}.wav").resolve()) for i in range(len(turns))],
                 role=situation.role,
-                fields={f: situation.fields[f] for f in task["expected"]},
+                policy=situation.policy,
+                fields=situation.fields,
+                critical=[f for f in situation.critical if f in task["expected"]],
                 expected=task["expected"],
                 notes=task.get("notes"),
             )

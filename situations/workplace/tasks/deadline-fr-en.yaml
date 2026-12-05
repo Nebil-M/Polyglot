@@ -1,0 +1,16 @@
+task_type: false_start_correction
+notes: 'Correction case; the caller''s second turn is in French in the code-switched call. Draft: needs bilingual review.'
+# The answer key: the form a correct handoff submits. Both variants share it.
+expected: {project: Sol, owner: Rami, task: send_report, deadline: tuesday, commitment: confirmed, next_action: log_action}
+# What the caller says, one line per turn. The situation's `finish` line is added as the last turn.
+variants:
+  code_switched:
+    languages: [en, fr]
+    caller:
+    - For Sol, Rami confirmed he'll send the report on Thursday.
+    - En fait, Rami a confirmé mardi au lieu de jeudi.
+  control:
+    languages: [en]
+    caller:
+    - For Sol, Rami confirmed he'll send the report on Thursday.
+    - Actually, Rami confirmed Tuesday instead of Thursday.

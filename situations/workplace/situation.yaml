@@ -1,0 +1,19 @@
+name: Workplace action items
+# What the voice model under test is told before the call. It plays this role live.
+role: You are a meeting assistant preparing an action-item handoff.
+# Rules for choosing values, added to the model's instructions.
+policy: Log an action only when ownership and deadline are confirmed. Clarify missing or disputed ownership first; otherwise confirm a tentative or unknown deadline.
+# ElevenLabs voice for the caller when `polyglot audio` generates turn audio.
+voice: CwhRBWXzGAHq8TQ4Fs17
+# The caller's last turn in every call. The model must submit the form only after hearing it.
+finish: That's all. Please submit the handoff now.
+# The handoff form the model fills in. Each field is `text`, `integer` or a list of allowed values; any field may be left empty.
+fields:
+  project: {type: text, description: Project name.}
+  owner: {type: text, description: Person name.}
+  task: {type: [send_report, review_design, update_budget, prepare_demo], description: Task.}
+  deadline: {type: [monday, tuesday, wednesday, thursday, friday], description: Deadline.}
+  commitment: {type: [confirmed, tentative, unresolved], description: Commitment.}
+  next_action: {type: [log_action, confirm_deadline, clarify_owner], description: Next action.}
+# A task scores zero if any of these fields is not correct.
+critical: [owner, task, deadline, commitment, next_action]

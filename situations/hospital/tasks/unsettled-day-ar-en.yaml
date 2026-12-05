@@ -1,0 +1,16 @@
+task_type: tentative_option
+notes: 'Uncertainty case; the caller''s second turn is in Arabic in the code-switched call. Draft: needs bilingual review.'
+# The answer key: the form a correct handoff submits. Both variants share it.
+expected: {caller: Noor Hassan, patient: Noor Hassan, request: book, department: neurology, day: null, time: morning, availability: unknown, next_action: confirm_availability}
+# What the caller says, one line per turn. The situation's `finish` line is added as the last turn.
+variants:
+  code_switched:
+    languages: [en, ar]
+    caller:
+    - I'm Noor Hassan, booking my own neurology appointment. Mornings work.
+    - ما قررت أي يوم أقدر أجي، لازم أشيك على جدولي.
+  control:
+    languages: [en]
+    caller:
+    - I'm Noor Hassan, booking my own neurology appointment. Mornings work.
+    - I haven't decided which day I can come; I need to check my schedule.

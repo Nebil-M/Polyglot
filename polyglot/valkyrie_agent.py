@@ -1,4 +1,4 @@
-"""Valkyrie agent entry point: play one task's call and follow-up to a voice model and save its answer."""
+"""Valkyrie agent entry point: have a voice model take one task's call and save the handoff it submits."""
 
 import argparse
 import asyncio
@@ -7,19 +7,20 @@ import os
 import sys
 from pathlib import Path
 
-from polyglot.audio import duration_seconds, load_pcm16, write_wav
+from polyglot.audio import load_pcm16, write_wav
 from polyglot.models import get_model
 
 
 async def run(model_spec: str, audio_dir: Path, out_dir: Path) -> dict:
     model = get_model(model_spec)
     instructions = (audio_dir / "instructions.txt").read_text(encoding="utf-8")
-    answer = await model.answer(load_pcm16(audio_dir / "call.wav"), load_pcm16(audio_dir / "follow_up.wav"), instructions)
+    tool = json.loads((audio_dir / "tool.json").read_text(encoding="utf-8"))
+    paths = sorted(audio_dir.glob("turn_*.wav"), key=lambda p: int(p.stem.split("_")[1]))
+    call = await model.take_call([load_pcm16(p) for p in paths], instructions, tool)
     out_dir.mkdir(parents=True, exist_ok=True)
-    result = {"model": answer.model, "transcript": answer.transcript, "meta": answer.meta, "error": answer.error}
-    if answer.audio_pcm:
-        write_wav(out_dir / "answer.wav", answer.audio_pcm)
-        result["answer_seconds"] = round(duration_seconds(answer.audio_pcm), 2)
+    result = {"model": call.model, "submissions": call.submissions, "replies": call.replies, "meta": call.meta, "error": call.error}
+    if call.audio_pcm:
+        write_wav(out_dir / "replies.wav", call.audio_pcm)
     (out_dir / "answer.json").write_text(json.dumps(result, indent=2, ensure_ascii=False), encoding="utf-8")
     return result
 
@@ -44,10 +45,10 @@ def main() -> None:
     except Exception as error:
         report_error(f"{type(error).__name__}: {error}")
         sys.exit(1)
-    if result["error"] or not result["transcript"]:
-        report_error(result["error"] or "model returned no answer")
+    if result["error"]:
+        report_error(result["error"])
         sys.exit(1)
-    print(json.dumps({k: result.get(k) for k in ("model", "answer_seconds")}))
+    print(json.dumps({"model": result["model"], "submissions": len(result["submissions"])}))
 
 
 if __name__ == "__main__":

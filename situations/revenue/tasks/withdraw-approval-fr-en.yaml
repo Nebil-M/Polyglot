@@ -1,0 +1,16 @@
+task_type: tentative_option
+notes: 'Uncertainty case; the caller''s second turn is in French in the code-switched call. Draft: needs bilingual review.'
+# The answer key: the form a correct handoff submits. Both variants share it.
+expected: {company: Opal Research, seats: 75, budget_usd: 30000, budget_status: pending, product: premium, next_action: confirm_budget}
+# What the caller says, one line per turn. The situation's `finish` line is added as the last turn.
+variants:
+  code_switched:
+    languages: [en, fr]
+    caller:
+    - We're Opal Research. We need seventy five Premium licenses. I thought our thirty thousand dollars budget was approved.
+    - En fait, la direction financière ne l'a pas encore approuvé ; la décision est toujours en attente.
+  control:
+    languages: [en]
+    caller:
+    - We're Opal Research. We need seventy five Premium licenses. I thought our thirty thousand dollars budget was approved.
+    - Actually, finance has not approved it yet; the decision is still pending.
