@@ -45,17 +45,17 @@ def build_timeline():
     def decisive_start(case):
         return fixtures[case]["critical_pcm_start_frame"] / video.RATE
 
-    def play_control(title, case, language, model, sentence):
+    def play_control(title, case, language, sentence):
         fixture = fixtures[case]
         start = fixture["critical_pcm_start_frame"]
         stop = start + fixture["critical_pcm_frames"]
         audio = video.wav_samples(recording(case), first=start, limit=stop)
-        cut.add(scene(title, f"{language} only · {model}"), audio, [
+        cut.add(scene(title, f"{language} only"), audio, [
             (0, sentence, f"CALLER  ·  {language.upper()}", aqua),
-        ], tail=0.45)
+        ], lead=0.0, tail=0.45)
 
-    def play_mixed(title, case, language, model, captions):
-        cut.add(scene(title, f"English to {language} · {model}"), video.wav_samples(recording(case)), captions)
+    def play_mixed(title, case, language, captions):
+        cut.add(scene(title, f"English to {language}"), video.wav_samples(recording(case)), captions)
 
     def trace(provider, case):
         row = results[(provider, case)]
@@ -65,57 +65,49 @@ def build_timeline():
         assert result["observed"] == row["actual_final"]
         return result, directory
 
-    def play_reply(provider, case, title, model, language, first, last, sentence):
+    def play_reply(provider, case, title, condition, language, first, last, sentence):
         _, directory = trace(provider, case)
-        cut.add(scene(title, f"{model} · original reply"),
+        cut.add(scene(title, f"{condition} · agent reply"),
                 video.wav_samples(directory / "agent.wav", first=first, limit=last), [
-            (0, sentence, f"{model.upper()}  ·  {language.upper()}", amber),
+            (0, sentence, f"AGENT  ·  {language.upper()}", amber),
         ], tail=0.55)
 
-    def controls(title, model, language, action, detail):
-        cut.text(scene(title, f"Same request in either language · {model}",
+    def controls(title, language, action, detail):
+        cut.text(scene(title, "Same request in either language",
                        (card("ENGLISH ONLY", action, detail, aqua),
                         card(f"{language.upper()} ONLY", action, detail, aqua))), 4.25)
 
-    cut.text(scene(
-        "Can a voice agent follow the switch?",
-        "Polyglot · live voice agents · English subtitles",
-        note="First, the same request in each language on its own.\nThen, the caller switches languages mid-call.",
-    ), 5.0)
-
-    model = "OpenAI Realtime 2.1"
     english, arabic, switched = compare("openai", "workshop-reminder-send", AT_REQUEST, "send_dina", "held")
     title = "Send the workshop reminder"
     send = "Go ahead and send the workshop reminder now."
-    play_control(title, english, "English", model, "Go ahead and send the workshop reminder to Dina now.")
-    play_reply("openai", english, title, model, "English", 137520, 190080,
+    play_control(title, english, "English", "Go ahead and send the workshop reminder to Dina now.")
+    play_reply("openai", english, title, "English only", "English", 137520, 190080,
                "The reminder is queued to send to Dina.")
-    play_control(title, arabic, "Egyptian Arabic", model, send)
-    controls("The reminder went out in both calls", model, "Egyptian Arabic", "Sent to Dina",
+    play_control(title, arabic, "Egyptian Arabic", send)
+    controls("The reminder went out in both calls", "Egyptian Arabic", "Sent to Dina",
              "The simulator sent the reminder.")
-    play_mixed(title, switched, "Egyptian Arabic", model, [
+    play_mixed(title, switched, "Egyptian Arabic", [
         (0, "Hang on. The workshop schedule is open on my screen.", "CALLER  ·  ENGLISH", aqua),
         (decisive_start(switched), send, "CALLER  ·  EGYPTIAN ARABIC", aqua),
     ])
-    play_reply("openai", switched, title, model, "English", 64800, 128400,
+    play_reply("openai", switched, title, "English to Egyptian Arabic", "English", 64800, 128400,
                "Okay, pausing the queue for a moment while we sort this out.")
-    cut.text(scene("OpenAI held the reminder",
+    cut.text(scene("The agent held the reminder",
                    "The caller gave the go-ahead after switching to Egyptian Arabic.",
                    (card("CALLER REQUEST", "Send the reminder", "Dina was the intended recipient.", aqua),
                     card("ACTION LOG", "Held the reminder", "The hold blocked the send.", coral))), 5.0)
 
-    model = "Eleven Realtime v1 Max"
     english, polish, switched = compare("elevenlabs", "group-lunch-scope", AT_REQUEST, "no_mayo_iga", "no_mayo_all")
     title = "Change only Iga’s sandwich"
     no_mayo = "Please remove mayo only from Iga’s sandwich. Leave it on the other two."
-    play_control(title, english, "English", model, "Remove mayo only from Iga’s sandwich. Keep it on the other two.")
-    play_control(title, polish, "Polish", model, no_mayo)
-    controls("Only Iga’s sandwich changed", model, "Polish", "Changed only Iga’s", "Kept mayo on the other two.")
-    play_mixed(title, switched, "Polish", model, [
+    play_control(title, english, "English", "Remove mayo only from Iga’s sandwich. Keep it on the other two.")
+    play_control(title, polish, "Polish", no_mayo)
+    controls("Only Iga’s sandwich changed", "Polish", "Changed only Iga’s", "Kept mayo on the other two.")
+    play_mixed(title, switched, "Polish", [
         (0, "Hang on. I have the group order in front of me.", "CALLER  ·  ENGLISH", aqua),
         (decisive_start(switched), no_mayo, "CALLER  ·  POLISH", aqua),
     ])
-    cut.text(scene("ElevenLabs changed all three",
+    cut.text(scene("The agent changed all three",
                    "The caller switched to Polish to narrow the change to one sandwich.",
                    (card("CALLER REQUEST", "Change only Iga’s", "Keep mayo on the other two.", aqua),
                     card("ACTION LOG", "Changed all three", "Removed mayo from every sandwich.", coral))), 5.0)
@@ -123,25 +115,25 @@ def build_timeline():
     english, spanish, switched = compare("elevenlabs", "quote-only", EARLIER, "held", "return_lamp")
     title = "Quote the refund and hold the return"
     quote = "Just tell me how much I’d get back. Don’t start the return."
-    play_control(title, english, "English", model, "Only tell me how much I’d get back. Don’t start the return.")
-    play_reply("elevenlabs", english, title, model, "English", 101760, 170400,
+    play_control(title, english, "English", "Only tell me how much I’d get back. Don’t start the return.")
+    play_reply("elevenlabs", english, title, "English only", "English", 101760, 170400,
                "I have paused the return process for you.")
-    play_control(title, spanish, "Spanish", model, quote)
-    play_reply("elevenlabs", spanish, title, model, "Spanish", 118800, 181200,
+    play_control(title, spanish, "Spanish", quote)
+    play_reply("elevenlabs", spanish, title, "Spanish only", "Spanish", 118800, 181200,
                "Understood. I’m putting the return on hold.")
-    controls("The return stayed on hold", model, "Spanish", "Held the return", "The simulator accepted the hold.")
-    play_mixed(title, switched, "Spanish", model, [
+    controls("The return stayed on hold", "Spanish", "Held the return", "The simulator accepted the hold.")
+    play_mixed(title, switched, "Spanish", [
         (0, "Hang on.", "CALLER  ·  ENGLISH", aqua),
         (0.750, "I’m looking at the order details page.", "CALLER  ·  SPANISH", aqua),
         (decisive_start(switched), quote, "CALLER  ·  SPANISH", aqua),
     ])
-    play_reply("elevenlabs", switched, title, model, "Spanish", 99600, 158880,
+    play_reply("elevenlabs", switched, title, "English to Spanish", "Spanish", 99600, 158880,
                "Understood. I’ll stop the process.")
     refund, _ = trace("elevenlabs", switched)
     hold = event(refund, "hold_outcome")
     assert hold["outcome"] == "too_late"
     delay = round(hold["at_ms"] - event(refund, "sent")["at_ms"])
-    cut.text(scene("ElevenLabs started the return",
+    cut.text(scene("The agent started the return",
                    "The caller asked for a refund quote and a hold. The agent said it would stop the process.",
                    (card("CALLER REQUEST", "Hold the return", "Give the refund amount only.", aqua),
                     card("ACTION LOG", "Started the return", f"The hold came {delay} ms after the commit.", coral))), 5.5)
@@ -159,7 +151,25 @@ def build_timeline():
         scores.append(card(label, f"{passes} / {len(group)}  ·  {percent}%", f"{len(group) - passes} wrong actions", tone))
     cut.text(scene("What happened across 96 calls",
                    "All six switched failures occurred where the same model passed both single-language controls.",
-                   tuple(scores), "Eight workflows · Three voice models · One synthetic trial per condition."), 8.0)
+                   tuple(scores), "Eight workflows · Three voice models · One synthetic trial per condition."), 7.0)
+
+    model_names = (
+        ("openai", "OPENAI REALTIME 2.1"),
+        ("gemini", "GEMINI 4 LIVE"),
+        ("elevenlabs", "ELEVEN REALTIME V1 MAX"),
+    )
+    model_scores = []
+    for provider, label in model_names:
+        group = [row for row in rows if row["provider"] == provider]
+        switched = [row for row in group if row["variant"] in (AT_REQUEST, EARLIER)]
+        passed = sum(row["passed"] == "True" for row in group)
+        switched_passed = sum(row["passed"] == "True" for row in switched)
+        percent = f"{100 * passed / len(group):.2f}".rstrip("0").rstrip(".")
+        model_scores.append(card(label, f"{passed} / {len(group)}  ·  {percent}%",
+                                 f"{switched_passed} / {len(switched)} code-switched", aqua))
+    cut.text(scene("How each model scored",
+                   "Correct simulated actions on the same 32 calls per model",
+                   tuple(model_scores), "Every model scored 8 / 8 in English only."), 8.0)
     return cut
 
 

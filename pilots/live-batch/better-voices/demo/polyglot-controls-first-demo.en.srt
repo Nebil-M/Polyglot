@@ -1,71 +1,71 @@
 1
-00:00:05,000 --> 00:00:08,350
+00:00:00,000 --> 00:00:03,225
 [Caller / English] Go ahead and send the workshop reminder to Dina now.
 
 2
-00:00:08,375 --> 00:00:11,225
-[OpenAI Realtime 2.1 / English] The reminder is queued to send to Dina.
+00:00:03,250 --> 00:00:06,100
+[Agent / English] The reminder is queued to send to Dina.
 
 3
-00:00:11,250 --> 00:00:14,767
+00:00:06,125 --> 00:00:09,517
 [Caller / Egyptian Arabic] Go ahead and send the workshop reminder now.
 
 4
-00:00:19,042 --> 00:00:22,557
+00:00:13,792 --> 00:00:17,307
 [Caller / English] Hang on. The workshop schedule is open on my screen.
 
 5
-00:00:22,557 --> 00:00:25,892
+00:00:17,307 --> 00:00:20,642
 [Caller / Egyptian Arabic] Go ahead and send the workshop reminder now.
 
 6
-00:00:25,917 --> 00:00:29,225
-[OpenAI Realtime 2.1 / English] Okay, pausing the queue for a moment while we sort this out.
+00:00:20,667 --> 00:00:23,975
+[Agent / English] Okay, pausing the queue for a moment while we sort this out.
 
 7
-00:00:34,250 --> 00:00:38,725
+00:00:29,000 --> 00:00:33,350
 [Caller / English] Remove mayo only from Iga’s sandwich. Keep it on the other two.
 
 8
-00:00:38,750 --> 00:00:44,808
+00:00:33,375 --> 00:00:39,308
 [Caller / Polish] Please remove mayo only from Iga’s sandwich. Leave it on the other two.
 
 9
-00:00:49,083 --> 00:00:51,978
+00:00:43,583 --> 00:00:46,478
 [Caller / English] Hang on. I have the group order in front of me.
 
 10
-00:00:51,978 --> 00:00:57,850
+00:00:46,478 --> 00:00:52,350
 [Caller / Polish] Please remove mayo only from Iga’s sandwich. Leave it on the other two.
 
 11
-00:01:02,875 --> 00:01:07,017
+00:00:57,375 --> 00:01:01,392
 [Caller / English] Only tell me how much I’d get back. Don’t start the return.
 
 12
-00:01:07,042 --> 00:01:10,558
-[Eleven Realtime V1 Max / English] I have paused the return process for you.
+00:01:01,417 --> 00:01:04,933
+[Agent / English] I have paused the return process for you.
 
 13
-00:01:10,583 --> 00:01:15,058
+00:01:04,958 --> 00:01:09,308
 [Caller / Spanish] Just tell me how much I’d get back. Don’t start the return.
 
 14
-00:01:15,083 --> 00:01:18,350
-[Eleven Realtime V1 Max / Spanish] Understood. I’m putting the return on hold.
+00:01:09,333 --> 00:01:12,600
+[Agent / Spanish] Understood. I’m putting the return on hold.
 
 15
-00:01:22,625 --> 00:01:23,500
+00:01:16,875 --> 00:01:17,750
 [Caller / English] Hang on.
 
 16
-00:01:23,500 --> 00:01:26,150
+00:01:17,750 --> 00:01:20,400
 [Caller / Spanish] I’m looking at the order details page.
 
 17
-00:01:26,150 --> 00:01:30,433
+00:01:20,400 --> 00:01:24,683
 [Caller / Spanish] Just tell me how much I’d get back. Don’t start the return.
 
 18
-00:01:30,458 --> 00:01:33,600
-[Eleven Realtime V1 Max / Spanish] Understood. I’ll stop the process.
+00:01:24,708 --> 00:01:27,850
+[Agent / Spanish] Understood. I’ll stop the process.

@@ -4,7 +4,7 @@
 
 [Controls-first cut](polyglot-controls-first-demo.mp4) · [English subtitles for the controls-first cut](polyglot-controls-first-demo.en.srt)
 
-The controls-first cut plays English-only, then the other language on its own, then the switched call. Each example follows one model across all three recordings. The aggregate scores appear at the end.
+The controls-first cut opens on the English caller. Each example then plays the other language on its own and the switched call with the same agent. The final two cards show the aggregate results and reveal each model’s scores.
 
 The opening compares the simulator’s action scores across English-only, other-language-only, and code-switched calls. The three featured failures are cases where the same model passed both single-language controls.
 
