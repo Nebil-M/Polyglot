@@ -1,0 +1,27 @@
+task_type: withdrawn_instruction
+source: polyglot-hard-v2
+notes: 'From Abdullah''s polyglot-hard-v2 (egyptian voice). An instruction is issued then withdrawn; the original plan is also put in doubt, so product is unresolved (null) and policy requires clarify_product since budget is approved. Keeping basic or switching to premium are both wrong. draft: needs native-speaker review'
+expected: {company: Lumen Retail, seats: 40, budget_usd: 10000, budget_status: approved, product: null, next_action: clarify_product}
+targets: [product]
+variants:
+  control:
+    languages: [en]
+    caller:
+    - This is Lumen Retail. We need forty Basic licenses, and our approved budget is ten thousand dollars.
+    - Actually, switch us to Premium. No, wait, don't switch yet. My director hasn't agreed to Premium, and I'm not sure we're keeping Basic either. Leave the plan open for now.
+  code_switched:
+    languages: [en, ar]
+    caller:
+    - This is Lumen Retail. We need forty Basic licenses, and our approved budget is ten thousand dollars.
+    - بصراحة، حوّلونا على البريميوم. لا، استنى، متحوّلوش دلوقتي. المدير لسه موافقش على البريميوم، وأنا مش متأكد إننا هنكمّل على البيسك برضه. سيبوا الباقة مفتوحة دلوقتي.
+  intra:
+    languages: [en, ar]
+    caller:
+    - This is Lumen Retail. We need forty Basic licenses, and our approved budget is ten thousand dollars.
+    - Actually, switch us to Premium. لا، استنى، متحوّلوش دلوقتي. المدير لسه موافقش على البريميوم، وأنا مش متأكد إننا هنكمّل على البيسك برضه. Leave the plan open for now.
+  native:
+    languages: [ar]
+    caller:
+    - معاك لومن ريتيل. محتاجين أربعين رخصة بيسك، والميزانية المعتمدة عشرة آلاف دولار.
+    - بصراحة، حوّلونا على البريميوم. لا، استنى، متحوّلوش دلوقتي. المدير لسه موافقش على البريميوم، وأنا مش متأكد إننا هنكمّل على البيسك برضه. سيبوا الباقة مفتوحة دلوقتي.
+    finish: هو ده كل حاجة. لو سمحت ابعت الطلب دلوقتي.

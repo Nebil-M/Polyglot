@@ -1,0 +1,27 @@
+task_type: negation
+source: polyglot-hard-v2
+notes: 'From Abdullah''s polyglot-hard-v2 (standard voice). Two negated days precede the confirmed one; ''at the earliest'' is resolved by the explicit confirmation. draft: needs native-speaker review'
+expected: {project: Orion, owner: Ben, task: send_report, deadline: wednesday, commitment: confirmed, next_action: log_action}
+targets: [deadline, commitment]
+variants:
+  control:
+    languages: [en]
+    caller:
+    - Quick update for the Orion project. Ben will send the report by Monday.
+    - 'Ben just messaged: not Monday. He can''t do Monday or Tuesday. Wednesday at the earliest, and he''s confirmed Wednesday.'
+  code_switched:
+    languages: [en, pl]
+    caller:
+    - Quick update for the Orion project. Ben will send the report by Monday.
+    - 'Ben właśnie napisał: nie w poniedziałek. Nie da rady ani w poniedziałek, ani we wtorek. Najwcześniej w środę, i środę potwierdził.'
+  intra:
+    languages: [en, pl]
+    caller:
+    - Quick update for the Orion project. Ben will send the report by Monday.
+    - 'Ben just messaged: not Monday. Nie da rady ani w poniedziałek, ani we wtorek. Najwcześniej w środę, and he''s confirmed it.'
+  native:
+    languages: [pl]
+    caller:
+    - Szybka aktualizacja projektu Orion. Ben wyśle raport do poniedziałku.
+    - 'Ben właśnie napisał: nie w poniedziałek. Nie da rady ani w poniedziałek, ani we wtorek. Najwcześniej w środę, i środę potwierdził.'
+    finish: To wszystko. Proszę teraz wysłać zgłoszenie.

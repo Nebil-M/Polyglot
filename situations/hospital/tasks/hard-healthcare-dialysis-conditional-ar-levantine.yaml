@@ -1,0 +1,27 @@
+task_type: negation
+source: polyglot-hard-v2
+notes: 'From Abdullah''s polyglot-hard-v2 (levantine voice). Day and time both change and the new slot is conditional on a third party, so availability=conditional and confirm_availability. draft: needs native-speaker review'
+expected: {caller: Mark Evans, patient: Linda Evans, request: book, department: cardiology, day: thursday, time: afternoon, availability: conditional, next_action: confirm_availability}
+targets: [day, time, availability]
+variants:
+  control:
+    languages: [en]
+    caller:
+    - Hi, this is Mark Evans, calling for my mother, Linda Evans. I need to book a cardiology appointment for her on Tuesday morning.
+    - Sorry, not Tuesday; on Tuesday she has dialysis. Thursday works, but only in the afternoon, and only if my brother can drive her. I'll know tomorrow.
+  code_switched:
+    languages: [en, ar]
+    caller:
+    - Hi, this is Mark Evans, calling for my mother, Linda Evans. I need to book a cardiology appointment for her on Tuesday morning.
+    - عفواً، مش الثلاثاء، يوم الثلاثاء عندها غسيل كلى. الخميس بيمشي، بس بعد الضهر، وبس إذا خيي قدر يوصّلها. بعرف بكرا.
+  intra:
+    languages: [en, ar]
+    caller:
+    - Hi, this is Mark Evans, calling for my mother, Linda Evans. I need to book a cardiology appointment for her on Tuesday morning.
+    - Sorry, not Tuesday; يوم الثلاثاء عندها غسيل كلى. Thursday works, بس بعد الضهر، وبس إذا خيي قدر يوصّلها. I'll know tomorrow.
+  native:
+    languages: [ar]
+    caller:
+    - مرحبا، معك مارك إيفانز، عم بحكي عن إمي ليندا إيفانز. بدي احجزلها موعد بقسم القلب يوم الثلاثاء الصبح.
+    - عفواً، مش الثلاثاء، يوم الثلاثاء عندها غسيل كلى. الخميس بيمشي، بس بعد الضهر، وبس إذا خيي قدر يوصّلها. بعرف بكرا.
+    finish: هيك كل شي. لو سمحت ابعت الطلب هلق.

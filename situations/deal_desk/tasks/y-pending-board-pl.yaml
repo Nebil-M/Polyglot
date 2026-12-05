@@ -1,0 +1,27 @@
+task_type: exact_value
+source: polyglot-hard-v3b-exact
+notes: 'From Abdullah''s polyglot-hard-v3b-exact (standard voice). A budget amount with a negated approval; quoting would be wrong. draft: needs native-speaker review'
+expected: {account_id: AI4601, contact_phone: null, seats: 40, discount_percent: null, currency: PLN, budget_amount: 87000, budget_status: pending, close_date: null, next_action: confirm_budget}
+targets: [budget_amount, budget_status]
+variants:
+  control:
+    languages: [en]
+    caller:
+    - This is Amber Insurance, account A I four six zero one. We need forty seats.
+    - The budget is eighty-seven thousand zlotys, but the board hasn't approved it yet.
+  code_switched:
+    languages: [en, pl]
+    caller:
+    - This is Amber Insurance, account A I four six zero one. We need forty seats.
+    - Budżet to osiemdziesiąt siedem tysięcy złotych, ale zarząd jeszcze go nie zatwierdził.
+  intra:
+    languages: [en, pl]
+    caller:
+    - This is Amber Insurance, account A I four six zero one. We need forty seats.
+    - The budget is osiemdziesiąt siedem tysięcy złotych, ale zarząd jeszcze go nie zatwierdził.
+  native:
+    languages: [pl]
+    caller:
+    - Tu Amber Insurance, konto A I cztery sześć zero jeden. Potrzebujemy czterdziestu licencji.
+    - Budżet to osiemdziesiąt siedem tysięcy złotych, ale zarząd jeszcze go nie zatwierdził.
+    finish: To wszystko. Proszę teraz wysłać zgłoszenie.

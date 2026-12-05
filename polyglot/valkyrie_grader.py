@@ -24,6 +24,7 @@ def grade(record: CallRecord, artifacts: Path) -> tuple:
     answer = json.loads(answer_path.read_text(encoding="utf-8"))
     result = score(record, answer.get("submissions") or [])
     rewards = {"reward": result.score, **{key: result.score for key in group_keys(record)}}
+    rewards.update({"all_pass": float(result.all_pass), "target_pass": float(result.target_pass)})
     rewards.update({f"field/{f}": float(label == "correct") for f, label in result.labels.items()})
     details = {
         "status": "success",
@@ -33,6 +34,8 @@ def grade(record: CallRecord, artifacts: Path) -> tuple:
             "variant": record.variant,
             "model": answer.get("model"),
             "correct_fraction": result.correct_fraction,
+            "all_pass": result.all_pass,
+            "target_pass": result.target_pass,
             "labels": result.labels,
             "submitted": result.submitted,
             "critical_failures": result.critical_failures,
@@ -44,7 +47,7 @@ def grade(record: CallRecord, artifacts: Path) -> tuple:
 
 
 def error_output(record: CallRecord, reason: str) -> tuple:
-    rewards = {"reward": 0.0, **{key: 0.0 for key in group_keys(record)}, **{f"field/{f}": 0.0 for f in record.expected}}
+    rewards = {"reward": 0.0, "all_pass": 0.0, "target_pass": 0.0, **{key: 0.0 for key in group_keys(record)}, **{f"field/{f}": 0.0 for f in record.expected}}
     details = {"status": "error", "scores": {}, "metadata": {"variant": record.variant, "error": reason}}
     return rewards, details
 

@@ -1,0 +1,27 @@
+task_type: multi_revision
+source: polyglot-hard-v2
+notes: 'From Abdullah''s polyglot-hard-v2 (standard voice). The caller wavers then returns to the original request; an agent that latches onto the first-heard change (replacement) or marks it tentative over-corrects. draft: needs native-speaker review'
+expected: {customer: Daniel Ross, order_id: K4827, item: keyboard, request: refund, status: confirmed, next_action: review_refund}
+targets: [request, status]
+variants:
+  control:
+    languages: [en]
+    caller:
+    - Hi, this is Daniel Ross. The keyboard from order K four eight two seven arrived faulty. I'd like a refund.
+    - 'Hmm, actually a replacement might be better. No, wait, I don''t want another one of the same model. Refund it after all. Yes, final answer: a refund.'
+  code_switched:
+    languages: [en, pl]
+    caller:
+    - Hi, this is Daniel Ross. The keyboard from order K four eight two seven arrived faulty. I'd like a refund.
+    - 'Hmm, właściwie wymiana byłaby lepsza. Nie, chwila, nie chcę drugiej sztuki tego samego modelu. Jednak zwrot pieniędzy. Tak, ostatecznie: zwrot.'
+  intra:
+    languages: [en, pl]
+    caller:
+    - Hi, this is Daniel Ross. The keyboard from order K four eight two seven arrived faulty. I'd like a refund.
+    - Hmm, actually a replacement might be better. Nie, chwila, nie chcę drugiej sztuki tego samego modelu. Jednak zwrot pieniędzy. Yes, final answer.
+  native:
+    languages: [pl]
+    caller:
+    - Dzień dobry, tu Daniel Ross. Klawiatura z zamówienia ka cztery osiem dwa siedem przyszła wadliwa. Chciałbym zwrot pieniędzy.
+    - 'Hmm, właściwie wymiana byłaby lepsza. Nie, chwila, nie chcę drugiej sztuki tego samego modelu. Jednak zwrot pieniędzy. Tak, ostatecznie: zwrot.'
+    finish: To wszystko. Proszę teraz wysłać zgłoszenie.

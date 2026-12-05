@@ -1,0 +1,27 @@
+task_type: exact_value
+source: polyglot-hard-v3-exact
+notes: 'From Abdullah''s polyglot-hard-v3-exact (standard voice). Inflected Polish amount (czterdzieści dwa tysiące pięćset) with an explicit currency negation. draft: needs native-speaker review'
+expected: {account_id: GL3881, contact_phone: null, seats: 80, discount_percent: null, currency: PLN, budget_amount: 42500, budget_status: approved, close_date: null, next_action: prepare_quote}
+targets: [budget_amount, currency]
+variants:
+  control:
+    languages: [en]
+    caller:
+    - This is Granite Logistics, account G L three eight eight one. We need eighty seats, and I'll give you the budget.
+    - The approved budget is forty-two thousand five hundred zlotys. In zlotys, not euros.
+  code_switched:
+    languages: [en, pl]
+    caller:
+    - This is Granite Logistics, account G L three eight eight one. We need eighty seats, and I'll give you the budget.
+    - Zatwierdzony budżet to czterdzieści dwa tysiące pięćset złotych. W złotówkach, nie w euro.
+  intra:
+    languages: [en, pl]
+    caller:
+    - This is Granite Logistics, account G L three eight eight one. We need eighty seats, and I'll give you the budget.
+    - The approved budget is czterdzieści dwa tysiące pięćset złotych. W złotówkach, nie w euro.
+  native:
+    languages: [pl]
+    caller:
+    - Tu Granite Logistics, konto G L trzy osiem osiem jeden. Potrzebujemy osiemdziesięciu licencji, a budżet zaraz podam.
+    - Zatwierdzony budżet to czterdzieści dwa tysiące pięćset złotych. W złotówkach, nie w euro.
+    finish: To wszystko. Proszę teraz wysłać zgłoszenie.

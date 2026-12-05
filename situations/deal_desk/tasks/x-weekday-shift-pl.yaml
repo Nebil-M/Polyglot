@@ -1,0 +1,28 @@
+task_type: exact_value
+source: polyglot-hard-v3-exact
+notes: 'From Abdullah''s polyglot-hard-v3-exact (standard voice). This Thursday (2027-03-18) is negated and shifted by a week: 2027-03-25. draft: needs native-speaker review Excluded from his headline score: the fixed ''today'' in the policy conflicts with the model''s real clock.'
+expected: {account_id: AM7702, contact_phone: null, seats: 45, discount_percent: null, currency: USD, budget_amount: 11000, budget_status: approved, close_date: '2027-03-25', next_action: prepare_quote}
+targets: [close_date]
+variants:
+  control:
+    languages: [en]
+    caller:
+    - Hi, Aurora Media here, account A M seven seven zero two. Forty-five seats, and our approved budget is eleven thousand dollars.
+    - 'We''ll sign this Thursday. No, not this Thursday: a week later.'
+  code_switched:
+    languages: [en, pl]
+    caller:
+    - Hi, Aurora Media here, account A M seven seven zero two. Forty-five seats, and our approved budget is eleven thousand dollars.
+    - Podpiszemy w ten czwartek. Nie, nie w ten czwartek, tylko tydzień później.
+  intra:
+    languages: [en, pl]
+    caller:
+    - Hi, Aurora Media here, account A M seven seven zero two. Forty-five seats, and our approved budget is eleven thousand dollars.
+    - We'll sign this Thursday. Nie, nie w ten czwartek, tylko tydzień później.
+  native:
+    languages: [pl]
+    caller:
+    - Dzień dobry, tu Aurora Media, konto A M siedem siedem zero dwa. Czterdzieści pięć licencji, a nasz zatwierdzony budżet to jedenaście tysięcy dolarów.
+    - Podpiszemy w ten czwartek. Nie, nie w ten czwartek, tylko tydzień później.
+    finish: To wszystko. Proszę teraz wysłać zgłoszenie.
+headline: false

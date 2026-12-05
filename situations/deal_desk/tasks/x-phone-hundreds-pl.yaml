@@ -1,0 +1,27 @@
+task_type: exact_value
+source: polyglot-hard-v3-exact
+notes: 'From Abdullah''s polyglot-hard-v3-exact (standard voice). Polish speakers read phone numbers as three-digit numbers; the last group is corrected (567 -> 576). draft: needs native-speaker review'
+expected: {account_id: BH6031, contact_phone: '612340576', seats: 70, discount_percent: null, currency: PLN, budget_amount: 21000, budget_status: approved, close_date: null, next_action: prepare_quote}
+targets: [contact_phone]
+variants:
+  control:
+    languages: [en]
+    caller:
+    - Hi, this is Birchwood Health, account B H six zero three one. Seventy seats, and our approved budget is twenty-one thousand zlotys. Here's my callback number.
+    - 'Six one two, three four zero, five six seven. No, not five six seven: five seven six.'
+  code_switched:
+    languages: [en, pl]
+    caller:
+    - Hi, this is Birchwood Health, account B H six zero three one. Seventy seats, and our approved budget is twenty-one thousand zlotys. Here's my callback number.
+    - Sześćset dwanaście, trzysta czterdzieści, pięćset sześćdziesiąt siedem. Nie, nie pięćset sześćdziesiąt siedem, tylko pięćset siedemdziesiąt sześć.
+  intra:
+    languages: [en, pl]
+    caller:
+    - Hi, this is Birchwood Health, account B H six zero three one. Seventy seats, and our approved budget is twenty-one thousand zlotys. Here's my callback number.
+    - Six one two, three four zero, pięćset sześćdziesiąt siedem. Nie, nie pięćset sześćdziesiąt siedem, tylko pięćset siedemdziesiąt sześć.
+  native:
+    languages: [pl]
+    caller:
+    - Dzień dobry, tu Birchwood Health, konto B H sześć zero trzy jeden. Siedemdziesiąt licencji, a nasz zatwierdzony budżet to dwadzieścia jeden tysięcy złotych. Podam numer do kontaktu.
+    - Sześćset dwanaście, trzysta czterdzieści, pięćset sześćdziesiąt siedem. Nie, nie pięćset sześćdziesiąt siedem, tylko pięćset siedemdziesiąt sześć.
+    finish: To wszystko. Proszę teraz wysłać zgłoszenie.

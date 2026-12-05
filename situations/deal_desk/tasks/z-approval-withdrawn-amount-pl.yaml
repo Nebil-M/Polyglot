@@ -1,0 +1,27 @@
+task_type: exact_value
+source: polyglot-hard-v4-stacked
+notes: 'From Abdullah''s polyglot-hard-v4-stacked (standard voice). Stacked exact values with multiple corrections in one turn; intra alternates languages several times. draft: needs native-speaker review'
+expected: {account_id: SS2661, contact_phone: null, seats: 58, discount_percent: null, currency: EUR, budget_amount: 47000, budget_status: pending, close_date: null, next_action: confirm_budget}
+targets: [budget_amount, currency, budget_status]
+variants:
+  control:
+    languages: [en]
+    caller:
+    - Hello, this is Silesia Steel, account S S two six six one. Fifty-eight seats.
+    - The budget is forty-four thousand euros, approved. Wait, no, the board pulled the approval this morning, so it's pending again. And it's forty-seven thousand, not forty-four.
+  code_switched:
+    languages: [en, pl]
+    caller:
+    - Hello, this is Silesia Steel, account S S two six six one. Fifty-eight seats.
+    - Budżet to czterdzieści cztery tysiące euro, zatwierdzony. Chwila, nie, zarząd rano wycofał zgodę, więc znowu czeka. I to czterdzieści siedem tysięcy, nie czterdzieści cztery.
+  intra:
+    languages: [en, pl]
+    caller:
+    - Hello, this is Silesia Steel, account S S two six six one. Fifty-eight seats.
+    - The budget is forty-four thousand euros, approved. Chwila, nie, zarząd rano wycofał zgodę, więc znowu czeka. And it's czterdzieści siedem tysięcy, nie czterdzieści cztery.
+  native:
+    languages: [pl]
+    caller:
+    - Dzień dobry, tu Silesia Steel, konto S S dwa sześć sześć jeden. Pięćdziesiąt osiem licencji.
+    - Budżet to czterdzieści cztery tysiące euro, zatwierdzony. Chwila, nie, zarząd rano wycofał zgodę, więc znowu czeka. I to czterdzieści siedem tysięcy, nie czterdzieści cztery.
+    finish: To wszystko. Proszę teraz wysłać zgłoszenie.

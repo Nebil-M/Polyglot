@@ -1,0 +1,27 @@
+task_type: exact_value
+source: polyglot-hard-v4-stacked
+notes: 'From Abdullah''s polyglot-hard-v4-stacked (standard voice). Stacked exact values with multiple corrections in one turn; intra alternates languages several times. draft: needs native-speaker review'
+expected: {account_id: BW6284, contact_phone: null, seats: 30, discount_percent: 22, currency: EUR, budget_amount: 92000, budget_status: approved, close_date: '2027-05-17', next_action: prepare_quote}
+targets: [budget_amount, discount_percent, close_date]
+variants:
+  control:
+    languages: [en]
+    caller:
+    - Hello, this is Bordeaux Wines, account B W six two eight four. Thirty seats. Let me give you the commercial terms.
+    - 'The budget is ninety-two thousand euros, approved. Discount: twelve percent, no, sorry, twenty-two. And signature on the seventeenth of May, not the seventh.'
+  code_switched:
+    languages: [en, fr]
+    caller:
+    - Hello, this is Bordeaux Wines, account B W six two eight four. Thirty seats. Let me give you the commercial terms.
+    - 'Le budget est de quatre-vingt-douze mille euros, approuvé. Remise : douze pour cent, non, pardon, vingt-deux. Et signature le dix-sept mai, pas le sept.'
+  intra:
+    languages: [en, fr]
+    caller:
+    - Hello, this is Bordeaux Wines, account B W six two eight four. Thirty seats. Let me give you the commercial terms.
+    - 'The budget is quatre-vingt-douze mille euros, approved. Discount: douze pour cent, non, pardon, vingt-deux. And signature le dix-sept mai, pas le sept.'
+  native:
+    languages: [fr]
+    caller:
+    - Bonjour, ici Bordeaux Wines, compte B W six deux huit quatre. Trente postes. Je vous donne les conditions commerciales.
+    - 'Le budget est de quatre-vingt-douze mille euros, approuvé. Remise : douze pour cent, non, pardon, vingt-deux. Et signature le dix-sept mai, pas le sept.'
+    finish: C'est tout. Merci d'envoyer la fiche maintenant.

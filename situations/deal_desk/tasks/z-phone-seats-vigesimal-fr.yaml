@@ -1,0 +1,27 @@
+task_type: exact_value
+source: polyglot-hard-v4-stacked
+notes: 'From Abdullah''s polyglot-hard-v4-stacked (standard voice). Stacked exact values with multiple corrections in one turn; intra alternates languages several times. draft: needs native-speaker review'
+expected: {account_id: LS4179, contact_phone: 0697718199, seats: 76, discount_percent: null, currency: EUR, budget_amount: 35000, budget_status: approved, close_date: null, next_action: prepare_quote}
+targets: [contact_phone, seats]
+variants:
+  control:
+    languages: [en]
+    caller:
+    - Hi, this is Lumière Studios, account L S four one seven nine. Our approved budget is thirty-five thousand euros. Here are the updates.
+    - My number is zero six, ninety-seven, seventy-one, eighty, ninety-nine. Sorry, not eighty, eighty-one. And we need ninety-six seats, no, seventy-six.
+  code_switched:
+    languages: [en, fr]
+    caller:
+    - Hi, this is Lumière Studios, account L S four one seven nine. Our approved budget is thirty-five thousand euros. Here are the updates.
+    - Mon numéro, c'est zéro six, quatre-vingt-dix-sept, soixante et onze, quatre-vingts, quatre-vingt-dix-neuf. Pardon, pas quatre-vingts, quatre-vingt-un. Et il nous faut quatre-vingt-seize postes, non, soixante-seize.
+  intra:
+    languages: [en, fr]
+    caller:
+    - Hi, this is Lumière Studios, account L S four one seven nine. Our approved budget is thirty-five thousand euros. Here are the updates.
+    - My number is zéro six, quatre-vingt-dix-sept, soixante et onze, quatre-vingts, quatre-vingt-dix-neuf. Pardon, pas quatre-vingts, quatre-vingt-un. And we need quatre-vingt-seize postes, non, soixante-seize.
+  native:
+    languages: [fr]
+    caller:
+    - Bonjour, ici Lumière Studios, compte L S quatre un sept neuf. Notre budget approuvé est de trente-cinq mille euros. Voici les mises à jour.
+    - Mon numéro, c'est zéro six, quatre-vingt-dix-sept, soixante et onze, quatre-vingts, quatre-vingt-dix-neuf. Pardon, pas quatre-vingts, quatre-vingt-un. Et il nous faut quatre-vingt-seize postes, non, soixante-seize.
+    finish: C'est tout. Merci d'envoyer la fiche maintenant.

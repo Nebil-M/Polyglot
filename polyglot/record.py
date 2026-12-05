@@ -8,14 +8,21 @@ CONTROL = "control"
 FieldType = Union[str, List[str]]  # "text", "integer", or a list of allowed values
 
 
+NORMALIZERS = ("digits", "alnum", "date")
+
+
 class FieldSpec(BaseModel):
     type: FieldType
     description: str
+    # How a text value is cleaned before comparing: `digits` keeps digits only, `alnum` keeps letters and digits, `date` keeps YYYY-MM-DD.
+    normalize: Optional[str] = None
 
     @model_validator(mode="after")
     def _known_type(self) -> "FieldSpec":
         if isinstance(self.type, str) and self.type not in ("text", "integer"):
             raise ValueError(f"field type must be text, integer or a list of allowed values, got {self.type!r}")
+        if self.normalize is not None and self.normalize not in NORMALIZERS:
+            raise ValueError(f"normalize must be one of {NORMALIZERS}, got {self.normalize!r}")
         return self
 
     def fits(self, value: Any) -> bool:
@@ -44,7 +51,7 @@ class Situation(BaseModel):
 
 
 class CallRecord(BaseModel):
-    """One call for a model to take: a task's code-switched or control variant, with everything needed to grade it."""
+    """One call for a model to take: one variant of a task, with everything needed to grade it."""
 
     id: str
     situation: str
@@ -60,11 +67,13 @@ class CallRecord(BaseModel):
     fields: Dict[str, FieldSpec]
     critical: List[str]
     expected: Dict[str, Any]
+    # The fields the task's decisive turn changes. Empty means every expected field.
+    targets: List[str] = []
     notes: Optional[str] = None
 
     @model_validator(mode="after")
     def _expected_fits_fields(self) -> "CallRecord":
-        unknown = set(self.expected) - set(self.fields)
+        unknown = (set(self.expected) | set(self.targets)) - set(self.fields)
         if unknown:
             raise ValueError(f"{self.id}: expected fields {sorted(unknown)} are not in the situation's fields")
         for name, value in self.expected.items():
@@ -91,7 +100,7 @@ def load_task(situation_dir: Path, task_path: Path, task_types: Dict[str, str]) 
         raise ValueError(f"{task_path}: needs a `{CONTROL}` variant")
     records = []
     for variant, spec in task["variants"].items():
-        turns = [*spec["caller"], situation.finish]
+        turns = [*spec["caller"], spec.get("finish", situation.finish)]
         audio = situation_dir / spec.get("audio", f"audio/{task_path.stem}/{variant}")
         records.append(
             CallRecord(
@@ -109,6 +118,7 @@ def load_task(situation_dir: Path, task_path: Path, task_types: Dict[str, str]) 
                 fields=situation.fields,
                 critical=[f for f in situation.critical if f in task["expected"]],
                 expected=task["expected"],
+                targets=task.get("targets", []),
                 notes=task.get("notes"),
             )
         )

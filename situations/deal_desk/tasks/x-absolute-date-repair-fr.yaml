@@ -1,0 +1,27 @@
+task_type: exact_value
+source: polyglot-hard-v3-exact
+notes: 'From Abdullah''s polyglot-hard-v3-exact (standard voice). A signing date is replaced; the corrected day is given without repeating the month. draft: needs native-speaker review'
+expected: {account_id: LR9003, contact_phone: null, seats: 40, discount_percent: null, currency: USD, budget_amount: 8000, budget_status: approved, close_date: '2027-03-31', next_action: prepare_quote}
+targets: [close_date]
+variants:
+  control:
+    languages: [en]
+    caller:
+    - Hello, Lumen Retail here, account L R nine zero zero three. Forty seats, and our approved budget is eight thousand dollars.
+    - We'll sign on March twenty-third. Sorry, the twenty-third was the old date; it's now the thirty-first.
+  code_switched:
+    languages: [en, fr]
+    caller:
+    - Hello, Lumen Retail here, account L R nine zero zero three. Forty seats, and our approved budget is eight thousand dollars.
+    - On signera le vingt-trois mars. Pardon, le vingt-trois, c'était l'ancienne date ; c'est maintenant le trente et un.
+  intra:
+    languages: [en, fr]
+    caller:
+    - Hello, Lumen Retail here, account L R nine zero zero three. Forty seats, and our approved budget is eight thousand dollars.
+    - We'll sign on March twenty-third. Pardon, le vingt-trois, c'était l'ancienne date ; c'est maintenant le trente et un.
+  native:
+    languages: [fr]
+    caller:
+    - Bonjour, ici Lumen Retail, compte L R neuf zéro zéro trois. Quarante postes, et notre budget approuvé est de huit mille dollars.
+    - On signera le vingt-trois mars. Pardon, le vingt-trois, c'était l'ancienne date ; c'est maintenant le trente et un.
+    finish: C'est tout. Merci d'envoyer la fiche maintenant.

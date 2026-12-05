@@ -1,0 +1,27 @@
+task_type: exact_value
+source: polyglot-hard-v3b-exact
+notes: 'From Abdullah''s polyglot-hard-v3b-exact (standard voice). Inflected Polish minimal pair: stu pięćdziesięciu (150) vs stu piętnastu (115). draft: needs native-speaker review'
+expected: {account_id: BF7044, contact_phone: null, seats: 115, discount_percent: null, currency: PLN, budget_amount: 30000, budget_status: approved, close_date: null, next_action: prepare_quote}
+targets: [seats]
+variants:
+  control:
+    languages: [en]
+    caller:
+    - Hello, this is Baltic Foods, account B F seven zero four four. Our approved budget is thirty thousand zlotys.
+    - We need one hundred and fifty seats. No, sorry, one hundred and fifteen.
+  code_switched:
+    languages: [en, pl]
+    caller:
+    - Hello, this is Baltic Foods, account B F seven zero four four. Our approved budget is thirty thousand zlotys.
+    - Potrzebujemy stu pięćdziesięciu licencji. Nie, przepraszam, stu piętnastu.
+  intra:
+    languages: [en, pl]
+    caller:
+    - Hello, this is Baltic Foods, account B F seven zero four four. Our approved budget is thirty thousand zlotys.
+    - We need one hundred and fifty seats. Nie, przepraszam, stu piętnastu.
+  native:
+    languages: [pl]
+    caller:
+    - Dzień dobry, tu Baltic Foods, konto B F siedem zero cztery cztery. Nasz zatwierdzony budżet to trzydzieści tysięcy złotych.
+    - Potrzebujemy stu pięćdziesięciu licencji. Nie, przepraszam, stu piętnastu.
+    finish: To wszystko. Proszę teraz wysłać zgłoszenie.

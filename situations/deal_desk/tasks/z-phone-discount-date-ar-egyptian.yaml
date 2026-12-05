@@ -1,0 +1,27 @@
+task_type: exact_value
+source: polyglot-hard-v4-stacked
+notes: 'From Abdullah''s polyglot-hard-v4-stacked (egyptian voice). Stacked exact values with multiple corrections in one turn; intra alternates languages several times. draft: needs native-speaker review'
+expected: {account_id: NP3308, contact_phone: 01154722019, seats: 60, discount_percent: 15, currency: USD, budget_amount: 30000, budget_status: approved, close_date: '2027-06-19', next_action: prepare_quote}
+targets: [contact_phone, discount_percent, close_date]
+variants:
+  control:
+    languages: [en]
+    caller:
+    - Hello, this is Nile Pharma, account N P three three zero eight. Sixty seats, and an approved budget of thirty thousand dollars. Some details changed.
+    - Call me back on zero one one, five four seven, two two zero, nine one. No, wait, the last two are one nine. Discount is fifteen percent, not fifty. And we sign on June ninth... make it June nineteenth.
+  code_switched:
+    languages: [en, ar]
+    caller:
+    - Hello, this is Nile Pharma, account N P three three zero eight. Sixty seats, and an approved budget of thirty thousand dollars. Some details changed.
+    - كلمني على صفر واحد واحد، خمسة أربعة سبعة، اتنين اتنين صفر، تسعة واحد. لا استنى، آخر رقمين واحد تسعة. الخصم خمستاشر في المية، مش خمسين. وهنمضي يوم تسعة يونيو... خليها تسعتاشر يونيو.
+  intra:
+    languages: [en, ar]
+    caller:
+    - Hello, this is Nile Pharma, account N P three three zero eight. Sixty seats, and an approved budget of thirty thousand dollars. Some details changed.
+    - Call me back on zero one one, five four seven, اتنين اتنين صفر، تسعة واحد. لا استنى، آخر رقمين واحد تسعة. Discount is خمستاشر في المية، مش خمسين. And we sign on June ninth... خليها تسعتاشر يونيو.
+  native:
+    languages: [ar]
+    caller:
+    - أهلاً، معاك نايل فارما، الحساب N P تلاتة تلاتة صفر تمانية. ستين مستخدم، والميزانية المعتمدة تلاتين ألف دولار. في تفاصيل اتغيرت.
+    - كلمني على صفر واحد واحد، خمسة أربعة سبعة، اتنين اتنين صفر، تسعة واحد. لا استنى، آخر رقمين واحد تسعة. الخصم خمستاشر في المية، مش خمسين. وهنمضي يوم تسعة يونيو... خليها تسعتاشر يونيو.
+    finish: هو ده كل حاجة. لو سمحت ابعت الطلب دلوقتي.

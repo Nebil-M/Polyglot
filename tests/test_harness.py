@@ -42,12 +42,14 @@ def test_tasks_load_as_matched_pairs():
     pairs = {}
     for record in records:
         pairs.setdefault(record.pair_id, {})[record.variant] = record
-        assert record.turns[-1] == "That's all. Please submit the handoff now."
+        assert (record.turns[-1] == "That's all. Please submit the handoff now.") == (record.variant != "native")
         assert len(record.turn_audio) == len(record.turns)
         assert all(Path(p).exists() for p in record.turn_audio), record.id
-    assert {r.situation for r in records} == {"hospital", "revenue", "support", "workplace"}
+    assert {r.situation for r in records} == {"deal_desk", "hospital", "revenue", "support", "workplace"}
     for pair in pairs.values():
-        assert set(pair) == {"code_switched", "control"}
+        assert set(pair) in ({"code_switched", "control"}, {"code_switched", "control", "intra", "native"})
+        if "native" in pair:
+            assert len(pair["intra"].languages) == 2 and pair["native"].languages == pair["code_switched"].languages[1:]
         assert pair["code_switched"].expected == pair["control"].expected
         assert pair["control"].languages == ["en"] and len(pair["code_switched"].languages) == 2
 
@@ -206,3 +208,23 @@ def test_load_env(tmp_path, monkeypatch):
     assert os.environ["OPENAI_API_KEY"] == "sk-test"
     assert "GEMINI_API_KEY" not in os.environ
     assert "AI_GATEWAY_URL" not in os.environ
+
+
+def test_normalize_rules_targets_and_all_variants_score(tmp_path):
+    record = next(r for r in load_records(SITUATIONS, tasks=["x-phone-digit-repair-ar-gulf"]) if r.variant == "native")
+    good = {k: v for k, v in record.expected.items() if v is not None}
+    loose = score(record, submit({**good, "account_id": "hl-7204", "contact_phone": "055 318 4497"}))
+    assert loose.all_pass and loose.target_pass and loose.score == 1.0
+    wrong_phone = score(record, submit({**good, "contact_phone": "0553184479"}))
+    assert not wrong_phone.target_pass and not wrong_phone.all_pass
+    off_target = score(record, submit({**good, "seats": 41}))
+    assert off_target.target_pass and not off_target.all_pass
+    filled_null = score(record, submit({**good, "discount_percent": 10}))
+    assert filled_null.labels["discount_percent"] == "wrong" and filled_null.score == 0.0
+
+    lines = [{"task_id": f"polyglot/deal_desk-t{t}-{v}", "result": {"rewards": {"reward": 1.0, "all_pass": float(not (t == 2 and v == "intra"))}}}
+             for t in (1, 2) for v in ("control", "code_switched", "intra", "native")]
+    (tmp_path / "in.jsonl").write_text("\n".join(json.dumps(line) for line in lines))
+    subprocess.run([sys.executable, str(ROOT / "valkyrie/metric.py"), "-i", str(tmp_path / "in.jsonl"), "-o", str(tmp_path / "o.json")], check=True)
+    out = json.loads((tmp_path / "o.json").read_text())
+    assert out["polyglot_score"] == 50.0

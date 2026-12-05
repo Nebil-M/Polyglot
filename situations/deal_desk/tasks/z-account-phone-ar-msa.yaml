@@ -1,0 +1,27 @@
+task_type: exact_value
+source: polyglot-hard-v4-stacked
+notes: 'From Abdullah''s polyglot-hard-v4-stacked (msa voice). Stacked exact values with multiple corrections in one turn; intra alternates languages several times. draft: needs native-speaker review'
+expected: {account_id: GH2009, contact_phone: 0501773682, seats: 25, discount_percent: null, currency: USD, budget_amount: 50000, budget_status: approved, close_date: null, next_action: prepare_quote}
+targets: [account_id, contact_phone]
+variants:
+  control:
+    languages: [en]
+    caller:
+    - Hello, this is Gulf Horizon Shipping. Twenty-five seats, and an approved budget of fifty thousand dollars. I need to correct our contact details.
+    - 'The account is G H two zero zero nine, not two zero nine zero. The phone is zero five zero, seven seven one, three six eight two. Correction: the middle part is one seven seven, not seven seven one.'
+  code_switched:
+    languages: [en, ar]
+    caller:
+    - Hello, this is Gulf Horizon Shipping. Twenty-five seats, and an approved budget of fifty thousand dollars. I need to correct our contact details.
+    - 'الحساب G H اثنان صفر صفر تسعة، وليس اثنان صفر تسعة صفر. رقم الهاتف صفر خمسة صفر، سبعة سبعة واحد، ثلاثة ستة ثمانية اثنان. تصحيح: الجزء الأوسط واحد سبعة سبعة، وليس سبعة سبعة واحد.'
+  intra:
+    languages: [en, ar]
+    caller:
+    - Hello, this is Gulf Horizon Shipping. Twenty-five seats, and an approved budget of fifty thousand dollars. I need to correct our contact details.
+    - 'The account is G H اثنان صفر صفر تسعة، وليس اثنان صفر تسعة صفر. The phone is zero five zero, seven seven one, three six eight two. تصحيح: الجزء الأوسط واحد سبعة سبعة، وليس سبعة سبعة واحد.'
+  native:
+    languages: [ar]
+    caller:
+    - مرحباً، معك غلف هورايزن للشحن. خمسة وعشرون مستخدماً، وميزانية معتمدة قدرها خمسون ألف دولار. أحتاج إلى تصحيح بيانات التواصل.
+    - 'الحساب G H اثنان صفر صفر تسعة، وليس اثنان صفر تسعة صفر. رقم الهاتف صفر خمسة صفر، سبعة سبعة واحد، ثلاثة ستة ثمانية اثنان. تصحيح: الجزء الأوسط واحد سبعة سبعة، وليس سبعة سبعة واحد.'
+    finish: هذا كل شيء. من فضلك أرسل الطلب الآن.

@@ -1,0 +1,27 @@
+task_type: exact_value
+source: polyglot-hard-v4-stacked
+notes: 'From Abdullah''s polyglot-hard-v4-stacked (standard voice). Stacked exact values with multiple corrections in one turn; intra alternates languages several times. draft: needs native-speaker review'
+expected: {account_id: GJ8651, contact_phone: 0472136690, seats: 50, discount_percent: null, currency: EUR, budget_amount: 40000, budget_status: approved, close_date: null, next_action: prepare_quote}
+targets: [account_id, contact_phone]
+variants:
+  control:
+    languages: [en]
+    caller:
+    - Hi, this is Provence Energie. Fifty seats, and an approved budget of forty thousand euros. Let me give you the account.
+    - The account is G J eight six one five. Hmm, no, eight six five one. And the phone is zero four, seventy-two, thirteen, sixty-six, ninety.
+  code_switched:
+    languages: [en, fr]
+    caller:
+    - Hi, this is Provence Energie. Fifty seats, and an approved budget of forty thousand euros. Let me give you the account.
+    - Le compte, c'est G J huit six un cinq. Euh, non, huit six cinq un. Et le téléphone, c'est zéro quatre, soixante-douze, treize, soixante-six, quatre-vingt-dix.
+  intra:
+    languages: [en, fr]
+    caller:
+    - Hi, this is Provence Energie. Fifty seats, and an approved budget of forty thousand euros. Let me give you the account.
+    - The account is G J huit six un cinq. Euh, non, huit six cinq un. And the phone is zéro quatre, soixante-douze, treize, soixante-six, quatre-vingt-dix.
+  native:
+    languages: [fr]
+    caller:
+    - Bonjour, ici Provence Énergie. Cinquante postes, et un budget approuvé de quarante mille euros. Je vous donne le compte.
+    - Le compte, c'est G J huit six un cinq. Euh, non, huit six cinq un. Et le téléphone, c'est zéro quatre, soixante-douze, treize, soixante-six, quatre-vingt-dix.
+    finish: C'est tout. Merci d'envoyer la fiche maintenant.

@@ -1,0 +1,27 @@
+task_type: exact_value
+source: polyglot-hard-v3b-exact
+notes: 'From Abdullah''s polyglot-hard-v3b-exact (standard voice). Polish ordinal dates in the genitive; April 30 is replaced by May 2 (2027 under any plausible ''today''). draft: needs native-speaker review'
+expected: {account_id: TS1993, contact_phone: null, seats: 22, discount_percent: null, currency: USD, budget_amount: 9000, budget_status: approved, close_date: '2027-05-02', next_action: prepare_quote}
+targets: [close_date]
+variants:
+  control:
+    languages: [en]
+    caller:
+    - Hello, this is Tatra Systems, account T S one nine nine three. Twenty-two seats, and our approved budget is nine thousand dollars.
+    - We'll sign on April thirtieth. No, on May second.
+  code_switched:
+    languages: [en, pl]
+    caller:
+    - Hello, this is Tatra Systems, account T S one nine nine three. Twenty-two seats, and our approved budget is nine thousand dollars.
+    - Podpiszemy trzydziestego kwietnia. Nie, drugiego maja.
+  intra:
+    languages: [en, pl]
+    caller:
+    - Hello, this is Tatra Systems, account T S one nine nine three. Twenty-two seats, and our approved budget is nine thousand dollars.
+    - We'll sign on April thirtieth. Nie, drugiego maja.
+  native:
+    languages: [pl]
+    caller:
+    - Dzień dobry, tu Tatra Systems, konto T S jeden dziewięć dziewięć trzy. Dwadzieścia dwie licencje, a nasz zatwierdzony budżet to dziewięć tysięcy dolarów.
+    - Podpiszemy trzydziestego kwietnia. Nie, drugiego maja.
+    finish: To wszystko. Proszę teraz wysłać zgłoszenie.

@@ -1,0 +1,27 @@
+task_type: exact_value
+source: polyglot-hard-v3-exact
+notes: 'From Abdullah''s polyglot-hard-v3-exact (standard voice). Vigesimal amounts (99,900; 97 vs 77) plus an unsigned budget that forbids quoting. draft: needs native-speaker review'
+expected: {account_id: OR2670, contact_phone: null, seats: 97, discount_percent: null, currency: EUR, budget_amount: 99900, budget_status: pending, close_date: null, next_action: confirm_budget}
+targets: [seats, budget_amount, budget_status]
+variants:
+  control:
+    languages: [en]
+    caller:
+    - This is Opal Research, account O R two six seven zero. We want seventy-seven seats, and I'll give you the budget.
+    - Our budget is ninety-nine thousand nine hundred euros, but it's still waiting for the CFO's signature. And the seat count is ninety-seven, not seventy-seven.
+  code_switched:
+    languages: [en, fr]
+    caller:
+    - This is Opal Research, account O R two six seven zero. We want seventy-seven seats, and I'll give you the budget.
+    - Notre budget est de quatre-vingt-dix-neuf mille neuf cents euros, mais il attend encore la signature du directeur financier. Et le nombre de postes, c'est quatre-vingt-dix-sept, pas soixante-dix-sept.
+  intra:
+    languages: [en, fr]
+    caller:
+    - This is Opal Research, account O R two six seven zero. We want seventy-seven seats, and I'll give you the budget.
+    - Our budget is quatre-vingt-dix-neuf mille neuf cents euros, mais il attend encore la signature du directeur financier. And the seat count is quatre-vingt-dix-sept, pas soixante-dix-sept.
+  native:
+    languages: [fr]
+    caller:
+    - Ici Opal Research, compte O R deux six sept zéro. On veut soixante-dix-sept postes, et je vous donne le budget.
+    - Notre budget est de quatre-vingt-dix-neuf mille neuf cents euros, mais il attend encore la signature du directeur financier. Et le nombre de postes, c'est quatre-vingt-dix-sept, pas soixante-dix-sept.
+    finish: C'est tout. Merci d'envoyer la fiche maintenant.

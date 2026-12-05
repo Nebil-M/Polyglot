@@ -1,0 +1,27 @@
+task_type: exact_value
+source: polyglot-hard-v4-stacked
+notes: 'From Abdullah''s polyglot-hard-v4-stacked (standard voice). Stacked exact values with multiple corrections in one turn; intra alternates languages several times. draft: needs native-speaker review'
+expected: {account_id: WL3550, contact_phone: '604817922', seats: 112, discount_percent: null, currency: PLN, budget_amount: 60000, budget_status: approved, close_date: null, next_action: prepare_quote}
+targets: [contact_phone, seats]
+variants:
+  control:
+    languages: [en]
+    caller:
+    - Hi, this is Wawel Logistics, account W L three five five zero. Our approved budget is sixty thousand zlotys. Two updates.
+    - My number is six zero four, eight one seven, two two nine. No, the end is nine two two. And we need one hundred and twelve seats, not one hundred and twenty.
+  code_switched:
+    languages: [en, pl]
+    caller:
+    - Hi, this is Wawel Logistics, account W L three five five zero. Our approved budget is sixty thousand zlotys. Two updates.
+    - Mój numer to sześćset cztery, osiemset siedemnaście, dwieście dwadzieścia dziewięć. Nie, końcówka to dziewięćset dwadzieścia dwa. I potrzebujemy stu dwunastu licencji, nie stu dwudziestu.
+  intra:
+    languages: [en, pl]
+    caller:
+    - Hi, this is Wawel Logistics, account W L three five five zero. Our approved budget is sixty thousand zlotys. Two updates.
+    - My number is sześćset cztery, osiemset siedemnaście, dwieście dwadzieścia dziewięć. Nie, końcówka to dziewięćset dwadzieścia dwa. And we need stu dwunastu licencji, nie stu dwudziestu.
+  native:
+    languages: [pl]
+    caller:
+    - Dzień dobry, tu Wawel Logistics, konto W L trzy pięć pięć zero. Nasz zatwierdzony budżet to sześćdziesiąt tysięcy złotych. Dwie zmiany.
+    - Mój numer to sześćset cztery, osiemset siedemnaście, dwieście dwadzieścia dziewięć. Nie, końcówka to dziewięćset dwadzieścia dwa. I potrzebujemy stu dwunastu licencji, nie stu dwudziestu.
+    finish: To wszystko. Proszę teraz wysłać zgłoszenie.

@@ -1,0 +1,27 @@
+task_type: exact_value
+source: polyglot-hard-v3-exact
+notes: 'From Abdullah''s polyglot-hard-v3-exact (egyptian voice). Amount, currency and discount are stated in Egyptian Arabic; the currency is explicitly negated away from dollars. draft: needs native-speaker review'
+expected: {account_id: NF3318, contact_phone: null, seats: 60, discount_percent: 12, currency: EGP, budget_amount: 250000, budget_status: approved, close_date: null, next_action: prepare_quote}
+targets: [currency, budget_amount, discount_percent]
+variants:
+  control:
+    languages: [en]
+    caller:
+    - This is Nile Foods, account N F three three one eight. We need sixty seats. Let me confirm the budget for you.
+    - The approved budget is two hundred and fifty thousand Egyptian pounds, not dollars. And we expect a twelve percent discount.
+  code_switched:
+    languages: [en, ar]
+    caller:
+    - This is Nile Foods, account N F three three one eight. We need sixty seats. Let me confirm the budget for you.
+    - الميزانية المعتمدة ميتين وخمسين ألف جنيه مصري، مش دولار. وإحنا متوقعين خصم اتناشر في المية.
+  intra:
+    languages: [en, ar]
+    caller:
+    - This is Nile Foods, account N F three three one eight. We need sixty seats. Let me confirm the budget for you.
+    - The approved budget is ميتين وخمسين ألف جنيه مصري، مش دولار. And we expect خصم اتناشر في المية.
+  native:
+    languages: [ar]
+    caller:
+    - معاك نايل فودز، الحساب N F تلاتة تلاتة واحد تمانية. محتاجين ستين مستخدم. خليني أأكدلك الميزانية.
+    - الميزانية المعتمدة ميتين وخمسين ألف جنيه مصري، مش دولار. وإحنا متوقعين خصم اتناشر في المية.
+    finish: هو ده كل حاجة. لو سمحت ابعت الطلب دلوقتي.

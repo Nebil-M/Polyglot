@@ -1,0 +1,27 @@
+task_type: exact_value
+source: polyglot-hard-v3b-exact
+notes: 'From Abdullah''s polyglot-hard-v3b-exact (standard voice). An account ID read as French two-digit groups; soixante-quinze (75) is corrected to soixante-cinq (65). draft: needs native-speaker review'
+expected: {account_id: QR9765, contact_phone: null, seats: 45, discount_percent: null, currency: EUR, budget_amount: 18000, budget_status: approved, close_date: null, next_action: prepare_quote}
+targets: [account_id]
+variants:
+  control:
+    languages: [en]
+    caller:
+    - Hello, this is Mistral Logistics. Forty-five seats, and an approved budget of eighteen thousand euros. Let me read you the account number.
+    - 'The account is Q R ninety-seven seventy-five. Sorry: ninety-seven sixty-five.'
+  code_switched:
+    languages: [en, fr]
+    caller:
+    - Hello, this is Mistral Logistics. Forty-five seats, and an approved budget of eighteen thousand euros. Let me read you the account number.
+    - 'Le compte, c''est Q R quatre-vingt-dix-sept, soixante-quinze. Pardon : quatre-vingt-dix-sept, soixante-cinq.'
+  intra:
+    languages: [en, fr]
+    caller:
+    - Hello, this is Mistral Logistics. Forty-five seats, and an approved budget of eighteen thousand euros. Let me read you the account number.
+    - 'The account is Q R quatre-vingt-dix-sept, soixante-quinze. Pardon : quatre-vingt-dix-sept, soixante-cinq.'
+  native:
+    languages: [fr]
+    caller:
+    - Bonjour, ici Mistral Logistics. Quarante-cinq postes, et un budget approuvé de dix-huit mille euros. Je vous lis le numéro de compte.
+    - 'Le compte, c''est Q R quatre-vingt-dix-sept, soixante-quinze. Pardon : quatre-vingt-dix-sept, soixante-cinq.'
+    finish: C'est tout. Merci d'envoyer la fiche maintenant.

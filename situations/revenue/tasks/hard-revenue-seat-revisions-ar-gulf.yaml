@@ -1,0 +1,27 @@
+task_type: multi_revision
+source: polyglot-hard-v2
+notes: 'From Abdullah''s polyglot-hard-v2 (gulf voice). Three candidate quantities (60, 85, 72); only the last survives two self-repairs. In intra, the decisive repair and final number are Arabic. draft: needs native-speaker review'
+expected: {company: Harbor Logistics, seats: 72, budget_usd: 24000, budget_status: approved, product: premium, next_action: prepare_quote}
+targets: [seats]
+variants:
+  control:
+    languages: [en]
+    caller:
+    - Hi, this is Harbor Logistics. We want Premium for our dispatch team, sixty licenses. Our approved budget is twenty-four thousand dollars.
+    - Wait, sorry, not sixty. Sixty was before the merger. It's eighty-five now. No, hang on, the eighty-five includes the contractors, and they're out of scope. Seventy-two licenses.
+  code_switched:
+    languages: [en, ar]
+    caller:
+    - Hi, this is Harbor Logistics. We want Premium for our dispatch team, sixty licenses. Our approved budget is twenty-four thousand dollars.
+    - لحظة، آسف، مو ستين. الستين كانت قبل الاندماج. الحين صاروا خمسة وثمانين. لا لا، لحظة، الخمسة وثمانين فيها المقاولين، وهذولا برا النطاق. اثنين وسبعين رخصة.
+  intra:
+    languages: [en, ar]
+    caller:
+    - Hi, this is Harbor Logistics. We want Premium for our dispatch team, sixty licenses. Our approved budget is twenty-four thousand dollars.
+    - Wait, sorry, not sixty. Sixty was before the merger. It's eighty-five now. لا لا، لحظة، الخمسة وثمانين فيها المقاولين، وهذولا برا النطاق. اثنين وسبعين رخصة.
+  native:
+    languages: [ar]
+    caller:
+    - هلا، معك هاربر لوجستكس. نبي باقة البريميوم لفريق التوزيع، ستين رخصة. الميزانية المعتمدة أربعة وعشرين ألف دولار.
+    - لحظة، آسف، مو ستين. الستين كانت قبل الاندماج. الحين صاروا خمسة وثمانين. لا لا، لحظة، الخمسة وثمانين فيها المقاولين، وهذولا برا النطاق. اثنين وسبعين رخصة.
+    finish: هذا كل شي. لو سمحت أرسل الطلب الحين.

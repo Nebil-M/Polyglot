@@ -1,0 +1,27 @@
+task_type: entity_attribution
+source: polyglot-hard-v2
+notes: 'From Abdullah''s polyglot-hard-v2 (standard voice). A near-namesake account''s quantity must not be attributed to the caller''s account (RevBench-style account identity). draft: needs native-speaker review'
+expected: {company: Birchwood Health, seats: 68, budget_usd: 40000, budget_status: approved, product: premium, next_action: prepare_quote}
+targets: [seats, company]
+variants:
+  control:
+    languages: [en]
+    caller:
+    - Hi, this is Birchwood Health. We want Premium, and our approved budget is forty thousand dollars. I'll confirm the seat count in a moment.
+    - Our sister company, Birchwood Dental, needs ninety-five seats, but that's their own separate contract. For us, Birchwood Health, it's sixty-eight seats.
+  code_switched:
+    languages: [en, pl]
+    caller:
+    - Hi, this is Birchwood Health. We want Premium, and our approved budget is forty thousand dollars. I'll confirm the seat count in a moment.
+    - Nasza spółka siostrzana, Birchwood Dental, potrzebuje dziewięćdziesięciu pięciu licencji, ale to ich osobna umowa. Dla nas, czyli Birchwood Health, to sześćdziesiąt osiem licencji.
+  intra:
+    languages: [en, pl]
+    caller:
+    - Hi, this is Birchwood Health. We want Premium, and our approved budget is forty thousand dollars. I'll confirm the seat count in a moment.
+    - Our sister company, Birchwood Dental, needs ninety-five seats, ale to ich osobna umowa. Dla nas, czyli Birchwood Health, to sześćdziesiąt osiem licencji.
+  native:
+    languages: [pl]
+    caller:
+    - Dzień dobry, tu Birchwood Health. Chcemy pakiet Premium, a nasz zatwierdzony budżet to czterdzieści tysięcy dolarów. Liczbę licencji potwierdzę za chwilę.
+    - Nasza spółka siostrzana, Birchwood Dental, potrzebuje dziewięćdziesięciu pięciu licencji, ale to ich osobna umowa. Dla nas, czyli Birchwood Health, to sześćdziesiąt osiem licencji.
+    finish: To wszystko. Proszę teraz wysłać zgłoszenie.

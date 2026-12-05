@@ -5,3 +5,12 @@ tentative_option: The caller offers an option as uncertain ("maybe", "może"), w
 conflict_across_languages: Two statements in different languages conflict, and the conflict is never resolved.
 cancellation: The caller cancels or withdraws something said earlier in the call.
 grounding: The caller says a detail is unknown, unassigned or about someone else, so the form must hold only what was actually said.
+multi_revision: The caller revises the same detail more than once; only the last value stands.
+withdrawn_instruction: The caller gives an instruction, then takes it back.
+entity_attribution: A detail belongs to someone or something else and must not be recorded for the caller.
+negation: The decisive information is what the caller rules out.
+conditional_consent: Approval or availability depends on a condition that is not yet met.
+multi_field_update: One turn changes several fields at once.
+delayed_correction: The correction comes late, after unrelated talk.
+competing_speakers: The caller reports two people's conflicting statements.
+exact_value: An exact spoken value (phone number, account ID, amount, currency or date) is given or corrected.

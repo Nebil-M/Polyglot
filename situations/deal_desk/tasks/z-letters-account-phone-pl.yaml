@@ -1,0 +1,27 @@
+task_type: exact_value
+source: polyglot-hard-v4-stacked
+notes: 'From Abdullah''s polyglot-hard-v4-stacked (standard voice). Stacked exact values with multiple corrections in one turn; intra alternates languages several times. draft: needs native-speaker review'
+expected: {account_id: KW7347, contact_phone: '512334088', seats: 36, discount_percent: null, currency: PLN, budget_amount: 80000, budget_status: approved, close_date: null, next_action: prepare_quote}
+targets: [account_id, contact_phone]
+variants:
+  control:
+    languages: [en]
+    caller:
+    - Hi, this is Mazury Hotels. Thirty-six seats, and an approved budget of eighty thousand zlotys. Here's the account number.
+    - K W seven three, then four zero. No, sorry, four seven. So K W seven three four seven. And the phone is five one two, three three four, zero eight eight.
+  code_switched:
+    languages: [en, pl]
+    caller:
+    - Hi, this is Mazury Hotels. Thirty-six seats, and an approved budget of eighty thousand zlotys. Here's the account number.
+    - K W siedem trzy, potem cztery zero. Nie, przepraszam, cztery siedem. Czyli K W siedem trzy cztery siedem. A telefon to pięćset dwanaście, trzysta trzydzieści cztery, zero osiemdziesiąt osiem.
+  intra:
+    languages: [en, pl]
+    caller:
+    - Hi, this is Mazury Hotels. Thirty-six seats, and an approved budget of eighty thousand zlotys. Here's the account number.
+    - K W seven three, then cztery zero. Nie, przepraszam, cztery siedem. Czyli K W siedem trzy cztery siedem. And the phone is pięćset dwanaście, trzysta trzydzieści cztery, zero osiemdziesiąt osiem.
+  native:
+    languages: [pl]
+    caller:
+    - Dzień dobry, tu Mazury Hotels. Trzydzieści sześć licencji i zatwierdzony budżet osiemdziesiąt tysięcy złotych. Podaję numer konta.
+    - K W siedem trzy, potem cztery zero. Nie, przepraszam, cztery siedem. Czyli K W siedem trzy cztery siedem. A telefon to pięćset dwanaście, trzysta trzydzieści cztery, zero osiemdziesiąt osiem.
+    finish: To wszystko. Proszę teraz wysłać zgłoszenie.

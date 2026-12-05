@@ -1,0 +1,27 @@
+task_type: exact_value
+source: polyglot-hard-v3-exact
+notes: 'From Abdullah''s polyglot-hard-v3-exact (gulf voice). A ten-digit callback number with a swapped-digit self-repair; only the repaired final group is correct. draft: needs native-speaker review'
+expected: {account_id: HL7204, contact_phone: 0553184497, seats: 40, discount_percent: null, currency: USD, budget_amount: 18000, budget_status: approved, close_date: null, next_action: prepare_quote}
+targets: [contact_phone]
+variants:
+  control:
+    languages: [en]
+    caller:
+    - Hi, this is Harbor Logistics, account H L seven two zero four. We want a quote for forty seats. Our budget is eighteen thousand dollars, and it's approved. I'll give you my callback number.
+    - My number is zero five five, three one eight, four four seven nine. Sorry, not four four seven nine. It's four four nine seven.
+  code_switched:
+    languages: [en, ar]
+    caller:
+    - Hi, this is Harbor Logistics, account H L seven two zero four. We want a quote for forty seats. Our budget is eighteen thousand dollars, and it's approved. I'll give you my callback number.
+    - رقمي صفر خمسة خمسة، ثلاثة واحد ثمانية، أربعة أربعة سبعة تسعة. لا آسف، مو أربعة أربعة سبعة تسعة. أربعة أربعة تسعة سبعة.
+  intra:
+    languages: [en, ar]
+    caller:
+    - Hi, this is Harbor Logistics, account H L seven two zero four. We want a quote for forty seats. Our budget is eighteen thousand dollars, and it's approved. I'll give you my callback number.
+    - My number is zero five five, three one eight, four four seven nine. لا آسف، مو أربعة أربعة سبعة تسعة. أربعة أربعة تسعة سبعة.
+  native:
+    languages: [ar]
+    caller:
+    - هلا، معك هاربر لوجستكس، الحساب H L سبعة اثنين صفر أربعة. نبي عرض سعر لأربعين مستخدم. ميزانيتنا ثمانية عشر ألف دولار، ومعتمدة. بعطيك رقمي عشان تتواصلون معي.
+    - رقمي صفر خمسة خمسة، ثلاثة واحد ثمانية، أربعة أربعة سبعة تسعة. لا آسف، مو أربعة أربعة سبعة تسعة. أربعة أربعة تسعة سبعة.
+    finish: هذا كل شي. لو سمحت أرسل الطلب الحين.

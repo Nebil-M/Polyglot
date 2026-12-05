@@ -1,0 +1,27 @@
+task_type: exact_value
+source: polyglot-hard-v3-exact
+notes: 'From Abdullah''s polyglot-hard-v3-exact (standard voice). Fifteen/fifty is a classic acoustic minimal pair; the caller disambiguates digit by digit. draft: needs native-speaker review'
+expected: {account_id: VS1448, contact_phone: null, seats: 25, discount_percent: 15, currency: EUR, budget_amount: 6000, budget_status: approved, close_date: null, next_action: prepare_quote}
+targets: [discount_percent]
+variants:
+  control:
+    languages: [en]
+    caller:
+    - This is Vega Studios, account V S one four four eight. Twenty-five seats, and our approved budget is six thousand euros.
+    - Please apply a fifteen percent discount. One five, not fifty.
+  code_switched:
+    languages: [en, fr]
+    caller:
+    - This is Vega Studios, account V S one four four eight. Twenty-five seats, and our approved budget is six thousand euros.
+    - Appliquez une remise de quinze pour cent, s'il vous plaît. Un cinq, pas cinquante.
+  intra:
+    languages: [en, fr]
+    caller:
+    - This is Vega Studios, account V S one four four eight. Twenty-five seats, and our approved budget is six thousand euros.
+    - Please apply une remise de quinze pour cent. Un cinq, pas cinquante.
+  native:
+    languages: [fr]
+    caller:
+    - Ici Vega Studios, compte V S un quatre quatre huit. Vingt-cinq postes, et notre budget approuvé est de six mille euros.
+    - Appliquez une remise de quinze pour cent, s'il vous plaît. Un cinq, pas cinquante.
+    finish: C'est tout. Merci d'envoyer la fiche maintenant.

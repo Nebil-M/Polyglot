@@ -1,0 +1,27 @@
+task_type: exact_value
+source: polyglot-hard-v4-stacked
+notes: 'From Abdullah''s polyglot-hard-v4-stacked (gulf voice). Stacked exact values with multiple corrections in one turn; intra alternates languages several times. draft: needs native-speaker review'
+expected: {account_id: NR5813, contact_phone: null, seats: 54, discount_percent: null, currency: SAR, budget_amount: 90000, budget_status: approved, close_date: null, next_action: prepare_quote}
+targets: [account_id, seats, budget_amount, currency]
+variants:
+  control:
+    languages: [en]
+    caller:
+    - Hi, this is Najd Retail. Quick update on our deal, a few numbers changed.
+    - Account is N R five eight three one, sorry, five eight one three. Seats go from forty to forty-five, no, fifty-four. And the budget is ninety thousand riyals, approved.
+  code_switched:
+    languages: [en, ar]
+    caller:
+    - Hi, this is Najd Retail. Quick update on our deal, a few numbers changed.
+    - الحساب N R خمسة ثمانية ثلاثة واحد، لا آسف، خمسة ثمانية واحد ثلاثة. المستخدمين من أربعين إلى خمسة وأربعين، لا، أربعة وخمسين. والميزانية تسعين ألف ريال، معتمدة.
+  intra:
+    languages: [en, ar]
+    caller:
+    - Hi, this is Najd Retail. Quick update on our deal, a few numbers changed.
+    - Account is N R خمسة ثمانية ثلاثة واحد، لا آسف، خمسة ثمانية واحد ثلاثة. Seats go from forty to خمسة وأربعين، لا، أربعة وخمسين. And the budget is تسعين ألف ريال، approved.
+  native:
+    languages: [ar]
+    caller:
+    - هلا، معك نجد للتجزئة. تحديث سريع على صفقتنا، كم رقم تغير.
+    - الحساب N R خمسة ثمانية ثلاثة واحد، لا آسف، خمسة ثمانية واحد ثلاثة. المستخدمين من أربعين إلى خمسة وأربعين، لا، أربعة وخمسين. والميزانية تسعين ألف ريال، معتمدة.
+    finish: هذا كل شي. لو سمحت أرسل الطلب الحين.

@@ -1,0 +1,27 @@
+task_type: exact_value
+source: polyglot-hard-v4-stacked
+notes: 'From Abdullah''s polyglot-hard-v4-stacked (levantine voice). Stacked exact values with multiple corrections in one turn; intra alternates languages several times. draft: needs native-speaker review'
+expected: {account_id: CB7442, contact_phone: null, seats: 77, discount_percent: null, currency: AED, budget_amount: 314000, budget_status: pending, close_date: null, next_action: confirm_budget}
+targets: [seats, budget_amount, currency, budget_status]
+variants:
+  control:
+    languages: [en]
+    caller:
+    - Hi, this is Cedar Bank, account C B seven four four two. I have the final numbers.
+    - Seventy seats, actually seventy-seven. The budget is three hundred and forty thousand dirhams, sorry, three hundred and fourteen thousand. Emirati dirhams. But it's not approved yet, finance still has to sign.
+  code_switched:
+    languages: [en, ar]
+    caller:
+    - Hi, this is Cedar Bank, account C B seven four four two. I have the final numbers.
+    - سبعين مستخدم، لا، سبعة وسبعين. الميزانية تلت مية وأربعين ألف درهم، عفواً، تلت مية وأربعتاشر ألف. درهم إماراتي. بس لسا مش معتمدة، المالية لازم توقّع.
+  intra:
+    languages: [en, ar]
+    caller:
+    - Hi, this is Cedar Bank, account C B seven four four two. I have the final numbers.
+    - Seventy seats, لا، سبعة وسبعين. The budget is تلت مية وأربعين ألف درهم، عفواً، تلت مية وأربعتاشر ألف. Emirati dirhams. بس لسا مش معتمدة، المالية لازم توقّع.
+  native:
+    languages: [ar]
+    caller:
+    - مرحبا، معك سيدار بنك، الحساب C B سبعة أربعة أربعة اتنين. معي الأرقام النهائية.
+    - سبعين مستخدم، لا، سبعة وسبعين. الميزانية تلت مية وأربعين ألف درهم، عفواً، تلت مية وأربعتاشر ألف. درهم إماراتي. بس لسا مش معتمدة، المالية لازم توقّع.
+    finish: هيك كل شي. لو سمحت ابعت الطلب هلق.

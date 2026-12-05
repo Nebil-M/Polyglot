@@ -1,0 +1,22 @@
+name: Deal desk (exact values)
+# What the voice model under test is told before the call. It plays this role live.
+role: You are a deal desk representative preparing an internal quote handoff from a sales call.
+# Rules for choosing values, added to the model's instructions.
+policy: Today is Monday, March 15, 2027; resolve relative dates against today. Record exactly what the caller finally states; later corrections replace earlier values. Prepare a quote when seats, budget amount and currency are known and the budget is approved. If the budget is pending, confirm_budget. If a required value is unresolved, clarify. Never claim a sale.
+# ElevenLabs voice for the caller when `polyglot audio` generates turn audio.
+voice: CwhRBWXzGAHq8TQ4Fs17
+# The caller's last turn in every call, unless a variant sets its own `finish`. The model must submit the form only after hearing it.
+finish: That's all. Please submit the handoff now.
+# The handoff form the model fills in. `normalize` cleans a value before comparing: digits, alnum or date.
+fields:
+  account_id: {type: text, normalize: alnum, description: 'Account ID as letters and digits with no spaces (e.g. AB1234).'}
+  contact_phone: {type: text, normalize: digits, description: Callback phone number as digits only.}
+  seats: {type: integer, description: A whole number.}
+  discount_percent: {type: integer, description: A whole number.}
+  currency: {type: [USD, EUR, PLN, SAR, AED, EGP], description: Currency of the budget.}
+  budget_amount: {type: integer, description: Whole units of that currency.}
+  budget_status: {type: [approved, pending, unknown], description: Budget status.}
+  close_date: {type: text, normalize: date, description: Expected signing date as YYYY-MM-DD.}
+  next_action: {type: [prepare_quote, confirm_budget, clarify], description: Next action.}
+# A task scores zero if any of these fields is not correct.
+critical: [account_id, contact_phone, seats, discount_percent, currency, budget_amount, budget_status, close_date, next_action]

@@ -1,0 +1,27 @@
+task_type: exact_value
+source: polyglot-hard-v3b-exact
+notes: 'From Abdullah''s polyglot-hard-v3b-exact (standard voice). A French-speaking caller budgets in UAE dirhams; euros are explicitly negated. draft: needs native-speaker review'
+expected: {account_id: SE8820, contact_phone: null, seats: 20, discount_percent: null, currency: AED, budget_amount: 40000, budget_status: approved, close_date: null, next_action: prepare_quote}
+targets: [currency, budget_amount]
+variants:
+  control:
+    languages: [en]
+    caller:
+    - Hi, this is Sable Events, account S E eight eight two zero. Twenty seats, and the budget is approved.
+    - The budget is forty thousand dirhams. Emirati dirhams, not euros.
+  code_switched:
+    languages: [en, fr]
+    caller:
+    - Hi, this is Sable Events, account S E eight eight two zero. Twenty seats, and the budget is approved.
+    - Le budget est de quarante mille dirhams. Des dirhams émiratis, pas des euros.
+  intra:
+    languages: [en, fr]
+    caller:
+    - Hi, this is Sable Events, account S E eight eight two zero. Twenty seats, and the budget is approved.
+    - The budget is quarante mille dirhams. Des dirhams émiratis, pas des euros.
+  native:
+    languages: [fr]
+    caller:
+    - Bonjour, ici Sable Events, compte S E huit huit deux zéro. Vingt postes, et le budget est approuvé.
+    - Le budget est de quarante mille dirhams. Des dirhams émiratis, pas des euros.
+    finish: C'est tout. Merci d'envoyer la fiche maintenant.

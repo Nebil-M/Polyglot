@@ -1,0 +1,27 @@
+task_type: exact_value
+source: polyglot-hard-v3b-exact
+notes: 'From Abdullah''s polyglot-hard-v3b-exact (standard voice). The middle three-digit group is replaced (230 -> 213), referenced positionally. draft: needs native-speaker review'
+expected: {account_id: VM2268, contact_phone: '501213456', seats: 50, discount_percent: null, currency: PLN, budget_amount: 19000, budget_status: approved, close_date: null, next_action: prepare_quote}
+targets: [contact_phone]
+variants:
+  control:
+    languages: [en]
+    caller:
+    - Hi, this is Vistula Media, account V M two two six eight. Fifty seats, and our approved budget is nineteen thousand zlotys. Here's my number.
+    - Five oh one, two three zero, four five six. No, the middle part is two one three.
+  code_switched:
+    languages: [en, pl]
+    caller:
+    - Hi, this is Vistula Media, account V M two two six eight. Fifty seats, and our approved budget is nineteen thousand zlotys. Here's my number.
+    - Pięćset jeden, dwieście trzydzieści, czterysta pięćdziesiąt sześć. Nie, środkowa część to dwieście trzynaście.
+  intra:
+    languages: [en, pl]
+    caller:
+    - Hi, this is Vistula Media, account V M two two six eight. Fifty seats, and our approved budget is nineteen thousand zlotys. Here's my number.
+    - Five oh one, two three zero, four five six. Nie, środkowa część to dwieście trzynaście.
+  native:
+    languages: [pl]
+    caller:
+    - Dzień dobry, tu Vistula Media, konto V M dwa dwa sześć osiem. Pięćdziesiąt licencji, a zatwierdzony budżet to dziewiętnaście tysięcy złotych. Podaję numer.
+    - Pięćset jeden, dwieście trzydzieści, czterysta pięćdziesiąt sześć. Nie, środkowa część to dwieście trzynaście.
+    finish: To wszystko. Proszę teraz wysłać zgłoszenie.

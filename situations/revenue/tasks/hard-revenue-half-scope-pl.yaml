@@ -1,0 +1,27 @@
+task_type: delayed_correction
+source: polyglot-hard-v2
+notes: 'From Abdullah''s polyglot-hard-v2 (standard voice). The correction refers back to an earlier figure and states the new quantity relationally (half of 120 = 60); the budget status also flips to approved. draft: needs native-speaker review'
+expected: {company: Granite Insurance, seats: 60, budget_usd: 36000, budget_status: approved, product: premium, next_action: prepare_quote}
+targets: [seats, budget_status]
+variants:
+  control:
+    languages: [en]
+    caller:
+    - This is Granite Insurance. We need one hundred and twenty Premium licenses. Our budget of thirty-six thousand dollars is still waiting for approval.
+    - Two updates. The budget was approved this morning. And the hundred and twenty I gave you was the whole company; we're starting with just the claims team, which is exactly half of that. Keep it on Premium.
+  code_switched:
+    languages: [en, pl]
+    caller:
+    - This is Granite Insurance. We need one hundred and twenty Premium licenses. Our budget of thirty-six thousand dollars is still waiting for approval.
+    - Dwie zmiany. Budżet został zatwierdzony dziś rano. A te sto dwadzieścia, które podałem, to cała firma; zaczynamy tylko od działu szkód, czyli dokładnie od połowy tego. Zostajemy przy Premium.
+  intra:
+    languages: [en, pl]
+    caller:
+    - This is Granite Insurance. We need one hundred and twenty Premium licenses. Our budget of thirty-six thousand dollars is still waiting for approval.
+    - Two updates. Budżet został zatwierdzony dziś rano. And the hundred and twenty I gave you was the whole company; zaczynamy tylko od działu szkód, czyli dokładnie od połowy tego. Keep it on Premium.
+  native:
+    languages: [pl]
+    caller:
+    - Tu Granite Insurance. Potrzebujemy stu dwudziestu licencji Premium. Nasz budżet, trzydzieści sześć tysięcy dolarów, wciąż czeka na zatwierdzenie.
+    - Dwie zmiany. Budżet został zatwierdzony dziś rano. A te sto dwadzieścia, które podałem, to cała firma; zaczynamy tylko od działu szkód, czyli dokładnie od połowy tego. Zostajemy przy Premium.
+    finish: To wszystko. Proszę teraz wysłać zgłoszenie.

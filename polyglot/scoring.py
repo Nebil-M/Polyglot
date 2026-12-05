@@ -15,6 +15,7 @@ class ScoreResult(BaseModel):
     submitted: Dict[str, Any]
     critical_failures: List[str]
     protocol_error: Optional[str] = None
+    targets: List[str] = []
 
     @property
     def correct_fraction(self) -> float:
@@ -24,6 +25,30 @@ class ScoreResult(BaseModel):
     def score(self) -> float:
         """The share of correct fields, or zero if a critical field is not correct or the form was not submitted properly."""
         return 0.0 if self.critical_failures or self.protocol_error else self.correct_fraction
+
+
+    @property
+    def all_pass(self) -> bool:
+        """Every expected field is correct and the form was submitted properly."""
+        return not self.protocol_error and all(label == "correct" for label in self.labels.values())
+
+    @property
+    def target_pass(self) -> bool:
+        """The fields the decisive turn changes are correct and the form was submitted properly."""
+        return not self.protocol_error and all(self.labels[f] == "correct" for f in self.targets or self.labels)
+
+
+def clean(rule: Optional[str], value: Any) -> Any:
+    """Apply a field's `normalize` rule, so "HL-7204" equals "HL7204" and "055 318 4497" equals "0553184497"."""
+    if value is None or rule is None or isinstance(value, bool):
+        return value
+    text = str(value)
+    if rule == "digits":
+        return re.sub(r"[^0-9]", "", text)
+    if rule == "alnum":
+        return re.sub(r"[^A-Za-z0-9]", "", text).upper()
+    found = re.search(r"\d{4}-\d{2}-\d{2}", text)
+    return found[0] if found else text.strip()
 
 
 def normalize(text: str) -> str:
@@ -55,8 +80,9 @@ def score(record: CallRecord, submissions: List[dict]) -> ScoreResult:
     submitted = fields if isinstance(fields, dict) else {}
     labels = {}
     for name, expected in record.expected.items():
+        rule = record.fields[name].normalize
         got = submitted.get(name)
-        if matches(got, expected):
+        if matches(clean(rule, got), clean(rule, expected)):
             labels[name] = "correct"
         else:
             labels[name] = "missed" if got is None else "wrong"
@@ -65,4 +91,5 @@ def score(record: CallRecord, submissions: List[dict]) -> ScoreResult:
         submitted=submitted,
         critical_failures=[f for f in record.critical if labels[f] != "correct"],
         protocol_error=protocol_error(submissions, len(record.turns) - 1),
+        targets=record.targets,
     )

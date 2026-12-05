@@ -1,0 +1,27 @@
+task_type: exact_value
+source: polyglot-hard-v3b-exact
+notes: 'From Abdullah''s polyglot-hard-v3b-exact (msa voice). An absolute signing date is corrected; the corrected day omits the month (April 27, next occurrence = 2027 under any plausible ''today''). draft: needs native-speaker review'
+expected: {account_id: AF9327, contact_phone: null, seats: 80, discount_percent: null, currency: USD, budget_amount: 24000, budget_status: approved, close_date: '2027-04-27', next_action: prepare_quote}
+targets: [close_date]
+variants:
+  control:
+    languages: [en]
+    caller:
+    - Hello, this is Atlas Freight, account A F nine three two seven. Eighty seats, and an approved budget of twenty-four thousand dollars.
+    - We will sign on April twenty-fourth. Sorry, rather on the twenty-seventh.
+  code_switched:
+    languages: [en, ar]
+    caller:
+    - Hello, this is Atlas Freight, account A F nine three two seven. Eighty seats, and an approved budget of twenty-four thousand dollars.
+    - سنوقّع في الرابع والعشرين من أبريل. عفواً، بل في السابع والعشرين.
+  intra:
+    languages: [en, ar]
+    caller:
+    - Hello, this is Atlas Freight, account A F nine three two seven. Eighty seats, and an approved budget of twenty-four thousand dollars.
+    - We will sign on April twenty-fourth. عفواً، بل في السابع والعشرين.
+  native:
+    languages: [ar]
+    caller:
+    - مرحباً، معك أطلس للشحن، الحساب A F تسعة ثلاثة اثنان سبعة. ثمانون مستخدماً، وميزانية معتمدة قدرها أربعة وعشرون ألف دولار.
+    - سنوقّع في الرابع والعشرين من أبريل. عفواً، بل في السابع والعشرين.
+    finish: هذا كل شيء. من فضلك أرسل الطلب الآن.

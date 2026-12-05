@@ -1,0 +1,27 @@
+task_type: conditional_consent
+source: polyglot-hard-v2
+notes: 'From Abdullah''s polyglot-hard-v2 (standard voice). Approval was conditional and the condition fails; the amount stays 30,000 but status reverts to pending (back with finance), so confirm_budget, not prepare_quote. In intra the failed condition is French. draft: needs native-speaker review'
+expected: {company: Cedar Analytics, seats: 110, budget_usd: 30000, budget_status: pending, product: basic, next_action: confirm_budget}
+targets: [budget_status]
+variants:
+  control:
+    languages: [en]
+    caller:
+    - This is Cedar Analytics. We need one hundred and ten Basic licenses, and finance approved a budget of thirty thousand dollars.
+    - 'One thing about that budget: finance only approved it on condition that we sign before the end of the quarter. We won''t make that deadline, so the approval no longer stands, and it goes back to finance.'
+  code_switched:
+    languages: [en, fr]
+    caller:
+    - This is Cedar Analytics. We need one hundred and ten Basic licenses, and finance approved a budget of thirty thousand dollars.
+    - 'Une précision sur ce budget : les finances ne l''ont approuvé qu''à condition qu''on signe avant la fin du trimestre. On ne tiendra pas ce délai, donc l''approbation ne tient plus, et le dossier repart aux finances.'
+  intra:
+    languages: [en, fr]
+    caller:
+    - This is Cedar Analytics. We need one hundred and ten Basic licenses, and finance approved a budget of thirty thousand dollars.
+    - 'One thing about that budget: finance only approved it on condition that we sign before the end of the quarter. On ne tiendra pas ce délai, donc l''approbation ne tient plus, and it goes back to finance.'
+  native:
+    languages: [fr]
+    caller:
+    - Ici Cedar Analytics. Il nous faut cent dix licences Basic, et les finances ont approuvé un budget de trente mille dollars.
+    - 'Une précision sur ce budget : les finances ne l''ont approuvé qu''à condition qu''on signe avant la fin du trimestre. On ne tiendra pas ce délai, donc l''approbation ne tient plus, et le dossier repart aux finances.'
+    finish: C'est tout. Merci d'envoyer la fiche maintenant.

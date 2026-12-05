@@ -1,0 +1,27 @@
+task_type: exact_value
+source: polyglot-hard-v3b-exact
+notes: 'From Abdullah''s polyglot-hard-v3b-exact (standard voice). Cent quatre-vingts (180) is revised to cent quatre-vingt-dix (190). draft: needs native-speaker review'
+expected: {account_id: OH3141, contact_phone: null, seats: 190, discount_percent: 7, currency: EUR, budget_amount: 60000, budget_status: approved, close_date: null, next_action: prepare_quote}
+targets: [seats, discount_percent]
+variants:
+  control:
+    languages: [en]
+    caller:
+    - This is Orchid Hotels, account O H three one four one. Our approved budget is sixty thousand euros.
+    - We need one hundred and eighty seats. No, one hundred and ninety. And a seven percent discount.
+  code_switched:
+    languages: [en, fr]
+    caller:
+    - This is Orchid Hotels, account O H three one four one. Our approved budget is sixty thousand euros.
+    - Il nous faut cent quatre-vingts postes. Non, cent quatre-vingt-dix. Et une remise de sept pour cent.
+  intra:
+    languages: [en, fr]
+    caller:
+    - This is Orchid Hotels, account O H three one four one. Our approved budget is sixty thousand euros.
+    - We need cent quatre-vingts postes. Non, cent quatre-vingt-dix. And a seven percent discount.
+  native:
+    languages: [fr]
+    caller:
+    - Ici Orchid Hotels, compte O H trois un quatre un. Notre budget approuvé est de soixante mille euros.
+    - Il nous faut cent quatre-vingts postes. Non, cent quatre-vingt-dix. Et une remise de sept pour cent.
+    finish: C'est tout. Merci d'envoyer la fiche maintenant.

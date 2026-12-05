@@ -1,0 +1,27 @@
+task_type: exact_value
+source: polyglot-hard-v4-stacked
+notes: 'From Abdullah''s polyglot-hard-v4-stacked (standard voice). Stacked exact values with multiple corrections in one turn; intra alternates languages several times. draft: needs native-speaker review'
+expected: {account_id: AC9038, contact_phone: null, seats: 44, discount_percent: null, currency: EUR, budget_amount: 68000, budget_status: pending, close_date: null, next_action: confirm_budget}
+targets: [currency, budget_amount, budget_status]
+variants:
+  control:
+    languages: [en]
+    caller:
+    - Hello, this is Atlas Conseil, account A C nine zero three eight. Forty-four seats.
+    - The budget is sixty-eight thousand dollars. No, not dollars, euros. Sixty-eight thousand euros, but finance hasn't approved it yet.
+  code_switched:
+    languages: [en, fr]
+    caller:
+    - Hello, this is Atlas Conseil, account A C nine zero three eight. Forty-four seats.
+    - Le budget est de soixante-huit mille dollars. Non, pas des dollars, des euros. Soixante-huit mille euros, mais la finance ne l'a pas encore validé.
+  intra:
+    languages: [en, fr]
+    caller:
+    - Hello, this is Atlas Conseil, account A C nine zero three eight. Forty-four seats.
+    - The budget is soixante-huit mille dollars. Non, pas des dollars, des euros. Soixante-huit mille euros, but finance hasn't approved it yet.
+  native:
+    languages: [fr]
+    caller:
+    - Bonjour, ici Atlas Conseil, compte A C neuf zéro trois huit. Quarante-quatre postes.
+    - Le budget est de soixante-huit mille dollars. Non, pas des dollars, des euros. Soixante-huit mille euros, mais la finance ne l'a pas encore validé.
+    finish: C'est tout. Merci d'envoyer la fiche maintenant.

@@ -10,7 +10,7 @@ from polyglot.models.base import CallResult, handoff_tool, instructions_for
 from polyglot.record import CallRecord
 from polyglot.scoring import score
 
-SUMMARY_KEYS = ("situation", "task_type", "variant", "score", "correct_fraction", "labels", "critical_failures", "protocol_error", "error")
+SUMMARY_KEYS = ("situation", "task_type", "variant", "score", "all_pass", "target_pass", "correct_fraction", "labels", "critical_failures", "protocol_error", "error")
 
 
 async def run_record(record: CallRecord, model: VoiceModel, record_dir: Path) -> dict:
@@ -35,6 +35,8 @@ async def run_record(record: CallRecord, model: VoiceModel, record_dir: Path) ->
         "expected": record.expected,
         "labels": scores.labels,
         "score": scores.score,
+        "all_pass": scores.all_pass,
+        "target_pass": scores.target_pass,
         "correct_fraction": scores.correct_fraction,
         "critical_failures": scores.critical_failures,
         "protocol_error": scores.protocol_error,

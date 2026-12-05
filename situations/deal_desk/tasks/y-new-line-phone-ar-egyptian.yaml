@@ -1,0 +1,27 @@
+task_type: exact_value
+source: polyglot-hard-v3b-exact
+notes: 'From Abdullah''s polyglot-hard-v3b-exact (egyptian voice). An eleven-digit Egyptian mobile number whose last two digits are replaced by reference to the ''new line''. draft: needs native-speaker review'
+expected: {account_id: DT2850, contact_phone: 01012243953, seats: 35, discount_percent: null, currency: USD, budget_amount: 14000, budget_status: approved, close_date: null, next_action: prepare_quote}
+targets: [contact_phone]
+variants:
+  control:
+    languages: [en]
+    caller:
+    - Hi, this is Delta Textiles, account D T two eight five zero. Thirty-five seats, and our approved budget is fourteen thousand dollars. Here's my number.
+    - My number is zero one zero, one two two, four three nine, five eight. No, wait, that's my old line. The new one ends in five three, not five eight.
+  code_switched:
+    languages: [en, ar]
+    caller:
+    - Hi, this is Delta Textiles, account D T two eight five zero. Thirty-five seats, and our approved budget is fourteen thousand dollars. Here's my number.
+    - رقمي صفر واحد صفر، واحد اتنين اتنين، أربعة تلاتة تسعة، خمسة تمانية. لا استنى، ده خطي القديم. الجديد آخره خمسة تلاتة، مش خمسة تمانية.
+  intra:
+    languages: [en, ar]
+    caller:
+    - Hi, this is Delta Textiles, account D T two eight five zero. Thirty-five seats, and our approved budget is fourteen thousand dollars. Here's my number.
+    - My number is zero one zero, one two two, four three nine, five eight. لا استنى، ده خطي القديم. الجديد آخره خمسة تلاتة، مش خمسة تمانية.
+  native:
+    languages: [ar]
+    caller:
+    - أهلاً، معاك دلتا تكستايلز، الحساب D T اتنين تمانية خمسة صفر. خمسة وتلاتين مستخدم، والميزانية المعتمدة أربعتاشر ألف دولار. ده رقمي.
+    - رقمي صفر واحد صفر، واحد اتنين اتنين، أربعة تلاتة تسعة، خمسة تمانية. لا استنى، ده خطي القديم. الجديد آخره خمسة تلاتة، مش خمسة تمانية.
+    finish: هو ده كل حاجة. لو سمحت ابعت الطلب دلوقتي.

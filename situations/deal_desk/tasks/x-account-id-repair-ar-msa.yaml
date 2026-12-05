@@ -1,0 +1,27 @@
+task_type: exact_value
+source: polyglot-hard-v3-exact
+notes: 'From Abdullah''s polyglot-hard-v3-exact (msa voice). Account identity hinges on a two-digit transposition stated as a correction (wrong-account risk, RevBench-style). draft: needs native-speaker review'
+expected: {account_id: GR4069, contact_phone: null, seats: 100, discount_percent: null, currency: USD, budget_amount: 30000, budget_status: approved, close_date: null, next_action: prepare_quote}
+targets: [account_id]
+variants:
+  control:
+    languages: [en]
+    caller:
+    - Hello, this is Granite Insurance. We want a quote for one hundred seats, with an approved budget of thirty thousand dollars. I'll read you our account number.
+    - 'The account number is G R four zero nine six. Correction: the last two digits are six nine, not nine six.'
+  code_switched:
+    languages: [en, ar]
+    caller:
+    - Hello, this is Granite Insurance. We want a quote for one hundred seats, with an approved budget of thirty thousand dollars. I'll read you our account number.
+    - 'رقم الحساب G R أربعة صفر تسعة ستة. تصحيح: الرقمان الأخيران ستة تسعة، وليس تسعة ستة.'
+  intra:
+    languages: [en, ar]
+    caller:
+    - Hello, this is Granite Insurance. We want a quote for one hundred seats, with an approved budget of thirty thousand dollars. I'll read you our account number.
+    - 'The account number is G R four zero nine six. تصحيح: الرقمان الأخيران ستة تسعة، وليس تسعة ستة.'
+  native:
+    languages: [ar]
+    caller:
+    - مرحباً، معك جرانيت للتأمين. نريد عرض سعر لمئة مستخدم، بميزانية معتمدة قدرها ثلاثون ألف دولار. سأقرأ لك رقم حسابنا.
+    - 'رقم الحساب G R أربعة صفر تسعة ستة. تصحيح: الرقمان الأخيران ستة تسعة، وليس تسعة ستة.'
+    finish: هذا كل شيء. من فضلك أرسل الطلب الآن.

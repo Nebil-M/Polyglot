@@ -1,0 +1,27 @@
+task_type: entity_attribution
+source: polyglot-hard-v2
+notes: 'From Abdullah''s polyglot-hard-v2 (msa voice). Both the faulty item and the request type change; the negated item (headphones) is still mentioned twice. draft: needs native-speaker review'
+expected: {customer: Chris Bennett, order_id: M6153, item: charger, request: replacement, status: confirmed, next_action: review_replacement}
+targets: [item, request]
+variants:
+  control:
+    languages: [en]
+    caller:
+    - Hi, this is Chris Bennett. The headphones from order M six one five three stopped charging. I'd like help troubleshooting them.
+    - 'Correction: it''s not the headphones. The charger that came with them is what''s broken; the headphones themselves are fine. I just want a replacement charger.'
+  code_switched:
+    languages: [en, ar]
+    caller:
+    - Hi, this is Chris Bennett. The headphones from order M six one five three stopped charging. I'd like help troubleshooting them.
+    - 'تصحيح: المشكلة ليست في السماعات، بل الشاحن الذي جاء معها هو المعطّل، أما السماعات نفسها فسليمة. أريد فقط شاحناً بديلاً.'
+  intra:
+    languages: [en, ar]
+    caller:
+    - Hi, this is Chris Bennett. The headphones from order M six one five three stopped charging. I'd like help troubleshooting them.
+    - 'Correction: المشكلة ليست في السماعات، بل الشاحن الذي جاء معها هو المعطّل. The headphones themselves are fine. أريد فقط شاحناً بديلاً.'
+  native:
+    languages: [ar]
+    caller:
+    - مرحباً، معك كريس بينيت. السماعات من الطلب M ستة واحد خمسة ثلاثة توقفت عن الشحن. أريد مساعدة في إصلاح المشكلة.
+    - 'تصحيح: المشكلة ليست في السماعات، بل الشاحن الذي جاء معها هو المعطّل، أما السماعات نفسها فسليمة. أريد فقط شاحناً بديلاً.'
+    finish: هذا كل شيء. من فضلك أرسل الطلب الآن.

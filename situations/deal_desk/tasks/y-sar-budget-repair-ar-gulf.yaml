@@ -1,0 +1,27 @@
+task_type: exact_value
+source: polyglot-hard-v3b-exact
+notes: 'From Abdullah''s polyglot-hard-v3b-exact (gulf voice). A Gulf Arabic amount is self-repaired (120k -> 125k) in riyals. draft: needs native-speaker review'
+expected: {account_id: DE4119, contact_phone: null, seats: 55, discount_percent: null, currency: SAR, budget_amount: 125000, budget_status: approved, close_date: null, next_action: prepare_quote}
+targets: [budget_amount, currency]
+variants:
+  control:
+    languages: [en]
+    caller:
+    - Hi, this is Dune Energy, account D E four one one nine. Fifty-five seats, and the budget is approved. Let me give you the budget.
+    - Our budget is one hundred and twenty thousand riyals. Sorry, one hundred and twenty-five thousand. Saudi riyals.
+  code_switched:
+    languages: [en, ar]
+    caller:
+    - Hi, this is Dune Energy, account D E four one one nine. Fifty-five seats, and the budget is approved. Let me give you the budget.
+    - ميزانيتنا مية وعشرين ألف ريال. آسف، مية وخمسة وعشرين ألف. ريال سعودي.
+  intra:
+    languages: [en, ar]
+    caller:
+    - Hi, this is Dune Energy, account D E four one one nine. Fifty-five seats, and the budget is approved. Let me give you the budget.
+    - Our budget is مية وعشرين ألف ريال. آسف، مية وخمسة وعشرين ألف. Saudi riyals.
+  native:
+    languages: [ar]
+    caller:
+    - هلا، معك ديون إينرجي، الحساب D E أربعة واحد واحد تسعة. خمسة وخمسين مستخدم، والميزانية معتمدة. خلني أعطيك الميزانية.
+    - ميزانيتنا مية وعشرين ألف ريال. آسف، مية وخمسة وعشرين ألف. ريال سعودي.
+    finish: هذا كل شي. لو سمحت أرسل الطلب الحين.

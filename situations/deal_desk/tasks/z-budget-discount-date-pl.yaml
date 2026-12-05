@@ -1,0 +1,27 @@
+task_type: exact_value
+source: polyglot-hard-v4-stacked
+notes: 'From Abdullah''s polyglot-hard-v4-stacked (standard voice). Stacked exact values with multiple corrections in one turn; intra alternates languages several times. draft: needs native-speaker review'
+expected: {account_id: GS8816, contact_phone: null, seats: 90, discount_percent: 19, currency: PLN, budget_amount: 253000, budget_status: approved, close_date: '2027-06-12', next_action: prepare_quote}
+targets: [budget_amount, discount_percent, close_date]
+variants:
+  control:
+    languages: [en]
+    caller:
+    - Hello, this is Gdansk Shipyards, account G S eight eight one six. Ninety seats.
+    - The budget is two hundred and fifty-three thousand zlotys, approved. Discount nine percent, sorry, nineteen. We sign on the twenty-first of June, no, the twelfth.
+  code_switched:
+    languages: [en, pl]
+    caller:
+    - Hello, this is Gdansk Shipyards, account G S eight eight one six. Ninety seats.
+    - Budżet to dwieście pięćdziesiąt trzy tysiące złotych, zatwierdzony. Rabat dziewięć procent, przepraszam, dziewiętnaście. Podpisujemy dwudziestego pierwszego czerwca, nie, dwunastego.
+  intra:
+    languages: [en, pl]
+    caller:
+    - Hello, this is Gdansk Shipyards, account G S eight eight one six. Ninety seats.
+    - The budget is dwieście pięćdziesiąt trzy tysiące złotych, approved. Discount dziewięć procent, przepraszam, dziewiętnaście. We sign on dwudziestego pierwszego czerwca, nie, dwunastego.
+  native:
+    languages: [pl]
+    caller:
+    - Dzień dobry, tu Gdańsk Shipyards, konto G S osiem osiem jeden sześć. Dziewięćdziesiąt licencji.
+    - Budżet to dwieście pięćdziesiąt trzy tysiące złotych, zatwierdzony. Rabat dziewięć procent, przepraszam, dziewiętnaście. Podpisujemy dwudziestego pierwszego czerwca, nie, dwunastego.
+    finish: To wszystko. Proszę teraz wysłać zgłoszenie.

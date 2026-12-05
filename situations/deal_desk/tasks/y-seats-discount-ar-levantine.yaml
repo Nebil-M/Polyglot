@@ -1,0 +1,27 @@
+task_type: exact_value
+source: polyglot-hard-v3b-exact
+notes: 'From Abdullah''s polyglot-hard-v3b-exact (levantine voice). Seat count and discount both arrive in Levantine Arabic; ten is a negated distractor. draft: needs native-speaker review'
+expected: {account_id: PM6614, contact_phone: null, seats: 35, discount_percent: 20, currency: USD, budget_amount: 12000, budget_status: approved, close_date: null, next_action: prepare_quote}
+targets: [seats, discount_percent]
+variants:
+  control:
+    languages: [en]
+    caller:
+    - Hello, this is Phoenix Media, account P M six six one four. Our approved budget is twelve thousand dollars. Let me give you the details.
+    - We need thirty-five seats, and we want a twenty percent discount, not ten.
+  code_switched:
+    languages: [en, ar]
+    caller:
+    - Hello, this is Phoenix Media, account P M six six one four. Our approved budget is twelve thousand dollars. Let me give you the details.
+    - بدنا خمسة وتلاتين مستخدم، وبدنا خصم عشرين بالمية، مش عشرة.
+  intra:
+    languages: [en, ar]
+    caller:
+    - Hello, this is Phoenix Media, account P M six six one four. Our approved budget is twelve thousand dollars. Let me give you the details.
+    - We need خمسة وتلاتين مستخدم، and we want خصم عشرين بالمية، مش عشرة.
+  native:
+    languages: [ar]
+    caller:
+    - مرحبا، معك فينيكس ميديا، الحساب P M ستة ستة واحد أربعة. الميزانية المعتمدة اتناعش ألف دولار. خليني أعطيك التفاصيل.
+    - بدنا خمسة وتلاتين مستخدم، وبدنا خصم عشرين بالمية، مش عشرة.
+    finish: هيك كل شي. لو سمحت ابعت الطلب هلق.
