@@ -79,3 +79,11 @@ For a disconnected or timed-out call, rerun only the missing condition with
 `--variant mixed` (or `--variant english`). Keep the original successful
 attempt, report technical failures separately, and combine only matching
 case/configuration/audio hashes for paired analysis.
+
+## Measured pilot and targets
+
+[See the recorded pilot](examples/PILOT.md), [audio fixtures](examples/audio/) and raw task traces.
+The 40 cases have explicit switch-target annotations in `targets.py`;
+report their success separately from the strict full-record score and next-action
+correctness. Names and spelling are especially important to distinguish from
+task-sensitive meaning.

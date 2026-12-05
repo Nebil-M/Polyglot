@@ -16,3 +16,6 @@ python3 -m benchmark.eleven_voice --audio-dir benchmark/examples/audio --run \
   --case workplace-tentative-fr-en \
   --case revenue-budget-correction-ar-en
 ```
+
+[Read the measured pilot report](PILOT.md), [recorded tool-call traces and
+scores](pilot_results.json), and [standalone Scribe transcripts](scribe_results.json).

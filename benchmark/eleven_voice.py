@@ -21,6 +21,7 @@ from urllib.error import HTTPError
 from benchmark.run import dataset, make_prompt, score, summarize
 from benchmark.actions.audio import render, verify, wav
 from benchmark.actions.run import wer
+from benchmark.targets import target_metrics, paired_target_summary
 from revenue import eval as api
 
 ROOT = Path(__file__).resolve().parent
@@ -221,6 +222,9 @@ def evaluate_submissions(calls,case,spec):
     if early or len(final)!=1 or len(calls)!=1:
         result["critical_failures"].append("submission_protocol")
         result["all_pass"]=False; result["gated_score"]=0
+    result.update(target_metrics(case["id"],result["checks"]))
+    if "submission_protocol" in result["critical_failures"]:
+        result.update(target_score=0.0,target_pass=False,action_correct=False)
     return pred,result
 
 
@@ -351,7 +355,7 @@ def main():
                 row.update(status="technical_failure",error=f"{type(e).__name__}: {str(e).split('wss://')[0]}")
             rows.append(row); (out/"runs.json").write_text(json.dumps(rows,ensure_ascii=False,indent=2))
             print(c["id"],variant,row["status"],row.get("all_pass"),row.get("error",""),flush=True)
-    report=summarize(rows); (out/"summary.json").write_text(json.dumps(report,indent=2))
+    report=summarize(rows); report["switch_targets"]=paired_target_summary(rows); (out/"summary.json").write_text(json.dumps(report,indent=2))
     print("Results:",out,flush=True)
     return int(not any(r["status"]=="ok" for r in rows) if args.variant else not report["overall"]["complete_pairs"])
 

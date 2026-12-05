@@ -9,6 +9,11 @@ class ElevenTests(unittest.TestCase):
     def setUp(self):
         self.data=dataset(); self.c=next(c for c in self.data["cases"] if c["domain"]=="healthcare")
         self.spec=self.data["domains"][self.c["domain"]]
+    def test_target_annotation_coverage(self):
+        from benchmark.targets import TARGETS
+        self.assertEqual(set(TARGETS),{c["id"] for c in self.data["cases"]})
+        for c in self.data["cases"]:
+            self.assertTrue(set(TARGETS[c["id"]]) <= c["expected"].keys())
     def test_spoken(self):
         self.assertEqual(spoken("Order B206, 150 licenses, $12,000."),"Order B two zero six, one hundred fifty licenses, twelve thousand dollars.")
     def test_pair_shared_turns(self):

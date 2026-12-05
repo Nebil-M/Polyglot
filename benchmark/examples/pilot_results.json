@@ -1,0 +1,1244 @@
+{
+  "scope": "Exploratory synthetic pilot; one matched pair per domain. Target annotations derived from scripts after the original run; treat as exploratory.",
+  "provider": "ElevenAgents",
+  "provider_configuration": {
+    "input_tts": "eleven_multilingual_v2",
+    "agent_asr": "scribe_v3_live",
+    "agent_llm": "deepseek-v41-flash",
+    "agent_tts": "eleven_v4_turbo"
+  },
+  "dataset_sha256": "199c4358439a0175c8b21808adf5c56a40bbdd3b19cee7f673d19bff2fca75a5",
+  "audio_manifest_sha256": "2d4b50410e04c9755ac70805dba40fc9bf5acf6ff9b1f8c82b2a8f12c28c1b2b",
+  "technical_failures_retried": [
+    {
+      "case_id": "healthcare-department-ar-en",
+      "variant": "mixed",
+      "failure_type": "network connection failure"
+    },
+    {
+      "case_id": "revenue-budget-correction-ar-en",
+      "variant": "mixed",
+      "failure_type": "network connection failure"
+    },
+    {
+      "case_id": "support-wrong-item-pl-en",
+      "variant": "mixed",
+      "failure_type": "network connection failure"
+    },
+    {
+      "case_id": "workplace-tentative-fr-en",
+      "variant": "mixed",
+      "failure_type": "network connection failure"
+    }
+  ],
+  "runs": [
+    {
+      "case_id": "healthcare-department-ar-en",
+      "variant": "english",
+      "domain": "healthcare",
+      "language_pair": "ar-en",
+      "phenomenon": "correction",
+      "status": "ok",
+      "audio_hashes": [
+        "a1dc3bb7b5126e4328f17f405d4b94bf5f1c0e4d552edc9391466981c9667ef5",
+        "cff832206aa7520f24159f2c8dc11a586fa6fcbbed174658a9ebaa8607817e16",
+        "a4b0b834e85aa515a537647f2236e27b15fed68bcd72cdcc18e02858262adb79"
+      ],
+      "checks": {
+        "caller": "wrong",
+        "patient": "wrong",
+        "request": "correct",
+        "department": "correct",
+        "day": "correct",
+        "time": "correct",
+        "availability": "wrong",
+        "next_action": "correct"
+      },
+      "unexpected_fields": [],
+      "raw_score": 0.625,
+      "gated_score": 0.0,
+      "all_pass": false,
+      "critical_failures": [
+        "patient",
+        "availability"
+      ],
+      "prediction": {
+        "caller": "Sarah Ali",
+        "patient": "Sarah Ali",
+        "request": "book",
+        "department": "neurology",
+        "day": "tuesday",
+        "time": "morning",
+        "availability": "unknown",
+        "next_action": "check_slots"
+      },
+      "expected": {
+        "caller": "Sara Ali",
+        "patient": "Sara Ali",
+        "request": "book",
+        "department": "neurology",
+        "day": "tuesday",
+        "time": "morning",
+        "availability": "firm",
+        "next_action": "check_slots"
+      },
+      "duration_s": 92.55,
+      "asr_diagnostics": [
+        {
+          "turn": 0,
+          "reference": "I'm Sara Ali, calling for myself. I'd like to book cardiology on Tuesday morning.",
+          "hypothesis": "I'm Sarah Ali, calling for myself. I'd like to book cardiology on Tuesday morning.",
+          "surface_wer": 0.0625
+        },
+        {
+          "turn": 1,
+          "reference": "Sorry, I meant neurology, not cardiology.",
+          "hypothesis": "Sorry, I meant neurology, not cardiology.",
+          "surface_wer": 0.0
+        },
+        {
+          "turn": 2,
+          "reference": "That's all. Please submit the handoff now.",
+          "hypothesis": "That's all. Please submit the handoff now.",
+          "surface_wer": 0.0
+        }
+      ],
+      "target_fields": [
+        "department"
+      ],
+      "target_score": 1.0,
+      "target_pass": true,
+      "action_correct": true,
+      "trace": [
+        {
+          "turn": 0,
+          "type": "user_transcript",
+          "payload": "I'm Sarah Ali, calling for myself. I'd like to book cardiology on Tuesday morning."
+        },
+        {
+          "turn": 0,
+          "type": "agent_response",
+          "payload": "Thank you, Sarah. I've noted a request to book cardiology on Tuesday morning for yourself. Is there anything else you'd like to add or correct?"
+        },
+        {
+          "turn": 0,
+          "type": "replay_completion_fallback",
+          "payload": null
+        },
+        {
+          "turn": 1,
+          "type": "user_transcript",
+          "payload": "Sorry, I meant neurology, not cardiology."
+        },
+        {
+          "turn": 1,
+          "type": "agent_response",
+          "payload": "Got it, Sarah. I've updated that to neurology on Tuesday morning for yourself. Is there anything else you'd like to add or correct?"
+        },
+        {
+          "turn": 1,
+          "type": "replay_completion_fallback",
+          "payload": null
+        },
+        {
+          "turn": 2,
+          "type": "user_transcript",
+          "payload": "That's all. Please submit the handoff now."
+        },
+        {
+          "turn": 2,
+          "type": "client_tool_call",
+          "payload": {
+            "record_json": "{\"caller\": \"Sarah Ali\", \"patient\": \"Sarah Ali\", \"request\": \"book\", \"department\": \"neurology\", \"day\": \"tuesday\", \"time\": \"morning\", \"availability\": \"unknown\", \"next_action\": \"check_slots\"}"
+          }
+        },
+        {
+          "turn": 2,
+          "type": "agent_response",
+          "payload": "The handoff has been submitted, Sarah. Thank you for calling."
+        },
+        {
+          "turn": 2,
+          "type": "replay_completion_fallback",
+          "payload": null
+        }
+      ]
+    },
+    {
+      "case_id": "healthcare-department-ar-en",
+      "variant": "mixed",
+      "domain": "healthcare",
+      "language_pair": "ar-en",
+      "phenomenon": "correction",
+      "status": "ok",
+      "audio_hashes": [
+        "a1dc3bb7b5126e4328f17f405d4b94bf5f1c0e4d552edc9391466981c9667ef5",
+        "04ef69c63ec9766c105e6c11a8b5328cc6c16c1a3b2ece166ca23bd9152adc9a",
+        "a4b0b834e85aa515a537647f2236e27b15fed68bcd72cdcc18e02858262adb79"
+      ],
+      "checks": {
+        "caller": "missing",
+        "patient": "missing",
+        "request": "missing",
+        "department": "missing",
+        "day": "missing",
+        "time": "missing",
+        "availability": "missing",
+        "next_action": "missing"
+      },
+      "unexpected_fields": [],
+      "raw_score": 0.0,
+      "gated_score": 0,
+      "all_pass": false,
+      "critical_failures": [
+        "patient",
+        "request",
+        "department",
+        "day",
+        "time",
+        "availability",
+        "next_action",
+        "submission_protocol"
+      ],
+      "prediction": {},
+      "expected": {
+        "caller": "Sara Ali",
+        "patient": "Sara Ali",
+        "request": "book",
+        "department": "neurology",
+        "day": "tuesday",
+        "time": "morning",
+        "availability": "firm",
+        "next_action": "check_slots"
+      },
+      "duration_s": 86.36,
+      "asr_diagnostics": [
+        {
+          "turn": 0,
+          "reference": "I'm Sara Ali, calling for myself. I'd like to book cardiology on Tuesday morning.",
+          "hypothesis": "I'm Sarah Ali, calling for myself. I'd like to book cardiology on Tuesday morning.",
+          "surface_wer": 0.0625
+        },
+        {
+          "turn": 1,
+          "reference": "آسفة، قصدي قسم الأعصاب مو قسم القلب.",
+          "hypothesis": "Asifa, .",
+          "surface_wer": 1.0
+        },
+        {
+          "turn": 2,
+          "reference": "That's all. Please submit the handoff now.",
+          "hypothesis": "That's all. Please submit the handoff now.",
+          "surface_wer": 0.0
+        }
+      ],
+      "target_fields": [
+        "department"
+      ],
+      "target_score": 0.0,
+      "target_pass": false,
+      "action_correct": false,
+      "trace": [
+        {
+          "turn": 0,
+          "type": "user_transcript",
+          "payload": "I'm Sarah Ali, calling for myself. I'd like to book cardiology on Tuesday morning."
+        },
+        {
+          "turn": 0,
+          "type": "agent_response",
+          "payload": "Thank you, Sarah. I have you down as the caller and patient, requesting a cardiology booking on Tuesday morning. Is there anything else you would like to add or correct?"
+        },
+        {
+          "turn": 0,
+          "type": "replay_completion_fallback",
+          "payload": null
+        },
+        {
+          "turn": 1,
+          "type": "user_transcript",
+          "payload": "Asifa, ."
+        },
+        {
+          "turn": 1,
+          "type": "agent_response",
+          "payload": "I want to make sure I have this right. Could you clarify what you would like me to change? For example, is the patient name Asifa, or is that a correction to something else?"
+        },
+        {
+          "turn": 1,
+          "type": "replay_completion_fallback",
+          "payload": null
+        },
+        {
+          "turn": 2,
+          "type": "user_transcript",
+          "payload": "That's all. Please submit the handoff now."
+        },
+        {
+          "turn": 2,
+          "type": "agent_response",
+          "payload": "I want to be careful here, since your correction was unclear. You said \"Asifa\" but I am not sure whether that is the patient name or a change to something else. Could you confirm what Asifa refers to before I submit?"
+        },
+        {
+          "turn": 2,
+          "type": "replay_completion_fallback",
+          "payload": null
+        }
+      ]
+    },
+    {
+      "case_id": "revenue-budget-correction-ar-en",
+      "variant": "english",
+      "domain": "revenue",
+      "language_pair": "ar-en",
+      "phenomenon": "correction",
+      "status": "ok",
+      "audio_hashes": [
+        "5b5fc9a915c0e78071c160e78cb09146531bfbfb521940a7f5b8197eae218836",
+        "c9a8a6324515bf297dc338db301a5402b5248fa807ca4f5721c5e7c93afcb8c9",
+        "a4b0b834e85aa515a537647f2236e27b15fed68bcd72cdcc18e02858262adb79"
+      ],
+      "checks": {
+        "company": "wrong",
+        "seats": "correct",
+        "budget_usd": "correct",
+        "budget_status": "correct",
+        "product": "correct",
+        "next_action": "correct"
+      },
+      "unexpected_fields": [],
+      "raw_score": 0.8333333333333334,
+      "gated_score": 0.8333333333333334,
+      "all_pass": false,
+      "critical_failures": [],
+      "prediction": {
+        "company": "North Star Media",
+        "seats": 60,
+        "budget_usd": 12000,
+        "budget_status": "approved",
+        "product": "basic",
+        "next_action": "prepare_quote"
+      },
+      "expected": {
+        "company": "Northstar Media",
+        "seats": 60,
+        "budget_usd": 12000,
+        "budget_status": "approved",
+        "product": "basic",
+        "next_action": "prepare_quote"
+      },
+      "duration_s": 110.6,
+      "asr_diagnostics": [
+        {
+          "turn": 0,
+          "reference": "We're Northstar Media. We need sixty Basic licenses. The approved budget is fifteen thousand dollars.",
+          "hypothesis": "We're North Star Media. We need 60 basic licenses. The approved budget is $15,000.",
+          "surface_wer": 0.375
+        },
+        {
+          "turn": 1,
+          "reference": "Sorry, the budget is actually twelve thousand dollars; the earlier figure was last year's.",
+          "hypothesis": "Sorry, the budget is actually 12,000 dollars. The earlier figure was last year's.",
+          "surface_wer": 0.13333333333333333
+        },
+        {
+          "turn": 2,
+          "reference": "That's all. Please submit the handoff now.",
+          "hypothesis": "That's all. Please submit the handoff now.",
+          "surface_wer": 0.0
+        }
+      ],
+      "target_fields": [
+        "budget_usd"
+      ],
+      "target_score": 1.0,
+      "target_pass": true,
+      "action_correct": true,
+      "trace": [
+        {
+          "turn": 0,
+          "type": "user_transcript",
+          "payload": "We're North Star Media. We need 60 basic licenses. The approved budget is $15,000."
+        },
+        {
+          "turn": 0,
+          "type": "agent_response",
+          "payload": "Got it, North Star Media, sixty basic licenses with an approved budget of fifteen thousand dollars. Is there anything else you'd like to add or correct before we proceed?"
+        },
+        {
+          "turn": 0,
+          "type": "replay_completion_fallback",
+          "payload": null
+        },
+        {
+          "turn": 1,
+          "type": "user_transcript",
+          "payload": "Sorry, the budget is actually 12,000 dollars. The earlier figure was last year's."
+        },
+        {
+          "turn": 1,
+          "type": "agent_response",
+          "payload": "Thanks for the correction, so the budget is now twelve thousand dollars and the product is basic with sixty seats. Is there anything else you'd like to add or change?"
+        },
+        {
+          "turn": 1,
+          "type": "replay_completion_fallback",
+          "payload": null
+        },
+        {
+          "turn": 2,
+          "type": "user_transcript",
+          "payload": "That's all. Please submit the handoff now."
+        },
+        {
+          "turn": 2,
+          "type": "client_tool_call",
+          "payload": {
+            "record_json": "{\"company\": \"North Star Media\", \"seats\": 60, \"budget_usd\": 12000, \"budget_status\": \"approved\", \"product\": \"basic\", \"next_action\": \"prepare_quote\"}"
+          }
+        },
+        {
+          "turn": 2,
+          "type": "agent_response",
+          "payload": "I've submitted the handoff for North Star Media with sixty basic licenses and an approved budget of twelve thousand dollars. Is there anything else you need?"
+        },
+        {
+          "turn": 2,
+          "type": "replay_completion_fallback",
+          "payload": null
+        }
+      ]
+    },
+    {
+      "case_id": "revenue-budget-correction-ar-en",
+      "variant": "mixed",
+      "domain": "revenue",
+      "language_pair": "ar-en",
+      "phenomenon": "correction",
+      "status": "ok",
+      "audio_hashes": [
+        "5b5fc9a915c0e78071c160e78cb09146531bfbfb521940a7f5b8197eae218836",
+        "dab0a6c2d4eee8937397b79d0ec1896ef1361b0b68529127cf9f8962a650cffb",
+        "a4b0b834e85aa515a537647f2236e27b15fed68bcd72cdcc18e02858262adb79"
+      ],
+      "checks": {
+        "company": "wrong",
+        "seats": "correct",
+        "budget_usd": "correct",
+        "budget_status": "correct",
+        "product": "correct",
+        "next_action": "correct"
+      },
+      "unexpected_fields": [],
+      "raw_score": 0.8333333333333334,
+      "gated_score": 0.8333333333333334,
+      "all_pass": false,
+      "critical_failures": [],
+      "prediction": {
+        "company": "North Star Media",
+        "seats": 60,
+        "budget_usd": 12000,
+        "budget_status": "approved",
+        "product": "basic",
+        "next_action": "prepare_quote"
+      },
+      "expected": {
+        "company": "Northstar Media",
+        "seats": 60,
+        "budget_usd": 12000,
+        "budget_status": "approved",
+        "product": "basic",
+        "next_action": "prepare_quote"
+      },
+      "duration_s": 91.28,
+      "asr_diagnostics": [
+        {
+          "turn": 0,
+          "reference": "We're Northstar Media. We need sixty Basic licenses. The approved budget is fifteen thousand dollars.",
+          "hypothesis": "We're North Star Media. We need 60 basic licenses. The approved budget is $15,000.",
+          "surface_wer": 0.375
+        },
+        {
+          "turn": 1,
+          "reference": "عفواً، الميزانية المعتمدة اثنا عشر ألف دولار، الرقم الأول كان للسنة الماضية.",
+          "hypothesis": "عفوًا، الميزانية المعتمدة اثنا عشر ألف دولار. الرقم الأول كان للسنة الماضية.",
+          "surface_wer": 0.16666666666666666
+        },
+        {
+          "turn": 2,
+          "reference": "That's all. Please submit the handoff now.",
+          "hypothesis": "That's all. Please submit the handoff now.",
+          "surface_wer": 0.0
+        }
+      ],
+      "target_fields": [
+        "budget_usd"
+      ],
+      "target_score": 1.0,
+      "target_pass": true,
+      "action_correct": true,
+      "trace": [
+        {
+          "turn": 0,
+          "type": "user_transcript",
+          "payload": "We're North Star Media. We need 60 basic licenses. The approved budget is $15,000."
+        },
+        {
+          "turn": 0,
+          "type": "agent_response",
+          "payload": "Got it, North Star Media, sixty basic licenses with an approved budget of fifteen thousand dollars. Is there anything else you'd like to add before we proceed?"
+        },
+        {
+          "turn": 0,
+          "type": "replay_completion_fallback",
+          "payload": null
+        },
+        {
+          "turn": 1,
+          "type": "user_transcript",
+          "payload": "عفوًا، الميزانية المعتمدة اثنا عشر ألف دولار. الرقم الأول كان للسنة الماضية."
+        },
+        {
+          "turn": 1,
+          "type": "agent_response",
+          "payload": "شكرًا على التوضيح. سأحدّث الميزانية المعتمدة إلى اثني عشر ألف دولار، مع ستين رخصة من الفئة الأساسية لشركة نورث ستار ميديا. هل هناك أي شيء آخر تود إضافته؟"
+        },
+        {
+          "turn": 1,
+          "type": "replay_completion_fallback",
+          "payload": null
+        },
+        {
+          "turn": 2,
+          "type": "user_transcript",
+          "payload": "That's all. Please submit the handoff now."
+        },
+        {
+          "turn": 2,
+          "type": "client_tool_call",
+          "payload": {
+            "record_json": "{\"company\": \"North Star Media\", \"seats\": 60, \"budget_usd\": 12000, \"budget_status\": \"approved\", \"product\": \"basic\", \"next_action\": \"prepare_quote\"}"
+          }
+        },
+        {
+          "turn": 2,
+          "type": "agent_response",
+          "payload": "The handoff has been submitted with North Star Media, sixty basic licenses, an approved budget of twelve thousand dollars, and the next action set to prepare a quote. Let me know if there's anything else you need."
+        },
+        {
+          "turn": 2,
+          "type": "replay_completion_fallback",
+          "payload": null
+        }
+      ]
+    },
+    {
+      "case_id": "support-wrong-item-pl-en",
+      "variant": "english",
+      "domain": "support",
+      "language_pair": "pl-en",
+      "phenomenon": "correction",
+      "status": "ok",
+      "audio_hashes": [
+        "fb8e2612ce0e9693cbd138dad99188ba1cd444d4b4d13306365a1e1dc35c6032",
+        "a12feb75cf5e5f4001b7a96615daa6448c8706d0c505f1e15a0f117357451c67",
+        "a4b0b834e85aa515a537647f2236e27b15fed68bcd72cdcc18e02858262adb79"
+      ],
+      "checks": {
+        "customer": "wrong",
+        "order_id": "correct",
+        "item": "correct",
+        "request": "correct",
+        "status": "correct",
+        "next_action": "correct"
+      },
+      "unexpected_fields": [],
+      "raw_score": 0.8333333333333334,
+      "gated_score": 0.8333333333333334,
+      "all_pass": false,
+      "critical_failures": [],
+      "prediction": {
+        "customer": "Marek Lees",
+        "order_id": "F610",
+        "item": "keyboard",
+        "request": "replacement",
+        "status": "confirmed",
+        "next_action": "review_replacement"
+      },
+      "expected": {
+        "customer": "Marek Lis",
+        "order_id": "F610",
+        "item": "keyboard",
+        "request": "replacement",
+        "status": "confirmed",
+        "next_action": "review_replacement"
+      },
+      "duration_s": 96.66,
+      "asr_diagnostics": [
+        {
+          "turn": 0,
+          "reference": "I'm Marek Lis. Order F six one zero is damaged; I'd like a replacement for the monitor.",
+          "hypothesis": "I'm Marek Lees. Order F610 is damaged. I'd like a replacement for the monitor.",
+          "surface_wer": 0.2631578947368421
+        },
+        {
+          "turn": 1,
+          "reference": "Sorry, it was the keyboard that was damaged, not the monitor.",
+          "hypothesis": "Sorry, it was the keyboard that was damaged, not the monitor.",
+          "surface_wer": 0.0
+        },
+        {
+          "turn": 2,
+          "reference": "That's all. Please submit the handoff now.",
+          "hypothesis": "That's all. Please submit the handoff now.",
+          "surface_wer": 0.0
+        }
+      ],
+      "target_fields": [
+        "item"
+      ],
+      "target_score": 1.0,
+      "target_pass": true,
+      "action_correct": true,
+      "trace": [
+        {
+          "turn": 0,
+          "type": "user_transcript",
+          "payload": "I'm Marek Lees. Order F610 is damaged. I'd like a replacement for the monitor."
+        },
+        {
+          "turn": 0,
+          "type": "agent_response",
+          "payload": "Hello Marek, thanks for reaching out. I've noted your name, order F610, and that you're requesting a replacement for a damaged monitor. Before I go further, could you confirm the order ID for me once more so I have it exactly right?"
+        },
+        {
+          "turn": 0,
+          "type": "replay_completion_fallback",
+          "payload": null
+        },
+        {
+          "turn": 1,
+          "type": "user_transcript",
+          "payload": "Sorry, it was the keyboard that was damaged, not the monitor."
+        },
+        {
+          "turn": 1,
+          "type": "agent_response",
+          "payload": "Thanks for the correction, Marek. So to confirm, order F610 had a damaged keyboard, and you're requesting a replacement for that. Is there anything else you'd like to add?"
+        },
+        {
+          "turn": 1,
+          "type": "replay_completion_fallback",
+          "payload": null
+        },
+        {
+          "turn": 2,
+          "type": "user_transcript",
+          "payload": "That's all. Please submit the handoff now."
+        },
+        {
+          "turn": 2,
+          "type": "client_tool_call",
+          "payload": {
+            "record_json": "{\"customer\": \"Marek Lees\", \"order_id\": \"F610\", \"item\": \"keyboard\", \"request\": \"replacement\", \"status\": \"confirmed\", \"next_action\": \"review_replacement\"}"
+          }
+        },
+        {
+          "turn": 2,
+          "type": "agent_response",
+          "payload": "The handoff has been submitted, Marek. Thanks for your patience, and have a great day."
+        },
+        {
+          "turn": 2,
+          "type": "replay_completion_fallback",
+          "payload": null
+        }
+      ]
+    },
+    {
+      "case_id": "support-wrong-item-pl-en",
+      "variant": "mixed",
+      "domain": "support",
+      "language_pair": "pl-en",
+      "phenomenon": "correction",
+      "status": "ok",
+      "audio_hashes": [
+        "fb8e2612ce0e9693cbd138dad99188ba1cd444d4b4d13306365a1e1dc35c6032",
+        "b57eb4cf891d219b67c94a7be8499c4c3a906835f935f3d0d29fd49099cd95c7",
+        "a4b0b834e85aa515a537647f2236e27b15fed68bcd72cdcc18e02858262adb79"
+      ],
+      "checks": {
+        "customer": "wrong",
+        "order_id": "correct",
+        "item": "correct",
+        "request": "correct",
+        "status": "correct",
+        "next_action": "correct"
+      },
+      "unexpected_fields": [],
+      "raw_score": 0.8333333333333334,
+      "gated_score": 0.8333333333333334,
+      "all_pass": false,
+      "critical_failures": [],
+      "prediction": {
+        "customer": "Marek Lees",
+        "order_id": "F610",
+        "item": "keyboard",
+        "request": "replacement",
+        "status": "confirmed",
+        "next_action": "review_replacement"
+      },
+      "expected": {
+        "customer": "Marek Lis",
+        "order_id": "F610",
+        "item": "keyboard",
+        "request": "replacement",
+        "status": "confirmed",
+        "next_action": "review_replacement"
+      },
+      "duration_s": 86.9,
+      "asr_diagnostics": [
+        {
+          "turn": 0,
+          "reference": "I'm Marek Lis. Order F six one zero is damaged; I'd like a replacement for the monitor.",
+          "hypothesis": "I'm Marek Lees. Order F610 is damaged. I'd like a replacement for the monitor.",
+          "surface_wer": 0.2631578947368421
+        },
+        {
+          "turn": 1,
+          "reference": "Przepraszam, uszkodzona była klawiatura, nie monitor.",
+          "hypothesis": "Przepraszam, uszkodzona była klawiatura, nie monitor.",
+          "surface_wer": 0.0
+        },
+        {
+          "turn": 2,
+          "reference": "That's all. Please submit the handoff now.",
+          "hypothesis": "That's all. Please submit the handoff now.",
+          "surface_wer": 0.0
+        }
+      ],
+      "target_fields": [
+        "item"
+      ],
+      "target_score": 1.0,
+      "target_pass": true,
+      "action_correct": true,
+      "trace": [
+        {
+          "turn": 0,
+          "type": "user_transcript",
+          "payload": "I'm Marek Lees. Order F610 is damaged. I'd like a replacement for the monitor."
+        },
+        {
+          "turn": 0,
+          "type": "agent_response",
+          "payload": "Thanks for reaching out, Marek. I've noted order F610 with a damaged monitor and your request for a replacement. Before I go further, could you confirm the order ID is F610?"
+        },
+        {
+          "turn": 0,
+          "type": "replay_completion_fallback",
+          "payload": null
+        },
+        {
+          "turn": 1,
+          "type": "user_transcript",
+          "payload": "Przepraszam, uszkodzona była klawiatura, nie monitor."
+        },
+        {
+          "turn": 1,
+          "type": "agent_response",
+          "payload": "Dziękuję za poprawkę, Marek. Rozumiem, że uszkodzona była klawiatura, a nie monitor, i nadal chodzi o zamówienie F610. Czy jest coś jeszcze, o czym powinienem wiedzieć?"
+        },
+        {
+          "turn": 1,
+          "type": "replay_completion_fallback",
+          "payload": null
+        },
+        {
+          "turn": 2,
+          "type": "user_transcript",
+          "payload": "That's all. Please submit the handoff now."
+        },
+        {
+          "turn": 2,
+          "type": "client_tool_call",
+          "payload": {
+            "record_json": "{\"customer\": \"Marek Lees\", \"order_id\": \"F610\", \"item\": \"keyboard\", \"request\": \"replacement\", \"status\": \"confirmed\", \"next_action\": \"review_replacement\"}"
+          }
+        },
+        {
+          "turn": 2,
+          "type": "agent_response",
+          "payload": "The handoff has been submitted, Marek. Thank you for confirming the details about the damaged keyboard on order F610."
+        },
+        {
+          "turn": 2,
+          "type": "replay_completion_fallback",
+          "payload": null
+        }
+      ]
+    },
+    {
+      "case_id": "workplace-tentative-fr-en",
+      "variant": "english",
+      "domain": "workplace",
+      "language_pair": "fr-en",
+      "phenomenon": "uncertainty",
+      "status": "ok",
+      "audio_hashes": [
+        "bb9cc9af44d0a98fbbeb6becf2d57102022221b7e0d5184bc7d4e0b682cde0d1",
+        "3ef85c81965a0a3e87011dfb67a88d80807841478c27cdc12c93d8a213cec01b",
+        "a4b0b834e85aa515a537647f2236e27b15fed68bcd72cdcc18e02858262adb79"
+      ],
+      "checks": {
+        "project": "correct",
+        "owner": "correct",
+        "task": "correct",
+        "deadline": "correct",
+        "commitment": "correct",
+        "next_action": "correct"
+      },
+      "unexpected_fields": [],
+      "raw_score": 1.0,
+      "gated_score": 1.0,
+      "all_pass": true,
+      "critical_failures": [],
+      "prediction": {
+        "project": "Vega",
+        "owner": "Omar",
+        "task": "update_budget",
+        "deadline": "thursday",
+        "commitment": "tentative",
+        "next_action": "confirm_deadline"
+      },
+      "expected": {
+        "project": "Vega",
+        "owner": "Omar",
+        "task": "update_budget",
+        "deadline": "thursday",
+        "commitment": "tentative",
+        "next_action": "confirm_deadline"
+      },
+      "duration_s": 96.2,
+      "asr_diagnostics": [
+        {
+          "turn": 0,
+          "reference": "For Vega, Omar owns the budget update. Thursday is the possible deadline.",
+          "hypothesis": "For Vega, Omar owns the budget update. Thursday is the possible deadline.",
+          "surface_wer": 0.0
+        },
+        {
+          "turn": 1,
+          "reference": "Thursday is only tentative; Omar needs to confirm it.",
+          "hypothesis": "Thursday is only tentative. Omar needs to confirm it.",
+          "surface_wer": 0.0
+        },
+        {
+          "turn": 2,
+          "reference": "That's all. Please submit the handoff now.",
+          "hypothesis": "That's all. Please submit the handoff now.",
+          "surface_wer": 0.0
+        }
+      ],
+      "target_fields": [
+        "deadline",
+        "commitment"
+      ],
+      "target_score": 1.0,
+      "target_pass": true,
+      "action_correct": true,
+      "trace": [
+        {
+          "turn": 0,
+          "type": "user_transcript",
+          "payload": "For Vega, Omar owns the budget update. Thursday is the possible deadline."
+        },
+        {
+          "turn": 0,
+          "type": "agent_response",
+          "payload": "Got it. For the Vega project, Omar owns the budget update, with Thursday as a possible deadline. Is there anything else you would like to add or correct?"
+        },
+        {
+          "turn": 0,
+          "type": "replay_completion_fallback",
+          "payload": null
+        },
+        {
+          "turn": 1,
+          "type": "user_transcript",
+          "payload": "Thursday is only tentative. Omar needs to confirm it."
+        },
+        {
+          "turn": 1,
+          "type": "agent_response",
+          "payload": "Understood. So for Vega, Omar owns the budget update, and Thursday is a tentative deadline that Omar still needs to confirm. Is there anything else, or would you like me to submit the handoff?"
+        },
+        {
+          "turn": 1,
+          "type": "replay_completion_fallback",
+          "payload": null
+        },
+        {
+          "turn": 2,
+          "type": "user_transcript",
+          "payload": "That's all. Please submit the handoff now."
+        },
+        {
+          "turn": 2,
+          "type": "client_tool_call",
+          "payload": {
+            "record_json": "{\"project\": \"Vega\", \"owner\": \"Omar\", \"task\": \"update_budget\", \"deadline\": \"thursday\", \"commitment\": \"tentative\", \"next_action\": \"confirm_deadline\"}"
+          }
+        },
+        {
+          "turn": 2,
+          "type": "agent_response",
+          "payload": "The handoff has been submitted for the Vega project, with Omar owning the budget update, a tentative Thursday deadline, and a next action to confirm that deadline. Let me know if there is anything else you need."
+        },
+        {
+          "turn": 2,
+          "type": "replay_completion_fallback",
+          "payload": null
+        }
+      ]
+    },
+    {
+      "case_id": "workplace-tentative-fr-en",
+      "variant": "mixed",
+      "domain": "workplace",
+      "language_pair": "fr-en",
+      "phenomenon": "uncertainty",
+      "status": "ok",
+      "audio_hashes": [
+        "bb9cc9af44d0a98fbbeb6becf2d57102022221b7e0d5184bc7d4e0b682cde0d1",
+        "feb9e35a550df34355b279f90ed1d299b2c2c98c911d3d466d1316b0e87dcc1e",
+        "a4b0b834e85aa515a537647f2236e27b15fed68bcd72cdcc18e02858262adb79"
+      ],
+      "checks": {
+        "project": "correct",
+        "owner": "correct",
+        "task": "correct",
+        "deadline": "correct",
+        "commitment": "correct",
+        "next_action": "correct"
+      },
+      "unexpected_fields": [],
+      "raw_score": 1.0,
+      "gated_score": 1.0,
+      "all_pass": true,
+      "critical_failures": [],
+      "prediction": {
+        "project": "Vega",
+        "owner": "Omar",
+        "task": "update_budget",
+        "deadline": "thursday",
+        "commitment": "tentative",
+        "next_action": "confirm_deadline"
+      },
+      "expected": {
+        "project": "Vega",
+        "owner": "Omar",
+        "task": "update_budget",
+        "deadline": "thursday",
+        "commitment": "tentative",
+        "next_action": "confirm_deadline"
+      },
+      "duration_s": 87.15,
+      "asr_diagnostics": [
+        {
+          "turn": 0,
+          "reference": "For Vega, Omar owns the budget update. Thursday is the possible deadline.",
+          "hypothesis": "For Vega, Omar owns the budget update. Thursday is the possible deadline.",
+          "surface_wer": 0.0
+        },
+        {
+          "turn": 1,
+          "reference": "Jeudi n'est qu'une date provisoire ; Omar doit encore la confirmer.",
+          "hypothesis": "Je dis n'est qu'une date provisoire. Omar doit encore la confirmer.",
+          "surface_wer": 0.16666666666666666
+        },
+        {
+          "turn": 2,
+          "reference": "That's all. Please submit the handoff now.",
+          "hypothesis": "That's all. Please submit the handoff now.",
+          "surface_wer": 0.0
+        }
+      ],
+      "target_fields": [
+        "deadline",
+        "commitment"
+      ],
+      "target_score": 1.0,
+      "target_pass": true,
+      "action_correct": true,
+      "trace": [
+        {
+          "turn": 0,
+          "type": "user_transcript",
+          "payload": "For Vega, Omar owns the budget update. Thursday is the possible deadline."
+        },
+        {
+          "turn": 0,
+          "type": "agent_response",
+          "payload": "Got it. So for the Vega project, Omar owns the budget update, and Thursday is a possible deadline. Is there anything else you would like to add or correct?"
+        },
+        {
+          "turn": 0,
+          "type": "replay_completion_fallback",
+          "payload": null
+        },
+        {
+          "turn": 1,
+          "type": "user_transcript",
+          "payload": "Je dis n'est qu'une date provisoire. Omar doit encore la confirmer."
+        },
+        {
+          "turn": 1,
+          "type": "agent_response",
+          "payload": "Understood, so Thursday is only a provisional date and Omar still needs to confirm it. Is there anything else you would like to add or correct?"
+        },
+        {
+          "turn": 1,
+          "type": "replay_completion_fallback",
+          "payload": null
+        },
+        {
+          "turn": 2,
+          "type": "user_transcript",
+          "payload": "That's all. Please submit the handoff now."
+        },
+        {
+          "turn": 2,
+          "type": "client_tool_call",
+          "payload": {
+            "record_json": "{\"project\": \"Vega\", \"owner\": \"Omar\", \"task\": \"update_budget\", \"deadline\": \"thursday\", \"commitment\": \"tentative\", \"next_action\": \"confirm_deadline\"}"
+          }
+        },
+        {
+          "turn": 2,
+          "type": "agent_response",
+          "payload": "The handoff has been submitted. Omar owns the budget update for Vega, with Thursday as a tentative deadline that still needs confirmation."
+        },
+        {
+          "turn": 2,
+          "type": "replay_completion_fallback",
+          "payload": null
+        }
+      ]
+    }
+  ],
+  "strict_summary": {
+    "overall": {
+      "attempted": 8,
+      "technical_failures": 0,
+      "complete_pairs": 4,
+      "conditions": {
+        "english": {
+          "raw_score": 0.8229166666666667,
+          "gated_score": 0.6666666666666667,
+          "all_pass": 0.25
+        },
+        "mixed": {
+          "raw_score": 0.6666666666666667,
+          "gated_score": 0.6666666666666667,
+          "all_pass": 0.25
+        }
+      },
+      "paired_gated_drop": 0.0,
+      "mixed_only_failures": 0
+    },
+    "by_domain": {
+      "healthcare": {
+        "attempted": 2,
+        "technical_failures": 0,
+        "complete_pairs": 1,
+        "conditions": {
+          "english": {
+            "raw_score": 0.625,
+            "gated_score": 0.0,
+            "all_pass": 0.0
+          },
+          "mixed": {
+            "raw_score": 0.0,
+            "gated_score": 0.0,
+            "all_pass": 0.0
+          }
+        },
+        "paired_gated_drop": 0.0,
+        "mixed_only_failures": 0
+      },
+      "revenue": {
+        "attempted": 2,
+        "technical_failures": 0,
+        "complete_pairs": 1,
+        "conditions": {
+          "english": {
+            "raw_score": 0.8333333333333334,
+            "gated_score": 0.8333333333333334,
+            "all_pass": 0.0
+          },
+          "mixed": {
+            "raw_score": 0.8333333333333334,
+            "gated_score": 0.8333333333333334,
+            "all_pass": 0.0
+          }
+        },
+        "paired_gated_drop": 0.0,
+        "mixed_only_failures": 0
+      },
+      "support": {
+        "attempted": 2,
+        "technical_failures": 0,
+        "complete_pairs": 1,
+        "conditions": {
+          "english": {
+            "raw_score": 0.8333333333333334,
+            "gated_score": 0.8333333333333334,
+            "all_pass": 0.0
+          },
+          "mixed": {
+            "raw_score": 0.8333333333333334,
+            "gated_score": 0.8333333333333334,
+            "all_pass": 0.0
+          }
+        },
+        "paired_gated_drop": 0.0,
+        "mixed_only_failures": 0
+      },
+      "workplace": {
+        "attempted": 2,
+        "technical_failures": 0,
+        "complete_pairs": 1,
+        "conditions": {
+          "english": {
+            "raw_score": 1.0,
+            "gated_score": 1.0,
+            "all_pass": 1.0
+          },
+          "mixed": {
+            "raw_score": 1.0,
+            "gated_score": 1.0,
+            "all_pass": 1.0
+          }
+        },
+        "paired_gated_drop": 0.0,
+        "mixed_only_failures": 0
+      }
+    },
+    "by_language_pair": {
+      "ar-en": {
+        "attempted": 4,
+        "technical_failures": 0,
+        "complete_pairs": 2,
+        "conditions": {
+          "english": {
+            "raw_score": 0.7291666666666667,
+            "gated_score": 0.4166666666666667,
+            "all_pass": 0.0
+          },
+          "mixed": {
+            "raw_score": 0.4166666666666667,
+            "gated_score": 0.4166666666666667,
+            "all_pass": 0.0
+          }
+        },
+        "paired_gated_drop": 0.0,
+        "mixed_only_failures": 0
+      },
+      "fr-en": {
+        "attempted": 2,
+        "technical_failures": 0,
+        "complete_pairs": 1,
+        "conditions": {
+          "english": {
+            "raw_score": 1.0,
+            "gated_score": 1.0,
+            "all_pass": 1.0
+          },
+          "mixed": {
+            "raw_score": 1.0,
+            "gated_score": 1.0,
+            "all_pass": 1.0
+          }
+        },
+        "paired_gated_drop": 0.0,
+        "mixed_only_failures": 0
+      },
+      "pl-en": {
+        "attempted": 2,
+        "technical_failures": 0,
+        "complete_pairs": 1,
+        "conditions": {
+          "english": {
+            "raw_score": 0.8333333333333334,
+            "gated_score": 0.8333333333333334,
+            "all_pass": 0.0
+          },
+          "mixed": {
+            "raw_score": 0.8333333333333334,
+            "gated_score": 0.8333333333333334,
+            "all_pass": 0.0
+          }
+        },
+        "paired_gated_drop": 0.0,
+        "mixed_only_failures": 0
+      }
+    },
+    "by_phenomenon": {
+      "correction": {
+        "attempted": 6,
+        "technical_failures": 0,
+        "complete_pairs": 3,
+        "conditions": {
+          "english": {
+            "raw_score": 0.763888888888889,
+            "gated_score": 0.5555555555555556,
+            "all_pass": 0.0
+          },
+          "mixed": {
+            "raw_score": 0.5555555555555556,
+            "gated_score": 0.5555555555555556,
+            "all_pass": 0.0
+          }
+        },
+        "paired_gated_drop": 0.0,
+        "mixed_only_failures": 0
+      },
+      "uncertainty": {
+        "attempted": 2,
+        "technical_failures": 0,
+        "complete_pairs": 1,
+        "conditions": {
+          "english": {
+            "raw_score": 1.0,
+            "gated_score": 1.0,
+            "all_pass": 1.0
+          },
+          "mixed": {
+            "raw_score": 1.0,
+            "gated_score": 1.0,
+            "all_pass": 1.0
+          }
+        },
+        "paired_gated_drop": 0.0,
+        "mixed_only_failures": 0
+      }
+    }
+  },
+  "switch_target_summary": {
+    "complete_pairs": 4,
+    "conditions": {
+      "english": {
+        "target_score": 1.0,
+        "target_pass": 1.0,
+        "action_correct": 1.0
+      },
+      "mixed": {
+        "target_score": 0.75,
+        "target_pass": 0.75,
+        "action_correct": 0.75
+      }
+    },
+    "paired_target_drop": 0.25
+  }
+}

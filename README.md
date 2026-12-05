@@ -45,8 +45,17 @@ Scribe + text LLM, and gold-text controls. [Original Polish–English
 pilot](pilots/pl-en-correction/README.md): fixed spoken follow-up
 and spoken-answer replay with OpenAI and Gemini Live.
 
+## Initial measured pilot
+
+[**Four-domain ElevenLabs pilot**](benchmark/examples/PILOT.md) —
+eight completed conversations, reusable audio and real tool-call traces.
+Switch-target fidelity was 4/4 English versus 3/4 mixed in this small
+exploratory sample. The Arabic healthcare failure is documented alongside
+standalone Scribe results; the dataset still needs human language review.
+
 ## How we score
 
+- **Switch-target fidelity:** specific fields affected by the language-switch turn.
 - **Task success:** all required fields and the action are correct.
 - **Semantic fidelity:** exact field-level correctness with critical-error gating.
 - **Code-switch penalty:** paired change in score from English to multilingual.

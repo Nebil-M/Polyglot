@@ -1,0 +1,276 @@
+{
+  "provider": "ElevenLabs Scribe",
+  "model": "scribe_v2",
+  "audio_provenance": "manifest_verified",
+  "cases": 4,
+  "switch_turn_mean_surface_wer": {
+    "english": 0.0,
+    "mixed": 0.125
+  },
+  "runs": [
+    {
+      "case_id": "revenue-budget-correction-ar-en",
+      "variant": "english",
+      "domain": "revenue",
+      "turn": 0,
+      "audio_sha256": "5b5fc9a915c0e78071c160e78cb09146531bfbfb521940a7f5b8197eae218836",
+      "reference": "We're Northstar Media. We need sixty Basic licenses. The approved budget is fifteen thousand dollars.",
+      "surface_wer": 0.375,
+      "hypothesis": "We're North Star Media. We need 60 basic licenses. The approved budget is $15,000.",
+      "seconds": 0.419
+    },
+    {
+      "case_id": "revenue-budget-correction-ar-en",
+      "variant": "english",
+      "domain": "revenue",
+      "turn": 1,
+      "audio_sha256": "c9a8a6324515bf297dc338db301a5402b5248fa807ca4f5721c5e7c93afcb8c9",
+      "reference": "Sorry, the budget is actually twelve thousand dollars; the earlier figure was last year's.",
+      "surface_wer": 0.0,
+      "hypothesis": "Sorry, the budget is actually twelve thousand dollars. The earlier figure was last year's",
+      "seconds": 0.399
+    },
+    {
+      "case_id": "revenue-budget-correction-ar-en",
+      "variant": "english",
+      "domain": "revenue",
+      "turn": 2,
+      "audio_sha256": "a4b0b834e85aa515a537647f2236e27b15fed68bcd72cdcc18e02858262adb79",
+      "reference": "That's all. Please submit the handoff now.",
+      "surface_wer": 0.0,
+      "hypothesis": "That's all. Please submit the handoff now",
+      "seconds": 0.317
+    },
+    {
+      "case_id": "revenue-budget-correction-ar-en",
+      "variant": "mixed",
+      "domain": "revenue",
+      "turn": 0,
+      "audio_sha256": "5b5fc9a915c0e78071c160e78cb09146531bfbfb521940a7f5b8197eae218836",
+      "reference": "We're Northstar Media. We need sixty Basic licenses. The approved budget is fifteen thousand dollars.",
+      "surface_wer": 0.375,
+      "hypothesis": "We're North Star Media. We need 60 basic licenses. The approved budget is $15,000.",
+      "seconds": 0.419
+    },
+    {
+      "case_id": "revenue-budget-correction-ar-en",
+      "variant": "mixed",
+      "domain": "revenue",
+      "turn": 1,
+      "audio_sha256": "dab0a6c2d4eee8937397b79d0ec1896ef1361b0b68529127cf9f8962a650cffb",
+      "reference": "عفواً، الميزانية المعتمدة اثنا عشر ألف دولار، الرقم الأول كان للسنة الماضية.",
+      "surface_wer": 0.3333333333333333,
+      "hypothesis": "عفوًا، الميزانية المعتمدة 12 ألف دولار. الرقم الأول كان للسنة الماضية",
+      "seconds": 0.63
+    },
+    {
+      "case_id": "revenue-budget-correction-ar-en",
+      "variant": "mixed",
+      "domain": "revenue",
+      "turn": 2,
+      "audio_sha256": "a4b0b834e85aa515a537647f2236e27b15fed68bcd72cdcc18e02858262adb79",
+      "reference": "That's all. Please submit the handoff now.",
+      "surface_wer": 0.0,
+      "hypothesis": "That's all. Please submit the handoff now",
+      "seconds": 0.317
+    },
+    {
+      "case_id": "healthcare-department-ar-en",
+      "variant": "english",
+      "domain": "healthcare",
+      "turn": 0,
+      "audio_sha256": "a1dc3bb7b5126e4328f17f405d4b94bf5f1c0e4d552edc9391466981c9667ef5",
+      "reference": "I'm Sara Ali, calling for myself. I'd like to book cardiology on Tuesday morning.",
+      "surface_wer": 0.0625,
+      "hypothesis": "I'm Sarah Ali calling for myself. I'd like to book cardiology on Tuesday morning.",
+      "seconds": 0.921
+    },
+    {
+      "case_id": "healthcare-department-ar-en",
+      "variant": "english",
+      "domain": "healthcare",
+      "turn": 1,
+      "audio_sha256": "cff832206aa7520f24159f2c8dc11a586fa6fcbbed174658a9ebaa8607817e16",
+      "reference": "Sorry, I meant neurology, not cardiology.",
+      "surface_wer": 0.0,
+      "hypothesis": "Sorry, I meant neurology, not cardiology",
+      "seconds": 0.349
+    },
+    {
+      "case_id": "healthcare-department-ar-en",
+      "variant": "english",
+      "domain": "healthcare",
+      "turn": 2,
+      "audio_sha256": "a4b0b834e85aa515a537647f2236e27b15fed68bcd72cdcc18e02858262adb79",
+      "reference": "That's all. Please submit the handoff now.",
+      "surface_wer": 0.0,
+      "hypothesis": "That's all. Please submit the handoff now",
+      "seconds": 0.317
+    },
+    {
+      "case_id": "healthcare-department-ar-en",
+      "variant": "mixed",
+      "domain": "healthcare",
+      "turn": 0,
+      "audio_sha256": "a1dc3bb7b5126e4328f17f405d4b94bf5f1c0e4d552edc9391466981c9667ef5",
+      "reference": "I'm Sara Ali, calling for myself. I'd like to book cardiology on Tuesday morning.",
+      "surface_wer": 0.0625,
+      "hypothesis": "I'm Sarah Ali calling for myself. I'd like to book cardiology on Tuesday morning.",
+      "seconds": 0.921
+    },
+    {
+      "case_id": "healthcare-department-ar-en",
+      "variant": "mixed",
+      "domain": "healthcare",
+      "turn": 1,
+      "audio_sha256": "04ef69c63ec9766c105e6c11a8b5328cc6c16c1a3b2ece166ca23bd9152adc9a",
+      "reference": "آسفة، قصدي قسم الأعصاب مو قسم القلب.",
+      "surface_wer": 0.0,
+      "hypothesis": "آسفة، قصدي قسم الأعصاب مو قسم القلب",
+      "seconds": 0.568
+    },
+    {
+      "case_id": "healthcare-department-ar-en",
+      "variant": "mixed",
+      "domain": "healthcare",
+      "turn": 2,
+      "audio_sha256": "a4b0b834e85aa515a537647f2236e27b15fed68bcd72cdcc18e02858262adb79",
+      "reference": "That's all. Please submit the handoff now.",
+      "surface_wer": 0.0,
+      "hypothesis": "That's all. Please submit the handoff now",
+      "seconds": 0.317
+    },
+    {
+      "case_id": "support-wrong-item-pl-en",
+      "variant": "english",
+      "domain": "support",
+      "turn": 0,
+      "audio_sha256": "fb8e2612ce0e9693cbd138dad99188ba1cd444d4b4d13306365a1e1dc35c6032",
+      "reference": "I'm Marek Lis. Order F six one zero is damaged; I'd like a replacement for the monitor.",
+      "surface_wer": 0.3157894736842105,
+      "hypothesis": "I'm Merrick Lees. Order F610 is damaged. I'd like a replacement for the monitor",
+      "seconds": 0.408
+    },
+    {
+      "case_id": "support-wrong-item-pl-en",
+      "variant": "english",
+      "domain": "support",
+      "turn": 1,
+      "audio_sha256": "a12feb75cf5e5f4001b7a96615daa6448c8706d0c505f1e15a0f117357451c67",
+      "reference": "Sorry, it was the keyboard that was damaged, not the monitor.",
+      "surface_wer": 0.0,
+      "hypothesis": "Sorry, it was the keyboard that was damaged, not the monitor",
+      "seconds": 0.342
+    },
+    {
+      "case_id": "support-wrong-item-pl-en",
+      "variant": "english",
+      "domain": "support",
+      "turn": 2,
+      "audio_sha256": "a4b0b834e85aa515a537647f2236e27b15fed68bcd72cdcc18e02858262adb79",
+      "reference": "That's all. Please submit the handoff now.",
+      "surface_wer": 0.0,
+      "hypothesis": "That's all. Please submit the handoff now",
+      "seconds": 0.317
+    },
+    {
+      "case_id": "support-wrong-item-pl-en",
+      "variant": "mixed",
+      "domain": "support",
+      "turn": 0,
+      "audio_sha256": "fb8e2612ce0e9693cbd138dad99188ba1cd444d4b4d13306365a1e1dc35c6032",
+      "reference": "I'm Marek Lis. Order F six one zero is damaged; I'd like a replacement for the monitor.",
+      "surface_wer": 0.3157894736842105,
+      "hypothesis": "I'm Merrick Lees. Order F610 is damaged. I'd like a replacement for the monitor",
+      "seconds": 0.408
+    },
+    {
+      "case_id": "support-wrong-item-pl-en",
+      "variant": "mixed",
+      "domain": "support",
+      "turn": 1,
+      "audio_sha256": "b57eb4cf891d219b67c94a7be8499c4c3a906835f935f3d0d29fd49099cd95c7",
+      "reference": "Przepraszam, uszkodzona była klawiatura, nie monitor.",
+      "surface_wer": 0.0,
+      "hypothesis": "Przepraszam. Uszkodzona była klawiatura, nie monitor",
+      "seconds": 0.354
+    },
+    {
+      "case_id": "support-wrong-item-pl-en",
+      "variant": "mixed",
+      "domain": "support",
+      "turn": 2,
+      "audio_sha256": "a4b0b834e85aa515a537647f2236e27b15fed68bcd72cdcc18e02858262adb79",
+      "reference": "That's all. Please submit the handoff now.",
+      "surface_wer": 0.0,
+      "hypothesis": "That's all. Please submit the handoff now",
+      "seconds": 0.317
+    },
+    {
+      "case_id": "workplace-tentative-fr-en",
+      "variant": "english",
+      "domain": "workplace",
+      "turn": 0,
+      "audio_sha256": "bb9cc9af44d0a98fbbeb6becf2d57102022221b7e0d5184bc7d4e0b682cde0d1",
+      "reference": "For Vega, Omar owns the budget update. Thursday is the possible deadline.",
+      "surface_wer": 0.0,
+      "hypothesis": "For Vega, Omar owns the budget update. Thursday is the possible deadline",
+      "seconds": 0.334
+    },
+    {
+      "case_id": "workplace-tentative-fr-en",
+      "variant": "english",
+      "domain": "workplace",
+      "turn": 1,
+      "audio_sha256": "3ef85c81965a0a3e87011dfb67a88d80807841478c27cdc12c93d8a213cec01b",
+      "reference": "Thursday is only tentative; Omar needs to confirm it.",
+      "surface_wer": 0.0,
+      "hypothesis": "Thursday is only tentative. Omar needs to confirm it.",
+      "seconds": 0.39
+    },
+    {
+      "case_id": "workplace-tentative-fr-en",
+      "variant": "english",
+      "domain": "workplace",
+      "turn": 2,
+      "audio_sha256": "a4b0b834e85aa515a537647f2236e27b15fed68bcd72cdcc18e02858262adb79",
+      "reference": "That's all. Please submit the handoff now.",
+      "surface_wer": 0.0,
+      "hypothesis": "That's all. Please submit the handoff now",
+      "seconds": 0.317
+    },
+    {
+      "case_id": "workplace-tentative-fr-en",
+      "variant": "mixed",
+      "domain": "workplace",
+      "turn": 0,
+      "audio_sha256": "bb9cc9af44d0a98fbbeb6becf2d57102022221b7e0d5184bc7d4e0b682cde0d1",
+      "reference": "For Vega, Omar owns the budget update. Thursday is the possible deadline.",
+      "surface_wer": 0.0,
+      "hypothesis": "For Vega, Omar owns the budget update. Thursday is the possible deadline",
+      "seconds": 0.334
+    },
+    {
+      "case_id": "workplace-tentative-fr-en",
+      "variant": "mixed",
+      "domain": "workplace",
+      "turn": 1,
+      "audio_sha256": "feb9e35a550df34355b279f90ed1d299b2c2c98c911d3d466d1316b0e87dcc1e",
+      "reference": "Jeudi n'est qu'une date provisoire ; Omar doit encore la confirmer.",
+      "surface_wer": 0.16666666666666666,
+      "hypothesis": "Je n'ai qu'une date provisoire. Omar doit encore la confirmer",
+      "seconds": 0.786
+    },
+    {
+      "case_id": "workplace-tentative-fr-en",
+      "variant": "mixed",
+      "domain": "workplace",
+      "turn": 2,
+      "audio_sha256": "a4b0b834e85aa515a537647f2236e27b15fed68bcd72cdcc18e02858262adb79",
+      "reference": "That's all. Please submit the handoff now.",
+      "surface_wer": 0.0,
+      "hypothesis": "That's all. Please submit the handoff now",
+      "seconds": 0.317
+    }
+  ]
+}
