@@ -1,0 +1,56 @@
+{
+  "ar-gulf": {
+    "voice_id": "rpGHcNQJvO8dFNNFNj1v",
+    "library_name": "Fahad - Saudi, Warm & Confident",
+    "language": "ar",
+    "accent_label": "saudi",
+    "gender": "male",
+    "source": "ElevenLabs Voice Library (shared, community voice)",
+    "description": "A warm, confident Saudi voice in clear White Saudi dialect (لهجة بيضاء). Natural, friendly, and easy to understand — perfect for customer service, AI voice agents, IVR, storytelling, e-learning, and c"
+  },
+  "ar-egyptian": {
+    "voice_id": "LXrTqFIgiubkrMkwvOUr",
+    "library_name": "Masry - Narrative, Clear and Strong",
+    "language": "ar",
+    "accent_label": "egyptian",
+    "gender": "male",
+    "source": "ElevenLabs Voice Library (shared, community voice)",
+    "description": "Middle age Egyptian dialect arabic voice, perfect for social media reels, dialogues , storytelling and advertisements.\n"
+  },
+  "ar-levantine": {
+    "voice_id": "oJQlz7pz2yWd7MRmDUXm",
+    "library_name": "Fadi - Lebanese Conversational Voice",
+    "language": "ar",
+    "accent_label": "levantine",
+    "gender": "male",
+    "source": "ElevenLabs Voice Library (shared, community voice)",
+    "description": "A familiar and natural Lebanese voice that feels close and comfortable, like everyday conversation between people. A clear, smooth voice that conveys emotion before words, without any artificiality. E"
+  },
+  "ar-msa": {
+    "voice_id": "oUCSlKjkoFDoKamPHpAV",
+    "library_name": "Karim – Professional Multilingual Voice",
+    "language": "ar",
+    "accent_label": "modern standard",
+    "gender": "male",
+    "source": "ElevenLabs Voice Library (shared, community voice)",
+    "description": "Professional multilingual voice with a confident, sales-oriented tone.\nNative Arabic (Modern Standard), also fluent in English and French.\nClear, articulate, and reassuring — ideal for customer servic"
+  },
+  "fr-parisian": {
+    "voice_id": "gP52hjM48hyNoVCbizxO",
+    "library_name": "Alexandre - Calm, Warm & Authentic",
+    "language": "fr",
+    "accent_label": "parisian",
+    "gender": "male",
+    "source": "ElevenLabs Voice Library (shared, community voice)",
+    "description": "A calm, warm, and natural voice designed for meaningful conversations. Its relaxed pace and effortless delivery create clear, reassuring interactions that feel intuitive and human."
+  },
+  "pl-standard": {
+    "voice_id": "EmspiS7CSUabPeqBcrAP",
+    "library_name": "Mikołaj - Calm and Steady",
+    "language": "pl",
+    "accent_label": "standard",
+    "gender": "male",
+    "source": "ElevenLabs Voice Library (shared, community voice)",
+    "description": "A warm and professional voice perfect for a podcast or customer service."
+  }
+}

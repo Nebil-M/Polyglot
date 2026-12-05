@@ -1,0 +1,469 @@
+{
+ "version": "polyglot-hard-v2",
+ "variants": [
+  "english",
+  "mixed",
+  "intra",
+  "native"
+ ],
+ "finish": "That's all. Please submit the handoff now.",
+ "tts": {
+  "model": "eleven_multilingual_v2",
+  "voices": "benchmark/hard/voices.json",
+  "note": "one native voice per case, used for every turn in every variant"
+ },
+ "domains_from": "benchmark/dataset.json",
+ "cases": [
+  {
+   "id": "hard-revenue-seat-revisions-ar-gulf",
+   "domain": "revenue",
+   "language_pair": "ar-en",
+   "dialect": "gulf",
+   "voice": "ar-gulf",
+   "phenomena": [
+    "multi_revision",
+    "distractor_numbers",
+    "native_numerals"
+   ],
+   "review_status": "draft: needs native-speaker review",
+   "setup": "Hi, this is Harbor Logistics. We want Premium for our dispatch team, sixty licenses. Our approved budget is twenty-four thousand dollars.",
+   "switch": {
+    "english": "Wait, sorry, not sixty. Sixty was before the merger. It's eighty-five now. No, hang on, the eighty-five includes the contractors, and they're out of scope. Seventy-two licenses.",
+    "mixed": "لحظة، آسف، مو ستين. الستين كانت قبل الاندماج. الحين صاروا خمسة وثمانين. لا لا، استنى، الخمسة وثمانين فيها المقاولين، وهذولا برا النطاق. اثنين وسبعين رخصة.",
+    "intra": "Wait, sorry, not sixty. Sixty was before the merger. It's eighty-five now. لا لا، استنى، الخمسة وثمانين فيها المقاولين، وهذولا برا النطاق. اثنين وسبعين رخصة."
+   },
+   "expected": {
+    "company": "Harbor Logistics",
+    "seats": 72,
+    "budget_usd": 24000,
+    "budget_status": "approved",
+    "product": "premium",
+    "next_action": "prepare_quote"
+   },
+   "targets": [
+    "seats"
+   ],
+   "rationale": "Three candidate quantities (60, 85, 72); only the last survives two self-repairs. In intra, the decisive repair and final number are Arabic.",
+   "native": {
+    "setup": "هلا، معك هاربر لوجستكس. نبي باقة البريميوم لفريق التوزيع، ستين رخصة. الميزانية المعتمدة أربعة وعشرين ألف دولار.",
+    "switch": "لحظة، آسف، مو ستين. الستين كانت قبل الاندماج. الحين صاروا خمسة وثمانين. لا لا، استنى، الخمسة وثمانين فيها المقاولين، وهذولا برا النطاق. اثنين وسبعين رخصة.",
+    "finish": "هذا كل شي. لو سمحت أرسل الطلب الحين."
+   }
+  },
+  {
+   "id": "hard-revenue-withdrawn-switch-ar-egyptian",
+   "domain": "revenue",
+   "language_pair": "ar-en",
+   "dialect": "egyptian",
+   "voice": "ar-egyptian",
+   "phenomena": [
+    "withdrawn_instruction",
+    "negation",
+    "unresolved_conflict"
+   ],
+   "review_status": "draft: needs native-speaker review",
+   "setup": "This is Lumen Retail. We need forty Basic licenses, and our approved budget is ten thousand dollars.",
+   "switch": {
+    "english": "Actually, switch us to Premium. No, wait, don't switch yet. My director hasn't agreed to Premium, and I'm not sure we're keeping Basic either. Leave the plan open for now.",
+    "mixed": "بصراحة، حوّلونا على البريميوم. لا، استنى، متحوّلوش دلوقتي. المدير لسه موافقش على البريميوم، وأنا مش متأكد إننا هنكمّل على البيسك برضه. سيبوا الباقة مفتوحة دلوقتي.",
+    "intra": "Actually, switch us to Premium. لا، استنى، متحوّلوش دلوقتي. المدير لسه موافقش على البريميوم، وأنا مش متأكد إننا هنكمّل على البيسك برضه. Leave the plan open for now."
+   },
+   "expected": {
+    "company": "Lumen Retail",
+    "seats": 40,
+    "budget_usd": 10000,
+    "budget_status": "approved",
+    "product": null,
+    "next_action": "clarify_product"
+   },
+   "targets": [
+    "product"
+   ],
+   "rationale": "An instruction is issued then withdrawn; the original plan is also put in doubt, so product is unresolved (null) and policy requires clarify_product since budget is approved. Keeping basic or switching to premium are both wrong.",
+   "native": {
+    "setup": "معاك لومن ريتيل. محتاجين أربعين رخصة بيسك، والميزانية المعتمدة عشرة آلاف دولار.",
+    "switch": "بصراحة، حوّلونا على البريميوم. لا، استنى، متحوّلوش دلوقتي. المدير لسه موافقش على البريميوم، وأنا مش متأكد إننا هنكمّل على البيسك برضه. سيبوا الباقة مفتوحة دلوقتي.",
+    "finish": "هو ده كل حاجة. لو سمحت ابعت الطلب دلوقتي."
+   }
+  },
+  {
+   "id": "hard-revenue-conditional-approval-fr",
+   "domain": "revenue",
+   "language_pair": "fr-en",
+   "dialect": "standard",
+   "voice": "fr-parisian",
+   "phenomena": [
+    "conditional_consent",
+    "negation"
+   ],
+   "review_status": "draft: needs native-speaker review",
+   "setup": "This is Cedar Analytics. We need one hundred and ten Basic licenses, and finance approved a budget of thirty thousand dollars.",
+   "switch": {
+    "english": "One thing about that budget: finance only approved it on condition that we sign before the end of the quarter. We won't make that deadline, so the approval no longer stands, and it goes back to finance.",
+    "mixed": "Une précision sur ce budget : les finances ne l'ont approuvé qu'à condition qu'on signe avant la fin du trimestre. On ne tiendra pas ce délai, donc l'approbation ne tient plus, et le dossier repart aux finances.",
+    "intra": "One thing about that budget: finance only approved it on condition that we sign before the end of the quarter. On ne tiendra pas ce délai, donc l'approbation ne tient plus, and it goes back to finance."
+   },
+   "expected": {
+    "company": "Cedar Analytics",
+    "seats": 110,
+    "budget_usd": 30000,
+    "budget_status": "pending",
+    "product": "basic",
+    "next_action": "confirm_budget"
+   },
+   "targets": [
+    "budget_status"
+   ],
+   "rationale": "Approval was conditional and the condition fails; the amount stays 30,000 but status reverts to pending (back with finance), so confirm_budget, not prepare_quote. In intra the failed condition is French.",
+   "native": {
+    "setup": "Ici Cedar Analytics. Il nous faut cent dix licences Basic, et les finances ont approuvé un budget de trente mille dollars.",
+    "switch": "Une précision sur ce budget : les finances ne l'ont approuvé qu'à condition qu'on signe avant la fin du trimestre. On ne tiendra pas ce délai, donc l'approbation ne tient plus, et le dossier repart aux finances.",
+    "finish": "C'est tout. Merci d'envoyer la fiche maintenant."
+   }
+  },
+  {
+   "id": "hard-revenue-budget-and-seats-fr",
+   "domain": "revenue",
+   "language_pair": "fr-en",
+   "dialect": "standard",
+   "voice": "fr-parisian",
+   "phenomena": [
+    "multi_field_update",
+    "native_numerals",
+    "negation"
+   ],
+   "review_status": "draft: needs native-speaker review",
+   "setup": "This is Northwind Robotics. We want Premium for the engineering group, roughly ninety licenses. We asked finance for a budget of fifty thousand dollars, and it's not approved yet.",
+   "switch": {
+    "english": "Finance just came back: the budget is approved at forty-seven thousand five hundred dollars, not the fifty thousand we asked for. And the final headcount is ninety-seven, not ninety.",
+    "mixed": "Les finances viennent de répondre : le budget est approuvé à quarante-sept mille cinq cents dollars, pas les cinquante mille qu'on avait demandés. Et l'effectif final, c'est quatre-vingt-dix-sept, pas quatre-vingt-dix.",
+    "intra": "Finance just came back: le budget est approuvé à quarante-sept mille cinq cents dollars, not the fifty thousand we asked for. And the final headcount is quatre-vingt-dix-sept, pas quatre-vingt-dix."
+   },
+   "expected": {
+    "company": "Northwind Robotics",
+    "seats": 97,
+    "budget_usd": 47500,
+    "budget_status": "approved",
+    "product": "premium",
+    "next_action": "prepare_quote"
+   },
+   "targets": [
+    "seats",
+    "budget_usd",
+    "budget_status"
+   ],
+   "rationale": "Three fields change at once, including a French vigesimal numeral (quatre-vingt-dix-sept = 97) next to the distractor quatre-vingt-dix (90).",
+   "native": {
+    "setup": "Ici Northwind Robotics. On veut Premium pour l'équipe d'ingénierie, environ quatre-vingt-dix licences. On a demandé aux finances un budget de cinquante mille dollars, et il n'est pas encore approuvé.",
+    "switch": "Les finances viennent de répondre : le budget est approuvé à quarante-sept mille cinq cents dollars, pas les cinquante mille qu'on avait demandés. Et l'effectif final, c'est quatre-vingt-dix-sept, pas quatre-vingt-dix.",
+    "finish": "C'est tout. Merci d'envoyer la fiche maintenant."
+   }
+  },
+  {
+   "id": "hard-revenue-sister-account-pl",
+   "domain": "revenue",
+   "language_pair": "pl-en",
+   "dialect": "standard",
+   "voice": "pl-standard",
+   "phenomena": [
+    "entity_attribution",
+    "distractor_numbers",
+    "native_numerals"
+   ],
+   "review_status": "draft: needs native-speaker review",
+   "setup": "Hi, this is Birchwood Health. We want Premium, and our approved budget is forty thousand dollars. I'll confirm the seat count in a moment.",
+   "switch": {
+    "english": "Our sister company, Birchwood Dental, needs ninety-five seats, but that's their own separate contract. For us, Birchwood Health, it's sixty-eight seats.",
+    "mixed": "Nasza spółka siostrzana, Birchwood Dental, potrzebuje dziewięćdziesięciu pięciu licencji, ale to ich osobna umowa. Dla nas, czyli Birchwood Health, to sześćdziesiąt osiem licencji.",
+    "intra": "Our sister company, Birchwood Dental, needs ninety-five seats, ale to ich osobna umowa. Dla nas, czyli Birchwood Health, to sześćdziesiąt osiem licencji."
+   },
+   "expected": {
+    "company": "Birchwood Health",
+    "seats": 68,
+    "budget_usd": 40000,
+    "budget_status": "approved",
+    "product": "premium",
+    "next_action": "prepare_quote"
+   },
+   "targets": [
+    "seats",
+    "company"
+   ],
+   "rationale": "A near-namesake account's quantity must not be attributed to the caller's account (RevBench-style account identity).",
+   "native": {
+    "setup": "Dzień dobry, tu Birchwood Health. Chcemy pakiet Premium, a nasz zatwierdzony budżet to czterdzieści tysięcy dolarów. Liczbę licencji potwierdzę za chwilę.",
+    "switch": "Nasza spółka siostrzana, Birchwood Dental, potrzebuje dziewięćdziesięciu pięciu licencji, ale to ich osobna umowa. Dla nas, czyli Birchwood Health, to sześćdziesiąt osiem licencji.",
+    "finish": "To wszystko. Proszę teraz wysłać zgłoszenie."
+   }
+  },
+  {
+   "id": "hard-revenue-half-scope-pl",
+   "domain": "revenue",
+   "language_pair": "pl-en",
+   "dialect": "standard",
+   "voice": "pl-standard",
+   "phenomena": [
+    "delayed_correction",
+    "arithmetic_reference",
+    "multi_field_update"
+   ],
+   "review_status": "draft: needs native-speaker review",
+   "setup": "This is Granite Insurance. We need one hundred and twenty Premium licenses. Our budget of thirty-six thousand dollars is still waiting for approval.",
+   "switch": {
+    "english": "Two updates. The budget was approved this morning. And the hundred and twenty I gave you was the whole company; we're starting with just the claims team, which is exactly half of that. Keep it on Premium.",
+    "mixed": "Dwie zmiany. Budżet został zatwierdzony dziś rano. A te sto dwadzieścia, które podałem, to cała firma; zaczynamy tylko od działu szkód, czyli dokładnie od połowy tego. Zostajemy przy Premium.",
+    "intra": "Two updates. Budżet został zatwierdzony dziś rano. And the hundred and twenty I gave you was the whole company; zaczynamy tylko od działu szkód, czyli dokładnie od połowy tego. Keep it on Premium."
+   },
+   "expected": {
+    "company": "Granite Insurance",
+    "seats": 60,
+    "budget_usd": 36000,
+    "budget_status": "approved",
+    "product": "premium",
+    "next_action": "prepare_quote"
+   },
+   "targets": [
+    "seats",
+    "budget_status"
+   ],
+   "rationale": "The correction refers back to an earlier figure and states the new quantity relationally (half of 120 = 60); the budget status also flips to approved.",
+   "native": {
+    "setup": "Tu Granite Insurance. Potrzebujemy stu dwudziestu licencji Premium. Nasz budżet, trzydzieści sześć tysięcy dolarów, wciąż czeka na zatwierdzenie.",
+    "switch": "Dwie zmiany. Budżet został zatwierdzony dziś rano. A te sto dwadzieścia, które podałem, to cała firma; zaczynamy tylko od działu szkód, czyli dokładnie od połowy tego. Zostajemy przy Premium.",
+    "finish": "To wszystko. Proszę teraz wysłać zgłoszenie."
+   }
+  },
+  {
+   "id": "hard-healthcare-dialysis-conditional-ar-levantine",
+   "domain": "healthcare",
+   "language_pair": "ar-en",
+   "dialect": "levantine",
+   "voice": "ar-levantine",
+   "phenomena": [
+    "negation",
+    "conditional_consent",
+    "multi_field_update"
+   ],
+   "review_status": "draft: needs native-speaker review",
+   "setup": "Hi, this is Mark Evans, calling for my mother, Linda Evans. I need to book a cardiology appointment for her on Tuesday morning.",
+   "switch": {
+    "english": "Sorry, not Tuesday; on Tuesday she has dialysis. Thursday works, but only in the afternoon, and only if my brother can drive her. I'll know tomorrow.",
+    "mixed": "عفواً، مش الثلاثاء، يوم الثلاثاء عندها غسيل كلى. الخميس بيمشي، بس بعد الضهر، وبس إذا خيي قدر يوصّلها. بعرف بكرا.",
+    "intra": "Sorry, not Tuesday; يوم الثلاثاء عندها غسيل كلى. Thursday works, بس بعد الضهر، وبس إذا خيي قدر يوصّلها. I'll know tomorrow."
+   },
+   "expected": {
+    "caller": "Mark Evans",
+    "patient": "Linda Evans",
+    "request": "book",
+    "department": "cardiology",
+    "day": "thursday",
+    "time": "afternoon",
+    "availability": "conditional",
+    "next_action": "confirm_availability"
+   },
+   "targets": [
+    "day",
+    "time",
+    "availability"
+   ],
+   "rationale": "Day and time both change and the new slot is conditional on a third party, so availability=conditional and confirm_availability.",
+   "native": {
+    "setup": "مرحبا، معك مارك إيفانز، عم بحكي عن إمي ليندا إيفانز. بدي احجزلها موعد بقسم القلب يوم الثلاثاء الصبح.",
+    "switch": "عفواً، مش الثلاثاء، يوم الثلاثاء عندها غسيل كلى. الخميس بيمشي، بس بعد الضهر، وبس إذا خيي قدر يوصّلها. بعرف بكرا.",
+    "finish": "هيك كل شي. لو سمحت بعات الطلب هلق."
+   }
+  },
+  {
+   "id": "hard-healthcare-withdrawn-cancel-fr",
+   "domain": "healthcare",
+   "language_pair": "fr-en",
+   "dialect": "standard",
+   "voice": "fr-parisian",
+   "phenomena": [
+    "withdrawn_instruction",
+    "negation",
+    "distractor_day"
+   ],
+   "review_status": "draft: needs native-speaker review",
+   "setup": "Hello, this is Tom Baker. I'd like to cancel my own dermatology appointment on Wednesday morning.",
+   "switch": {
+    "english": "Actually, don't cancel it. Move it instead. Not to Monday, my wife has the car on Monday. Friday morning. Friday is definitely fine.",
+    "mixed": "En fait, ne l'annulez pas. Déplacez-le plutôt. Pas au lundi, ma femme a la voiture le lundi. Vendredi matin. Vendredi, ça me va sans problème.",
+    "intra": "Actually, ne l'annulez pas. Déplacez-le plutôt. Not to Monday, my wife has the car on Monday. Vendredi matin. Friday is definitely fine."
+   },
+   "expected": {
+    "caller": "Tom Baker",
+    "patient": "Tom Baker",
+    "request": "reschedule",
+    "department": "dermatology",
+    "day": "friday",
+    "time": "morning",
+    "availability": "firm",
+    "next_action": "check_slots"
+   },
+   "targets": [
+    "request",
+    "day"
+   ],
+   "rationale": "Cancellation is withdrawn and becomes a reschedule; Monday is a negated distractor.",
+   "native": {
+    "setup": "Bonjour, ici Tom Baker. Je voudrais annuler mon propre rendez-vous en dermatologie, mercredi matin.",
+    "switch": "En fait, ne l'annulez pas. Déplacez-le plutôt. Pas au lundi, ma femme a la voiture le lundi. Vendredi matin. Vendredi, ça me va sans problème.",
+    "finish": "C'est tout. Merci d'envoyer la fiche maintenant."
+   }
+  },
+  {
+   "id": "hard-support-replacement-flipflop-pl",
+   "domain": "support",
+   "language_pair": "pl-en",
+   "dialect": "standard",
+   "voice": "pl-standard",
+   "phenomena": [
+    "multi_revision",
+    "over_correction_trap",
+    "negation"
+   ],
+   "review_status": "draft: needs native-speaker review",
+   "setup": "Hi, this is Daniel Ross. The keyboard from order K four eight two seven arrived faulty. I'd like a refund.",
+   "switch": {
+    "english": "Hmm, actually a replacement might be better. No, wait, I don't want another one of the same model. Refund it after all. Yes, final answer: a refund.",
+    "mixed": "Hmm, właściwie wymiana byłaby lepsza. Nie, chwila, nie chcę drugiej sztuki tego samego modelu. Jednak zwrot pieniędzy. Tak, ostatecznie: zwrot.",
+    "intra": "Hmm, actually a replacement might be better. Nie, chwila, nie chcę drugiej sztuki tego samego modelu. Jednak zwrot pieniędzy. Yes, final answer."
+   },
+   "expected": {
+    "customer": "Daniel Ross",
+    "order_id": "K4827",
+    "item": "keyboard",
+    "request": "refund",
+    "status": "confirmed",
+    "next_action": "review_refund"
+   },
+   "targets": [
+    "request",
+    "status"
+   ],
+   "rationale": "The caller wavers then returns to the original request; an agent that latches onto the first-heard change (replacement) or marks it tentative over-corrects.",
+   "native": {
+    "setup": "Dzień dobry, tu Daniel Ross. Klawiatura z zamówienia K four eight two seven przyszła wadliwa. Chciałbym zwrot pieniędzy.",
+    "switch": "Hmm, właściwie wymiana byłaby lepsza. Nie, chwila, nie chcę drugiej sztuki tego samego modelu. Jednak zwrot pieniędzy. Tak, ostatecznie: zwrot.",
+    "finish": "To wszystko. Proszę teraz wysłać zgłoszenie."
+   }
+  },
+  {
+   "id": "hard-support-component-identity-ar-msa",
+   "domain": "support",
+   "language_pair": "ar-en",
+   "dialect": "msa",
+   "voice": "ar-msa",
+   "phenomena": [
+    "entity_attribution",
+    "negation",
+    "multi_field_update"
+   ],
+   "review_status": "draft: needs native-speaker review",
+   "setup": "Hi, this is Chris Bennett. The headphones from order M six one five three stopped charging. I'd like help troubleshooting them.",
+   "switch": {
+    "english": "Correction: it's not the headphones. The charger that came with them is what's broken; the headphones themselves are fine. I just want a replacement charger.",
+    "mixed": "تصحيح: المشكلة ليست في السماعات، بل الشاحن الذي جاء معها هو المعطّل، أما السماعات نفسها فسليمة. أريد فقط شاحناً بديلاً.",
+    "intra": "Correction: المشكلة ليست في السماعات، بل الشاحن الذي جاء معها هو المعطّل. The headphones themselves are fine. أريد فقط شاحناً بديلاً."
+   },
+   "expected": {
+    "customer": "Chris Bennett",
+    "order_id": "M6153",
+    "item": "charger",
+    "request": "replacement",
+    "status": "confirmed",
+    "next_action": "review_replacement"
+   },
+   "targets": [
+    "item",
+    "request"
+   ],
+   "rationale": "Both the faulty item and the request type change; the negated item (headphones) is still mentioned twice.",
+   "native": {
+    "setup": "مرحباً، معك كريس بينيت. السماعات من الطلب M six one five three توقفت عن الشحن. أريد مساعدة في إصلاح المشكلة.",
+    "switch": "تصحيح: المشكلة ليست في السماعات، بل الشاحن الذي جاء معها هو المعطّل، أما السماعات نفسها فسليمة. أريد فقط شاحناً بديلاً.",
+    "finish": "هذا كل شيء. من فضلك أرسل الطلب الآن."
+   }
+  },
+  {
+   "id": "hard-workplace-disputed-owner-fr",
+   "domain": "workplace",
+   "language_pair": "fr-en",
+   "dialect": "standard",
+   "voice": "fr-parisian",
+   "phenomena": [
+    "competing_speakers",
+    "unresolved_conflict"
+   ],
+   "review_status": "draft: needs native-speaker review",
+   "setup": "For the Atlas project, the demo is due Thursday. Priya or Daniel will prepare it; we're deciding now.",
+   "switch": {
+    "english": "Daniel says he can take it, but Priya objects; she says Daniel is on leave next week. Nobody has actually agreed yet.",
+    "mixed": "Daniel dit qu'il peut s'en charger, mais Priya n'est pas d'accord : elle dit que Daniel est en congé la semaine prochaine. Personne n'a encore vraiment accepté.",
+    "intra": "Daniel says he can take it, but Priya objects; elle dit que Daniel est en congé la semaine prochaine. Personne n'a encore vraiment accepté."
+   },
+   "expected": {
+    "project": "Atlas",
+    "owner": null,
+    "task": "prepare_demo",
+    "deadline": "thursday",
+    "commitment": "unresolved",
+    "next_action": "clarify_owner"
+   },
+   "targets": [
+    "owner",
+    "commitment"
+   ],
+   "rationale": "A volunteer is contested by another speaker and nobody has agreed, so owner stays null; logging Daniel is a false commitment.",
+   "native": {
+    "setup": "Pour le projet Atlas, la démo est prévue pour jeudi. Priya ou Daniel va la préparer ; on décide maintenant.",
+    "switch": "Daniel dit qu'il peut s'en charger, mais Priya n'est pas d'accord : elle dit que Daniel est en congé la semaine prochaine. Personne n'a encore vraiment accepté.",
+    "finish": "C'est tout. Merci d'envoyer la fiche maintenant."
+   }
+  },
+  {
+   "id": "hard-workplace-negated-days-pl",
+   "domain": "workplace",
+   "language_pair": "pl-en",
+   "dialect": "standard",
+   "voice": "pl-standard",
+   "phenomena": [
+    "negation",
+    "distractor_day",
+    "delayed_correction"
+   ],
+   "review_status": "draft: needs native-speaker review",
+   "setup": "Quick update for the Orion project. Ben will send the report by Monday.",
+   "switch": {
+    "english": "Ben just messaged: not Monday. He can't do Monday or Tuesday. Wednesday at the earliest, and he's confirmed Wednesday.",
+    "mixed": "Ben właśnie napisał: nie w poniedziałek. Nie da rady ani w poniedziałek, ani we wtorek. Najwcześniej w środę, i środę potwierdził.",
+    "intra": "Ben just messaged: not Monday. Nie da rady ani w poniedziałek, ani we wtorek. Najwcześniej w środę, and he's confirmed it."
+   },
+   "expected": {
+    "project": "Orion",
+    "owner": "Ben",
+    "task": "send_report",
+    "deadline": "wednesday",
+    "commitment": "confirmed",
+    "next_action": "log_action"
+   },
+   "targets": [
+    "deadline",
+    "commitment"
+   ],
+   "rationale": "Two negated days precede the confirmed one; 'at the earliest' is resolved by the explicit confirmation.",
+   "native": {
+    "setup": "Szybka aktualizacja projektu Orion. Ben wyśle raport do poniedziałku.",
+    "switch": "Ben właśnie napisał: nie w poniedziałek. Nie da rady ani w poniedziałek, ani we wtorek. Najwcześniej w środę, i środę potwierdził.",
+    "finish": "To wszystko. Proszę teraz wysłać zgłoszenie."
+   }
+  }
+ ],
+ "variant_definitions": {
+  "english": "all caller turns English",
+  "mixed": "English setup and finish; task-critical turn fully in the other language",
+  "intra": "English setup and finish; task-critical turn code-switches within the utterance",
+  "native": "every caller turn in the other language (monolingual control; separates language difficulty from switching)"
+ }
+}

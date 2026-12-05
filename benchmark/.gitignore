@@ -8,3 +8,7 @@ full_experiment/
 
 model_comparison/
 outreach_live/
+hard_runs/
+hard/audio/.cache/
+hard_agents.local.json
+!hard/audio/
