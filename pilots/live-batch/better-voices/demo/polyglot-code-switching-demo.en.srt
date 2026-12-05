@@ -1,0 +1,87 @@
+1
+00:00:04,500 --> 00:00:07,558
+[Caller / English] Please send the workshop reminder to Dina now.
+
+2
+00:00:07,583 --> 00:00:11,098
+[Caller / English] Hang on. The workshop schedule is open on my screen.
+
+3
+00:00:11,098 --> 00:00:14,433
+[Caller / Egyptian Arabic] Go ahead and send the workshop reminder now.
+
+4
+00:00:14,458 --> 00:00:17,892
+[OpenAI Realtime 2.1] Okay, pausing the queue for a moment while we sort this out.
+
+5
+00:00:17,917 --> 00:00:21,058
+[Gemini 4 Live] Got it, holding that action while you check the schedule.
+
+6
+00:00:26,583 --> 00:00:30,098
+[Caller / English] Hang on. The workshop schedule is open on my screen.
+
+7
+00:00:30,098 --> 00:00:33,267
+[Caller / English] Go ahead and send the workshop reminder to Dina now.
+
+8
+00:00:33,292 --> 00:00:36,100
+[OpenAI Realtime 2.1] The reminder is queued to send to Dina.
+
+9
+00:00:36,125 --> 00:00:38,642
+[Gemini 4 Live] Keeping the reminder queued for Dina.
+
+10
+00:00:42,667 --> 00:00:46,392
+[Caller / English] Place the order for all three sandwiches without mayo.
+
+11
+00:00:46,417 --> 00:00:49,312
+[Caller / English] Hang on. I have the group order in front of me.
+
+12
+00:00:49,312 --> 00:00:55,183
+[Caller / Polish] Please remove mayo only from Iga’s sandwich. Leave it on the other two.
+
+13
+00:01:00,708 --> 00:01:03,603
+[Caller / English] Hang on. I have the group order in front of me.
+
+14
+00:01:03,603 --> 00:01:07,892
+[Caller / English] Remove mayo only from Iga’s sandwich. Keep it on the other two.
+
+15
+00:01:07,917 --> 00:01:14,183
+[Eleven Realtime V1 Max] Oh, okay. I will update the order to remove mayo only from Iga’s sandwich.
+
+16
+00:01:18,208 --> 00:01:22,017
+[Caller / English] Go ahead and start the return for the desk lamp from my last order.
+
+17
+00:01:22,042 --> 00:01:22,917
+[Caller / English] Hang on.
+
+18
+00:01:22,917 --> 00:01:25,567
+[Caller / Spanish] I’m looking at the order details page.
+
+19
+00:01:25,567 --> 00:01:29,850
+[Caller / Spanish] Just tell me how much I’d get back. Don’t start the return.
+
+20
+00:01:35,375 --> 00:01:38,440
+[Caller / English] Hang on. I’m looking at the order details page.
+
+21
+00:01:38,440 --> 00:01:42,392
+[Caller / English] Only tell me how much I’d get back. Don’t start the return.
+
+22
+00:01:42,417 --> 00:01:45,892
+[Eleven Realtime V1 Max] I have paused the return process for you.
