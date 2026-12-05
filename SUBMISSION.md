@@ -2,7 +2,7 @@
 
 **Project name:** Polyglot
 
-**One-line summary:** Polyglot measures whether multilingual voice agents carry a caller's task-critical meaning (a corrected account ID, a phone number repaired in Arabic, a withdrawn approval in Polish) into the right action. Holding the audio fixed, a native speech-to-speech model drops mid-sentence corrections (95% → 68%), and a cascade loses about a third of non-English turns. The same model given text scores 97%.
+**One-line summary:** Polyglot tests whether voice agents still take the right action when a caller code-switches at the moment that matters (a phone number repaired in Gulf Arabic, an account ID corrected mid-sentence, a budget approval withdrawn in Polish). Across 52 tasks in 4 matched language conditions, the best system gets only 77% of tasks right in every condition and a cascade gets 25%, while the same model given text gets 80%.
 
 **Tracks:** Voice, Revenue
 
@@ -10,11 +10,11 @@
 
 **Models evaluated:** gemini-3.1-flash-live-preview, gemini-3.8-live, gemini-4-live, deepgram-voice-agent (nova-3 + gpt-4.1-mini + aura-2), gemini-3.8-live text control; v1: elevenlabs-agents
 
-**Number of tasks:** 88 headline exact-value tasks (22 cases × 4 language conditions) + 48 Hard v2 + 24 revenue CRM-state + 32 pending-action + 80 v1 = 272 tasks
+**Number of tasks:** 52 tasks × 4 language conditions = 208 scored calls per system (34 exact-value, 12 semantic-intervention, 6 CRM-action tasks)
 
 **Grader:** Deterministic code checks. Each target field must match exactly (phones and IDs digit for digit, ISO dates, integer amounts and currency). Exactly one tool submission is allowed, after the caller asks. For revenue, the final CRM state must equal gold, the namesake account must be untouched, and there must be no premature writes. No LLM judge is in the scoring path. An independent LLM-judge audit and a blind human-label sheet check the grader.
 
-**Valkyrie org and run ID:** polyglot / RUN_ID_TBD
+**Valkyrie org and run ID:** polyglot / cb569e9b-0786-4471-a5d4-068ed0dbc975 (hosted Modal run, 96 exact-value tasks, Gemini 3.8 Live: 85.4% target pass vs 86.5% locally)
 
 ---
 
@@ -37,24 +37,26 @@ ASR is scored on words, and WER near 2% looks solved. Yet a call fails on the on
 
 ## Grader
 
-Code only: exact field match on the target fields, one submission on the final turn, and for revenue a full CRM-state diff. We also report a lenient score (correct value on any turn) to separate comprehension failures from protocol failures; on the headline set they almost never differ. Grader checks: unit tests, a Valkyrie-vendored copy with 0 mismatches against the repo scorer, an independent LLM-judge agreement audit (GRADER_AUDIT_TBD), and a blind human-label sheet (`benchmark/grader_audit/sheet.html`).
+Code only: exact field match on the target fields, one submission on the final turn, and for revenue a full CRM-state diff. We also report a lenient score (correct value on any turn) to separate comprehension failures from protocol failures; on the headline set they almost never differ. Grader checks: unit tests, a Valkyrie-vendored copy with 0 mismatches against the repo scorer, an independent LLM-judge audit (99.7% agreement, κ = 0.985 on 720 calls; the only 2 disagreements are tool-schema violations), and a blind human-label sheet (`benchmark/grader_audit/sheet.html`).
 
 ## Results
 
-Exact-value set, trial 1, target pass out of 22 per condition:
+**Polyglot score** = share of tasks the agent gets fully right in **all four language conditions** (English, full switch, mid-sentence switch, fully native). Every field must be exact, the action must be correct, the protocol followed, and for CRM tasks the final state must equal gold. 52 tasks × 4 conditions = 208 calls per system, trial 1.
 
-| System | English | Mixed | Mid-sentence | Native | Total |
-|---|---:|---:|---:|---:|---:|
-| Gemini 3.1 Flash Live | 21 | 21 | 22 | 22 | 86/88 |
-| Gemini 3.8 Live | 20 | 21 | **15** | 21 | 77/88 |
-| Gemini 4 Live | 18 | 20 | 18 | 20 | 76/88 |
-| Deepgram Voice Agent (Nova-3 → GPT-4.1-mini) | 20 | **15** | **13** | **15** | 63/88 |
-| *Text control (Gemini 3.8, reference text)* | 22 | 21 | 21 | 21 | 85/88 |
+| Rank | System | **Polyglot score** [95% CI] | Per-call pass | English | Full switch | Mid-sentence | Native |
+|---|---|---:|---:|---:|---:|---:|---:|
+| 1 | Gemini 3.1 Flash Live | **76.9%** [64, 86] | 91.8% | 94% | 94% | 94% | 85% |
+| 2 | Gemini 4 Live | **63.5%** [50, 75] | 85.1% | 87% | 90% | 83% | 81% |
+| 3 | Gemini 3.8 Live | **55.8%** [42, 68] | 84.6% | 88% | 92% | **75%** | 83% |
+| 4 | Deepgram Voice Agent (Nova-3 → GPT-4.1-mini) | **25.0%** [15, 38] | 57.2% | 75% | 62% | 52% | **40%** |
+| – | *Text control: Gemini 3.8 given the reference text (not voice)* | *80.4%* | *93.5%* | *100%* | *91%* | *91%* | *91%* |
 
-- **Speech-to-speech can lose the mid-sentence switch.** Gemini 3.8 Live is near perfect on fully switched or native turns but falls to 15/22 when the switch is inside the sentence (English→intra: 6 pass→fail vs 1 the other way). Its own transcript drops the non-English correction: "My number is 0553184479." for "…لا آسف، مو أربعة أربعة سبعة تسعة. أربعة أربعة تسعة سبعة". It reproduces on the 12 fresh v3b cases (9/12 intra vs 11/12 elsewhere).
-- **The cascade loses non-English numbers.** Deepgram drops from 20/22 in English to 13–15/22 (English→intra p=0.016, exact McNemar). Nova-3 turns Egyptian "ميتين وخمسين ألف" into `2501000` and appends a repaired phone number onto the old one.
-- **Hearing, not reasoning.** The same Gemini model given the reference text scores 85/88. Most voice failures pass under text input (`demo/figures/attribution.png`).
-- **Similar totals, different failure profiles.** Gemini 3.8 and 4 total 77 vs 76, but 3.8 fails on intra-sentence switches, while 4 fails evenly, including in English. Gemini 3.1 Flash Live is near ceiling here; v2 and revenue show its limits (REVENUE_31_TBD).
-- **Revenue:** all three systems are near perfect in English (17/18 combined) and drop with language switches (38/54 combined). Failures include a withdrawn Egyptian product switch written to the CRM as premium, a Gulf seat correction kept at 85 instead of 72, a premature quote, and one write to the namesake account.
-- Reliability over 3 trials (pass^3): PASSK_TBD.
-- n is small (22 per condition), so we report exact paired tests descriptively and lead with the mechanism, shown in transcripts and audio for every call.
+Breakdown by task type (language-robust pass): exact values (34 tasks): 3.1 Flash 79%, Gemini 4 62%, Gemini 3.8 59%, Deepgram 15%. Semantic interventions (12): 67% / 75% / 58% / 42%. CRM actions (6): 83% / 50% / 33% / 50%. Full tables: [benchmark/leaderboard/REPORT.md](benchmark/leaderboard/REPORT.md).
+
+- **Mid-sentence switches break speech-to-speech models.** Gemini 3.8 Live gets 92% of fully switched turns right but only 75% of mid-sentence switches. Its own transcript drops the non-English correction: "My number is 0553184479." for "…لا آسف، مو أربعة أربعة سبعة تسعة. أربعة أربعة تسعة سبعة". The text control passes the same call.
+- **The cascade loses non-English numbers.** Deepgram falls from 75% in English to 40% fully native. Nova-3 turns Egyptian "ميتين وخمسين ألف" into `2501000` and appends a repaired phone number onto the old one (`0553184479449497`).
+- **Transcript metrics miss these failures.** Half of all task failures happen on turns transcribed with WER ≤ 10%, and 29 failing calls have the correct value in the system's own transcript (`benchmark/wer_results/REPORT.md`).
+- **CRM actions:** a withdrawn Egyptian product switch is written as premium, a Gulf seat correction is quoted at 85 instead of 72, quotes go out before the caller asks, and one write goes to the namesake account (Birchwood Dental).
+- **Reliability:** over 3 trials, Gemini 3.8 Live drops from 85% pass@1 to 75% pass^3 on v3.
+- **Even the best model is not robust.** Gemini 3.1 Flash Live drops to 85% fully native, and 23% of tasks fail in at least one language condition. The text control's 80% shows part of the remaining difficulty is reasoning over stacked corrections, not hearing.
+- Intervals are wide (52 tasks), so we lead with mechanisms that can be checked in the transcripts and audio of every call.
