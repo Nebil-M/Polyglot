@@ -7,6 +7,8 @@ measures whether an agent preserves the intended facts, corrections, uncertainty
 and conflicts across language switches and converts them into the correct
 real-world task outcome.
 
+[Track alignment and judging criteria](benchmark/TRACK_ALIGNMENT.md) · [Full experiment protocol](benchmark/FULL_EXPERIMENT.md)
+
 ## Benchmark
 
 The same task is presented as matched English and multilingual conversations.
@@ -71,7 +73,10 @@ direction to multi-turn voice agents completing tasks.
 The [stateful CRM sandbox](benchmark/actions/README.md) additionally tests
 actual simulated record updates, quotes and follow-ups under inter-turn and
 intra-turn switches. It is a dedicated revenue-track extension, not a
-requirement for the general benchmark.
+requirement for the general benchmark. The [outreach simulator](benchmark/actions/outreach.py)
+extends the RevBench outreach example: it executes a buyer's multilingual
+opt-out or date correction, advances a fictional calendar, and audits the
+resulting email ledger and untouched namesake account.
 
 See [original idea specification](idea-spec.md) for the motivation.
 
