@@ -56,7 +56,7 @@ class GeminiLiveModel(VoiceModel):
                                 await session.send_tool_response(
                                     function_responses=[types.FunctionResponse(id=call.id, name=call.name, response={"result": TOOL_RESULT})]
                                 )
-                            if index == len(turns) - 1:
+                            if index == len(turns) - 1 and len(tool_list(tool)) == 1:
                                 done = True
                                 break
                         content = message.server_content

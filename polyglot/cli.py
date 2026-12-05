@@ -8,7 +8,7 @@ from pathlib import Path
 from polyglot.judge import DEFAULT_JUDGE
 from polyglot.record import load_records
 
-ENV_KEYS = ("OPENAI_API_KEY", "GEMINI_API_KEY", "ELEVENLABS_API_KEY", "AI_GATEWAY_API_KEY")
+ENV_KEYS = ("OPENAI_API_KEY", "GEMINI_API_KEY", "ELEVENLABS_API_KEY", "DEEPGRAM_API_KEY", "AI_GATEWAY_API_KEY")
 
 
 def load_env(path: Path = Path(".env")) -> None:
@@ -66,6 +66,16 @@ def main() -> None:
     p.add_argument("--answer", choices=["form", "spoken"], default="form", help="form: the model submits the handoff form. spoken: free response, the model says the handoff out loud")
     p.add_argument("--judge-model", default=DEFAULT_JUDGE, help="LLM that reads the form off a spoken handoff (or mock)")
     p.add_argument("--no-judge", action="store_true", help="Spoken answers only: skip the LLM judge and save the answers for grading by hand")
+    p = sub.add_parser("eval", help="The whole benchmark for one model: asks for a missing API key, runs on Valkyrie + Modal (or --local), prints one report")
+    select(p)
+    p.add_argument("--model", required=True, help="e.g. elevenlabs_agent:eleven_realtime_v1_max, gemini_live:gemini-4-live, openai_realtime:gpt-realtime-2.1, deepgram_agent")
+    p.add_argument("--local", action="store_true", help="Run on this machine instead of Valkyrie; also runs interruption mode")
+    p.add_argument("--skip-interrupt", action="store_true", help="--local only: leave out interruption mode")
+    p.add_argument("--output-dir", type=Path, default=Path("outputs"))
+    p.add_argument("--run-id")
+    p.add_argument("--answer", choices=["form", "spoken"], default="form")
+    p.add_argument("--judge-model", default=DEFAULT_JUDGE)
+    p.add_argument("--no-judge", action="store_true")
     p = sub.add_parser("interrupt", help="Interruption mode: the caller cuts in mid-reply and a timed mock service commits the action")
     p.add_argument("--model", required=True, help="gemini, openai, elevenlabs or mock, optionally with :model-name")
     p.add_argument("--set", default="better-voices", help="Folder under interruptions/ with the caller audio and manifest")
@@ -93,6 +103,10 @@ def main() -> None:
     if args.command == "list":
         for r in records:
             print(f"{r.id}\t{r.task_type}\t{r.variant}\t{','.join(r.languages)}\t{len(r.turns)} turns")
+    elif args.command == "eval":
+        from polyglot import evaluate
+
+        evaluate.main(args, records)
     elif args.command == "audio":
         from polyglot.tts import get_tts, make_audio
 

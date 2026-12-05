@@ -50,7 +50,7 @@ class OpenAIRealtimeModel(VoiceModel):
                 await conn.conversation.item.create(item=_audio_item(pcm))
                 started = time.monotonic()
                 await conn.response.create()
-                said = []
+                said, rounds = [], 0
                 while True:
                     event = await conn.recv()
                     if event.type == "response.output_audio.delta":
@@ -60,12 +60,19 @@ class OpenAIRealtimeModel(VoiceModel):
                     elif event.type == "error":
                         return CallResult(submissions, replies + ["".join(said)], bytes(audio), self.name, meta, error=str(event.error))
                     elif event.type == "response.done":
+                        called = False
                         for item in event.response.output or []:
                             if item.type == "function_call":
+                                called = True
                                 submissions.append({"turn": index, "name": item.name, "fields": json.loads(item.arguments or "{}")})
                                 await conn.conversation.item.create(
                                     item={"type": "function_call_output", "call_id": item.call_id, "output": TOOL_RESULT}
                                 )
+                        # With several tools (CRM mode) the model may need another response to make its next call.
+                        if called and len(tool_list(tool)) > 1 and rounds < 3:
+                            rounds += 1
+                            await conn.response.create()
+                            continue
                         break
                 replies.append("".join(said))
                 meta["turn_seconds"].append(round(time.monotonic() - started, 2))
