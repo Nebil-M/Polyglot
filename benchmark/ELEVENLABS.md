@@ -60,3 +60,17 @@ Use human-recorded turns separately with the same replay protocol.
 
 The CRM sandbox is an optional revenue-specific extension. Its scoring of
 simulated state mutations is distinct from this general handoff benchmark.
+
+## Standalone Scribe diagnostics
+
+Inspect recognition independently of the agent's LLM and tool decisions:
+
+```sh
+python3 -m benchmark.eleven_voice --case healthcare-department-ar-en --transcribe
+```
+
+Scribe reads the exact same caller WAVs. The report includes reference and
+actual transcript, surface WER per turn, and mean WER for the switched turn
+specifically (so the identical setup and fixed request do not dilute it).
+Number formatting or spelling can inflate surface WER; it is not the
+semantic task metric.
