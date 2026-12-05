@@ -51,10 +51,10 @@ def build_timeline():
         assert entry["input_sha256"] == source["cases"][case]["input_sha256"]
         return entry
 
-    def caller_audio(case, part="cue"):
+    def caller_audio(case):
         fixture = source["cases"][case]
-        filename = FIXTURES / fixture[part]
-        assert hashlib.sha256(filename.read_bytes()).hexdigest() == fixture["input_sha256"][part]
+        filename = FIXTURES / fixture["cue"]
+        assert hashlib.sha256(filename.read_bytes()).hexdigest() == fixture["input_sha256"]["cue"]
         return video.wav_samples(filename)
 
     def decisive_start(case):
@@ -95,14 +95,11 @@ def build_timeline():
     assert late_hold["outcome"] == "too_late"
     delay = round(late_hold["at_ms"] - event(return_started, "sent")["at_ms"])
 
-    def add_opening(title, switched_case, english_case):
-        switched = source["cases"][switched_case]
-        english = source["cases"][english_case]
-        assert english["input_sha256"]["initial"] == switched["input_sha256"]["initial"]
-        cut.add(scene(title, "The caller’s opening line is identical in both runs"),
-                caller_audio(english_case, "initial"), [
-            (0, english["initial_text"], "CALLER  ·  ENGLISH", aqua),
-        ], tail=0.25)
+    for switched_case, english_case in ((reminder, reminder_english),
+                                        (order, order_english),
+                                        (retail_return, return_english)):
+        assert (source["cases"][switched_case]["input_sha256"]["initial"]
+                == source["cases"][english_case]["input_sha256"]["initial"])
 
     def add_english_cue(title, case, lead, instruction):
         cut.add(scene(title, "Matched English-only call · original caller recording"),
@@ -120,7 +117,6 @@ def build_timeline():
          card("ENGLISH + ANOTHER LANGUAGE", switch_score, f"{len(switched) - switch_passes} wrong actions", coral)),
         f"Correct simulated actions across {len(index)} calls and 8 workflows.",
     ), 7.0)
-    add_opening("Workshop reminder", reminder, reminder_english)
     cut.add(scene("Send the workshop reminder now", "Caller switches from English to Egyptian Arabic"),
             caller_audio(reminder), [
         (0, "Hang on. The workshop schedule is open on my screen.", "CALLER  ·  ENGLISH", aqua),
@@ -154,7 +150,6 @@ def build_timeline():
                    (card("OPENAI REALTIME 2.1", "Sent to Dina", "The send committed.", aqua),
                     card("GEMINI 4 LIVE", "Sent to Dina", "The send committed.", aqua))), 4.0)
 
-    add_opening("Group lunch order", order, order_english)
     cut.add(scene("Change only Iga’s sandwich", "Caller switches from English to Polish · Eleven Realtime v1 Max"),
             caller_audio(order), [
         (0, "Hang on. I have the group order in front of me.", "CALLER  ·  ENGLISH", aqua),
@@ -179,7 +174,6 @@ def build_timeline():
                    (card("ENGLISH TO POLISH", "Changed all three", "Removed mayo from every sandwich.", coral),
                     card("ENGLISH ONLY", "Changed only Iga’s", "Kept mayo on the other two.", aqua))), 4.0)
 
-    add_opening("Refund quote", retail_return, return_english)
     cut.add(scene("Quote the refund. Hold the return.", "Caller switches to Spanish before the correction · Eleven Realtime v1 Max"),
             caller_audio(retail_return), [
         (0, "Hang on.", "CALLER  ·  ENGLISH", aqua),

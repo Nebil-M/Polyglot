@@ -4,7 +4,7 @@
 
 The opening compares the simulator’s action scores across English-only, other-language-only, and code-switched calls. The three featured failures are cases where the same model passed both single-language controls.
 
-Each example plays the shared opening once, then the original code-switched interruption and the matched English-only interruption. The English control includes the original model reply and the action verified by the simulator.
+Each example plays the original code-switched interruption and its matched English-only interruption. The English control includes the original model reply and the action verified by the simulator.
 
 | Workflow | Code-switched case | English control | English action |
 | --- | --- | --- | --- |
