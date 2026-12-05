@@ -1,0 +1,17 @@
+# One-time setup (e.g., install system tools, global CLIs).
+initialize: |
+  sudo apt-get update && sudo DEBIAN_FRONTEND=noninteractive apt-get install -y ffmpeg espeak-ng
+  curl -LsSf https://astral.sh/uv/install.sh | sh
+  echo "PATH=$HOME/.local/bin:$PATH" >> $ENVRC
+  $HOME/.local/bin/uv tool install valkyrie-cli
+# Install project dependencies (runs during builds, surfaced to agent at session start).
+maintenance: |
+  python3 -m venv .venv
+  if [ -f pyproject.toml ]; then .venv/bin/pip install -e '.[dev]'; fi
+knowledge:
+  - name: test
+    contents: |
+      .venv/bin/pytest -q
+  - name: build
+    contents: |
+      .venv/bin/python scripts/build_valkyrie.py   # writes build/valkyrie/{dataset,agent}
