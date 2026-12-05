@@ -22,7 +22,7 @@ from benchmark.run import dataset, make_prompt, score, summarize
 from benchmark.actions.audio import render, verify, wav
 from benchmark.actions.run import wer
 from benchmark.targets import target_metrics, paired_target_summary
-from revenue import eval as api
+from benchmark.revenue import eval as api
 
 ROOT = Path(__file__).resolve().parent
 VARIANTS = ("english", "mixed")

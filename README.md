@@ -104,8 +104,8 @@ Side-by-side comparison: [docs/related-work.md](docs/related-work.md).
 
 ```bash
 ./reproduce.sh                  # rebuilds every report, the leaderboard and the figures from the tracked results (offline, no keys)
-./reproduce.sh --live SYSTEM    # reruns the calls: gemini-3.1-flash-live-preview | gemini-3.8-live | gemini-4-live | deepgram-agent | gemini-text
-                                # (needs GEMINI_API_KEY / DEEPGRAM_API_KEY)
+./reproduce.sh --live SYSTEM    # reruns the calls: gemini-3.1-flash-live-preview | gemini-3.8-live | gemini-4-live | deepgram-agent | openai-realtime | gemini-text
+                                # (needs GEMINI_API_KEY / DEEPGRAM_API_KEY / OPENAI_API_KEY)
 python -m unittest discover -s benchmark -t . -q
 ```
 
@@ -121,13 +121,13 @@ Hosted run `cb569e9b-0786-4471-a5d4-068ed0dbc975` reproduced the local result wi
 
 | Path | What it is |
 |---|---|
-| `benchmark/` | The Polyglot benchmark: tasks (`hard*/cases.json`, `revenue_state.py`), caller audio, runners, graders, reports, leaderboard, grader audit |
-| `docs/` | Related work, linguistic review, the spoken-answer harness guide, original idea spec, and archived v1 notes |
-| `reproduce.sh` | One command that rebuilds every report and figure from the tracked results |
-| `valkyrie/` | Hosted packaging for Vals AI Valkyrie (task export, agent, vendored grader, metric) |
-| `polyglot/`, `situations/`, `scripts/`, `tests/` | Spoken-answer harness (Nebil): the model answers a follow-up question out loud, and an LLM extracts the fields, which are graded against an answer key; hospital situation. See [docs/spoken-answer-harness.md](docs/spoken-answer-harness.md) |
-| `pilots/` | Live pilots (Alex): live barge-in action batch, Egyptian Arabic / Polish correction pilots, voice-model comparison, case bank and prior art (`pilots/case-bank/`). See [pilots/README.md](pilots/README.md) |
-| `revenue/` | Revenue CRM simulator and scorer used by the CRM tasks |
+| `benchmark/` | The benchmark: tasks (`hard*/cases.json`), caller audio, voice-system runners (`hard_run.py`, `revenue_state.py`), the CRM simulator (`benchmark/revenue/`), graders, reports, leaderboard and grader audit |
+| `reproduce.sh` | Rebuilds every report and figure from the tracked results; `--live SYSTEM` reruns the calls |
+| `valkyrie/` | Hosted packaging for Vals AI Valkyrie |
+| `polyglot/` | Spoken-answer harness (Nebil): the model answers a follow-up question out loud and is graded field by field; tasks in `polyglot/situations/`. Guide: [docs/spoken-answer-harness.md](docs/spoken-answer-harness.md) |
+| `pilots/` | Live pilots (Alex): live barge-in batch with OpenAI gpt-realtime and Gemini Live, outbox consent, voice comparison, case bank. See [pilots/README.md](pilots/README.md) |
+| `demo/` | Figures and demo material |
+| `docs/` | Related work, linguistic review, harness guide, archived notes |
 
 ## Limitations
 

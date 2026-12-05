@@ -5,8 +5,8 @@ from pathlib import Path
 from types import SimpleNamespace
 from unittest.mock import patch
 
-import eval as runner
-from make_cases import build
+from benchmark.revenue import eval as runner
+from benchmark.revenue.make_cases import build
 
 class EvaluationTests(unittest.TestCase):
     def test_dataset_integrity(self):

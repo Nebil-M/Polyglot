@@ -1760,6 +1760,230 @@ def write_readme(v3, v2):
     print("wrote", rel(OUT/"README.md"))
 
 
+# ---------------------------------------------------------------------------
+# README figures (paper / FT style): leaderboard, condition_profile, heatmap_target_pass.
+# All three read benchmark/leaderboard/results.json only.
+# ---------------------------------------------------------------------------
+INK, MUTED, RULE, GRIDC = "#222222", "#6b6b6b", "#bdbdbd", "#e6e6e6"
+PAPER_COLORS = {"gemini-live-gemini-3.1-flash-live-preview": "#1f4e79",   # deep blue
+                "gemini-live-gemini-4-live": "#5b9bbd",                   # light blue
+                "gemini-live-gemini-3.8-live": "#3d3d3d",                 # dark grey
+                "deepgram-agent-gpt-4.1-mini": "#c0622b"}                 # burnt orange
+PAPER_NAMES = {"gemini-live-gemini-3.1-flash-live-preview": "Gemini 3.1 Flash Live",
+               "gemini-live-gemini-4-live": "Gemini 4 Live", "gemini-live-gemini-3.8-live": "Gemini 3.8 Live",
+               "deepgram-agent-gpt-4.1-mini": "Deepgram Voice Agent"}
+PAPER_COND = {"english": "English", "mixed": "Full switch", "intra": "Mid-sentence", "native": "Native"}
+PAPER_RC = {"font.family": ["Arial", "Helvetica", "DejaVu Sans"], "font.size": 14,
+            "axes.edgecolor": RULE, "axes.linewidth": 0.8, "xtick.color": MUTED, "ytick.color": INK,
+            "xtick.labelsize": 13, "ytick.labelsize": 14, "xtick.major.size": 0, "ytick.major.size": 0,
+            "axes.spines.left": False, "axes.spines.top": False, "axes.spines.right": False}
+
+
+def paper_name(s):
+    if is_text(s):
+        return "Text control"
+    return PAPER_NAMES.get(s, pretty(s))
+
+
+def paper_color(s, voice):
+    return PAPER_COLORS.get(s) or system_color(s, voice)
+
+
+def paper_head(fig, title, sub):
+    fig.text(0.02, 0.975, title, ha="left", va="top", fontsize=19, fontweight="bold", color=INK)
+    fig.text(0.02, 0.905, sub, ha="left", va="top", fontsize=13, color=MUTED)
+
+
+def paper_save(fig, name, caption):
+    OUT.mkdir(parents=True, exist_ok=True)
+    fig.savefig(OUT/f"{name}.png", dpi=220, metadata={"Software": None}, bbox_inches=None)
+    fig.savefig(OUT/f"{name}.svg", metadata={"Date": None}, bbox_inches=None)
+    plt.close(fig)
+    MADE.append((name, rel(LEADERBOARD), caption))
+    print("wrote", rel(OUT/f"{name}.png"), "+ .svg")
+
+
+def paper_order(L):
+    S = L["systems"]
+    voice = sorted(L["voice"], key=lambda s: -lb_primary(S[s])[0]/max(lb_primary(S[s])[1], 1))
+    return voice, L["text"]
+
+
+def fig_leaderboard_paper():
+    L = load_leaderboard()
+    if not L:
+        return
+    S = L["systems"]
+    voice, text = paper_order(L)
+    with plt.rc_context(PAPER_RC):
+        fig = plt.figure(figsize=(11, 5.6))
+        ax = fig.add_axes([0.25, 0.12, 0.70, 0.66])
+        rows, y = [], 0.0
+        for s in voice:
+            rows.append((s, y))
+            y += 1
+        div = y - 0.5 + 0.35
+        y += 0.7
+        for s in text:
+            rows.append((s, y))
+            y += 1
+        DATA["leaderboard"] = {"source": rel(LEADERBOARD), "ci": "Wilson 95%",
+                               "metric": "share of cases passed strictly in all four language conditions",
+                               "systems": {}}
+        for s, yy in rows:
+            k, n, _, _ = lb_primary(S[s])
+            p = k/n
+            lo, hi = wilson(k, n)
+            if is_text(s):
+                ax.barh(yy, p, height=0.6, facecolor="white", edgecolor=MUTED, lw=1.4, zorder=2)
+            else:
+                ax.barh(yy, p, height=0.6, color=paper_color(s, voice), lw=0, zorder=2)
+            ax.plot([lo, hi], [yy, yy], color="black", lw=1.1, zorder=3, solid_capstyle="butt")
+            for xv in (lo, hi):
+                ax.plot([xv, xv], [yy-0.09, yy+0.09], color="black", lw=1.1, zorder=3)
+            ax.text(hi + 0.015, yy, f"{p*100:.1f}%", va="center", ha="left", fontsize=14,
+                    color=MUTED if is_text(s) else INK, fontweight="normal" if is_text(s) else "bold")
+            DATA["leaderboard"]["systems"][s] = {"k": k, "n": n, "rate": p, "ci95": [round(lo, 4), round(hi, 4)]}
+        if text:
+            ax.axhline(div, color=RULE, lw=0.8, xmin=-0.30, xmax=1.0, clip_on=False)
+            ax.text(0.0, div + 0.12, "text control (not voice)", transform=ax.get_yaxis_transform(),
+                    ha="left", va="top", fontsize=12, color=MUTED, style="italic")
+        ax.set_yticks([yy for _, yy in rows])
+        ax.set_yticklabels([paper_name(s) if not is_text(s) else "Gemini 3.8 Live, text input" for s, _ in rows])
+        for lab, (s, _) in zip(ax.get_yticklabels(), rows):
+            if is_text(s):
+                lab.set_color(MUTED)
+        ax.set_ylim(y - 0.4, -0.6)
+        ax.set_xlim(0, 1)
+        ax.set_xticks([0, .25, .5, .75, 1])
+        ax.set_xticklabels(["0%", "25%", "50%", "75%", "100%"])
+        ax.spines["bottom"].set_visible(False)
+        ax.tick_params(axis="x", pad=2)
+        nv = sorted({lb_primary(S[s])[1] for s in voice})
+        nt = sorted({lb_primary(S[s])[1] for s in text})
+        paper_head(fig, "Polyglot score by system",
+                   f"Cases passed in all four language conditions, with 95% Wilson CI. "
+                   f"n = {'/'.join(map(str, nv))} cases (text control {'/'.join(map(str, nt))}). "
+                   f"Source: {rel(LEADERBOARD)}")
+        paper_save(fig, "leaderboard",
+                   "Polyglot score (share of cases passing strictly in all four language conditions) per voice "
+                   "system with 95% Wilson CIs; the hollow bar is the text-input control, not a voice system.")
+
+
+def _spread(vals, gap):
+    """Nudge label y-positions apart so none are closer than `gap` (keeps order)."""
+    idx = sorted(range(len(vals)), key=lambda i: vals[i])
+    out = list(vals)
+    for _ in range(50):
+        moved = False
+        for a, b in zip(idx, idx[1:]):
+            d = out[b] - out[a]
+            if d < gap:
+                shift = (gap - d)/2
+                out[a] -= shift
+                out[b] += shift
+                moved = True
+        if not moved:
+            break
+    return out
+
+
+def fig_condition_profile_paper():
+    L = load_leaderboard()
+    if not L:
+        return
+    S = L["systems"]
+    voice, text = paper_order(L)
+    x = list(range(4))
+    with plt.rc_context(PAPER_RC):
+        fig = plt.figure(figsize=(11, 6.2))
+        ax = fig.add_axes([0.08, 0.10, 0.66, 0.70])
+        ends, DATA["condition_profile"] = [], {"source": rel(LEADERBOARD), "systems": {}}
+        for s in text + voice:
+            kn = [(S[s]["variants"][v]["k"], S[s]["variants"][v]["n"]) for v in VARIANTS]
+            p = [k/n for k, n in kn]
+            if is_text(s):
+                ax.plot(x, p, color="#9a9a9a", lw=1.8, ls=(0, (4, 3)), marker="o", ms=6, mfc="white",
+                        mec="#9a9a9a", mew=1.4, zorder=2)
+                ends.append((p[-1], "Text control (not voice)", "#8a8a8a"))
+            else:
+                c = paper_color(s, voice)
+                ax.plot(x, p, color=c, lw=2.4, marker="o", ms=8, zorder=3)
+                ends.append((p[-1], paper_name(s), c))
+            DATA["condition_profile"]["systems"][s] = {v: {"k": k, "n": n} for v, (k, n) in zip(VARIANTS, kn)}
+        ys = _spread([e[0] for e in ends], 0.042)
+        for (yv, lab, c), yl in zip(ends, ys):
+            ax.text(3.12, yl, lab, va="center", ha="left", fontsize=13.5, color=c,
+                    fontweight="normal" if lab.startswith("Text") else "bold", clip_on=False)
+        ax.set_xticks(x)
+        ax.set_xticklabels([PAPER_COND[v] for v in VARIANTS], color=INK, fontsize=14)
+        ax.set_xlim(-0.15, 3.05)
+        ax.set_ylim(0.34, 1.02)
+        ax.set_yticks([.4, .6, .8, 1])
+        ax.set_yticklabels(["40%", "60%", "80%", "100%"], color=MUTED)
+        ax.grid(axis="y", color=GRIDC, lw=0.8)
+        ax.set_axisbelow(True)
+        ax.spines["bottom"].set_color(RULE)
+        nv = sorted({S[s]["variants"][v]["n"] for s in voice for v in VARIANTS})
+        nt = sorted({S[s]["variants"][v]["n"] for s in text for v in VARIANTS})
+        paper_head(fig, "Pass rate by language condition",
+                   f"Calls passed strictly, per condition. n = {'/'.join(map(str, nv))} calls per point "
+                   f"(text control {'/'.join(map(str, nt))}). Source: {rel(LEADERBOARD)}")
+        paper_save(fig, "condition_profile",
+                   "Per-call strict all-pass rate per language condition, one line per voice system; the dashed "
+                   "grey line is the text-input control.")
+
+
+def fig_heatmap_paper():
+    L = load_leaderboard()
+    if not L:
+        return
+    S = L["systems"]
+    voice, text = paper_order(L)
+    order = voice + text
+    cmap = LinearSegmentedColormap.from_list("paper_blue", ["#f4f7fb", "#9ebcd9", "#1f4e79"])
+    lo_v = 0.3
+    with plt.rc_context(PAPER_RC):
+        fig = plt.figure(figsize=(11, 5.6))
+        ax = fig.add_axes([0.25, 0.06, 0.72, 0.70])
+        DATA["heatmap_target_pass"] = {"source": rel(LEADERBOARD), "metric": "per-call strict all-pass",
+                                       "systems": {}}
+        gap = 0.25
+        for i, s in enumerate(order):
+            yy = i + (gap if is_text(s) else 0)
+            for j, v in enumerate(VARIANTS):
+                k, n = S[s]["variants"][v]["k"], S[s]["variants"][v]["n"]
+                p = k/n
+                t = min(max((p - lo_v)/(1 - lo_v), 0), 1)
+                ax.add_patch(Rectangle((j, yy), 1, 1, facecolor=cmap(t), edgecolor="white", lw=3))
+                ax.text(j + 0.5, yy + 0.5, f"{p*100:.0f}%", ha="center", va="center", fontsize=15,
+                        color="white" if t > 0.55 else INK)
+            DATA["heatmap_target_pass"]["systems"][s] = {v: S[s]["variants"][v] for v in VARIANTS}
+        ys = [i + (gap if is_text(s) else 0) + 0.5 for i, s in enumerate(order)]
+        ax.set_xlim(0, 4)
+        ax.set_ylim(len(order) + gap, 0)
+        ax.set_yticks(ys)
+        ax.set_yticklabels([paper_name(s) if not is_text(s) else "Text control (not voice)" for s in order])
+        for lab, s in zip(ax.get_yticklabels(), order):
+            if is_text(s):
+                lab.set_color(MUTED)
+                lab.set_style("italic")
+        ax.xaxis.tick_top()
+        ax.set_xticks([j + 0.5 for j in range(4)])
+        ax.set_xticklabels([PAPER_COND[v] for v in VARIANTS], color=INK, fontsize=14)
+        ax.tick_params(axis="x", pad=6)
+        for sp in ax.spines.values():
+            sp.set_visible(False)
+        nv = sorted({S[s]["variants"][v]["n"] for s in voice for v in VARIANTS})
+        nt = sorted({S[s]["variants"][v]["n"] for s in text for v in VARIANTS})
+        paper_head(fig, "Pass rate by system and condition",
+                   f"Calls passed strictly. n = {'/'.join(map(str, nv))} per cell "
+                   f"(text control {'/'.join(map(str, nt))}). Source: {rel(LEADERBOARD)}")
+        paper_save(fig, "heatmap_target_pass",
+                   "Per-call strict all-pass rate per voice system and language condition (darker = higher); "
+                   "the bottom row is the text-input control, not a voice system.")
+
+
 def main():
     global OUT
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -1776,12 +2000,10 @@ def main():
     print(f"main results: {rel(v3['dir'])} ({v3['name']}, {len(v3['rows'])} rows, "
           f"systems: {', '.join(sorted({r['system'] for r in v3['rows']}))})")
     OUT.mkdir(parents=True, exist_ok=True)
-    fig_leaderboard()
+    fig_leaderboard_paper()
     fig_slices()
-    fig_heatmap(v3, "heatmap_target_pass", "Target-field pass rate: voice systems × condition",
-                "Target-field pass rate (k/n) per voice system and condition; the dashed grey row is a "
-                "text-input control, not a voice system.")
-    fig_condition_profile(v3)
+    fig_heatmap_paper()
+    fig_condition_profile_paper()
     fig_attribution(v3)
     fig_taxonomy(v3)
     fig_revenue()

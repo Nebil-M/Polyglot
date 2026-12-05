@@ -17,9 +17,9 @@ from pathlib import Path
 from benchmark import eleven_voice as ev
 from benchmark import full_run as fr
 from benchmark.hard_run import (AUDIO, DEEPGRAM_THINK, DEEPGRAM_VOICE, VARIANTS,
-                                hard_dataset, preflight)
+                                hard_dataset, preflight, OPENAI_MODEL, openai_session)
 from benchmark.actions.cases import CATALOG
-from revenue import eval as api
+from benchmark.revenue import eval as api
 
 ROOT = Path(__file__).resolve().parent
 RUNS = ROOT/"revenue_state_runs"
@@ -338,6 +338,14 @@ def execute(case, variant, system, audio, out, attempts):
 
 
 def build_system(args):
+    if args.system == "openai-realtime":
+        model = args.model or OPENAI_MODEL
+        def replay(prompt, files, respond):
+            async def go():
+                res = await openai_session(model, prompt, files, TOOLS, respond)
+                return {k: res[k] for k in ("events", "calls", "user_transcripts", "agent_text")}
+            return go()
+        return {"label": "openai-realtime-"+model, "replay": replay, "workers": 3}
     if args.system == "deepgram":
         def replay(prompt, files, respond): return deepgram_replay(prompt, files, respond)
         return {"label": "deepgram-agent-"+DEEPGRAM_THINK["model"], "replay": replay, "workers": 3}
@@ -405,8 +413,8 @@ def report(runs=RUNS, out=RESULTS, data=None):
 
 def main():
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("--system", choices=["gemini-live", "deepgram"])
-    p.add_argument("--model", choices=GEMINI_MODELS)
+    p.add_argument("--system", choices=["gemini-live", "deepgram", "openai-realtime"])
+    p.add_argument("--model", help="gemini-live: one of GEMINI_MODELS; openai-realtime: default gpt-realtime-2.1")
     p.add_argument("--case", action="append"); p.add_argument("--variant", choices=VARIANTS, action="append")
     p.add_argument("--attempts", type=int, default=2)
     p.add_argument("--report", action="store_true")
@@ -414,8 +422,8 @@ def main():
     args = p.parse_args()
     data = hard_dataset()
     if args.system:
-        if args.system == "gemini-live" and not args.model: p.error("--model required for gemini-live")
-        api.api_key("DEEPGRAM_API_KEY" if args.system == "deepgram" else "GEMINI_API_KEY")
+        if args.system == "gemini-live" and args.model not in GEMINI_MODELS: p.error(f"--model must be one of {GEMINI_MODELS}")
+        api.api_key({"deepgram": "DEEPGRAM_API_KEY", "openai-realtime": "OPENAI_API_KEY"}.get(args.system, "GEMINI_API_KEY"))
         cases = [c for c in revenue_cases(data) if not args.case or c["id"] in args.case]
         variants = args.variant or list(VARIANTS)
         preflight(dict(data, cases=cases), AUDIO, list(VARIANTS))

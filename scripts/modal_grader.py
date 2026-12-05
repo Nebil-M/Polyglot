@@ -1,7 +1,7 @@
 """OpenAI-compatible grader LLM on Modal (vLLM on one L40S, scales to zero). Requests need a Modal proxy token.
 
     modal deploy scripts/modal_grader.py
-    # base URL for build_valkyrie.py --judge-base-url: <printed web URL>/v1, --judge-model Qwen/Qwen3.5-9B
+    # base URL for python -m polyglot.build_valkyrie --judge-base-url: <printed web URL>/v1, --judge-model Qwen/Qwen3.5-9B
 """
 
 import subprocess

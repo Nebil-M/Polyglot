@@ -14,7 +14,7 @@ from benchmark.run import dataset, summarize
 from benchmark.targets import TARGETS, paired_target_summary
 from benchmark.actions.audio import render, verify, wav
 from benchmark.actions.run import wer
-from revenue import eval as api
+from benchmark.revenue import eval as api
 
 ROOT=Path(__file__).resolve().parent
 

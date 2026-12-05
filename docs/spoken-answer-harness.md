@@ -1,12 +1,12 @@
-# Spoken-answer harness (`polyglot/` + `situations/`)
+# Spoken-answer harness (`polyglot/`, data in `polyglot/situations/`)
 
 The main benchmark ([`../benchmark/`](../benchmark/)) grades an agent's tool calls deterministically. This harness covers the other half: the model hears a recorded call plus a spoken follow-up question, answers out loud, and the answer is graded with an LLM extractor plus code checks. It uses the same idea: every task has a code-switched call and a single-language control, and the score gap is the cost of code-switching.
 
 ## Layout
 
 ```
-situations/task_types.yaml        slip-up types shared by all situations
-situations/hospital/
+polyglot/situations/task_types.yaml  slip-up types shared by all situations
+polyglot/situations/hospital/
   situation.yaml                  speakers, model role, follow-up question, scorable fields
   tasks/correction-01.yaml        task type, expected answers, code_switched + control scripts
   audio/<task>-<variant>.wav      call audio
@@ -17,11 +17,11 @@ polyglot/
   asr.py  scoring.py              transcribe the spoken answer; grade it
   cli.py  runner.py               local runs (`polyglot` command)
   valkyrie_agent.py  valkyrie_grader.py   same pipeline as a Valkyrie agent + verifier
-scripts/build_valkyrie.py         writes the Valkyrie dataset and agent to build/valkyrie/
+polyglot/build_valkyrie.py        writes the Valkyrie dataset and agent to build/valkyrie/
 valkyrie/metric.py                accuracy per variant/situation/task type/field + code_switch_gap
 ```
 
-To add a task, copy [`../situations/hospital/tasks/correction-01.yaml`](../situations/hospital/tasks/correction-01.yaml), edit it and run `polyglot audio --task <name>`. New slip-up types go in [`../situations/task_types.yaml`](../situations/task_types.yaml); new voice models are adapters in `polyglot/models/` wired into `get_model`.
+To add a task, copy [`../polyglot/situations/hospital/tasks/correction-01.yaml`](../polyglot/situations/hospital/tasks/correction-01.yaml), edit it and run `polyglot audio --task <name>`. New slip-up types go in [`../polyglot/situations/task_types.yaml`](../polyglot/situations/task_types.yaml); new voice models are adapters in `polyglot/models/` wired into `get_model`.
 
 ## Run
 
@@ -49,7 +49,7 @@ Only fields listed in a task's `expected` are scored.
 ## Valkyrie
 
 ```bash
-.venv/bin/python scripts/build_valkyrie.py --situation hospital
+.venv/bin/python -m polyglot.build_valkyrie --situation hospital
 valk dataset push polyglot/hospital build/valkyrie/dataset
 valk agent push build/valkyrie/agent
 valk run start --agent polyglot-voice --dataset polyglot/hospital --model mock --provider modal --follow

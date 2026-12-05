@@ -14,4 +14,4 @@ knowledge:
       .venv/bin/pytest -q
   - name: build
     contents: |
-      .venv/bin/python scripts/build_valkyrie.py   # writes build/valkyrie/{dataset,agent}
+      .venv/bin/python -m polyglot.build_valkyrie  # writes build/valkyrie/{dataset,agent}

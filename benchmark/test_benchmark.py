@@ -7,7 +7,7 @@ from types import SimpleNamespace
 from unittest.mock import patch
 
 from benchmark import build_dataset as builder, run
-from revenue import eval as provider
+from benchmark.revenue import eval as provider
 
 class BenchmarkTests(unittest.TestCase):
     def setUp(self):

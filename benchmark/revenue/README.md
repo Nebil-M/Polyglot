@@ -24,9 +24,9 @@ The four scenario templates repeat across language pairs; do not treat those as
 - `test_eval.py`: hermetic tests, including mocked provider calls.
 
 ```bash
-cd revenue
-python3 -m unittest -v
-python3 eval.py --help
+# from the repo root
+python3 -m unittest discover -s benchmark/revenue -t . -v
+python3 -m benchmark.revenue.eval --help
 ```
 
 ## Record

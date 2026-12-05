@@ -47,7 +47,7 @@ def check_grader(args) -> dict:
 def main() -> None:
     load_env()
     parser = argparse.ArgumentParser(prog="polyglot")
-    parser.add_argument("--situations", type=Path, default=Path("situations"), help="Folder of situation folders")
+    parser.add_argument("--situations", type=Path, default=Path(__file__).resolve().parent / "situations", help="Folder of situation folders")
     sub = parser.add_subparsers(dest="command", required=True)
 
     def select(p):

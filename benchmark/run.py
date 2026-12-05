@@ -6,7 +6,7 @@ import uuid
 from collections import defaultdict
 from pathlib import Path
 
-from revenue import eval as provider
+from benchmark.revenue import eval as provider
 
 ROOT = Path(__file__).resolve().parent
 VARIANTS = ("english", "mixed")

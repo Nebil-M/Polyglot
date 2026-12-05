@@ -12,10 +12,10 @@ Each figure has a `.png` (200 dpi) and `.svg`. Every plotted number is in `figur
 
 | Figure | Data source | Caption |
 |---|---|---|
-| `leaderboard.png` | `benchmark/leaderboard/results.json` | Unified leaderboard: Polyglot score (strict all-pass over exact-value, semantic and revenue-CRM calls) per voice system with Wilson 95% CIs, partial-coverage systems hatched and unranked, the text control as a hollow diamond; below, per-condition all-pass per system with the text control as dashed diamonds. |
+| `leaderboard.png` | `benchmark/leaderboard/results.json` | Polyglot score (share of cases passing strictly in all four language conditions) per voice system with 95% Wilson CIs; the hollow bar is the text-input control, not a voice system. |
 | `slices.png` | `benchmark/leaderboard/results.json` | Strict all-pass per system and slice (exact-value, semantic, revenue CRM state) plus the pooled Polyglot score; dashed row = text control (no revenue slice). |
-| `heatmap_target_pass.png` | `benchmark/exact_results/results.json` | Target-field pass rate (k/n) per voice system and condition; the dashed grey row is a text-input control, not a voice system. |
-| `condition_profile.png` | `benchmark/exact_results/results.json` | Per-system target-field pass rate by condition with Wilson 95% CIs; dashed grey = the same dialogue given to a text model, i.e. what is lost before the audio path matters. |
+| `heatmap_target_pass.png` | `benchmark/leaderboard/results.json` | Per-call strict all-pass rate per voice system and language condition (darker = higher); the bottom row is the text-input control, not a voice system. |
+| `condition_profile.png` | `benchmark/leaderboard/results.json` | Per-call strict all-pass rate per language condition, one line per voice system; the dashed grey line is the text-input control. |
 | `attribution.png` | `benchmark/exact_results/results.json` | Each failed voice target cell split by whether the text control (same words, no audio) also fails it (reasoning) or passes it (hearing / audio path); calls the scorer rejected for tool-call protocol are shown separately. |
 | `failure_taxonomy.png` | `benchmark/exact_results/results.json + per-call submissions.json` | Failed target fields (one call can fail several) by rule-based failure class (dropped correction, spliced repair, digit corruption, unit/currency, ...); every row is auditable in failure_taxonomy.csv. |
 | `revenue_state.png` | `benchmark/revenue_state_results/results.json` | Revenue CRM-state slice: share of calls leaving exactly the gold CRM state, plus counts of premature writes, wrong-record writes and wrong next actions. |

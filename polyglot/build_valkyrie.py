@@ -1,6 +1,6 @@
 """Write the Valkyrie dataset (one task per call record) and the `polyglot-voice` agent package.
 
-    python scripts/build_valkyrie.py --situation hospital
+    python -m polyglot.build_valkyrie --situation hospital
     valk dataset push polyglot/hospital build/valkyrie/dataset
     valk agent push build/valkyrie/agent
     valk run start ... -s AI_GATEWAY_API_KEY vercel-ai-gateway -s ELEVENLABS_API_KEY elevenlabs   # map keys per run
@@ -19,7 +19,8 @@ from polyglot.asr import DEFAULT_ASR
 from polyglot.models.base import instructions_for
 from polyglot.record import load_records
 
-ROOT = Path(__file__).resolve().parents[1]
+PACKAGE = Path(__file__).resolve().parent
+ROOT = PACKAGE.parent
 AGENT_NAME = "polyglot-voice"
 SECRET = "AI_GATEWAY_API_KEY"
 # Valkyrie secret names the verifier reads directly (`${name}` in task.toml).
@@ -105,7 +106,10 @@ def write_executable(path: Path, text: str) -> None:
 
 
 def copy_package(target: Path) -> None:
-    shutil.copytree(ROOT / "polyglot", target / "polyglot", ignore=shutil.ignore_patterns("__pycache__"))
+    shutil.copytree(
+        PACKAGE, target / "polyglot",
+        ignore=shutil.ignore_patterns("__pycache__", "situations", "tests", "build_valkyrie.py"),
+    )
 
 
 def build_dataset(args, out: Path) -> None:
@@ -158,7 +162,7 @@ def build_agent(out: Path) -> None:
 
 def main() -> None:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--situations", type=Path, default=ROOT / "situations")
+    parser.add_argument("--situations", type=Path, default=PACKAGE / "situations")
     parser.add_argument("--situation", nargs="*")
     parser.add_argument("--task", nargs="*")
     parser.add_argument("--out", type=Path, default=ROOT / "build/valkyrie")

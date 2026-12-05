@@ -15,8 +15,8 @@ from polyglot.models import get_model
 from polyglot.record import load_records
 from polyglot.scoring import check_extraction, comparisons, extract_prompt, score
 
-ROOT = Path(__file__).resolve().parents[1]
-SITUATIONS = ROOT / "situations"
+ROOT = Path(__file__).resolve().parents[2]
+SITUATIONS = ROOT / "polyglot/situations"
 
 
 def copy_situations(tmp_path: Path) -> Path:
@@ -173,7 +173,7 @@ def test_build_valkyrie_writes_tasks_and_agent(tmp_path):
     situations = copy_situations(tmp_path)
     out = tmp_path / "build"
     subprocess.run(
-        [sys.executable, str(ROOT / "scripts/build_valkyrie.py"), "--situations", str(situations), "--out", str(out)],
+        [sys.executable, "-m", "polyglot.build_valkyrie", "--situations", str(situations), "--out", str(out)],
         check=True,
     )
     for record in load_records(situations):
@@ -229,7 +229,7 @@ def test_shorten_pauses():
 def test_verifier_gets_elevenlabs_key_for_scribe(tmp_path):
     import importlib.util
 
-    spec = importlib.util.spec_from_file_location("build_valkyrie", ROOT / "scripts/build_valkyrie.py")
+    spec = importlib.util.spec_from_file_location("build_valkyrie", ROOT / "polyglot/build_valkyrie.py")
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
     task_toml = module.task_toml

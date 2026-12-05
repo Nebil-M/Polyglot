@@ -159,6 +159,59 @@ class HardTests(unittest.TestCase):
         self.assertNotEqual(hr.normalize_value("date", "2027-04-27"), hr.normalize_value("date", "2027-04-24"))
         self.assertEqual(hr.normalize_value("date", "04-27"), "04-27")
 
+    def test_openai_realtime_replay_offline(self):
+        import asyncio, base64, struct, wave
+        pcm = struct.pack("<3200h", *([1000, -1000]*1600))
+        class FakeWS:
+            def __init__(self):
+                self.sent, self.q, self.turn, self.calls_done = [], asyncio.Queue(), -1, False
+            async def __aenter__(self): return self
+            async def __aexit__(self, *a): return False
+            async def send(self, raw):
+                m = json.loads(raw); self.sent.append(m); k = m["type"]
+                if k == "input_audio_buffer.commit":
+                    self.turn += 1
+                    await self.q.put({"type": "input_audio_buffer.committed", "item_id": f"u{self.turn}"})
+                    await self.q.put({"type": "conversation.item.input_audio_transcription.completed",
+                                      "item_id": f"u{self.turn}", "transcript": f"caller {self.turn}"})
+                elif k == "conversation.item.create": self.calls_done = True
+                elif k == "response.create":
+                    out = []
+                    if self.turn == 2 and not self.calls_done:
+                        out = [{"type": "function_call", "name": "submit_polyglot_handoff", "call_id": "c1",
+                                "arguments": json.dumps({"record_json": "{\"seats\": 90}"})}]
+                    await self.q.put({"type": "response.output_audio.delta",
+                                      "delta": base64.b64encode(b"\0\0\1\0").decode()})
+                    await self.q.put({"type": "response.output_audio_transcript.done", "transcript": f"agent {self.turn}"})
+                    await self.q.put({"type": "response.done", "response": {"status": "completed", "output": out}})
+            async def recv(self): return json.dumps(await self.q.get())
+        fake = FakeWS()
+        with tempfile.TemporaryDirectory() as d:
+            files = []
+            for i in range(3):
+                p = Path(d)/f"{i}.wav"
+                with wave.open(str(p), "wb") as w:
+                    w.setparams((1, 2, 16000, 0, "NONE", "not compressed")); w.writeframes(pcm)
+                files.append(p)
+            res = asyncio.run(hr.openai_replay("gpt-realtime-2.1", "PROMPT", files, connect=lambda model: fake))
+        first = fake.sent[0]
+        self.assertEqual(first["type"], "session.update")
+        self.assertEqual(first["session"]["instructions"], "PROMPT")
+        self.assertIsNone(first["session"]["audio"]["input"]["turn_detection"])
+        self.assertEqual(first["session"]["tools"][0]["name"], "submit_polyglot_handoff")
+        self.assertEqual(first["session"]["audio"]["input"]["format"]["rate"], 24000)
+        kinds = [m["type"] for m in fake.sent]
+        self.assertEqual(kinds.count("input_audio_buffer.commit"), 3)
+        self.assertEqual(kinds.count("response.create"), 4)  # 3 turns + 1 after the tool output
+        chunk = base64.b64decode(next(m["audio"] for m in fake.sent if m["type"] == "input_audio_buffer.append"))
+        self.assertEqual(len(chunk), 4800)  # 16 kHz -> 24 kHz: 1.5x samples
+        self.assertEqual([(c["turn"], c["tool_name"]) for c in res["submissions"]], [(2, "submit_polyglot_handoff")])
+        self.assertEqual(res["submissions"][0]["parameters"], {"record_json": "{\"seats\": 90}"})
+        self.assertEqual(res["user_transcripts"], {0: "caller 0", 1: "caller 1", 2: "caller 2"})
+        self.assertEqual(res["agent_text"][2], "agent 2 agent 2")
+        self.assertEqual(len(res["output_audio"]), 4*4)
+        self.assertEqual(len(hr.resample_16k_to_24k(pcm)), len(pcm)*3//2)
+
     def test_wilson(self):
         from benchmark import leaderboard as lb
         lo, hi = lb.wilson(8, 10)

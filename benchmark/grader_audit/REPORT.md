@@ -88,7 +88,7 @@ Judge model per call: `gemini-3.8-flash` 718, `none (no call)` 2.
   single-field edit (pre-repair phone, 120000 vs 125000, USD vs SAR, tuesday vs thursday, morning vs
   afternoon, firm vs conditional, premium vs null) and accepted every format-only edit. It also failed
   the real gemini-4-live call whose `record_json` was invalid JSON (agreeing with the grader).
-- **Known grader strictness, currently harmless.** `revenue.eval.exact` requires `type(actual) is int`
+- **Known grader strictness, currently harmless.** `benchmark.revenue.eval.exact` requires `type(actual) is int`
   for integer gold, so `"125000"` (string) would fail although a human would accept it; no real
   submission hit this. Schema strictness is the only strictness that bites: 2 Deepgram trial-1 calls
   (1.4% of that system's 144). Decide one policy and state it: keep strict (and report them as

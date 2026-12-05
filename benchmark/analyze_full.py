@@ -10,7 +10,7 @@ from benchmark.run import dataset
 from benchmark.targets import TARGETS
 from benchmark.measurement_audit import audit
 from benchmark.full_run import report, dump
-from revenue.eval import sha
+from benchmark.revenue.eval import sha
 
 ROOT=Path(__file__).resolve().parent
 VARIANTS=("english","mixed")

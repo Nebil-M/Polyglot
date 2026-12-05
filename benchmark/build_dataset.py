@@ -67,7 +67,7 @@ def work(project,owner,task,deadline,commitment,action):
 
 def build():
     result = []
-    for old in json.loads((ROOT / "revenue/cases.json").read_text()):
+    for old in json.loads((ROOT / "benchmark/revenue/cases.json").read_text()):
         result.append(dict(old, id="revenue-"+old["id"], domain="revenue"))
     # Four additional independent revenue situations, not copies of the original four.
     rows = [

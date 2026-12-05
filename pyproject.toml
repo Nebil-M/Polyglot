@@ -24,3 +24,10 @@ polyglot = "polyglot.cli:main"
 
 [tool.setuptools.packages.find]
 include = ["polyglot*"]
+exclude = ["polyglot.tests*"]
+
+[tool.setuptools.package-data]
+polyglot = ["situations/**/*"]
+
+[tool.pytest.ini_options]
+testpaths = ["polyglot/tests"]

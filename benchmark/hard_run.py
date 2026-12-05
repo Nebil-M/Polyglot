@@ -6,6 +6,7 @@ turns 0 and 2 are byte-identical across variants, turn 1 is pairwise distinct.
 """
 import argparse
 import asyncio
+import base64
 import concurrent.futures as futures
 import hashlib
 import io
@@ -20,7 +21,7 @@ from benchmark import full_run as fr
 from benchmark.run import dataset as v1_dataset, score
 from benchmark.targets import target_metrics
 from benchmark.actions.audio import render, verify
-from revenue import eval as api
+from benchmark.revenue import eval as api
 
 ROOT = Path(__file__).resolve().parent
 HARD = ROOT/"hard"
@@ -375,6 +376,101 @@ async def gemini_replay(model, prompt, files, timeout=45):
             "agent_text": agent, "output_audio": b"".join(output), "output_rate": out_rate}
 
 
+OPENAI_MODEL = "gpt-realtime-2.1"
+OPENAI_RATE = 24000
+OPENAI_VOICE = "marin"
+
+
+def resample_16k_to_24k(pcm):
+    import numpy as np
+    x = np.frombuffer(pcm, dtype="<i2").astype("float64")
+    pos = np.arange(len(x)*3//2)*(2/3)
+    return np.interp(pos, np.arange(len(x)), x).round().clip(-32768, 32767).astype("<i2").tobytes()
+
+
+def openai_connect(model):
+    import websockets
+    return websockets.connect(f"wss://api.openai.com/v1/realtime?model={model}",
+        additional_headers={"Authorization": "Bearer "+api.api_key("OPENAI_API_KEY")},
+        max_size=16*1024*1024, open_timeout=20)
+
+
+def openai_session_update(prompt, tools):
+    pcm = {"type": "audio/pcm", "rate": OPENAI_RATE}
+    return {"type": "session.update", "session": {
+        "type": "realtime", "instructions": prompt, "output_modalities": ["audio"],
+        "audio": {"input": {"format": pcm, "turn_detection": None,
+                            "transcription": {"model": "gpt-4o-transcribe"}},
+                  "output": {"format": pcm, "voice": OPENAI_VOICE}},
+        "tools": [{"type": "function", "name": t["name"], "description": t["description"],
+                   "parameters": t["parameters"]} for t in tools],
+        "tool_choice": "auto"}}
+
+
+async def openai_session(model, prompt, files, tools, respond, timeout=45, connect=None):
+    """Replay caller WAV turns into an OpenAI Realtime session: server VAD off, commit + response.create per
+    turn, function calls recorded with their turn index and answered via function_call_output."""
+    connect = connect or openai_connect
+    events, calls, output, user, agent, turn_of = [], [], [], {}, {}, {}
+    async with connect(model) as ws:
+        async def send(msg): await ws.send(json.dumps(msg, ensure_ascii=False))
+        await send(openai_session_update(prompt, tools))
+        async def handle(i, raw):
+            msg = json.loads(raw); kind = msg.get("type")
+            logged = {k: v for k, v in msg.items() if k != "delta"} if kind == "response.output_audio.delta" else msg
+            events.append({"turn": i, "event": logged})
+            if kind == "error":
+                raise RuntimeError("OpenAI Realtime error: "+json.dumps(msg.get("error"))[:400])
+            if kind == "input_audio_buffer.committed": turn_of[msg.get("item_id")] = i
+            elif kind == "conversation.item.input_audio_transcription.completed":
+                t = turn_of.get(msg.get("item_id"), i)
+                user[t] = (user.get(t, "")+" "+msg.get("transcript", "")).strip()
+            elif kind == "response.output_audio_transcript.done":
+                agent[i] = (agent.get(i, "")+" "+msg.get("transcript", "")).strip()
+            elif kind == "response.output_audio.delta": output.append(base64.b64decode(msg["delta"]))
+            elif kind == "response.done":
+                resp = msg.get("response") or {}
+                if resp.get("status") == "failed":
+                    raise RuntimeError("OpenAI Realtime response failed: "+json.dumps(resp.get("status_details"))[:400])
+                followup = False
+                for item in resp.get("output") or []:
+                    if item.get("type") != "function_call": continue
+                    try: args = json.loads(item.get("arguments") or "{}")
+                    except ValueError: args = {"invalid_arguments": item.get("arguments")}
+                    calls.append({"turn": i, "tool_name": item.get("name"), "tool_call_id": item.get("call_id"),
+                                  "parameters": args})
+                    await send({"type": "conversation.item.create", "item": {"type": "function_call_output",
+                        "call_id": item.get("call_id"), "output": json.dumps({"result": respond(item.get("name"), args, i)})}})
+                    followup = True
+                if followup: await send({"type": "response.create"})
+                return 1 if followup else 0
+            return None
+        for i, path in enumerate(files):
+            pcm24 = resample_16k_to_24k(ev.get_pcm(path.read_bytes()))
+            for j in range(0, len(pcm24), 4800):
+                await send({"type": "input_audio_buffer.append",
+                            "audio": base64.b64encode(pcm24[j:j+4800]).decode("ascii")})
+            await send({"type": "input_audio_buffer.commit"})
+            await send({"type": "response.create"})
+            expected = 1
+            while expected:
+                outcome = await handle(i, await asyncio.wait_for(ws.recv(), timeout))
+                if outcome is not None: expected += outcome-1
+            end = time.monotonic()+2
+            while i not in user and time.monotonic() < end:
+                try: await handle(i, await asyncio.wait_for(ws.recv(), .5))
+                except asyncio.TimeoutError: pass
+    return {"events": events, "calls": calls, "user_transcripts": user, "agent_text": agent,
+            "output_audio": b"".join(output), "output_rate": OPENAI_RATE}
+
+
+async def openai_replay(model, prompt, files, connect=None):
+    tc = ev.tool_config()["tool_config"]
+    res = await openai_session(model, prompt, files, [tc], lambda *_: TOOL_RESPONSE, connect=connect)
+    return {"events": res["events"], "submissions": res["calls"], "user_transcripts": res["user_transcripts"],
+            "agent_text": res["agent_text"], "output_audio": res["output_audio"], "output_rate": res["output_rate"]}
+
+
 async def deepgram_replay(prompt, files, timeout=45):
     import websockets
     stage = [-1]; last_event = [time.monotonic()]; func_done = [None]
@@ -572,6 +668,14 @@ def build_system(args, domains, data):
                 "info": {"provider": "DeepgramAgent", "think_provider": think,
                          "listen": "deepgram/nova-3/multi", "speak": DEEPGRAM_VOICE,
                          "prompt_sha256": {d: api.sha(p.encode()) for d, p in prompts.items()}}}
+    if args.system == "openai-realtime":
+        model = args.model or OPENAI_MODEL
+        def replay(case, variant, paths):
+            return openai_replay(model, prompts[case["domain"]], paths)
+        return {"label": "openai-realtime-"+model, "replay": replay,
+                "info": {"provider": "OpenAIRealtime", "model": model, "voice": OPENAI_VOICE,
+                         "input": "pcm16 24 kHz, server VAD off, commit + response.create per turn",
+                         "prompt_sha256": {d: api.sha(p.encode()) for d, p in prompts.items()}}}
     if args.system == "gemini-text":
         def replay(case, variant, paths):
             return text_replay(args.model, prompts[case["domain"]],
@@ -589,7 +693,7 @@ def build_system(args, domains, data):
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--synthesize", action="store_true")
-    p.add_argument("--system", choices=["elevenagents", "gemini-live", "deepgram-agent", "gemini-text"])
+    p.add_argument("--system", choices=["elevenagents", "gemini-live", "deepgram-agent", "gemini-text", "openai-realtime"])
     p.add_argument("--model")
     p.add_argument("--realtime-model", choices=REALTIME_MODELS)
     p.add_argument("--case", action="append"); p.add_argument("--variant", choices=VARIANTS, action="append")
@@ -644,6 +748,8 @@ def main():
         gemini_key()
     if args.system == "deepgram-agent":
         api.api_key("DEEPGRAM_API_KEY")
+    if args.system == "openai-realtime":
+        api.api_key("OPENAI_API_KEY")
     print("Dataset audit:", audit(data, variants), flush=True)
     provenance = "text_gold_input" if args.system == "gemini-text" else preflight(data, args.audio_dir, variants)
     v1 = v1_dataset()

@@ -6,7 +6,7 @@ import unicodedata
 import uuid
 from pathlib import Path
 
-from revenue import eval as api
+from benchmark.revenue import eval as api
 from .cases import build, VARIANTS
 from .sandbox import Sandbox, POLICY
 from .audio import verify

@@ -7,7 +7,7 @@ import re
 import wave
 from pathlib import Path
 
-from revenue import eval as api
+from benchmark.revenue import eval as api
 from .cases import build, VARIANTS
 
 RATE=16000
