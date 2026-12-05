@@ -16,9 +16,10 @@ Each call record becomes one Valkyrie task. The `polyglot-voice` agent plays the
 
 ```bash
 .venv/bin/python scripts/build_valkyrie.py               # --judge-via valkyrie uses Valkyrie's Model Gateway for grading
-valk secret set AI_GATEWAY_API_KEY
+valk secret set vercel-ai-gateway                       # value: your Vercel AI Gateway key
 valk dataset push polyglot/hospital-smoke build/valkyrie/dataset
 valk agent push build/valkyrie/agent
 valk run start --agent polyglot-voice --dataset polyglot/hospital-smoke \
-  --model openai/gpt-realtime-2 --provider modal --follow
+  --model openai/gpt-realtime-2 --provider modal \
+  -s AI_GATEWAY_API_KEY vercel-ai-gateway --follow
 ```
