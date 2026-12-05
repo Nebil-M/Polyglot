@@ -87,12 +87,12 @@ def test_structured_scoring_labels_fields():
     record = load_records(SITUATIONS, tasks=["correction-01"])[1]
     extraction = {
         "people": {"caller": v("Anna Kowalska"), "patient": v("herself", "for herself")},
-        "request": {"action": v("move", "move an appointment"), "details": v("move an appointment")},
+        "request": {"action": v("move", "move an appointment"), "context": v("an appointment")},
         "department": {"value": v("cardiology"), "status": v("settled", "Cardiology")},
         "availability": {"works": [v("Friday after 2")], "ruled_out": [v("Monday")], "tentative": []},
         "open_questions": {"items": [v("a time slot", "invented quote")]},
     }
-    same = {"herself": True, "move an appointment": True, "Friday after 2": True}
+    same = {"herself": True, "an appointment": True, "Friday after 2": True}
     result = asyncio.run(score(record, ANSWER, "fake", runs=2, ask=scripted_ask(extraction, same)))
     assert result.labels == {
         "people": "correct",

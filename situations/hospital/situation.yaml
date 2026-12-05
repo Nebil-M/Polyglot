@@ -16,29 +16,29 @@ follow_up:
 # `settled_value` marks the enum value that means "committed"; `tentative_of` names the list a tentative item must stay out of.
 fields:
   people:
-    description: Who is calling and who the appointment is for.
+    description: "Who is calling (caller) and who the appointment is for (patient)."
     parts:
       caller: text
       patient: text
   request:
-    description: What the caller wants done.
+    description: "What the caller wants done (action) and any context they gave, such as a referral or an existing appointment (context)."
     parts:
       action: [book, move, cancel, route, other]
-      details: text
+      context: text
   department:
-    description: The department the caller ends up with, and whether it is settled.
+    description: "The department the caller ends up with (value), and whether it is settled, tentative, still open, or disputed (status)."
     parts:
       value: text
       status: [settled, tentative, open, conflicting]
     settled_value: {status: settled}
   availability:
-    description: Times the caller said work, are ruled out, or might work.
+    description: "Times the caller said work (works), times that don't work (ruled_out), and times that only might work because the caller is unsure or it depends on something (tentative)."
     parts:
       works: list
       ruled_out: list
       tentative: list
     tentative_of: {tentative: works}
   open_questions:
-    description: What the receptionist still needs to find out or resolve.
+    description: "What the receptionist still needs to find out or resolve (items)."
     parts:
       items: list
