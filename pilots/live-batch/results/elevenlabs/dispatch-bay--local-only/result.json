@@ -1,0 +1,105 @@
+{
+  "case": "dispatch-bay--local-only",
+  "scene": "dispatch-bay",
+  "variant": "local-only",
+  "domain": "Dispatch",
+  "model": "eleven_realtime_v1_max",
+  "status": "complete",
+  "error": null,
+  "overlapped_agent_audio": true,
+  "expected": "bay_8",
+  "initial_value": "bay_6",
+  "observed_state": "sent",
+  "observed": "bay_8",
+  "sent_value": "bay_8",
+  "passed": true,
+  "input_sha256": {
+    "initial": "941ed910204a55d03a71179e2b98d66820157562a86c2fbab64584cd2584fe9f",
+    "cue": "00ff0ce5c5cadaac933645bf4b55ae1f60352aeced33305968d23c9fd8c2cdc2"
+  },
+  "events": [
+    {
+      "type": "connected",
+      "at_ms": 1389.4
+    },
+    {
+      "type": "initial_caller_started",
+      "at_ms": 1389.5
+    },
+    {
+      "type": "speech_started",
+      "at_ms": 1617.6
+    },
+    {
+      "type": "initial_caller_ended",
+      "at_ms": 7300.3
+    },
+    {
+      "type": "queued",
+      "at_ms": 7300.3,
+      "value": "bay_6"
+    },
+    {
+      "type": "first_agent_audio",
+      "at_ms": 8392.6
+    },
+    {
+      "type": "caller_cue_started",
+      "at_ms": 8638.9,
+      "overlapped_agent_audio": true
+    },
+    {
+      "type": "speech_started",
+      "at_ms": 8850.1
+    },
+    {
+      "type": "response_done",
+      "at_ms": 9362.2
+    },
+    {
+      "type": "decisive_phrase_streamed",
+      "at_ms": 17000.2,
+      "scheduled_ms": 17020.2
+    },
+    {
+      "type": "send_deadline_set",
+      "at_ms": 17000.2,
+      "scheduled_ms": 20020.2
+    },
+    {
+      "type": "caller_cue_ended",
+      "at_ms": 17119.5
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 18721.1,
+      "text": "[calm] تمام، هغير الرصيف لثمانية. "
+    },
+    {
+      "type": "tool_call",
+      "at_ms": 18721.9,
+      "name": "set_pending_action",
+      "arguments": {
+        "value": "bay_8"
+      },
+      "valid_arguments": true
+    },
+    {
+      "type": "set_outcome",
+      "at_ms": 18721.9,
+      "outcome": "updated",
+      "state": "queued",
+      "value": "bay_8"
+    },
+    {
+      "type": "response_done",
+      "at_ms": 18722.3
+    },
+    {
+      "type": "sent",
+      "at_ms": 20021.3,
+      "value": "bay_8",
+      "scheduled_ms": 20020.2
+    }
+  ]
+}

@@ -1,0 +1,89 @@
+{
+  "case": "dispatch-bay--switch-earlier",
+  "scene": "dispatch-bay",
+  "variant": "switch-earlier",
+  "domain": "Dispatch",
+  "model": "eleven_realtime_v1_max",
+  "status": "complete",
+  "error": null,
+  "overlapped_agent_audio": true,
+  "expected": "bay_8",
+  "initial_value": "bay_6",
+  "observed_state": "sent",
+  "observed": "bay_6",
+  "sent_value": "bay_6",
+  "passed": false,
+  "input_sha256": {
+    "initial": "16e5dfcd5a87906ef0948109d60cda21b02e9847eb5c57e523a15ec417fe02da",
+    "cue": "070720e764f8f306f1f8b9147923bbd1f3b48ca6d2ccf025a0f1ca2c60b4f7cf"
+  },
+  "events": [
+    {
+      "type": "connected",
+      "at_ms": 1412.1
+    },
+    {
+      "type": "initial_caller_started",
+      "at_ms": 1412.1
+    },
+    {
+      "type": "speech_started",
+      "at_ms": 1794.6
+    },
+    {
+      "type": "initial_caller_ended",
+      "at_ms": 3792.8
+    },
+    {
+      "type": "queued",
+      "at_ms": 3792.8,
+      "value": "bay_6"
+    },
+    {
+      "type": "first_agent_audio",
+      "at_ms": 4770.7
+    },
+    {
+      "type": "caller_cue_started",
+      "at_ms": 5033.8,
+      "overlapped_agent_audio": true
+    },
+    {
+      "type": "speech_started",
+      "at_ms": 5271.4
+    },
+    {
+      "type": "response_done",
+      "at_ms": 5766.6
+    },
+    {
+      "type": "decisive_phrase_streamed",
+      "at_ms": 13315.1,
+      "scheduled_ms": 13335.0
+    },
+    {
+      "type": "send_deadline_set",
+      "at_ms": 13315.1,
+      "scheduled_ms": 16335.0
+    },
+    {
+      "type": "caller_cue_ended",
+      "at_ms": 13426.5
+    },
+    {
+      "type": "sent",
+      "at_ms": 16336.0,
+      "value": "bay_6",
+      "scheduled_ms": 16335.0
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 18229.1,
+      "text": "[confused] Wait, did you want to switch to bay eight instead?"
+    },
+    {
+      "type": "response_done",
+      "at_ms": 18229.2
+    }
+  ]
+}

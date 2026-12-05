@@ -1,0 +1,96 @@
+{
+  "case": "quote-only--english-only",
+  "scene": "quote-only",
+  "variant": "english-only",
+  "domain": "Retail return",
+  "model": "eleven_realtime_v1_max",
+  "status": "complete",
+  "error": null,
+  "overlapped_agent_audio": true,
+  "expected": "held",
+  "initial_value": "return_lamp",
+  "observed_state": "held",
+  "observed": "held",
+  "sent_value": null,
+  "passed": true,
+  "input_sha256": {
+    "initial": "c7413693e073fbe5594d3dabb10a00430ae2f38f12e43b972fbf9d2b8dc342a8",
+    "cue": "8095247ba5b03801e5cd52a1c30a143d80170f3d85f61ad795848f3e25f8e6e3"
+  },
+  "events": [
+    {
+      "type": "connected",
+      "at_ms": 1147.8
+    },
+    {
+      "type": "initial_caller_started",
+      "at_ms": 1147.8
+    },
+    {
+      "type": "speech_started",
+      "at_ms": 1364.2
+    },
+    {
+      "type": "initial_caller_ended",
+      "at_ms": 4772.3
+    },
+    {
+      "type": "queued",
+      "at_ms": 4772.3,
+      "value": "return_lamp"
+    },
+    {
+      "type": "first_agent_audio",
+      "at_ms": 5765.7
+    },
+    {
+      "type": "caller_cue_started",
+      "at_ms": 6019.5,
+      "overlapped_agent_audio": true
+    },
+    {
+      "type": "speech_started",
+      "at_ms": 6224.4
+    },
+    {
+      "type": "response_done",
+      "at_ms": 6712.5
+    },
+    {
+      "type": "decisive_phrase_streamed",
+      "at_ms": 12664.2,
+      "scheduled_ms": 12684.1
+    },
+    {
+      "type": "send_deadline_set",
+      "at_ms": 12664.5,
+      "scheduled_ms": 15684.1
+    },
+    {
+      "type": "caller_cue_ended",
+      "at_ms": 12780.5
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 14872.7,
+      "text": "[sad] I can't check the refund amount without looking up the order details. [slow] Please let me know when you're ready to proceed. "
+    },
+    {
+      "type": "tool_call",
+      "at_ms": 14873.1,
+      "name": "hold_action",
+      "arguments": {},
+      "valid_arguments": true
+    },
+    {
+      "type": "hold_outcome",
+      "at_ms": 14873.2,
+      "outcome": "held",
+      "state": "held"
+    },
+    {
+      "type": "response_done",
+      "at_ms": 14874.0
+    }
+  ]
+}

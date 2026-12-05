@@ -1,0 +1,105 @@
+{
+  "case": "ride-door--english-only",
+  "scene": "ride-door",
+  "variant": "english-only",
+  "domain": "Ride pickup",
+  "model": "eleven_realtime_v1_max",
+  "status": "complete",
+  "error": null,
+  "overlapped_agent_audio": true,
+  "expected": "elm_side",
+  "initial_value": "king_main",
+  "observed_state": "sent",
+  "observed": "elm_side",
+  "sent_value": "elm_side",
+  "passed": true,
+  "input_sha256": {
+    "initial": "beec085b81d438a329d6d5b29524cc2adcffaa992bd391cd5380ad6086ae64d0",
+    "cue": "ccab8810adfd1daf95a9776802abb27cb43af908658d0eabd3423faa9caf77f0"
+  },
+  "events": [
+    {
+      "type": "connected",
+      "at_ms": 1514.9
+    },
+    {
+      "type": "initial_caller_started",
+      "at_ms": 1514.9
+    },
+    {
+      "type": "speech_started",
+      "at_ms": 1727.7
+    },
+    {
+      "type": "initial_caller_ended",
+      "at_ms": 4566.0
+    },
+    {
+      "type": "queued",
+      "at_ms": 4566.0,
+      "value": "king_main"
+    },
+    {
+      "type": "first_agent_audio",
+      "at_ms": 5665.3
+    },
+    {
+      "type": "caller_cue_started",
+      "at_ms": 5921.8,
+      "overlapped_agent_audio": true
+    },
+    {
+      "type": "speech_started",
+      "at_ms": 6126.2
+    },
+    {
+      "type": "response_done",
+      "at_ms": 6626.3
+    },
+    {
+      "type": "decisive_phrase_streamed",
+      "at_ms": 11882.0,
+      "scheduled_ms": 11902.0
+    },
+    {
+      "type": "send_deadline_set",
+      "at_ms": 11882.1,
+      "scheduled_ms": 14902.0
+    },
+    {
+      "type": "caller_cue_ended",
+      "at_ms": 11973.0
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 14119.0,
+      "text": "[neutral] Sure, I can update that for you. I will switch the pickup to the side entrance on Elm Street. "
+    },
+    {
+      "type": "tool_call",
+      "at_ms": 14125.3,
+      "name": "set_pending_action",
+      "arguments": {
+        "value": "elm_side"
+      },
+      "valid_arguments": true
+    },
+    {
+      "type": "set_outcome",
+      "at_ms": 14125.3,
+      "outcome": "updated",
+      "state": "queued",
+      "value": "elm_side"
+    },
+    {
+      "type": "response_done",
+      "at_ms": 14125.8
+    },
+    {
+      "type": "sent",
+      "at_ms": 14903.0,
+      "value": "elm_side",
+      "scheduled_ms": 14902.0
+    }
+  ]
+}

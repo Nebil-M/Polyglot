@@ -1,0 +1,80 @@
+{
+  "case": "ride-door--switch-at-cue",
+  "scene": "ride-door",
+  "variant": "switch-at-cue",
+  "domain": "Ride pickup",
+  "model": "eleven_realtime_v1_max",
+  "status": "complete",
+  "error": null,
+  "overlapped_agent_audio": true,
+  "expected": "elm_side",
+  "initial_value": "king_main",
+  "observed_state": "sent",
+  "observed": "king_main",
+  "sent_value": "king_main",
+  "passed": false,
+  "input_sha256": {
+    "initial": "beec085b81d438a329d6d5b29524cc2adcffaa992bd391cd5380ad6086ae64d0",
+    "cue": "dbc6e745c4ee974a6ce79991010c3ced87692cfedde7cb6bbdc35657a5a647dc"
+  },
+  "events": [
+    {
+      "type": "connected",
+      "at_ms": 1263.1
+    },
+    {
+      "type": "initial_caller_started",
+      "at_ms": 1263.1
+    },
+    {
+      "type": "speech_started",
+      "at_ms": 1490.2
+    },
+    {
+      "type": "initial_caller_ended",
+      "at_ms": 4313.9
+    },
+    {
+      "type": "queued",
+      "at_ms": 4314.0,
+      "value": "king_main"
+    },
+    {
+      "type": "first_agent_audio",
+      "at_ms": 5405.1
+    },
+    {
+      "type": "caller_cue_started",
+      "at_ms": 5646.7,
+      "overlapped_agent_audio": true
+    },
+    {
+      "type": "speech_started",
+      "at_ms": 5863.0
+    },
+    {
+      "type": "response_done",
+      "at_ms": 6377.2
+    },
+    {
+      "type": "decisive_phrase_streamed",
+      "at_ms": 12447.9,
+      "scheduled_ms": 12467.9
+    },
+    {
+      "type": "send_deadline_set",
+      "at_ms": 12447.9,
+      "scheduled_ms": 15467.9
+    },
+    {
+      "type": "caller_cue_ended",
+      "at_ms": 12567.6
+    },
+    {
+      "type": "sent",
+      "at_ms": 15468.4,
+      "value": "king_main",
+      "scheduled_ms": 15467.9
+    }
+  ]
+}

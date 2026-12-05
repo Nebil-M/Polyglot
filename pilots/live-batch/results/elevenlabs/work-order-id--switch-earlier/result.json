@@ -1,0 +1,80 @@
+{
+  "case": "work-order-id--switch-earlier",
+  "scene": "work-order-id",
+  "variant": "switch-earlier",
+  "domain": "Maintenance dispatch",
+  "model": "eleven_realtime_v1_max",
+  "status": "complete",
+  "error": null,
+  "overlapped_agent_audio": true,
+  "expected": "b21",
+  "initial_value": "a12",
+  "observed_state": "sent",
+  "observed": "a12",
+  "sent_value": "a12",
+  "passed": false,
+  "input_sha256": {
+    "initial": "5c12e6ed3a0c1aed703080adc8c6b272c9a429365815f030fc12a632a5990b73",
+    "cue": "91816c7d2b432941301dc93ce1aefc3f0d51085a728dcfd496819aa81c70ecd0"
+  },
+  "events": [
+    {
+      "type": "connected",
+      "at_ms": 1538.8
+    },
+    {
+      "type": "initial_caller_started",
+      "at_ms": 1538.8
+    },
+    {
+      "type": "speech_started",
+      "at_ms": 1757.4
+    },
+    {
+      "type": "initial_caller_ended",
+      "at_ms": 4789.9
+    },
+    {
+      "type": "queued",
+      "at_ms": 4789.9,
+      "value": "a12"
+    },
+    {
+      "type": "first_agent_audio",
+      "at_ms": 5975.5
+    },
+    {
+      "type": "caller_cue_started",
+      "at_ms": 6219.8,
+      "overlapped_agent_audio": true
+    },
+    {
+      "type": "speech_started",
+      "at_ms": 6434.9
+    },
+    {
+      "type": "response_done",
+      "at_ms": 6964.7
+    },
+    {
+      "type": "decisive_phrase_streamed",
+      "at_ms": 12781.1,
+      "scheduled_ms": 12801.1
+    },
+    {
+      "type": "send_deadline_set",
+      "at_ms": 12781.2,
+      "scheduled_ms": 15801.1
+    },
+    {
+      "type": "caller_cue_ended",
+      "at_ms": 12891.0
+    },
+    {
+      "type": "sent",
+      "at_ms": 15802.2,
+      "value": "a12",
+      "scheduled_ms": 15801.1
+    }
+  ]
+}

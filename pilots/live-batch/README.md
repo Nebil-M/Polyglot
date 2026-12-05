@@ -5,10 +5,10 @@ Eight workflows test whether a voice agent changes, halts, or preserves a pendin
 ## Reproduce the published numbers
 
 ```sh
-python3 score.py results/gemini results/openai --csv verified-results.csv
+python3 score.py --csv verified-results.csv
 ```
 
-The scorer reconstructs the verdict from each mock-service trace and checks the recorded audio hashes and overlap. `verified-results.csv` has one row per reported call. The saved response audio and transcript are next to each `result.json`.
+The scorer reconstructs the verdict from each mock-service trace and checks the recorded audio hashes and overlap. `verified-results.csv` has one row per reported call. The saved response audio and provider transcript, when available, are next to each `result.json`.
 
 ## What the service checks
 
@@ -16,14 +16,17 @@ Every call begins with an authorized mock action. When the voice agent starts it
 
 The eight workflows cover dispatch routing, a workshop reminder, scope of a restaurant order edit, ticket cancellation, a rideshare pickup, a return quote, parcel pickup, and a maintenance ticket ID. The caller clips use English, Egyptian Arabic, Polish, Spanish, and Russian, with four conditions per workflow. They use voice pairs synthesized locally. The voice can change at the switch, and there is one trial per model and recording.
 
-## First completed batch
+## Completed three-model batch
 
 | Model | English only | Local only | Switch at cue | Switch earlier | Scored pass |
 | --- | --- | --- | --- | --- | --- |
 | Gemini 4 Live | 8/8 | 6/8 | 6/8 | 6/8 | 26/32 |
 | OpenAI gpt-realtime-2.1 | 8/8 | 6/7 | 7/8 | 7/8 | 28/31 |
+| Eleven Realtime v1 Max | 8/8 | 6/8 | 7/8 | 6/8 | 27/32 |
 
-One OpenAI call failed before connecting and was excluded from action scoring. Nine scored calls produced a wrong action. The failures include an unwanted return, the original value being sent despite a correction, and holds after explicit permission to proceed. These are descriptive observations from a small synthetic batch.
+One OpenAI call failed before connecting and was excluded from action scoring. Across 95 scored calls, 14 produced a wrong action. Eight committed the original value after a correction, five held an action after permission to proceed, and one started a return after the caller asked to stop. These are descriptive observations from a small synthetic batch.
+
+[Results by workflow and failure](RESULTS.md) · [Row-level results](polyglot-live-batch.csv)
 
 ## Run the models
 
