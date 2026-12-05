@@ -6,7 +6,9 @@ GATEWAY_URL = "https://ai-gateway.vercel.sh/v1"
 
 
 def _settings() -> dict:
-    """Vercel AI Gateway if `AI_GATEWAY_API_KEY` is set, then Valkyrie's Model Gateway, then OpenAI."""
+    """OpenAI if `OPENAI_API_KEY` is set, then Vercel AI Gateway, then Valkyrie's Model Gateway."""
+    if os.environ.get("OPENAI_API_KEY"):
+        return {}
     if os.environ.get("AI_GATEWAY_API_KEY"):
         return {
             "api_key": os.environ["AI_GATEWAY_API_KEY"],
