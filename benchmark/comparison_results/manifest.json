@@ -1,0 +1,184 @@
+{
+  "selection": "one deterministic SHA256-ranked case per domain/language-pair",
+  "seed": 20261205,
+  "cases": [
+    "healthcare-cancel-ar-en",
+    "healthcare-tentative-fr-en",
+    "healthcare-patient-pl-en",
+    "revenue-ar-en-correction",
+    "revenue-fr-en-correction",
+    "revenue-product-correction-pl-en",
+    "support-wrong-order-ar-en",
+    "support-order-fr-en",
+    "support-tentative-refund-pl-en",
+    "workplace-owner-unassigned-ar-en",
+    "workplace-tentative-fr-en",
+    "workplace-owner-pl-en"
+  ],
+  "provider": {
+    "revenue": {
+      "asr": {
+        "quality": "high",
+        "provider": "scribe_v3_live",
+        "user_input_audio_format": "pcm_16000",
+        "keywords": [],
+        "keyterm_libraries": []
+      },
+      "llm": "gpt-4.1-mini",
+      "agent_prompt_sha256": "dc552d78e6e8c3141f18bc0ac131fb02aa27911a355f18f1478f51807a46b75a",
+      "voice_id": "CwhRBWXzGAHq8TQ4Fs17",
+      "agent_tts_model": "eleven_v4_turbo",
+      "language_presets": [
+        "ar",
+        "fr",
+        "pl"
+      ],
+      "input_format": "pcm_16000",
+      "output_format": "pcm_16000"
+    },
+    "healthcare": {
+      "asr": {
+        "quality": "high",
+        "provider": "scribe_v3_live",
+        "user_input_audio_format": "pcm_16000",
+        "keywords": [],
+        "keyterm_libraries": []
+      },
+      "llm": "gpt-4.1-mini",
+      "agent_prompt_sha256": "879478c5196943407060bb3fb0d9105c8ee7121d4caf3a4b3ab88ea95ea521cf",
+      "voice_id": "CwhRBWXzGAHq8TQ4Fs17",
+      "agent_tts_model": "eleven_v4_turbo",
+      "language_presets": [
+        "ar",
+        "fr",
+        "pl"
+      ],
+      "input_format": "pcm_16000",
+      "output_format": "pcm_16000"
+    },
+    "support": {
+      "asr": {
+        "quality": "high",
+        "provider": "scribe_v3_live",
+        "user_input_audio_format": "pcm_16000",
+        "keywords": [],
+        "keyterm_libraries": []
+      },
+      "llm": "gpt-4.1-mini",
+      "agent_prompt_sha256": "50b1016825eedb551adc50f4c7c4da1f0056d6201a57ff088f056600aee9705b",
+      "voice_id": "CwhRBWXzGAHq8TQ4Fs17",
+      "agent_tts_model": "eleven_v4_turbo",
+      "language_presets": [
+        "ar",
+        "fr",
+        "pl"
+      ],
+      "input_format": "pcm_16000",
+      "output_format": "pcm_16000"
+    },
+    "workplace": {
+      "asr": {
+        "quality": "high",
+        "provider": "scribe_v3_live",
+        "user_input_audio_format": "pcm_16000",
+        "keywords": [],
+        "keyterm_libraries": []
+      },
+      "llm": "gpt-4.1-mini",
+      "agent_prompt_sha256": "f3863e37884d523c3da72ef4843144165f97afb2208800d6ffbd922fdd2ac085",
+      "voice_id": "CwhRBWXzGAHq8TQ4Fs17",
+      "agent_tts_model": "eleven_v4_turbo",
+      "language_presets": [
+        "ar",
+        "fr",
+        "pl"
+      ],
+      "input_format": "pcm_16000",
+      "output_format": "pcm_16000"
+    }
+  },
+  "primary_provider": {
+    "revenue": {
+      "asr": {
+        "quality": "high",
+        "provider": "scribe_v3_live",
+        "user_input_audio_format": "pcm_16000",
+        "keywords": [],
+        "keyterm_libraries": []
+      },
+      "llm": "deepseek-v41-flash",
+      "agent_prompt_sha256": "dc552d78e6e8c3141f18bc0ac131fb02aa27911a355f18f1478f51807a46b75a",
+      "voice_id": "CwhRBWXzGAHq8TQ4Fs17",
+      "agent_tts_model": "eleven_v4_turbo",
+      "language_presets": [
+        "ar",
+        "fr",
+        "pl"
+      ],
+      "input_format": "pcm_16000",
+      "output_format": "pcm_16000"
+    },
+    "healthcare": {
+      "asr": {
+        "quality": "high",
+        "provider": "scribe_v3_live",
+        "user_input_audio_format": "pcm_16000",
+        "keywords": [],
+        "keyterm_libraries": []
+      },
+      "llm": "deepseek-v41-flash",
+      "agent_prompt_sha256": "879478c5196943407060bb3fb0d9105c8ee7121d4caf3a4b3ab88ea95ea521cf",
+      "voice_id": "CwhRBWXzGAHq8TQ4Fs17",
+      "agent_tts_model": "eleven_v4_turbo",
+      "language_presets": [
+        "ar",
+        "fr",
+        "pl"
+      ],
+      "input_format": "pcm_16000",
+      "output_format": "pcm_16000"
+    },
+    "support": {
+      "asr": {
+        "quality": "high",
+        "provider": "scribe_v3_live",
+        "user_input_audio_format": "pcm_16000",
+        "keywords": [],
+        "keyterm_libraries": []
+      },
+      "llm": "deepseek-v41-flash",
+      "agent_prompt_sha256": "50b1016825eedb551adc50f4c7c4da1f0056d6201a57ff088f056600aee9705b",
+      "voice_id": "CwhRBWXzGAHq8TQ4Fs17",
+      "agent_tts_model": "eleven_v4_turbo",
+      "language_presets": [
+        "ar",
+        "fr",
+        "pl"
+      ],
+      "input_format": "pcm_16000",
+      "output_format": "pcm_16000"
+    },
+    "workplace": {
+      "asr": {
+        "quality": "high",
+        "provider": "scribe_v3_live",
+        "user_input_audio_format": "pcm_16000",
+        "keywords": [],
+        "keyterm_libraries": []
+      },
+      "llm": "deepseek-v41-flash",
+      "agent_prompt_sha256": "f3863e37884d523c3da72ef4843144165f97afb2208800d6ffbd922fdd2ac085",
+      "voice_id": "CwhRBWXzGAHq8TQ4Fs17",
+      "agent_tts_model": "eleven_v4_turbo",
+      "language_presets": [
+        "ar",
+        "fr",
+        "pl"
+      ],
+      "input_format": "pcm_16000",
+      "output_format": "pcm_16000"
+    }
+  },
+  "primary_manifest_sha256": "5625e8f72aefc81e6750bd398569484dd5044b343e12510484baa6846c69c668",
+  "audio_manifest_sha256": "4740fe6b3fc05620e2c66bc094341af0e8b3e40bc0b2e5d35b1de1c319926ce2"
+}

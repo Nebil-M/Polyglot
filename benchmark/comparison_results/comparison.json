@@ -1,0 +1,53 @@
+{
+  "matched_complete_pairs": 12,
+  "case_ids": [
+    "healthcare-cancel-ar-en",
+    "healthcare-patient-pl-en",
+    "healthcare-tentative-fr-en",
+    "revenue-ar-en-correction",
+    "revenue-fr-en-correction",
+    "revenue-product-correction-pl-en",
+    "support-order-fr-en",
+    "support-tentative-refund-pl-en",
+    "support-wrong-order-ar-en",
+    "workplace-owner-pl-en",
+    "workplace-owner-unassigned-ar-en",
+    "workplace-tentative-fr-en"
+  ],
+  "models": {
+    "primary": {
+      "english": {
+        "target_pass": 12,
+        "strict_pass": 9,
+        "n": 12
+      },
+      "mixed": {
+        "target_pass": 12,
+        "strict_pass": 9,
+        "n": 12
+      }
+    },
+    "comparison": {
+      "english": {
+        "target_pass": 11,
+        "strict_pass": 8,
+        "n": 12
+      },
+      "mixed": {
+        "target_pass": 10,
+        "strict_pass": 7,
+        "n": 12
+      }
+    }
+  },
+  "discordant_calls": {
+    "english": {
+      "primary_only": 1,
+      "comparison_only": 0
+    },
+    "mixed": {
+      "primary_only": 2,
+      "comparison_only": 0
+    }
+  }
+}

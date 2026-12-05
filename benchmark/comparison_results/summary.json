@@ -1,0 +1,445 @@
+{
+  "overall": {
+    "attempted": 24,
+    "technical_failures": 0,
+    "complete_pairs": 12,
+    "conditions": {
+      "english": {
+        "raw_score": 0.9236111111111112,
+        "gated_score": 0.6666666666666666,
+        "all_pass": 0.6666666666666666
+      },
+      "mixed": {
+        "raw_score": 0.9097222222222222,
+        "gated_score": 0.5833333333333334,
+        "all_pass": 0.5833333333333334
+      }
+    },
+    "paired_gated_drop": 0.08333333333333333,
+    "mixed_only_failures": 1
+  },
+  "by_domain": {
+    "healthcare": {
+      "attempted": 6,
+      "technical_failures": 0,
+      "complete_pairs": 3,
+      "conditions": {
+        "english": {
+          "raw_score": 0.75,
+          "gated_score": 0.0,
+          "all_pass": 0.0
+        },
+        "mixed": {
+          "raw_score": 0.75,
+          "gated_score": 0.0,
+          "all_pass": 0.0
+        }
+      },
+      "paired_gated_drop": 0.0,
+      "mixed_only_failures": 0
+    },
+    "revenue": {
+      "attempted": 6,
+      "technical_failures": 0,
+      "complete_pairs": 3,
+      "conditions": {
+        "english": {
+          "raw_score": 1.0,
+          "gated_score": 1.0,
+          "all_pass": 1.0
+        },
+        "mixed": {
+          "raw_score": 1.0,
+          "gated_score": 1.0,
+          "all_pass": 1.0
+        }
+      },
+      "paired_gated_drop": 0.0,
+      "mixed_only_failures": 0
+    },
+    "support": {
+      "attempted": 6,
+      "technical_failures": 0,
+      "complete_pairs": 3,
+      "conditions": {
+        "english": {
+          "raw_score": 1.0,
+          "gated_score": 1.0,
+          "all_pass": 1.0
+        },
+        "mixed": {
+          "raw_score": 1.0,
+          "gated_score": 1.0,
+          "all_pass": 1.0
+        }
+      },
+      "paired_gated_drop": 0.0,
+      "mixed_only_failures": 0
+    },
+    "workplace": {
+      "attempted": 6,
+      "technical_failures": 0,
+      "complete_pairs": 3,
+      "conditions": {
+        "english": {
+          "raw_score": 0.9444444444444445,
+          "gated_score": 0.6666666666666666,
+          "all_pass": 0.6666666666666666
+        },
+        "mixed": {
+          "raw_score": 0.888888888888889,
+          "gated_score": 0.3333333333333333,
+          "all_pass": 0.3333333333333333
+        }
+      },
+      "paired_gated_drop": 0.3333333333333333,
+      "mixed_only_failures": 1
+    }
+  },
+  "by_language_pair": {
+    "ar-en": {
+      "attempted": 8,
+      "technical_failures": 0,
+      "complete_pairs": 4,
+      "conditions": {
+        "english": {
+          "raw_score": 0.8958333333333334,
+          "gated_score": 0.5,
+          "all_pass": 0.5
+        },
+        "mixed": {
+          "raw_score": 0.8958333333333334,
+          "gated_score": 0.5,
+          "all_pass": 0.5
+        }
+      },
+      "paired_gated_drop": 0.0,
+      "mixed_only_failures": 0
+    },
+    "fr-en": {
+      "attempted": 8,
+      "technical_failures": 0,
+      "complete_pairs": 4,
+      "conditions": {
+        "english": {
+          "raw_score": 0.9375,
+          "gated_score": 0.75,
+          "all_pass": 0.75
+        },
+        "mixed": {
+          "raw_score": 0.9375,
+          "gated_score": 0.75,
+          "all_pass": 0.75
+        }
+      },
+      "paired_gated_drop": 0.0,
+      "mixed_only_failures": 0
+    },
+    "pl-en": {
+      "attempted": 8,
+      "technical_failures": 0,
+      "complete_pairs": 4,
+      "conditions": {
+        "english": {
+          "raw_score": 0.9375,
+          "gated_score": 0.75,
+          "all_pass": 0.75
+        },
+        "mixed": {
+          "raw_score": 0.8958333333333334,
+          "gated_score": 0.5,
+          "all_pass": 0.5
+        }
+      },
+      "paired_gated_drop": 0.25,
+      "mixed_only_failures": 1
+    }
+  },
+  "by_phenomenon": {
+    "capture": {
+      "attempted": 4,
+      "technical_failures": 0,
+      "complete_pairs": 2,
+      "conditions": {
+        "english": {
+          "raw_score": 1.0,
+          "gated_score": 1.0,
+          "all_pass": 1.0
+        },
+        "mixed": {
+          "raw_score": 0.9166666666666667,
+          "gated_score": 0.5,
+          "all_pass": 0.5
+        }
+      },
+      "paired_gated_drop": 0.5,
+      "mixed_only_failures": 1
+    },
+    "correction": {
+      "attempted": 10,
+      "technical_failures": 0,
+      "complete_pairs": 5,
+      "conditions": {
+        "english": {
+          "raw_score": 0.95,
+          "gated_score": 0.8,
+          "all_pass": 0.8
+        },
+        "mixed": {
+          "raw_score": 0.95,
+          "gated_score": 0.8,
+          "all_pass": 0.8
+        }
+      },
+      "paired_gated_drop": 0.0,
+      "mixed_only_failures": 0
+    },
+    "grounding": {
+      "attempted": 4,
+      "technical_failures": 0,
+      "complete_pairs": 2,
+      "conditions": {
+        "english": {
+          "raw_score": 0.7916666666666667,
+          "gated_score": 0.0,
+          "all_pass": 0.0
+        },
+        "mixed": {
+          "raw_score": 0.7916666666666667,
+          "gated_score": 0.0,
+          "all_pass": 0.0
+        }
+      },
+      "paired_gated_drop": 0.0,
+      "mixed_only_failures": 0
+    },
+    "uncertainty": {
+      "attempted": 6,
+      "technical_failures": 0,
+      "complete_pairs": 3,
+      "conditions": {
+        "english": {
+          "raw_score": 0.9166666666666666,
+          "gated_score": 0.6666666666666666,
+          "all_pass": 0.6666666666666666
+        },
+        "mixed": {
+          "raw_score": 0.9166666666666666,
+          "gated_score": 0.6666666666666666,
+          "all_pass": 0.6666666666666666
+        }
+      },
+      "paired_gated_drop": 0.0,
+      "mixed_only_failures": 0
+    }
+  },
+  "switch_targets": {
+    "complete_pairs": 12,
+    "conditions": {
+      "english": {
+        "target_score": 0.9583333333333334,
+        "target_pass": 0.9166666666666666,
+        "action_correct": 0.9166666666666666
+      },
+      "mixed": {
+        "target_score": 0.9166666666666666,
+        "target_pass": 0.8333333333333334,
+        "action_correct": 0.9166666666666666
+      }
+    },
+    "paired_target_drop": 0.041666666666666664
+  },
+  "technical_attempts": 0,
+  "switch_targets_by_domain": {
+    "healthcare": {
+      "complete_pairs": 3,
+      "conditions": {
+        "english": {
+          "target_score": 1.0,
+          "target_pass": 1.0,
+          "action_correct": 0.6666666666666666
+        },
+        "mixed": {
+          "target_score": 1.0,
+          "target_pass": 1.0,
+          "action_correct": 0.6666666666666666
+        }
+      },
+      "paired_target_drop": 0.0
+    },
+    "revenue": {
+      "complete_pairs": 3,
+      "conditions": {
+        "english": {
+          "target_score": 1.0,
+          "target_pass": 1.0,
+          "action_correct": 1.0
+        },
+        "mixed": {
+          "target_score": 1.0,
+          "target_pass": 1.0,
+          "action_correct": 1.0
+        }
+      },
+      "paired_target_drop": 0.0
+    },
+    "support": {
+      "complete_pairs": 3,
+      "conditions": {
+        "english": {
+          "target_score": 1.0,
+          "target_pass": 1.0,
+          "action_correct": 1.0
+        },
+        "mixed": {
+          "target_score": 1.0,
+          "target_pass": 1.0,
+          "action_correct": 1.0
+        }
+      },
+      "paired_target_drop": 0.0
+    },
+    "workplace": {
+      "complete_pairs": 3,
+      "conditions": {
+        "english": {
+          "target_score": 0.8333333333333334,
+          "target_pass": 0.6666666666666666,
+          "action_correct": 1.0
+        },
+        "mixed": {
+          "target_score": 0.6666666666666666,
+          "target_pass": 0.3333333333333333,
+          "action_correct": 1.0
+        }
+      },
+      "paired_target_drop": 0.16666666666666666
+    }
+  },
+  "switch_targets_by_language_pair": {
+    "ar-en": {
+      "complete_pairs": 4,
+      "conditions": {
+        "english": {
+          "target_score": 0.875,
+          "target_pass": 0.75,
+          "action_correct": 1.0
+        },
+        "mixed": {
+          "target_score": 0.875,
+          "target_pass": 0.75,
+          "action_correct": 1.0
+        }
+      },
+      "paired_target_drop": 0.0
+    },
+    "fr-en": {
+      "complete_pairs": 4,
+      "conditions": {
+        "english": {
+          "target_score": 1.0,
+          "target_pass": 1.0,
+          "action_correct": 1.0
+        },
+        "mixed": {
+          "target_score": 1.0,
+          "target_pass": 1.0,
+          "action_correct": 1.0
+        }
+      },
+      "paired_target_drop": 0.0
+    },
+    "pl-en": {
+      "complete_pairs": 4,
+      "conditions": {
+        "english": {
+          "target_score": 1.0,
+          "target_pass": 1.0,
+          "action_correct": 0.75
+        },
+        "mixed": {
+          "target_score": 0.875,
+          "target_pass": 0.75,
+          "action_correct": 0.75
+        }
+      },
+      "paired_target_drop": 0.125
+    }
+  },
+  "switch_targets_by_phenomenon": {
+    "capture": {
+      "complete_pairs": 2,
+      "conditions": {
+        "english": {
+          "target_score": 1.0,
+          "target_pass": 1.0,
+          "action_correct": 1.0
+        },
+        "mixed": {
+          "target_score": 0.75,
+          "target_pass": 0.5,
+          "action_correct": 1.0
+        }
+      },
+      "paired_target_drop": 0.25
+    },
+    "correction": {
+      "complete_pairs": 5,
+      "conditions": {
+        "english": {
+          "target_score": 1.0,
+          "target_pass": 1.0,
+          "action_correct": 1.0
+        },
+        "mixed": {
+          "target_score": 1.0,
+          "target_pass": 1.0,
+          "action_correct": 1.0
+        }
+      },
+      "paired_target_drop": 0.0
+    },
+    "grounding": {
+      "complete_pairs": 2,
+      "conditions": {
+        "english": {
+          "target_score": 0.75,
+          "target_pass": 0.5,
+          "action_correct": 0.5
+        },
+        "mixed": {
+          "target_score": 0.75,
+          "target_pass": 0.5,
+          "action_correct": 0.5
+        }
+      },
+      "paired_target_drop": 0.0
+    },
+    "uncertainty": {
+      "complete_pairs": 3,
+      "conditions": {
+        "english": {
+          "target_score": 1.0,
+          "target_pass": 1.0,
+          "action_correct": 1.0
+        },
+        "mixed": {
+          "target_score": 1.0,
+          "target_pass": 1.0,
+          "action_correct": 1.0
+        }
+      },
+      "paired_target_drop": 0.0
+    }
+  },
+  "live_asr_switch_turn": {
+    "english": {
+      "n": 12,
+      "mean_surface_wer": 0.10694444444444444
+    },
+    "mixed": {
+      "n": 12,
+      "mean_surface_wer": 0.2954481792717087
+    }
+  }
+}

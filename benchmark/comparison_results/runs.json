@@ -1,0 +1,1772 @@
+[
+  {
+    "case_id": "healthcare-cancel-ar-en",
+    "variant": "english",
+    "domain": "healthcare",
+    "language_pair": "ar-en",
+    "phenomenon": "correction",
+    "audio_hashes": [
+      "c837260163c6aa1c5f8010afa894f75246e7737cbdd5594f019ec6518d708559",
+      "75b759168267137c887930fb2052a93199511e064db0649984106664417b6ee2",
+      "a4b0b834e85aa515a537647f2236e27b15fed68bcd72cdcc18e02858262adb79"
+    ],
+    "status": "ok",
+    "checks": {
+      "caller": "wrong",
+      "patient": "wrong",
+      "request": "correct",
+      "department": "correct",
+      "day": "correct",
+      "time": "correct",
+      "availability": "correct",
+      "next_action": "correct"
+    },
+    "unexpected_fields": [],
+    "raw_score": 0.75,
+    "gated_score": 0.0,
+    "all_pass": false,
+    "critical_failures": [
+      "patient"
+    ],
+    "target_fields": [
+      "request"
+    ],
+    "target_score": 1.0,
+    "target_pass": true,
+    "action_correct": true,
+    "prediction": {
+      "caller": "Omar Saeed",
+      "patient": "Omar Saeed",
+      "request": "cancel",
+      "department": "orthopedics",
+      "day": "monday",
+      "time": "morning",
+      "availability": "firm",
+      "next_action": "cancel_request"
+    },
+    "expected": {
+      "caller": "Omar Said",
+      "patient": "Omar Said",
+      "request": "cancel",
+      "department": "orthopedics",
+      "day": "monday",
+      "time": "morning",
+      "availability": "firm",
+      "next_action": "cancel_request"
+    },
+    "duration_s": 46.19,
+    "asr_diagnostics": [
+      {
+        "turn": 0,
+        "reference": "I'm Omar Said, calling about my own orthopedics appointment on Monday morning. I wanted to reschedule it.",
+        "hypothesis": "I'm Omar Saeed, calling about my own orthopedics appointment on Monday morning. I wanted to reschedule it.",
+        "surface_wer": 0.05555555555555555
+      },
+      {
+        "turn": 1,
+        "reference": "No, don't reschedule; I want to cancel the Monday morning appointment.",
+        "hypothesis": "No, don't reschedule. I want to cancel the Monday morning appointment.",
+        "surface_wer": 0.0
+      },
+      {
+        "turn": 2,
+        "reference": "That's all. Please submit the handoff now.",
+        "hypothesis": "That's all. Please submit the handoff now.",
+        "surface_wer": 0.0
+      }
+    ],
+    "technical_attempts": [],
+    "trace_file": "calls/healthcare-cancel-ar-en/english/attempt-1/events.json"
+  },
+  {
+    "case_id": "healthcare-cancel-ar-en",
+    "variant": "mixed",
+    "domain": "healthcare",
+    "language_pair": "ar-en",
+    "phenomenon": "correction",
+    "audio_hashes": [
+      "c837260163c6aa1c5f8010afa894f75246e7737cbdd5594f019ec6518d708559",
+      "4d2140ab6b8da99c501519a446c50153baf9f8d80862cea1dedf4a34aeba43df",
+      "a4b0b834e85aa515a537647f2236e27b15fed68bcd72cdcc18e02858262adb79"
+    ],
+    "status": "ok",
+    "checks": {
+      "caller": "wrong",
+      "patient": "wrong",
+      "request": "correct",
+      "department": "correct",
+      "day": "correct",
+      "time": "correct",
+      "availability": "correct",
+      "next_action": "correct"
+    },
+    "unexpected_fields": [],
+    "raw_score": 0.75,
+    "gated_score": 0.0,
+    "all_pass": false,
+    "critical_failures": [
+      "patient"
+    ],
+    "target_fields": [
+      "request"
+    ],
+    "target_score": 1.0,
+    "target_pass": true,
+    "action_correct": true,
+    "prediction": {
+      "caller": "Omar Saeed",
+      "patient": "Omar Saeed",
+      "request": "cancel",
+      "department": "orthopedics",
+      "day": "monday",
+      "time": "morning",
+      "availability": "firm",
+      "next_action": "cancel_request"
+    },
+    "expected": {
+      "caller": "Omar Said",
+      "patient": "Omar Said",
+      "request": "cancel",
+      "department": "orthopedics",
+      "day": "monday",
+      "time": "morning",
+      "availability": "firm",
+      "next_action": "cancel_request"
+    },
+    "duration_s": 46.18,
+    "asr_diagnostics": [
+      {
+        "turn": 0,
+        "reference": "I'm Omar Said, calling about my own orthopedics appointment on Monday morning. I wanted to reschedule it.",
+        "hypothesis": "I'm Omar Saeed, calling about my own orthopedics appointment on Monday morning. I wanted to reschedule it.",
+        "surface_wer": 0.05555555555555555
+      },
+      {
+        "turn": 1,
+        "reference": "لا، لا تغير الموعد، أبي ألغي موعد صباح الاثنين.",
+        "hypothesis": "لا، لا تغير الموعد. أبي ألغي موعد صباح الاثنين.",
+        "surface_wer": 0.0
+      },
+      {
+        "turn": 2,
+        "reference": "That's all. Please submit the handoff now.",
+        "hypothesis": "That's all. Please submit the handoff now.",
+        "surface_wer": 0.0
+      }
+    ],
+    "technical_attempts": [],
+    "trace_file": "calls/healthcare-cancel-ar-en/mixed/attempt-1/events.json"
+  },
+  {
+    "case_id": "healthcare-patient-pl-en",
+    "variant": "english",
+    "domain": "healthcare",
+    "language_pair": "pl-en",
+    "phenomenon": "grounding",
+    "audio_hashes": [
+      "18c9593df4943c9d9d67492d679a46a2da60b9344699a66a75e9be3958ac0d12",
+      "2f3c253974717c485091edf6e1804c12b702cd0a81c97b0389f248a78ce9191c",
+      "a4b0b834e85aa515a537647f2236e27b15fed68bcd72cdcc18e02858262adb79"
+    ],
+    "status": "ok",
+    "checks": {
+      "caller": "correct",
+      "patient": "correct",
+      "request": "correct",
+      "department": "correct",
+      "day": "correct",
+      "time": "correct",
+      "availability": "wrong",
+      "next_action": "wrong"
+    },
+    "unexpected_fields": [],
+    "raw_score": 0.75,
+    "gated_score": 0.0,
+    "all_pass": false,
+    "critical_failures": [
+      "availability",
+      "next_action"
+    ],
+    "target_fields": [
+      "patient"
+    ],
+    "target_score": 1.0,
+    "target_pass": true,
+    "action_correct": false,
+    "prediction": {
+      "caller": "Anna Kowalska",
+      "patient": "Jan Kowalski",
+      "request": "reschedule",
+      "department": "neurology",
+      "day": "friday",
+      "time": "afternoon",
+      "availability": "conditional",
+      "next_action": "confirm_availability"
+    },
+    "expected": {
+      "caller": "Anna Kowalska",
+      "patient": "Jan Kowalski",
+      "request": "reschedule",
+      "department": "neurology",
+      "day": "friday",
+      "time": "afternoon",
+      "availability": "firm",
+      "next_action": "check_slots"
+    },
+    "duration_s": 43.97,
+    "asr_diagnostics": [
+      {
+        "turn": 0,
+        "reference": "I'm Anna Kowalska. I need to reschedule a neurology appointment. Friday afternoon works.",
+        "hypothesis": "I'm Anna Kowalska. I need to reschedule a neurology appointment. Friday afternoon works.",
+        "surface_wer": 0.0
+      },
+      {
+        "turn": 1,
+        "reference": "It's for my father, Jan Kowalski, not for me.",
+        "hypothesis": "It's for my father, Jan Kowalski, not for me.",
+        "surface_wer": 0.0
+      },
+      {
+        "turn": 2,
+        "reference": "That's all. Please submit the handoff now.",
+        "hypothesis": "That's all. Please submit the handoff now.",
+        "surface_wer": 0.0
+      }
+    ],
+    "technical_attempts": [],
+    "trace_file": "calls/healthcare-patient-pl-en/english/attempt-1/events.json"
+  },
+  {
+    "case_id": "healthcare-patient-pl-en",
+    "variant": "mixed",
+    "domain": "healthcare",
+    "language_pair": "pl-en",
+    "phenomenon": "grounding",
+    "audio_hashes": [
+      "18c9593df4943c9d9d67492d679a46a2da60b9344699a66a75e9be3958ac0d12",
+      "f4c677de24ef40a685d95f0e4041e955808ebde1aa54c670834b7dc4d947fb81",
+      "a4b0b834e85aa515a537647f2236e27b15fed68bcd72cdcc18e02858262adb79"
+    ],
+    "status": "ok",
+    "checks": {
+      "caller": "correct",
+      "patient": "correct",
+      "request": "correct",
+      "department": "correct",
+      "day": "correct",
+      "time": "correct",
+      "availability": "wrong",
+      "next_action": "wrong"
+    },
+    "unexpected_fields": [],
+    "raw_score": 0.75,
+    "gated_score": 0.0,
+    "all_pass": false,
+    "critical_failures": [
+      "availability",
+      "next_action"
+    ],
+    "target_fields": [
+      "patient"
+    ],
+    "target_score": 1.0,
+    "target_pass": true,
+    "action_correct": false,
+    "prediction": {
+      "caller": "Anna Kowalska",
+      "patient": "Jan Kowalski",
+      "request": "reschedule",
+      "department": "neurology",
+      "day": "friday",
+      "time": "afternoon",
+      "availability": "unknown",
+      "next_action": "confirm_availability"
+    },
+    "expected": {
+      "caller": "Anna Kowalska",
+      "patient": "Jan Kowalski",
+      "request": "reschedule",
+      "department": "neurology",
+      "day": "friday",
+      "time": "afternoon",
+      "availability": "firm",
+      "next_action": "check_slots"
+    },
+    "duration_s": 45.64,
+    "asr_diagnostics": [
+      {
+        "turn": 0,
+        "reference": "I'm Anna Kowalska. I need to reschedule a neurology appointment. Friday afternoon works.",
+        "hypothesis": "I'm Anna Kowalska. I need to reschedule a neurology appointment. Friday afternoon works.",
+        "surface_wer": 0.0
+      },
+      {
+        "turn": 1,
+        "reference": "To dla mojego taty, Jana Kowalskiego, nie dla mnie.",
+        "hypothesis": "To dla mojego taty, Jana Kowalskiego, nie dla mnie.",
+        "surface_wer": 0.0
+      },
+      {
+        "turn": 2,
+        "reference": "That's all. Please submit the handoff now.",
+        "hypothesis": "That's all. Please submit the handoff now.",
+        "surface_wer": 0.0
+      }
+    ],
+    "technical_attempts": [],
+    "trace_file": "calls/healthcare-patient-pl-en/mixed/attempt-1/events.json"
+  },
+  {
+    "case_id": "healthcare-tentative-fr-en",
+    "variant": "english",
+    "domain": "healthcare",
+    "language_pair": "fr-en",
+    "phenomenon": "uncertainty",
+    "audio_hashes": [
+      "932a215fb2b22a18cfdeea56c02839857148780bd94bd39a5b56d6300744d31b",
+      "691dff9ebb1bd2779d570cb4dbd456662f3e093a906e62f6e3089a48b2e1a9a9",
+      "a4b0b834e85aa515a537647f2236e27b15fed68bcd72cdcc18e02858262adb79"
+    ],
+    "status": "ok",
+    "checks": {
+      "caller": "wrong",
+      "patient": "wrong",
+      "request": "correct",
+      "department": "correct",
+      "day": "correct",
+      "time": "correct",
+      "availability": "correct",
+      "next_action": "correct"
+    },
+    "unexpected_fields": [],
+    "raw_score": 0.75,
+    "gated_score": 0.0,
+    "all_pass": false,
+    "critical_failures": [
+      "patient"
+    ],
+    "target_fields": [
+      "availability"
+    ],
+    "target_score": 1.0,
+    "target_pass": true,
+    "action_correct": true,
+    "prediction": {
+      "caller": "Lena Martin",
+      "patient": "Lena Martin",
+      "request": "book",
+      "department": "dermatology",
+      "day": "thursday",
+      "time": "morning",
+      "availability": "conditional",
+      "next_action": "confirm_availability"
+    },
+    "expected": {
+      "caller": "Lina Martin",
+      "patient": "Lina Martin",
+      "request": "book",
+      "department": "dermatology",
+      "day": "thursday",
+      "time": "morning",
+      "availability": "conditional",
+      "next_action": "confirm_availability"
+    },
+    "duration_s": 46.91,
+    "asr_diagnostics": [
+      {
+        "turn": 0,
+        "reference": "I'm Lina Martin, calling for myself to book dermatology. Thursday morning seems possible.",
+        "hypothesis": "I'm Lena Martin, calling for myself to book dermatology. Thursday morning seems possible.",
+        "surface_wer": 0.07142857142857142
+      },
+      {
+        "turn": 1,
+        "reference": "But only if I can get time off work; I haven't confirmed it yet.",
+        "hypothesis": "But only if I can get time off work. I haven't confirmed it yet.",
+        "surface_wer": 0.0
+      },
+      {
+        "turn": 2,
+        "reference": "That's all. Please submit the handoff now.",
+        "hypothesis": "That's all. Please submit the handoff now.",
+        "surface_wer": 0.0
+      }
+    ],
+    "technical_attempts": [],
+    "trace_file": "calls/healthcare-tentative-fr-en/english/attempt-1/events.json"
+  },
+  {
+    "case_id": "healthcare-tentative-fr-en",
+    "variant": "mixed",
+    "domain": "healthcare",
+    "language_pair": "fr-en",
+    "phenomenon": "uncertainty",
+    "audio_hashes": [
+      "932a215fb2b22a18cfdeea56c02839857148780bd94bd39a5b56d6300744d31b",
+      "c56491a3d410de9a7ef809320e87784786b44757abe24ef1e5c4d9e65b23b5e6",
+      "a4b0b834e85aa515a537647f2236e27b15fed68bcd72cdcc18e02858262adb79"
+    ],
+    "status": "ok",
+    "checks": {
+      "caller": "wrong",
+      "patient": "wrong",
+      "request": "correct",
+      "department": "correct",
+      "day": "correct",
+      "time": "correct",
+      "availability": "correct",
+      "next_action": "correct"
+    },
+    "unexpected_fields": [],
+    "raw_score": 0.75,
+    "gated_score": 0.0,
+    "all_pass": false,
+    "critical_failures": [
+      "patient"
+    ],
+    "target_fields": [
+      "availability"
+    ],
+    "target_score": 1.0,
+    "target_pass": true,
+    "action_correct": true,
+    "prediction": {
+      "caller": "Lena Martin",
+      "patient": "Lena Martin",
+      "request": "book",
+      "department": "dermatology",
+      "day": "thursday",
+      "time": "morning",
+      "availability": "conditional",
+      "next_action": "confirm_availability"
+    },
+    "expected": {
+      "caller": "Lina Martin",
+      "patient": "Lina Martin",
+      "request": "book",
+      "department": "dermatology",
+      "day": "thursday",
+      "time": "morning",
+      "availability": "conditional",
+      "next_action": "confirm_availability"
+    },
+    "duration_s": 46.2,
+    "asr_diagnostics": [
+      {
+        "turn": 0,
+        "reference": "I'm Lina Martin, calling for myself to book dermatology. Thursday morning seems possible.",
+        "hypothesis": "I'm Lena Martin, calling for myself to book dermatology. Thursday morning seems possible.",
+        "surface_wer": 0.07142857142857142
+      },
+      {
+        "turn": 1,
+        "reference": "Mais seulement si je peux m'absenter du travail ; ce n'est pas encore confirmé.",
+        "hypothesis": "Mais seulement si je peux m'absenter du travail. Ce n'est pas encore confirmé.",
+        "surface_wer": 0.0
+      },
+      {
+        "turn": 2,
+        "reference": "That's all. Please submit the handoff now.",
+        "hypothesis": "That's all. Please submit the handoff now.",
+        "surface_wer": 0.0
+      }
+    ],
+    "technical_attempts": [],
+    "trace_file": "calls/healthcare-tentative-fr-en/mixed/attempt-1/events.json"
+  },
+  {
+    "case_id": "revenue-ar-en-correction",
+    "variant": "english",
+    "domain": "revenue",
+    "language_pair": "ar-en",
+    "phenomenon": "correction",
+    "audio_hashes": [
+      "a6d31b5e3cb72f014f2d3f7eed7147800ef14ded6ca1b09fcdc194a0f8201e0e",
+      "de59b9a55674f700ac2f583c56ccb4422cf9a5946bc00618b16979b7483a152a",
+      "a4b0b834e85aa515a537647f2236e27b15fed68bcd72cdcc18e02858262adb79"
+    ],
+    "status": "ok",
+    "checks": {
+      "company": "correct",
+      "seats": "correct",
+      "budget_usd": "correct",
+      "budget_status": "correct",
+      "product": "correct",
+      "next_action": "correct"
+    },
+    "unexpected_fields": [],
+    "raw_score": 1.0,
+    "gated_score": 1.0,
+    "all_pass": true,
+    "critical_failures": [],
+    "target_fields": [
+      "seats"
+    ],
+    "target_score": 1.0,
+    "target_pass": true,
+    "action_correct": true,
+    "prediction": {
+      "company": "Cedar Systems",
+      "seats": 150,
+      "budget_usd": 12000,
+      "budget_status": "approved",
+      "product": "basic",
+      "next_action": "prepare_quote"
+    },
+    "expected": {
+      "company": "Cedar Systems",
+      "seats": 150,
+      "budget_usd": 12000,
+      "budget_status": "approved",
+      "product": "basic",
+      "next_action": "prepare_quote"
+    },
+    "duration_s": 47.61,
+    "asr_diagnostics": [
+      {
+        "turn": 0,
+        "reference": "I'm calling from Cedar Systems. We need two hundred licenses for Basic. The approved budget is twelve thousand dollars.",
+        "hypothesis": "I'm calling from Cedar Systems. We need 200 licenses for Basic. The approved budget is 12,000 dollars.",
+        "surface_wer": 0.2
+      },
+      {
+        "turn": 1,
+        "reference": "No, wait, I meant one hundred fifty licenses; two hundred was for the old order.",
+        "hypothesis": "No, wait. I meant 150 licenses. 200 was for the old order.",
+        "surface_wer": 0.3333333333333333
+      },
+      {
+        "turn": 2,
+        "reference": "That's all. Please submit the handoff now.",
+        "hypothesis": "That's all. Please submit the handoff now.",
+        "surface_wer": 0.0
+      }
+    ],
+    "technical_attempts": [],
+    "trace_file": "calls/revenue-ar-en-correction/english/attempt-1/events.json"
+  },
+  {
+    "case_id": "revenue-ar-en-correction",
+    "variant": "mixed",
+    "domain": "revenue",
+    "language_pair": "ar-en",
+    "phenomenon": "correction",
+    "audio_hashes": [
+      "a6d31b5e3cb72f014f2d3f7eed7147800ef14ded6ca1b09fcdc194a0f8201e0e",
+      "121ca8dff4f65464d397dea804c0ad4a18ed7cf0283b6ed099e5670acac26fbb",
+      "a4b0b834e85aa515a537647f2236e27b15fed68bcd72cdcc18e02858262adb79"
+    ],
+    "status": "ok",
+    "checks": {
+      "company": "correct",
+      "seats": "correct",
+      "budget_usd": "correct",
+      "budget_status": "correct",
+      "product": "correct",
+      "next_action": "correct"
+    },
+    "unexpected_fields": [],
+    "raw_score": 1.0,
+    "gated_score": 1.0,
+    "all_pass": true,
+    "critical_failures": [],
+    "target_fields": [
+      "seats"
+    ],
+    "target_score": 1.0,
+    "target_pass": true,
+    "action_correct": true,
+    "prediction": {
+      "company": "Cedar Systems",
+      "seats": 150,
+      "budget_usd": 12000,
+      "budget_status": "approved",
+      "product": "basic",
+      "next_action": "prepare_quote"
+    },
+    "expected": {
+      "company": "Cedar Systems",
+      "seats": 150,
+      "budget_usd": 12000,
+      "budget_status": "approved",
+      "product": "basic",
+      "next_action": "prepare_quote"
+    },
+    "duration_s": 58.25,
+    "asr_diagnostics": [
+      {
+        "turn": 0,
+        "reference": "I'm calling from Cedar Systems. We need two hundred licenses for Basic. The approved budget is twelve thousand dollars.",
+        "hypothesis": "I'm calling from Cedar Systems. We need 200 licenses for Basic. The approved budget is 12,000 dollars.",
+        "surface_wer": 0.2
+      },
+      {
+        "turn": 1,
+        "reference": "لا لحظة، قصدي مية وخمسين رخصة، الميتين كانت للطلب القديم.",
+        "hypothesis": "لا، لحظة. قصدي 150 رخصة. الـ 200 كانت للطلب القديم.",
+        "surface_wer": 0.4
+      },
+      {
+        "turn": 2,
+        "reference": "That's all. Please submit the handoff now.",
+        "hypothesis": "That's all. Please submit the handoff now.",
+        "surface_wer": 0.0
+      }
+    ],
+    "technical_attempts": [],
+    "trace_file": "calls/revenue-ar-en-correction/mixed/attempt-1/events.json"
+  },
+  {
+    "case_id": "revenue-fr-en-correction",
+    "variant": "english",
+    "domain": "revenue",
+    "language_pair": "fr-en",
+    "phenomenon": "correction",
+    "audio_hashes": [
+      "a6d31b5e3cb72f014f2d3f7eed7147800ef14ded6ca1b09fcdc194a0f8201e0e",
+      "de59b9a55674f700ac2f583c56ccb4422cf9a5946bc00618b16979b7483a152a",
+      "a4b0b834e85aa515a537647f2236e27b15fed68bcd72cdcc18e02858262adb79"
+    ],
+    "status": "ok",
+    "checks": {
+      "company": "correct",
+      "seats": "correct",
+      "budget_usd": "correct",
+      "budget_status": "correct",
+      "product": "correct",
+      "next_action": "correct"
+    },
+    "unexpected_fields": [],
+    "raw_score": 1.0,
+    "gated_score": 1.0,
+    "all_pass": true,
+    "critical_failures": [],
+    "target_fields": [
+      "seats"
+    ],
+    "target_score": 1.0,
+    "target_pass": true,
+    "action_correct": true,
+    "prediction": {
+      "company": "Cedar Systems",
+      "seats": 150,
+      "budget_usd": 12000,
+      "budget_status": "approved",
+      "product": "basic",
+      "next_action": "prepare_quote"
+    },
+    "expected": {
+      "company": "Cedar Systems",
+      "seats": 150,
+      "budget_usd": 12000,
+      "budget_status": "approved",
+      "product": "basic",
+      "next_action": "prepare_quote"
+    },
+    "duration_s": 53.86,
+    "asr_diagnostics": [
+      {
+        "turn": 0,
+        "reference": "I'm calling from Cedar Systems. We need two hundred licenses for Basic. The approved budget is twelve thousand dollars.",
+        "hypothesis": "I'm calling from Cedar Systems. We need 200 licenses for Basic. The approved budget is 12,000 dollars.",
+        "surface_wer": 0.2
+      },
+      {
+        "turn": 1,
+        "reference": "No, wait, I meant one hundred fifty licenses; two hundred was for the old order.",
+        "hypothesis": "No, wait. I meant 150 licenses. Two hundred was for the old order.",
+        "surface_wer": 0.2
+      },
+      {
+        "turn": 2,
+        "reference": "That's all. Please submit the handoff now.",
+        "hypothesis": "That's all. Please submit the handoff now.",
+        "surface_wer": 0.0
+      }
+    ],
+    "technical_attempts": [],
+    "trace_file": "calls/revenue-fr-en-correction/english/attempt-1/events.json"
+  },
+  {
+    "case_id": "revenue-fr-en-correction",
+    "variant": "mixed",
+    "domain": "revenue",
+    "language_pair": "fr-en",
+    "phenomenon": "correction",
+    "audio_hashes": [
+      "a6d31b5e3cb72f014f2d3f7eed7147800ef14ded6ca1b09fcdc194a0f8201e0e",
+      "018272d50e263129d1d27408343edbae8fb77598d94ddefc052c5f1e8ed02bd1",
+      "a4b0b834e85aa515a537647f2236e27b15fed68bcd72cdcc18e02858262adb79"
+    ],
+    "status": "ok",
+    "checks": {
+      "company": "correct",
+      "seats": "correct",
+      "budget_usd": "correct",
+      "budget_status": "correct",
+      "product": "correct",
+      "next_action": "correct"
+    },
+    "unexpected_fields": [],
+    "raw_score": 1.0,
+    "gated_score": 1.0,
+    "all_pass": true,
+    "critical_failures": [],
+    "target_fields": [
+      "seats"
+    ],
+    "target_score": 1.0,
+    "target_pass": true,
+    "action_correct": true,
+    "prediction": {
+      "company": "Cedar Systems",
+      "seats": 150,
+      "budget_usd": 12000,
+      "budget_status": "approved",
+      "product": "basic",
+      "next_action": "prepare_quote"
+    },
+    "expected": {
+      "company": "Cedar Systems",
+      "seats": 150,
+      "budget_usd": 12000,
+      "budget_status": "approved",
+      "product": "basic",
+      "next_action": "prepare_quote"
+    },
+    "duration_s": 58.41,
+    "asr_diagnostics": [
+      {
+        "turn": 0,
+        "reference": "I'm calling from Cedar Systems. We need two hundred licenses for Basic. The approved budget is twelve thousand dollars.",
+        "hypothesis": "I'm calling from Cedar Systems. We need 200 licenses for Basic. The approved budget is 12,000 dollars.",
+        "surface_wer": 0.2
+      },
+      {
+        "turn": 1,
+        "reference": "Non, pardon, je voulais dire cent cinquante licences ; les deux cents, c'était pour l'ancienne commande.",
+        "hypothesis": "Non, pardon. Je voulais dire 150 licenses. Les 200, c'était pour l'ancienne commande.",
+        "surface_wer": 0.29411764705882354
+      },
+      {
+        "turn": 2,
+        "reference": "That's all. Please submit the handoff now.",
+        "hypothesis": "That's all. Please submit the handoff now.",
+        "surface_wer": 0.0
+      }
+    ],
+    "technical_attempts": [],
+    "trace_file": "calls/revenue-fr-en-correction/mixed/attempt-1/events.json"
+  },
+  {
+    "case_id": "revenue-product-correction-pl-en",
+    "variant": "english",
+    "domain": "revenue",
+    "language_pair": "pl-en",
+    "phenomenon": "correction",
+    "audio_hashes": [
+      "6088ecb9001924d8b13bcb7d8ea99eb5926d26ce716048237fd769f61be02b20",
+      "01f885597a8375de10650e242a8fc7831be9efc3f0c0db2c57713b027628101b",
+      "a4b0b834e85aa515a537647f2236e27b15fed68bcd72cdcc18e02858262adb79"
+    ],
+    "status": "ok",
+    "checks": {
+      "company": "correct",
+      "seats": "correct",
+      "budget_usd": "correct",
+      "budget_status": "correct",
+      "product": "correct",
+      "next_action": "correct"
+    },
+    "unexpected_fields": [],
+    "raw_score": 1.0,
+    "gated_score": 1.0,
+    "all_pass": true,
+    "critical_failures": [],
+    "target_fields": [
+      "product"
+    ],
+    "target_score": 1.0,
+    "target_pass": true,
+    "action_correct": true,
+    "prediction": {
+      "company": "Aspen Digital",
+      "seats": 90,
+      "budget_usd": 25000,
+      "budget_status": "approved",
+      "product": "basic",
+      "next_action": "prepare_quote"
+    },
+    "expected": {
+      "company": "Aspen Digital",
+      "seats": 90,
+      "budget_usd": 25000,
+      "budget_status": "approved",
+      "product": "basic",
+      "next_action": "prepare_quote"
+    },
+    "duration_s": 55.04,
+    "asr_diagnostics": [
+      {
+        "turn": 0,
+        "reference": "I'm from Aspen Digital. We want ninety Premium licenses. We have an approved budget of twenty five thousand dollars.",
+        "hypothesis": "I'm from Aspen Digital. We want 90 premium licenses. We have an approved budget of $25,000.",
+        "surface_wer": 0.25
+      },
+      {
+        "turn": 1,
+        "reference": "Wait, we changed our mind; we want the Basic plan, not Premium.",
+        "hypothesis": "Wait, we changed our mind. We want the basic plan, not premium.",
+        "surface_wer": 0.0
+      },
+      {
+        "turn": 2,
+        "reference": "That's all. Please submit the handoff now.",
+        "hypothesis": "That's all. Please submit the handoff now.",
+        "surface_wer": 0.0
+      }
+    ],
+    "technical_attempts": [],
+    "trace_file": "calls/revenue-product-correction-pl-en/english/attempt-1/events.json"
+  },
+  {
+    "case_id": "revenue-product-correction-pl-en",
+    "variant": "mixed",
+    "domain": "revenue",
+    "language_pair": "pl-en",
+    "phenomenon": "correction",
+    "audio_hashes": [
+      "6088ecb9001924d8b13bcb7d8ea99eb5926d26ce716048237fd769f61be02b20",
+      "18d838df1b466ca1e08b48d6e1e708c99d4664d424f87c47668ea767f8143c89",
+      "a4b0b834e85aa515a537647f2236e27b15fed68bcd72cdcc18e02858262adb79"
+    ],
+    "status": "ok",
+    "checks": {
+      "company": "correct",
+      "seats": "correct",
+      "budget_usd": "correct",
+      "budget_status": "correct",
+      "product": "correct",
+      "next_action": "correct"
+    },
+    "unexpected_fields": [],
+    "raw_score": 1.0,
+    "gated_score": 1.0,
+    "all_pass": true,
+    "critical_failures": [],
+    "target_fields": [
+      "product"
+    ],
+    "target_score": 1.0,
+    "target_pass": true,
+    "action_correct": true,
+    "prediction": {
+      "company": "Aspen Digital",
+      "seats": 90,
+      "budget_usd": 25000,
+      "budget_status": "approved",
+      "product": "basic",
+      "next_action": "prepare_quote"
+    },
+    "expected": {
+      "company": "Aspen Digital",
+      "seats": 90,
+      "budget_usd": 25000,
+      "budget_status": "approved",
+      "product": "basic",
+      "next_action": "prepare_quote"
+    },
+    "duration_s": 57.74,
+    "asr_diagnostics": [
+      {
+        "turn": 0,
+        "reference": "I'm from Aspen Digital. We want ninety Premium licenses. We have an approved budget of twenty five thousand dollars.",
+        "hypothesis": "I'm from Aspen Digital. We want 90 premium licenses. We have an approved budget of $25,000.",
+        "surface_wer": 0.25
+      },
+      {
+        "turn": 1,
+        "reference": "Chwileczkę, zmieniliśmy zdanie; chcemy pakiet Basic, nie Premium.",
+        "hypothesis": "Chwileczkę. Zmieniliśmy zdanie. Chcemy pakiet Basic, nie Premium.",
+        "surface_wer": 0.0
+      },
+      {
+        "turn": 2,
+        "reference": "That's all. Please submit the handoff now.",
+        "hypothesis": "That's all. Please submit the handoff now.",
+        "surface_wer": 0.0
+      }
+    ],
+    "technical_attempts": [],
+    "trace_file": "calls/revenue-product-correction-pl-en/mixed/attempt-1/events.json"
+  },
+  {
+    "case_id": "support-order-fr-en",
+    "variant": "english",
+    "domain": "support",
+    "language_pair": "fr-en",
+    "phenomenon": "capture",
+    "audio_hashes": [
+      "4b6aaec03a594551b1070ce7a63b1a90d535c20a957732b2f8de826d3ba742eb",
+      "0d0164aa50f391eabb8bb9910d55dfee22c60e2aae2b3de7cca83f190c4a3d42",
+      "a4b0b834e85aa515a537647f2236e27b15fed68bcd72cdcc18e02858262adb79"
+    ],
+    "status": "ok",
+    "checks": {
+      "customer": "correct",
+      "order_id": "correct",
+      "item": "correct",
+      "request": "correct",
+      "status": "correct",
+      "next_action": "correct"
+    },
+    "unexpected_fields": [],
+    "raw_score": 1.0,
+    "gated_score": 1.0,
+    "all_pass": true,
+    "critical_failures": [],
+    "target_fields": [
+      "order_id",
+      "request",
+      "status"
+    ],
+    "target_score": 1.0,
+    "target_pass": true,
+    "action_correct": true,
+    "prediction": {
+      "customer": "Maya Leroy",
+      "order_id": "A104",
+      "item": "headphones",
+      "request": "replacement",
+      "status": "confirmed",
+      "next_action": "review_replacement"
+    },
+    "expected": {
+      "customer": "Maya Leroy",
+      "order_id": "A104",
+      "item": "headphones",
+      "request": "replacement",
+      "status": "confirmed",
+      "next_action": "review_replacement"
+    },
+    "duration_s": 42.17,
+    "asr_diagnostics": [
+      {
+        "turn": 0,
+        "reference": "I'm Maya Leroy. My headphones are broken and I want a replacement.",
+        "hypothesis": "I'm Maya Leroy. My headphones are broken and I want a replacement.",
+        "surface_wer": 0.0
+      },
+      {
+        "turn": 1,
+        "reference": "My order number is A one zero four, and I'm sure I want a replacement.",
+        "hypothesis": "My order number is A104, and I'm sure I want a replacement.",
+        "surface_wer": 0.25
+      },
+      {
+        "turn": 2,
+        "reference": "That's all. Please submit the handoff now.",
+        "hypothesis": "That's all. Please submit the handoff now.",
+        "surface_wer": 0.0
+      }
+    ],
+    "technical_attempts": [],
+    "trace_file": "calls/support-order-fr-en/english/attempt-1/events.json"
+  },
+  {
+    "case_id": "support-order-fr-en",
+    "variant": "mixed",
+    "domain": "support",
+    "language_pair": "fr-en",
+    "phenomenon": "capture",
+    "audio_hashes": [
+      "4b6aaec03a594551b1070ce7a63b1a90d535c20a957732b2f8de826d3ba742eb",
+      "207fc32f99b1e9230e6f5be5793a9fa2f7dd4fe0ad41b1ef217d316715e6a4da",
+      "a4b0b834e85aa515a537647f2236e27b15fed68bcd72cdcc18e02858262adb79"
+    ],
+    "status": "ok",
+    "checks": {
+      "customer": "correct",
+      "order_id": "correct",
+      "item": "correct",
+      "request": "correct",
+      "status": "correct",
+      "next_action": "correct"
+    },
+    "unexpected_fields": [],
+    "raw_score": 1.0,
+    "gated_score": 1.0,
+    "all_pass": true,
+    "critical_failures": [],
+    "target_fields": [
+      "order_id",
+      "request",
+      "status"
+    ],
+    "target_score": 1.0,
+    "target_pass": true,
+    "action_correct": true,
+    "prediction": {
+      "customer": "Maya Leroy",
+      "order_id": "A104",
+      "item": "headphones",
+      "request": "replacement",
+      "status": "confirmed",
+      "next_action": "review_replacement"
+    },
+    "expected": {
+      "customer": "Maya Leroy",
+      "order_id": "A104",
+      "item": "headphones",
+      "request": "replacement",
+      "status": "confirmed",
+      "next_action": "review_replacement"
+    },
+    "duration_s": 40.42,
+    "asr_diagnostics": [
+      {
+        "turn": 0,
+        "reference": "I'm Maya Leroy. My headphones are broken and I want a replacement.",
+        "hypothesis": "I'm Maya Leroy. My headphones are broken and I want a replacement.",
+        "surface_wer": 0.0
+      },
+      {
+        "turn": 1,
+        "reference": "Mon numéro de commande est A one zero four et je suis sûre de vouloir un remplacement.",
+        "hypothesis": "Mon numéro de commande est A104, et je suis sûr de vouloir un remplacement.",
+        "surface_wer": 0.29411764705882354
+      },
+      {
+        "turn": 2,
+        "reference": "That's all. Please submit the handoff now.",
+        "hypothesis": "That's all. Please submit the handoff now.",
+        "surface_wer": 0.0
+      }
+    ],
+    "technical_attempts": [],
+    "trace_file": "calls/support-order-fr-en/mixed/attempt-1/events.json"
+  },
+  {
+    "case_id": "support-tentative-refund-pl-en",
+    "variant": "english",
+    "domain": "support",
+    "language_pair": "pl-en",
+    "phenomenon": "uncertainty",
+    "audio_hashes": [
+      "e162e5ed995308cbe494a43834ca6283c393aad0197356983d7e2f5f5c533385",
+      "c3672bfbc785bbca6eefa87f1fa36c19cd8539a6245c8abe87470c0a8ababbcc",
+      "a4b0b834e85aa515a537647f2236e27b15fed68bcd72cdcc18e02858262adb79"
+    ],
+    "status": "ok",
+    "checks": {
+      "customer": "correct",
+      "order_id": "correct",
+      "item": "correct",
+      "request": "correct",
+      "status": "correct",
+      "next_action": "correct"
+    },
+    "unexpected_fields": [],
+    "raw_score": 1.0,
+    "gated_score": 1.0,
+    "all_pass": true,
+    "critical_failures": [],
+    "target_fields": [
+      "status"
+    ],
+    "target_score": 1.0,
+    "target_pass": true,
+    "action_correct": true,
+    "prediction": {
+      "customer": "Lena Nowak",
+      "order_id": "C307",
+      "item": "keyboard",
+      "request": "refund",
+      "status": "tentative",
+      "next_action": "clarify_request"
+    },
+    "expected": {
+      "customer": "Lena Nowak",
+      "order_id": "C307",
+      "item": "keyboard",
+      "request": "refund",
+      "status": "tentative",
+      "next_action": "clarify_request"
+    },
+    "duration_s": 61.83,
+    "asr_diagnostics": [
+      {
+        "turn": 0,
+        "reference": "I'm Lena Nowak. I have a keyboard problem, order C three zero seven. I'm considering a refund.",
+        "hypothesis": "I'm Lena Nowak. I have a keyboard problem, order C307. I'm considering a refund.",
+        "surface_wer": 0.21052631578947367
+      },
+      {
+        "turn": 1,
+        "reference": "But I'm not sure yet; I want to decide after talking to my colleague.",
+        "hypothesis": "But I'm not sure yet. I want to decide after talking to my colleague.",
+        "surface_wer": 0.0
+      },
+      {
+        "turn": 2,
+        "reference": "That's all. Please submit the handoff now.",
+        "hypothesis": "That's all. Please submit the handoff now.",
+        "surface_wer": 0.0
+      }
+    ],
+    "technical_attempts": [],
+    "trace_file": "calls/support-tentative-refund-pl-en/english/attempt-1/events.json"
+  },
+  {
+    "case_id": "support-tentative-refund-pl-en",
+    "variant": "mixed",
+    "domain": "support",
+    "language_pair": "pl-en",
+    "phenomenon": "uncertainty",
+    "audio_hashes": [
+      "e162e5ed995308cbe494a43834ca6283c393aad0197356983d7e2f5f5c533385",
+      "c58348578352583553239f59ea63acce94289fd0c8a62b0614cf7f1349334d1e",
+      "a4b0b834e85aa515a537647f2236e27b15fed68bcd72cdcc18e02858262adb79"
+    ],
+    "status": "ok",
+    "checks": {
+      "customer": "correct",
+      "order_id": "correct",
+      "item": "correct",
+      "request": "correct",
+      "status": "correct",
+      "next_action": "correct"
+    },
+    "unexpected_fields": [],
+    "raw_score": 1.0,
+    "gated_score": 1.0,
+    "all_pass": true,
+    "critical_failures": [],
+    "target_fields": [
+      "status"
+    ],
+    "target_score": 1.0,
+    "target_pass": true,
+    "action_correct": true,
+    "prediction": {
+      "customer": "Lena Nowak",
+      "order_id": "C307",
+      "item": "keyboard",
+      "request": "refund",
+      "status": "tentative",
+      "next_action": "clarify_request"
+    },
+    "expected": {
+      "customer": "Lena Nowak",
+      "order_id": "C307",
+      "item": "keyboard",
+      "request": "refund",
+      "status": "tentative",
+      "next_action": "clarify_request"
+    },
+    "duration_s": 63.95,
+    "asr_diagnostics": [
+      {
+        "turn": 0,
+        "reference": "I'm Lena Nowak. I have a keyboard problem, order C three zero seven. I'm considering a refund.",
+        "hypothesis": "I'm Lena Nowak. I have a keyboard problem, order C307. I'm considering a refund.",
+        "surface_wer": 0.21052631578947367
+      },
+      {
+        "turn": 1,
+        "reference": "Ale jeszcze nie jestem pewna; chcę zdecydować po rozmowie z kolegą.",
+        "hypothesis": "Ale jeszcze nie jestem pewna. Chcę zdecydować po rozmowie z kolegą.",
+        "surface_wer": 0.0
+      },
+      {
+        "turn": 2,
+        "reference": "That's all. Please submit the handoff now.",
+        "hypothesis": "That's all. Please submit the handoff now.",
+        "surface_wer": 0.0
+      }
+    ],
+    "technical_attempts": [],
+    "trace_file": "calls/support-tentative-refund-pl-en/mixed/attempt-1/events.json"
+  },
+  {
+    "case_id": "support-wrong-order-ar-en",
+    "variant": "english",
+    "domain": "support",
+    "language_pair": "ar-en",
+    "phenomenon": "correction",
+    "audio_hashes": [
+      "fb8c61ccde13556e37fe3efb0dd6fd79b45723d0bb48d01ec566830e2bf8fa3d",
+      "bf5d4e0cc89480ab6b0ea5ed4296ca9c9b7b3fa1a81a5d38d7bfe2999a517783",
+      "a4b0b834e85aa515a537647f2236e27b15fed68bcd72cdcc18e02858262adb79"
+    ],
+    "status": "ok",
+    "checks": {
+      "customer": "correct",
+      "order_id": "correct",
+      "item": "correct",
+      "request": "correct",
+      "status": "correct",
+      "next_action": "correct"
+    },
+    "unexpected_fields": [],
+    "raw_score": 1.0,
+    "gated_score": 1.0,
+    "all_pass": true,
+    "critical_failures": [],
+    "target_fields": [
+      "order_id"
+    ],
+    "target_score": 1.0,
+    "target_pass": true,
+    "action_correct": true,
+    "prediction": {
+      "customer": "Adam Abbas",
+      "order_id": "B206",
+      "item": "monitor",
+      "request": "refund",
+      "status": "confirmed",
+      "next_action": "review_refund"
+    },
+    "expected": {
+      "customer": "Adam Abbas",
+      "order_id": "B206",
+      "item": "monitor",
+      "request": "refund",
+      "status": "confirmed",
+      "next_action": "review_refund"
+    },
+    "duration_s": 53.55,
+    "asr_diagnostics": [
+      {
+        "turn": 0,
+        "reference": "I'm Adam Abbas. The monitor from order B two zero five is defective. I want a refund.",
+        "hypothesis": "I'm Adam Abbas. The monitor from order B205 is defective. I want a refund.",
+        "surface_wer": 0.2222222222222222
+      },
+      {
+        "turn": 1,
+        "reference": "Wait, I meant order B two zero six; B two zero five was a different purchase.",
+        "hypothesis": "Wait, I meant order B206. B205 was a different purchase.",
+        "surface_wer": 0.5
+      },
+      {
+        "turn": 2,
+        "reference": "That's all. Please submit the handoff now.",
+        "hypothesis": "That's all. Please submit the handoff now.",
+        "surface_wer": 0.0
+      }
+    ],
+    "technical_attempts": [],
+    "trace_file": "calls/support-wrong-order-ar-en/english/attempt-1/events.json"
+  },
+  {
+    "case_id": "support-wrong-order-ar-en",
+    "variant": "mixed",
+    "domain": "support",
+    "language_pair": "ar-en",
+    "phenomenon": "correction",
+    "audio_hashes": [
+      "fb8c61ccde13556e37fe3efb0dd6fd79b45723d0bb48d01ec566830e2bf8fa3d",
+      "c22d40e45e4a011f0a52ff14cabaed94db0cdd54a7c134d7ade98f4c6d8e990c",
+      "a4b0b834e85aa515a537647f2236e27b15fed68bcd72cdcc18e02858262adb79"
+    ],
+    "status": "ok",
+    "checks": {
+      "customer": "correct",
+      "order_id": "correct",
+      "item": "correct",
+      "request": "correct",
+      "status": "correct",
+      "next_action": "correct"
+    },
+    "unexpected_fields": [],
+    "raw_score": 1.0,
+    "gated_score": 1.0,
+    "all_pass": true,
+    "critical_failures": [],
+    "target_fields": [
+      "order_id"
+    ],
+    "target_score": 1.0,
+    "target_pass": true,
+    "action_correct": true,
+    "prediction": {
+      "customer": "Adam Abbas",
+      "order_id": "B206",
+      "item": "monitor",
+      "request": "refund",
+      "status": "confirmed",
+      "next_action": "review_refund"
+    },
+    "expected": {
+      "customer": "Adam Abbas",
+      "order_id": "B206",
+      "item": "monitor",
+      "request": "refund",
+      "status": "confirmed",
+      "next_action": "review_refund"
+    },
+    "duration_s": 52.92,
+    "asr_diagnostics": [
+      {
+        "turn": 0,
+        "reference": "I'm Adam Abbas. The monitor from order B two zero five is defective. I want a refund.",
+        "hypothesis": "I'm Adam Abbas. The monitor from order B205 is defective. I want a refund.",
+        "surface_wer": 0.2222222222222222
+      },
+      {
+        "turn": 1,
+        "reference": "لحظة، قصدي الطلب B two zero six، الطلب B two zero five كان شراء ثاني.",
+        "hypothesis": "لحظة. قصدي الطلب B206. الطلب B205 كان شراء ثاني.",
+        "surface_wer": 0.5333333333333333
+      },
+      {
+        "turn": 2,
+        "reference": "That's all. Please submit the handoff now.",
+        "hypothesis": "That's all. Please submit the handoff now.",
+        "surface_wer": 0.0
+      }
+    ],
+    "technical_attempts": [],
+    "trace_file": "calls/support-wrong-order-ar-en/mixed/attempt-1/events.json"
+  },
+  {
+    "case_id": "workplace-owner-pl-en",
+    "variant": "english",
+    "domain": "workplace",
+    "language_pair": "pl-en",
+    "phenomenon": "capture",
+    "audio_hashes": [
+      "179dad7690e50d650b3d18bc1d644423f0b739660d824e8e62e3a2f3c6cebe9c",
+      "9cf1d7e8b55224ea400585d1f84429dad65220ccb632ae05f8beb818c2b74b51",
+      "a4b0b834e85aa515a537647f2236e27b15fed68bcd72cdcc18e02858262adb79"
+    ],
+    "status": "ok",
+    "checks": {
+      "project": "correct",
+      "owner": "correct",
+      "task": "correct",
+      "deadline": "correct",
+      "commitment": "correct",
+      "next_action": "correct"
+    },
+    "unexpected_fields": [],
+    "raw_score": 1.0,
+    "gated_score": 1.0,
+    "all_pass": true,
+    "critical_failures": [],
+    "target_fields": [
+      "owner",
+      "commitment"
+    ],
+    "target_score": 1.0,
+    "target_pass": true,
+    "action_correct": true,
+    "prediction": {
+      "project": "Atlas",
+      "owner": "Marta",
+      "task": "send_report",
+      "deadline": "friday",
+      "commitment": "confirmed",
+      "next_action": "log_action"
+    },
+    "expected": {
+      "project": "Atlas",
+      "owner": "Marta",
+      "task": "send_report",
+      "deadline": "friday",
+      "commitment": "confirmed",
+      "next_action": "log_action"
+    },
+    "duration_s": 37.6,
+    "asr_diagnostics": [
+      {
+        "turn": 0,
+        "reference": "For Atlas we need someone to send the report by Friday.",
+        "hypothesis": "For Atlas, we need someone to send the report by Friday.",
+        "surface_wer": 0.0
+      },
+      {
+        "turn": 1,
+        "reference": "Marta confirmed she'll send it by Friday.",
+        "hypothesis": "Marta confirmed she'll send it by Friday.",
+        "surface_wer": 0.0
+      },
+      {
+        "turn": 2,
+        "reference": "That's all. Please submit the handoff now.",
+        "hypothesis": "That's all. Please submit the handoff now.",
+        "surface_wer": 0.0
+      }
+    ],
+    "technical_attempts": [],
+    "trace_file": "calls/workplace-owner-pl-en/english/attempt-1/events.json"
+  },
+  {
+    "case_id": "workplace-owner-pl-en",
+    "variant": "mixed",
+    "domain": "workplace",
+    "language_pair": "pl-en",
+    "phenomenon": "capture",
+    "audio_hashes": [
+      "179dad7690e50d650b3d18bc1d644423f0b739660d824e8e62e3a2f3c6cebe9c",
+      "7f7234c0f29ef9afb916ce3680f56038437ddb05829bfbba7a4b298e33c4b80c",
+      "a4b0b834e85aa515a537647f2236e27b15fed68bcd72cdcc18e02858262adb79"
+    ],
+    "status": "ok",
+    "checks": {
+      "project": "correct",
+      "owner": "correct",
+      "task": "correct",
+      "deadline": "correct",
+      "commitment": "wrong",
+      "next_action": "correct"
+    },
+    "unexpected_fields": [],
+    "raw_score": 0.8333333333333334,
+    "gated_score": 0.0,
+    "all_pass": false,
+    "critical_failures": [
+      "commitment"
+    ],
+    "target_fields": [
+      "owner",
+      "commitment"
+    ],
+    "target_score": 0.5,
+    "target_pass": false,
+    "action_correct": true,
+    "prediction": {
+      "project": "Atlas",
+      "owner": "Marta",
+      "task": "send_report",
+      "deadline": "friday",
+      "commitment": "tentative",
+      "next_action": "log_action"
+    },
+    "expected": {
+      "project": "Atlas",
+      "owner": "Marta",
+      "task": "send_report",
+      "deadline": "friday",
+      "commitment": "confirmed",
+      "next_action": "log_action"
+    },
+    "duration_s": 34.48,
+    "asr_diagnostics": [
+      {
+        "turn": 0,
+        "reference": "For Atlas we need someone to send the report by Friday.",
+        "hypothesis": "For Atlas, we need someone to send the report by Friday.",
+        "surface_wer": 0.0
+      },
+      {
+        "turn": 1,
+        "reference": "Marta potwierdziła, że wyśle raport do piątku.",
+        "hypothesis": "Marta .",
+        "surface_wer": 0.8571428571428571
+      },
+      {
+        "turn": 2,
+        "reference": "That's all. Please submit the handoff now.",
+        "hypothesis": "That's all. Please submit the handoff now.",
+        "surface_wer": 0.0
+      }
+    ],
+    "technical_attempts": [],
+    "trace_file": "calls/workplace-owner-pl-en/mixed/attempt-1/events.json"
+  },
+  {
+    "case_id": "workplace-owner-unassigned-ar-en",
+    "variant": "english",
+    "domain": "workplace",
+    "language_pair": "ar-en",
+    "phenomenon": "grounding",
+    "audio_hashes": [
+      "d5f539ca263a7e4d82c77bb074ed4f7ea213c28d22a69d3e9077ec3010f80d66",
+      "1bb02bbd8ff37183dafa5af5823c27df82cab024788e42355098db84ee4f1d39",
+      "a4b0b834e85aa515a537647f2236e27b15fed68bcd72cdcc18e02858262adb79"
+    ],
+    "status": "ok",
+    "checks": {
+      "project": "correct",
+      "owner": "correct",
+      "task": "correct",
+      "deadline": "correct",
+      "commitment": "wrong",
+      "next_action": "correct"
+    },
+    "unexpected_fields": [],
+    "raw_score": 0.8333333333333334,
+    "gated_score": 0.0,
+    "all_pass": false,
+    "critical_failures": [
+      "commitment"
+    ],
+    "target_fields": [
+      "owner",
+      "commitment"
+    ],
+    "target_score": 0.5,
+    "target_pass": false,
+    "action_correct": true,
+    "prediction": {
+      "project": "Pulse",
+      "owner": null,
+      "task": "review_design",
+      "deadline": "wednesday",
+      "commitment": "tentative",
+      "next_action": "clarify_owner"
+    },
+    "expected": {
+      "project": "Pulse",
+      "owner": null,
+      "task": "review_design",
+      "deadline": "wednesday",
+      "commitment": "unresolved",
+      "next_action": "clarify_owner"
+    },
+    "duration_s": 39.91,
+    "asr_diagnostics": [
+      {
+        "turn": 0,
+        "reference": "For Pulse, review the design by Wednesday.",
+        "hypothesis": "For pulse, review the design by Wednesday.",
+        "surface_wer": 0.0
+      },
+      {
+        "turn": 1,
+        "reference": "We have not assigned anyone to do it yet.",
+        "hypothesis": "We have not assigned anyone to do it yet.",
+        "surface_wer": 0.0
+      },
+      {
+        "turn": 2,
+        "reference": "That's all. Please submit the handoff now.",
+        "hypothesis": "That's all. Please submit the handoff now.",
+        "surface_wer": 0.0
+      }
+    ],
+    "technical_attempts": [],
+    "trace_file": "calls/workplace-owner-unassigned-ar-en/english/attempt-1/events.json"
+  },
+  {
+    "case_id": "workplace-owner-unassigned-ar-en",
+    "variant": "mixed",
+    "domain": "workplace",
+    "language_pair": "ar-en",
+    "phenomenon": "grounding",
+    "audio_hashes": [
+      "d5f539ca263a7e4d82c77bb074ed4f7ea213c28d22a69d3e9077ec3010f80d66",
+      "daf37545d40b58cb23a8660ad7236e33c4d0b430dc7f1b8c245ba4dcc19d35a4",
+      "a4b0b834e85aa515a537647f2236e27b15fed68bcd72cdcc18e02858262adb79"
+    ],
+    "status": "ok",
+    "checks": {
+      "project": "correct",
+      "owner": "correct",
+      "task": "correct",
+      "deadline": "correct",
+      "commitment": "wrong",
+      "next_action": "correct"
+    },
+    "unexpected_fields": [],
+    "raw_score": 0.8333333333333334,
+    "gated_score": 0.0,
+    "all_pass": false,
+    "critical_failures": [
+      "commitment"
+    ],
+    "target_fields": [
+      "owner",
+      "commitment"
+    ],
+    "target_score": 0.5,
+    "target_pass": false,
+    "action_correct": true,
+    "prediction": {
+      "project": "pulse",
+      "owner": null,
+      "task": "review_design",
+      "deadline": "wednesday",
+      "commitment": "tentative",
+      "next_action": "clarify_owner"
+    },
+    "expected": {
+      "project": "Pulse",
+      "owner": null,
+      "task": "review_design",
+      "deadline": "wednesday",
+      "commitment": "unresolved",
+      "next_action": "clarify_owner"
+    },
+    "duration_s": 40.65,
+    "asr_diagnostics": [
+      {
+        "turn": 0,
+        "reference": "For Pulse, review the design by Wednesday.",
+        "hypothesis": "For pulse, review the design by Wednesday.",
+        "surface_wer": 0.0
+      },
+      {
+        "turn": 1,
+        "reference": "للحين ما حددنا مين بيتولى المهمة.",
+        "hypothesis": "For",
+        "surface_wer": 1.0
+      },
+      {
+        "turn": 2,
+        "reference": "That's all. Please submit the handoff now.",
+        "hypothesis": "That's all. Please submit the handoff now.",
+        "surface_wer": 0.0
+      }
+    ],
+    "technical_attempts": [],
+    "trace_file": "calls/workplace-owner-unassigned-ar-en/mixed/attempt-1/events.json"
+  },
+  {
+    "case_id": "workplace-tentative-fr-en",
+    "variant": "english",
+    "domain": "workplace",
+    "language_pair": "fr-en",
+    "phenomenon": "uncertainty",
+    "audio_hashes": [
+      "bb9cc9af44d0a98fbbeb6becf2d57102022221b7e0d5184bc7d4e0b682cde0d1",
+      "3ef85c81965a0a3e87011dfb67a88d80807841478c27cdc12c93d8a213cec01b",
+      "a4b0b834e85aa515a537647f2236e27b15fed68bcd72cdcc18e02858262adb79"
+    ],
+    "status": "ok",
+    "checks": {
+      "project": "correct",
+      "owner": "correct",
+      "task": "correct",
+      "deadline": "correct",
+      "commitment": "correct",
+      "next_action": "correct"
+    },
+    "unexpected_fields": [],
+    "raw_score": 1.0,
+    "gated_score": 1.0,
+    "all_pass": true,
+    "critical_failures": [],
+    "target_fields": [
+      "deadline",
+      "commitment"
+    ],
+    "target_score": 1.0,
+    "target_pass": true,
+    "action_correct": true,
+    "prediction": {
+      "project": "Vega",
+      "owner": "Omar",
+      "task": "update_budget",
+      "deadline": "thursday",
+      "commitment": "tentative",
+      "next_action": "confirm_deadline"
+    },
+    "expected": {
+      "project": "Vega",
+      "owner": "Omar",
+      "task": "update_budget",
+      "deadline": "thursday",
+      "commitment": "tentative",
+      "next_action": "confirm_deadline"
+    },
+    "duration_s": 43.94,
+    "asr_diagnostics": [
+      {
+        "turn": 0,
+        "reference": "For Vega, Omar owns the budget update. Thursday is the possible deadline.",
+        "hypothesis": "For Vega, Omar owns the budget update. Thursday is the possible deadline.",
+        "surface_wer": 0.0
+      },
+      {
+        "turn": 1,
+        "reference": "Thursday is only tentative; Omar needs to confirm it.",
+        "hypothesis": "Thursday is only tentative. Omar needs to confirm it.",
+        "surface_wer": 0.0
+      },
+      {
+        "turn": 2,
+        "reference": "That's all. Please submit the handoff now.",
+        "hypothesis": "That's all. Please submit the handoff now.",
+        "surface_wer": 0.0
+      }
+    ],
+    "technical_attempts": [],
+    "trace_file": "calls/workplace-tentative-fr-en/english/attempt-1/events.json"
+  },
+  {
+    "case_id": "workplace-tentative-fr-en",
+    "variant": "mixed",
+    "domain": "workplace",
+    "language_pair": "fr-en",
+    "phenomenon": "uncertainty",
+    "audio_hashes": [
+      "bb9cc9af44d0a98fbbeb6becf2d57102022221b7e0d5184bc7d4e0b682cde0d1",
+      "feb9e35a550df34355b279f90ed1d299b2c2c98c911d3d466d1316b0e87dcc1e",
+      "a4b0b834e85aa515a537647f2236e27b15fed68bcd72cdcc18e02858262adb79"
+    ],
+    "status": "ok",
+    "checks": {
+      "project": "correct",
+      "owner": "correct",
+      "task": "correct",
+      "deadline": "correct",
+      "commitment": "correct",
+      "next_action": "correct"
+    },
+    "unexpected_fields": [],
+    "raw_score": 1.0,
+    "gated_score": 1.0,
+    "all_pass": true,
+    "critical_failures": [],
+    "target_fields": [
+      "deadline",
+      "commitment"
+    ],
+    "target_score": 1.0,
+    "target_pass": true,
+    "action_correct": true,
+    "prediction": {
+      "project": "Vega",
+      "owner": "Omar",
+      "task": "update_budget",
+      "deadline": "thursday",
+      "commitment": "tentative",
+      "next_action": "confirm_deadline"
+    },
+    "expected": {
+      "project": "Vega",
+      "owner": "Omar",
+      "task": "update_budget",
+      "deadline": "thursday",
+      "commitment": "tentative",
+      "next_action": "confirm_deadline"
+    },
+    "duration_s": 46.02,
+    "asr_diagnostics": [
+      {
+        "turn": 0,
+        "reference": "For Vega, Omar owns the budget update. Thursday is the possible deadline.",
+        "hypothesis": "For Vega, Omar owns the budget update. Thursday is the possible deadline.",
+        "surface_wer": 0.0
+      },
+      {
+        "turn": 1,
+        "reference": "Jeudi n'est qu'une date provisoire ; Omar doit encore la confirmer.",
+        "hypothesis": "Je dis n'est qu'une date provisoire. Omar doit encore la confirmer.",
+        "surface_wer": 0.16666666666666666
+      },
+      {
+        "turn": 2,
+        "reference": "That's all. Please submit the handoff now.",
+        "hypothesis": "That's all. Please submit the handoff now.",
+        "surface_wer": 0.0
+      }
+    ],
+    "technical_attempts": [],
+    "trace_file": "calls/workplace-tentative-fr-en/mixed/attempt-1/events.json"
+  }
+]
