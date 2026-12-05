@@ -4,17 +4,18 @@ Can a speech model recover the corrected department when a caller switches to Po
 
 ## Run the pair
 
-1. Record the two [call scripts](calls.md) as `audio/mixed.wav` and `audio/english.wav`. Both speakers should be audible on each recording. Check the Polish phrasing with a bilingual speaker.
-2. Use the checked-in [`audio/follow-up.mp3`](audio/follow-up.mp3) for both calls. It is the original ElevenLabs export using Eleven v4 and the Roger voice. The [spoken questions](followup.txt) are in English. Keep this file fixed across model runs.
-3. With `OPENAI_API_KEY` set in your shell, run this from the repo root. The runner uses the Python standard library.
+1. Record the two [call scripts](calls.md) as `audio/mixed.wav` and `audio/english.wav`. For the two-provider comparison, export both as 16 kHz mono, 16-bit PCM WAV. Both speakers should be audible on each recording. Check the Polish phrasing with a bilingual speaker.
+2. Use the checked-in [`audio/follow-up.wav`](audio/follow-up.wav) for both calls and providers. It is a 16 kHz PCM copy of the [original ElevenLabs export](audio/follow-up.mp3) using Eleven v4 and the Roger voice. The [spoken questions](followup.txt) are in English. Keep this recording fixed across runs.
+3. Set `OPENAI_API_KEY` and `GEMINI_API_KEY` for the providers you plan to run. Install the optional Gemini SDK with `python3 -m pip install google-genai`, then run from the repo root.
 
    ```sh
-   python3 pilots/pl-en-correction/run.py
+   python3 pilots/pl-en-correction/run.py --provider openai
+   python3 pilots/pl-en-correction/run.py --provider gemini
    ```
 
-Each call gets a fresh audio Chat Completions request. The request contains the complete call recording followed by the shared prompt audio byte for byte. It asks the model to answer aloud in English and contains no transcript of the call or questions. The default model is `gpt-audio-1.5`. `--model`, `--audio-dir`, and `--output-dir` let you change the model or use a different recording folder. [OpenAI audio API guide](https://developers.openai.com/api/docs/guides/audio-chat-completions)
+Each provider receives the complete call followed by the same question audio, with no transcripts. OpenAI defaults to `gpt-audio-1.5` and gets two WAV parts in a fresh Chat Completions request. Gemini defaults to `gemini-4-live` and gets the PCM samples from those WAVs in one explicitly bounded Live turn with a half-second pause between clips. Compare the answers for comprehension. The adapters use different turn and transport mechanics. [OpenAI audio API guide](https://developers.openai.com/api/docs/guides/audio-chat-completions) · [Gemini Live API guide](https://aistudio.google.com/docs/live-api/capabilities)
 
-Listen to `mixed/answer.wav` and `english/answer.wav` under the new `results/run-*` directory. Use the [answer key](calls.md#answer-key-for-both-calls) to mark the corrected department first, then the other facts. A provider transcript, when supplied, is saved alongside the audio. `run.json` keeps the requested model and SHA-256 hashes of the shared follow-up and both calls.
+Listen to `mixed/answer.wav` and `english/answer.wav` under each new `results/run-*` directory. Use the [answer key](calls.md#answer-key-for-both-calls) to mark the corrected department first, then the other facts. A provider transcript, when supplied, is saved alongside the audio. `run.json` records the provider, model, and SHA-256 hashes of the shared follow-up and both calls so you can check that two runs used the same fixtures. `--model`, `--audio-dir`, and `--output-dir` let you override the model and paths.
 
 ## What we borrowed from other benchmarks
 
