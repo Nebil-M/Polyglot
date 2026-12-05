@@ -1,4 +1,4 @@
-"""Stateful CRM slice of Polyglot-Hard: revenue cases, multiple tools, sandboxed state.
+"""Stateful CRM slice of Polyglot: revenue cases, multiple tools, sandboxed state.
 
 Reuses the hard-benchmark caller audio (setup, correction, submit). The agent
 gets a simulated CRM with a namesake distractor and must, only after the submit
@@ -17,14 +17,14 @@ from pathlib import Path
 
 from benchmark import eleven_voice as ev
 from benchmark import full_run as fr
-from benchmark.hard_run import (AUDIO, DEEPGRAM_THINK, DEEPGRAM_VOICE, VARIANTS,
-                                hard_dataset, preflight, OPENAI_MODEL, openai_session)
+from benchmark.voice_run import (AUDIO, DEEPGRAM_THINK, DEEPGRAM_VOICE, VARIANTS,
+                                task_dataset, preflight, OPENAI_MODEL, openai_session)
 from benchmark.actions.cases import CATALOG
 from benchmark.revenue import eval as api
 
 ROOT = Path(__file__).resolve().parent
-RUNS = ROOT/"revenue_state_runs"
-RESULTS = ROOT/"revenue_state_results"
+RUNS = ROOT/"runs"/"crm"
+RESULTS = ROOT/"results"/"crm"
 GEMINI_MODELS = ("gemini-3.8-live", "gemini-4-live", "gemini-3.1-flash-live-preview")
 STATUSES = ("approved", "pending", "unknown")
 REASONS = ("confirm_budget", "clarify_product", "clarify_other")
@@ -359,16 +359,16 @@ def fmt_opp(o):
 
 
 def report(runs=RUNS, out=RESULTS, data=None):
-    data = data or hard_dataset()
+    data = data or task_dataset()
     ids = [c["id"] for c in revenue_cases(data)]
     current = {(c, v): [api.sha((AUDIO/c/v/f"{i}.wav").read_bytes()) for i in range(3)] for c in ids for v in VARIANTS}
     rows = [r for r in (json.loads(p.read_text()) for p in sorted(runs.glob("*/*/*/result.json")))
             if r.get("audio_hashes") == current.get((r["case_id"], r["variant"]))]  # drop stale-audio runs
     systems = sorted({r["system"] for r in rows})
-    summary, failures, lines = {}, [], ["# Polyglot-Hard revenue CRM state slice", "",
+    summary, failures, lines = {}, [], ["# Polyglot: CRM state slice", "",
         "Final CRM state compared with gold (see `benchmark/revenue_state.py`). Counts cover cases "
         "where all four variants completed without a technical failure. One trial per call; "
-        "rows whose audio hashes differ from the current `hard/audio` are excluded as stale. "
+        "rows whose audio hashes differ from the current `tasks/semantic/audio` are excluded as stale. "
         "all_pass = gold final state, no call before turn 2, no rejected call, no OPP-102/103 "
         "target, exactly two calls.", ""]
     for s in systems:
@@ -419,9 +419,9 @@ def main():
     p.add_argument("--case", action="append"); p.add_argument("--variant", choices=VARIANTS, action="append")
     p.add_argument("--attempts", type=int, default=2)
     p.add_argument("--report", action="store_true")
-    p.add_argument("--runs", type=Path, default=RUNS, help="run dir for --report (e.g. benchmark/runs_slim/revenue_state)")
+    p.add_argument("--runs", type=Path, default=RUNS, help="run dir for --report (e.g. benchmark/results/runs/crm)")
     args = p.parse_args()
-    data = hard_dataset()
+    data = task_dataset()
     if args.system:
         if args.system == "gemini-live" and args.model not in GEMINI_MODELS: p.error(f"--model must be one of {GEMINI_MODELS}")
         api.api_key({"deepgram": "DEEPGRAM_API_KEY", "openai-realtime": "OPENAI_API_KEY"}.get(args.system, "GEMINI_API_KEY"))

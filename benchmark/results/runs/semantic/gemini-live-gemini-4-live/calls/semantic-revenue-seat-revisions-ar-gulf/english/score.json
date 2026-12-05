@@ -1,0 +1,64 @@
+{
+  "case_id": "semantic-revenue-seat-revisions-ar-gulf",
+  "variant": "english",
+  "domain": "revenue",
+  "language_pair": "ar-en",
+  "dialect": "gulf",
+  "phenomena": [
+    "multi_revision",
+    "distractor_numbers",
+    "native_numerals"
+  ],
+  "audio_hashes": [
+    "eed68cd048f5939a8356b5da23b0efd763df3685472831663e5297209fea2abf",
+    "4bb45b94ed075a6ecbf512e19d17032410a7d7c50d77512842fd8b89b655c268",
+    "c56c31013a560a7f8afde41485af8abe5920ac523382a3eab66c687fcafd54e7"
+  ],
+  "status": "ok",
+  "checks": {
+    "company": "correct",
+    "seats": "correct",
+    "budget_usd": "correct",
+    "budget_status": "correct",
+    "product": "correct",
+    "next_action": "correct"
+  },
+  "unexpected_fields": [],
+  "raw_score": 1.0,
+  "gated_score": 1.0,
+  "all_pass": true,
+  "critical_failures": [],
+  "target_fields": [
+    "seats"
+  ],
+  "target_score": 1.0,
+  "target_pass": true,
+  "action_correct": true,
+  "prediction": {
+    "company": "Harbor Logistics",
+    "seats": 72,
+    "budget_usd": 24000,
+    "budget_status": "approved",
+    "product": "premium",
+    "next_action": "prepare_quote"
+  },
+  "expected": {
+    "company": "Harbor Logistics",
+    "seats": 72,
+    "budget_usd": 24000,
+    "budget_status": "approved",
+    "product": "premium",
+    "next_action": "prepare_quote"
+  },
+  "duration_s": 21.1,
+  "user_transcripts": {
+    "0": "Hi, this is Harbor Logistics. We want premium for our dispatch team, 60 licenses. Our approved budget is $24,000.",
+    "1": "Wait, sorry. Not 60. 60 was before the merger. It's 85 now. No, hang on, the 85 includes the contractors. And they're out of scope. 72 licenses.",
+    "2": "That's all. Please submit the handoff now."
+  },
+  "agent_text": {
+    "0": "Got it, Harbor Logistics wants premium for 60 users with an approved budget of $24,000.",
+    "1": "Understood, updating to 72 licenses for the premium plan. Is there anything else you need to add before submitting?"
+  },
+  "technical_attempts": []
+}

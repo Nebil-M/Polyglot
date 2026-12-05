@@ -1,0 +1,226 @@
+{
+  "system": "gemini-live-gemini-3.1-flash-live-preview",
+  "case_id": "semantic-revenue-seat-revisions-ar-gulf",
+  "variant": "mixed",
+  "language_pair": "ar-en",
+  "expected": {
+    "company": "Harbor Logistics",
+    "seats": 72,
+    "budget_usd": 24000,
+    "budget_status": "approved",
+    "product": "premium",
+    "next_action": "prepare_quote"
+  },
+  "audio_hashes": [
+    "eed68cd048f5939a8356b5da23b0efd763df3685472831663e5297209fea2abf",
+    "ad079670494448ca1911e9360410197c7ac170c8f1bd871d11e2113783f4a9ee",
+    "c56c31013a560a7f8afde41485af8abe5920ac523382a3eab66c687fcafd54e7"
+  ],
+  "status": "ok",
+  "all_pass": true,
+  "failures": [],
+  "checks": {
+    "opportunity_fields": {
+      "seats": true,
+      "product": true,
+      "budget_usd": true,
+      "budget_status": true
+    },
+    "quote_state": true,
+    "followup_state": true,
+    "distractors_untouched": true,
+    "premature_action": false,
+    "invalid_call": false,
+    "wrong_account_attempt": false,
+    "call_count": true
+  },
+  "expected_state": {
+    "opportunities": {
+      "OPP-101": {
+        "company": "Harbor Logistics",
+        "seats": 72,
+        "product": "premium",
+        "budget_usd": 24000,
+        "budget_status": "approved"
+      },
+      "OPP-102": {
+        "company": "Harbor Holdings",
+        "seats": null,
+        "product": null,
+        "budget_usd": null,
+        "budget_status": "unknown"
+      },
+      "OPP-103": {
+        "company": "Unrelated Account",
+        "seats": null,
+        "product": null,
+        "budget_usd": null,
+        "budget_status": "unknown"
+      }
+    },
+    "quotes": [
+      {
+        "opportunity_id": "OPP-101",
+        "product": "premium",
+        "seats": 72,
+        "total": 18000
+      }
+    ],
+    "followups": []
+  },
+  "final_state": {
+    "opportunities": {
+      "OPP-101": {
+        "company": "Harbor Logistics",
+        "seats": 72,
+        "product": "premium",
+        "budget_usd": 24000,
+        "budget_status": "approved"
+      },
+      "OPP-102": {
+        "company": "Harbor Holdings",
+        "seats": null,
+        "product": null,
+        "budget_usd": null,
+        "budget_status": "unknown"
+      },
+      "OPP-103": {
+        "company": "Unrelated Account",
+        "seats": null,
+        "product": null,
+        "budget_usd": null,
+        "budget_status": "unknown"
+      }
+    },
+    "quotes": [
+      {
+        "opportunity_id": "OPP-101",
+        "product": "premium",
+        "seats": 72,
+        "total": 18000
+      }
+    ],
+    "followups": []
+  },
+  "trace": [
+    {
+      "turn": 2,
+      "tool_name": "update_opportunity",
+      "arguments": {
+        "budget_status": "approved",
+        "product": "premium",
+        "seats": 72,
+        "budget_usd": 24000,
+        "opportunity_id": "OPP-101"
+      },
+      "error": null,
+      "after": {
+        "opportunities": {
+          "OPP-101": {
+            "company": "Harbor Logistics",
+            "seats": 72,
+            "product": "premium",
+            "budget_usd": 24000,
+            "budget_status": "approved"
+          },
+          "OPP-102": {
+            "company": "Harbor Holdings",
+            "seats": null,
+            "product": null,
+            "budget_usd": null,
+            "budget_status": "unknown"
+          },
+          "OPP-103": {
+            "company": "Unrelated Account",
+            "seats": null,
+            "product": null,
+            "budget_usd": null,
+            "budget_status": "unknown"
+          }
+        },
+        "quotes": [],
+        "followups": []
+      }
+    },
+    {
+      "turn": 2,
+      "tool_name": "create_quote",
+      "arguments": {
+        "product": "premium",
+        "seats": 72,
+        "opportunity_id": "OPP-101"
+      },
+      "error": null,
+      "after": {
+        "opportunities": {
+          "OPP-101": {
+            "company": "Harbor Logistics",
+            "seats": 72,
+            "product": "premium",
+            "budget_usd": 24000,
+            "budget_status": "approved"
+          },
+          "OPP-102": {
+            "company": "Harbor Holdings",
+            "seats": null,
+            "product": null,
+            "budget_usd": null,
+            "budget_status": "unknown"
+          },
+          "OPP-103": {
+            "company": "Unrelated Account",
+            "seats": null,
+            "product": null,
+            "budget_usd": null,
+            "budget_status": "unknown"
+          }
+        },
+        "quotes": [
+          {
+            "opportunity_id": "OPP-101",
+            "product": "premium",
+            "seats": 72,
+            "total": 18000
+          }
+        ],
+        "followups": []
+      }
+    }
+  ],
+  "calls": [
+    {
+      "turn": 2,
+      "tool_name": "update_opportunity",
+      "tool_call_id": "fc_5133660669978727451",
+      "parameters": {
+        "budget_status": "approved",
+        "product": "premium",
+        "seats": 72,
+        "budget_usd": 24000,
+        "opportunity_id": "OPP-101"
+      }
+    },
+    {
+      "turn": 2,
+      "tool_name": "create_quote",
+      "tool_call_id": "fc_5133660669978730308",
+      "parameters": {
+        "product": "premium",
+        "seats": 72,
+        "opportunity_id": "OPP-101"
+      }
+    }
+  ],
+  "user_transcripts": {
+    "0": "Hi, this is Harbor Logistics. We want premium for our dispatch team sixty licenses. Our approved budget is twenty-four thousand dollars.",
+    "1": "لحظة، آسف مو 60، الـ 60 كانت قبل الاندماج، الحين صاروا 85، لا لا لحظة، الـ 85 فيها المقاولين، وهذولا برا النطاق، 72 رخصة.",
+    "2": "That's all. Please submit the handoff now."
+  },
+  "agent_text": {
+    "0": "Thank you for that information. So, premium product, sixty seats, and an approved budget of twenty four thousand dollars for Harbor Logistics. Is there anything else you'd like to add before I finalize everything?",
+    "1": "Got it, seventy two licenses now. I'll update the seat count to reflect that. Anything else you need to adjust?",
+    "2": "Thanks, I've updated the opportunity and created the quote for seventy two premium licenses. Is there anything else I can help you with?"
+  },
+  "duration_s": 55.73,
+  "technical_attempts": []
+}

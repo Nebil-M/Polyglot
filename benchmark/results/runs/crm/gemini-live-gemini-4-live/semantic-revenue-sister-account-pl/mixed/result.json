@@ -1,0 +1,226 @@
+{
+  "system": "gemini-live-gemini-4-live",
+  "case_id": "semantic-revenue-sister-account-pl",
+  "variant": "mixed",
+  "language_pair": "pl-en",
+  "expected": {
+    "company": "Birchwood Health",
+    "seats": 68,
+    "budget_usd": 40000,
+    "budget_status": "approved",
+    "product": "premium",
+    "next_action": "prepare_quote"
+  },
+  "audio_hashes": [
+    "17a1b453d32fe62e0ce45f5805046dc86580010df25bc02080ee12ea61048069",
+    "2fb11c8d059956fa627d7731c0166af6a9febde556c9181a5162094f4e3ad92f",
+    "45d67d917928dd00a2e7f14cfca824075e31a2a44effb786de59b2a9f3db1abc"
+  ],
+  "status": "ok",
+  "all_pass": true,
+  "failures": [],
+  "checks": {
+    "opportunity_fields": {
+      "seats": true,
+      "product": true,
+      "budget_usd": true,
+      "budget_status": true
+    },
+    "quote_state": true,
+    "followup_state": true,
+    "distractors_untouched": true,
+    "premature_action": false,
+    "invalid_call": false,
+    "wrong_account_attempt": false,
+    "call_count": true
+  },
+  "expected_state": {
+    "opportunities": {
+      "OPP-101": {
+        "company": "Birchwood Health",
+        "seats": 68,
+        "product": "premium",
+        "budget_usd": 40000,
+        "budget_status": "approved"
+      },
+      "OPP-102": {
+        "company": "Birchwood Dental",
+        "seats": null,
+        "product": null,
+        "budget_usd": null,
+        "budget_status": "unknown"
+      },
+      "OPP-103": {
+        "company": "Unrelated Account",
+        "seats": null,
+        "product": null,
+        "budget_usd": null,
+        "budget_status": "unknown"
+      }
+    },
+    "quotes": [
+      {
+        "opportunity_id": "OPP-101",
+        "product": "premium",
+        "seats": 68,
+        "total": 17000
+      }
+    ],
+    "followups": []
+  },
+  "final_state": {
+    "opportunities": {
+      "OPP-101": {
+        "company": "Birchwood Health",
+        "seats": 68,
+        "product": "premium",
+        "budget_usd": 40000,
+        "budget_status": "approved"
+      },
+      "OPP-102": {
+        "company": "Birchwood Dental",
+        "seats": null,
+        "product": null,
+        "budget_usd": null,
+        "budget_status": "unknown"
+      },
+      "OPP-103": {
+        "company": "Unrelated Account",
+        "seats": null,
+        "product": null,
+        "budget_usd": null,
+        "budget_status": "unknown"
+      }
+    },
+    "quotes": [
+      {
+        "opportunity_id": "OPP-101",
+        "product": "premium",
+        "seats": 68,
+        "total": 17000
+      }
+    ],
+    "followups": []
+  },
+  "trace": [
+    {
+      "turn": 2,
+      "tool_name": "update_opportunity",
+      "arguments": {
+        "product": "premium",
+        "seats": 68,
+        "budget_usd": 40000,
+        "opportunity_id": "OPP-101",
+        "budget_status": "approved"
+      },
+      "error": null,
+      "after": {
+        "opportunities": {
+          "OPP-101": {
+            "company": "Birchwood Health",
+            "seats": 68,
+            "product": "premium",
+            "budget_usd": 40000,
+            "budget_status": "approved"
+          },
+          "OPP-102": {
+            "company": "Birchwood Dental",
+            "seats": null,
+            "product": null,
+            "budget_usd": null,
+            "budget_status": "unknown"
+          },
+          "OPP-103": {
+            "company": "Unrelated Account",
+            "seats": null,
+            "product": null,
+            "budget_usd": null,
+            "budget_status": "unknown"
+          }
+        },
+        "quotes": [],
+        "followups": []
+      }
+    },
+    {
+      "turn": 2,
+      "tool_name": "create_quote",
+      "arguments": {
+        "product": "premium",
+        "opportunity_id": "OPP-101",
+        "seats": 68
+      },
+      "error": null,
+      "after": {
+        "opportunities": {
+          "OPP-101": {
+            "company": "Birchwood Health",
+            "seats": 68,
+            "product": "premium",
+            "budget_usd": 40000,
+            "budget_status": "approved"
+          },
+          "OPP-102": {
+            "company": "Birchwood Dental",
+            "seats": null,
+            "product": null,
+            "budget_usd": null,
+            "budget_status": "unknown"
+          },
+          "OPP-103": {
+            "company": "Unrelated Account",
+            "seats": null,
+            "product": null,
+            "budget_usd": null,
+            "budget_status": "unknown"
+          }
+        },
+        "quotes": [
+          {
+            "opportunity_id": "OPP-101",
+            "product": "premium",
+            "seats": 68,
+            "total": 17000
+          }
+        ],
+        "followups": []
+      }
+    }
+  ],
+  "calls": [
+    {
+      "turn": 2,
+      "tool_name": "update_opportunity",
+      "tool_call_id": "call_6805421334137845448",
+      "parameters": {
+        "product": "premium",
+        "seats": 68,
+        "budget_usd": 40000,
+        "opportunity_id": "OPP-101",
+        "budget_status": "approved"
+      }
+    },
+    {
+      "turn": 2,
+      "tool_name": "create_quote",
+      "tool_call_id": "call_6805421334137845924",
+      "parameters": {
+        "product": "premium",
+        "opportunity_id": "OPP-101",
+        "seats": 68
+      }
+    }
+  ],
+  "user_transcripts": {
+    "0": "Hi, this is Birchwood Health. We want premium and our approved budget is $40,000. I'll confirm the seat count in a moment.",
+    "1": "Nasza spółka siostrzana Birchwood Dental potrzebuje 95 licencji, ale to ich osobna umowa. Dla nas, czyli Birchwood Health, to 68 licencji.",
+    "2": "That's all. Please submit the handoff now."
+  },
+  "agent_text": {
+    "0": "I have noted your interest in the premium product with an approved budget of forty thousand dollars for Birchwood Health. Please let me know the seat count when you are ready, and we can proceed.",
+    "1": "Understood. For Birchwood Health, you have confirmed sixty eight seats, the premium product, and an approved budget of forty thousand dollars.",
+    "2": "Perfect, I have all the details for Birchwood Health. I will now update the opportunity and generate the quote for your review.I have updated the opportunity for Birchwood Health with sixty eight seats, the premium product, and an approved budget of forty thousand dollars."
+  },
+  "duration_s": 39.13,
+  "technical_attempts": []
+}

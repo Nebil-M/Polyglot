@@ -19,8 +19,8 @@ BENCH = REPO/"benchmark"
 VARIANTS = ("english", "mixed", "intra", "native")
 TURNS = ("setup", "critical", "finish")
 DATASETS = [  # key, label, dataset dir, raw runs dir, curated results dir
-    ("v3", "Hard v3 — exact spoken values", BENCH/"hard_v3", BENCH/"hard_v3_runs", BENCH/"hard_v3_results"),
-    ("v2", "Hard v2", BENCH/"hard", BENCH/"hard_runs", BENCH/"hard_results"),
+    ("exact", "Exact spoken values", BENCH/"tasks"/"exact", BENCH/"runs"/"exact", BENCH/"results"/"exact"),
+    ("semantic", "Semantic", BENCH/"tasks"/"semantic", BENCH/"runs"/"semantic", BENCH/"results"/"semantic"),
 ]
 MISSING = []
 
@@ -172,7 +172,7 @@ def build_dataset(key, label, ddir, runs, results):
 
 
 def build_revenue():
-    rdir, runs = BENCH/"revenue_state_results", BENCH/"revenue_state_runs"
+    rdir, runs = BENCH/"results"/"crm", BENCH/"runs"/"crm"
     rows = {}
     for p in sorted(runs.glob("*/*/*/result.json")) if runs.is_dir() else []:
         r = load(p)
@@ -184,7 +184,7 @@ def build_revenue():
             rows[k] = r
     if not rows:
         return None
-    hard = load(BENCH/"hard"/"cases.json") or {}
+    hard = load(BENCH/"tasks"/"semantic"/"cases.json") or {}
     cases = {c["id"]: c for c in hard.get("cases", [])}
     try:
         sys.path.insert(0, str(REPO))
@@ -222,7 +222,7 @@ def build_revenue():
                     "trace": [{k: t.get(k) for k in ("turn", "tool_name", "arguments", "error")}
                               for t in r.get("trace") or []],
                     "correction_text": texts[1],
-                    "correction_audio": media(BENCH/"hard"/"audio"/r["case_id"]/r["variant"]/"1.wav"),
+                    "correction_audio": media(BENCH/"tasks"/"semantic"/"audio"/r["case_id"]/r["variant"]/"1.wav"),
                     "heard": heard(r), "agent_text": r.get("agent_text")}
     return {"systems": systems, "scoreboard": board, "showcase": showcase, "n_rows": len(rows),
             "cases": sorted({k[1] for k in rows}),
@@ -238,10 +238,10 @@ def _count(items):
 
 def links():
     cand = [("WRITEUP", REPO/"WRITEUP.md"), ("Related work", REPO/"docs"/"related-work.md"),
-            ("Frozen v1 report", BENCH/"full_results"/"REPORT.md"),
-            ("Hard v2 report", BENCH/"hard_results"/"REPORT.md"),
-            ("Hard v3 report", BENCH/"hard_v3_results"/"REPORT.md"),
-            ("Revenue CRM report", BENCH/"revenue_state_results"/"REPORT.md")]
+            ("Frozen baseline report", BENCH/"full_results"/"REPORT.md"),
+            ("Semantic report", BENCH/"results"/"semantic"/"REPORT.md"),
+            ("Exact report", BENCH/"results"/"exact"/"REPORT.md"),
+            ("Revenue CRM report", BENCH/"results"/"crm"/"REPORT.md")]
     return [{"label": l, "href": rel(p)} for l, p in cand if p.is_file()]
 
 

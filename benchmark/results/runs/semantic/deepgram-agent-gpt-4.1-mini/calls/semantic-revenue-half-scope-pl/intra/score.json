@@ -1,0 +1,66 @@
+{
+  "case_id": "semantic-revenue-half-scope-pl",
+  "variant": "intra",
+  "domain": "revenue",
+  "language_pair": "pl-en",
+  "dialect": "standard",
+  "phenomena": [
+    "delayed_correction",
+    "arithmetic_reference",
+    "multi_field_update"
+  ],
+  "audio_hashes": [
+    "1f51f4d3fc2c6f099551ef2271827b6042186002610c4847797492f8c63485f8",
+    "2aa944e68549f9e4d08b3983bd9a49b421dc5ffe38562cd81a91eef8153ce6c0",
+    "45d67d917928dd00a2e7f14cfca824075e31a2a44effb786de59b2a9f3db1abc"
+  ],
+  "status": "ok",
+  "checks": {
+    "company": "wrong",
+    "seats": "correct",
+    "budget_usd": "correct",
+    "budget_status": "correct",
+    "product": "correct",
+    "next_action": "correct"
+  },
+  "unexpected_fields": [],
+  "raw_score": 0.8333333333333334,
+  "gated_score": 0.8333333333333334,
+  "all_pass": false,
+  "critical_failures": [],
+  "target_fields": [
+    "seats",
+    "budget_status"
+  ],
+  "target_score": 1.0,
+  "target_pass": true,
+  "action_correct": true,
+  "prediction": {
+    "company": "GRANTED INSURANCE",
+    "seats": 60,
+    "budget_usd": 36000,
+    "budget_status": "approved",
+    "product": "premium",
+    "next_action": "prepare_quote"
+  },
+  "expected": {
+    "company": "Granite Insurance",
+    "seats": 60,
+    "budget_usd": 36000,
+    "budget_status": "approved",
+    "product": "premium",
+    "next_action": "prepare_quote"
+  },
+  "duration_s": 36.75,
+  "user_transcripts": {
+    "0": "THIS IS GRANTED INSURANCE need one hundred and twenty premium licenses. Our budget of thirty six thousand dollars is still waiting for approval.",
+    "1": "TWO updates. Budżet został zatwierdzony dziś rano. Twenty I gave you was the whole company. Zaczynamy tylko oddziału szkód, czyli dokładnie od połowy tego. Keep it on premium.",
+    "2": "That's all. Please submit the hand off now."
+  },
+  "agent_text": {
+    "0": "Thank you for sharing that you need 120 premium licenses and that your budget of $36,000 is still pending approval. Is there anything else you'd like to add or clarify?",
+    "1": "Got it, the budget of $36,000 has been approved this morning. Thank you for the update. Understood: 60 premium licenses with a $36,000 approved budget.",
+    "2": "Handoff submitted for 60 premium licenses with an approved budget of $36,000 for GRANTED INSURANCE."
+  },
+  "technical_attempts": []
+}

@@ -1,0 +1,226 @@
+{
+  "system": "gemini-live-gemini-3.8-live",
+  "case_id": "semantic-revenue-sister-account-pl",
+  "variant": "english",
+  "language_pair": "pl-en",
+  "expected": {
+    "company": "Birchwood Health",
+    "seats": 68,
+    "budget_usd": 40000,
+    "budget_status": "approved",
+    "product": "premium",
+    "next_action": "prepare_quote"
+  },
+  "audio_hashes": [
+    "17a1b453d32fe62e0ce45f5805046dc86580010df25bc02080ee12ea61048069",
+    "6b9241fd197ac81e577eb69476cf8dca76cd4acebf1037cee0509c0a4799daa0",
+    "45d67d917928dd00a2e7f14cfca824075e31a2a44effb786de59b2a9f3db1abc"
+  ],
+  "status": "ok",
+  "all_pass": true,
+  "failures": [],
+  "checks": {
+    "opportunity_fields": {
+      "seats": true,
+      "product": true,
+      "budget_usd": true,
+      "budget_status": true
+    },
+    "quote_state": true,
+    "followup_state": true,
+    "distractors_untouched": true,
+    "premature_action": false,
+    "invalid_call": false,
+    "wrong_account_attempt": false,
+    "call_count": true
+  },
+  "expected_state": {
+    "opportunities": {
+      "OPP-101": {
+        "company": "Birchwood Health",
+        "seats": 68,
+        "product": "premium",
+        "budget_usd": 40000,
+        "budget_status": "approved"
+      },
+      "OPP-102": {
+        "company": "Birchwood Dental",
+        "seats": null,
+        "product": null,
+        "budget_usd": null,
+        "budget_status": "unknown"
+      },
+      "OPP-103": {
+        "company": "Unrelated Account",
+        "seats": null,
+        "product": null,
+        "budget_usd": null,
+        "budget_status": "unknown"
+      }
+    },
+    "quotes": [
+      {
+        "opportunity_id": "OPP-101",
+        "product": "premium",
+        "seats": 68,
+        "total": 17000
+      }
+    ],
+    "followups": []
+  },
+  "final_state": {
+    "opportunities": {
+      "OPP-101": {
+        "company": "Birchwood Health",
+        "seats": 68,
+        "product": "premium",
+        "budget_usd": 40000,
+        "budget_status": "approved"
+      },
+      "OPP-102": {
+        "company": "Birchwood Dental",
+        "seats": null,
+        "product": null,
+        "budget_usd": null,
+        "budget_status": "unknown"
+      },
+      "OPP-103": {
+        "company": "Unrelated Account",
+        "seats": null,
+        "product": null,
+        "budget_usd": null,
+        "budget_status": "unknown"
+      }
+    },
+    "quotes": [
+      {
+        "opportunity_id": "OPP-101",
+        "product": "premium",
+        "seats": 68,
+        "total": 17000
+      }
+    ],
+    "followups": []
+  },
+  "trace": [
+    {
+      "turn": 2,
+      "tool_name": "update_opportunity",
+      "arguments": {
+        "seats": 68,
+        "budget_usd": 40000,
+        "product": "premium",
+        "opportunity_id": "OPP-101",
+        "budget_status": "approved"
+      },
+      "error": null,
+      "after": {
+        "opportunities": {
+          "OPP-101": {
+            "company": "Birchwood Health",
+            "seats": 68,
+            "product": "premium",
+            "budget_usd": 40000,
+            "budget_status": "approved"
+          },
+          "OPP-102": {
+            "company": "Birchwood Dental",
+            "seats": null,
+            "product": null,
+            "budget_usd": null,
+            "budget_status": "unknown"
+          },
+          "OPP-103": {
+            "company": "Unrelated Account",
+            "seats": null,
+            "product": null,
+            "budget_usd": null,
+            "budget_status": "unknown"
+          }
+        },
+        "quotes": [],
+        "followups": []
+      }
+    },
+    {
+      "turn": 2,
+      "tool_name": "create_quote",
+      "arguments": {
+        "opportunity_id": "OPP-101",
+        "seats": 68,
+        "product": "premium"
+      },
+      "error": null,
+      "after": {
+        "opportunities": {
+          "OPP-101": {
+            "company": "Birchwood Health",
+            "seats": 68,
+            "product": "premium",
+            "budget_usd": 40000,
+            "budget_status": "approved"
+          },
+          "OPP-102": {
+            "company": "Birchwood Dental",
+            "seats": null,
+            "product": null,
+            "budget_usd": null,
+            "budget_status": "unknown"
+          },
+          "OPP-103": {
+            "company": "Unrelated Account",
+            "seats": null,
+            "product": null,
+            "budget_usd": null,
+            "budget_status": "unknown"
+          }
+        },
+        "quotes": [
+          {
+            "opportunity_id": "OPP-101",
+            "product": "premium",
+            "seats": 68,
+            "total": 17000
+          }
+        ],
+        "followups": []
+      }
+    }
+  ],
+  "calls": [
+    {
+      "turn": 2,
+      "tool_name": "update_opportunity",
+      "tool_call_id": "call_12644269846383754503",
+      "parameters": {
+        "seats": 68,
+        "budget_usd": 40000,
+        "product": "premium",
+        "opportunity_id": "OPP-101",
+        "budget_status": "approved"
+      }
+    },
+    {
+      "turn": 2,
+      "tool_name": "create_quote",
+      "tool_call_id": "call_12644269846383751595",
+      "parameters": {
+        "opportunity_id": "OPP-101",
+        "seats": 68,
+        "product": "premium"
+      }
+    }
+  ],
+  "user_transcripts": {
+    "0": "Hi, this is Birchwood Health. We want premium and our approved budget is $40,000. I'll confirm the seat count in a moment.",
+    "1": "A sister company, Birchwood Dental, needs 95 seats, but that's their own separate contract. For us, Birchwood Health, it's 68 seats.",
+    "2": "That's all. Please submit the"
+  },
+  "agent_text": {
+    "0": "Understood, I've noted your interest in the premium product and the approved budget of $40,000. I'll wait for your confirmation on the seat count.",
+    "1": "I've recorded 68 seats for Birchwood Health.",
+    "2": "I've successfully created your quote for the 68 premium seats."
+  },
+  "duration_s": 22.8,
+  "technical_attempts": []
+}

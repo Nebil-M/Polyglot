@@ -1,7 +1,7 @@
-"""Polyglot-Hard v2 verifier (stdlib only): deterministic exact-match scoring of the agent's
+"""semantic verifier (stdlib only): deterministic exact-match scoring of the agent's
 submit_polyglot_handoff tool call. Vendored from revenue/eval.py exact()/parse(),
 benchmark/run.py score(), benchmark/targets.py target_metrics() and
-benchmark/hard_run.py evaluate_submissions() (protocol: exactly one tool call, on turn 2)."""
+benchmark/voice_run.py evaluate_submissions() (protocol: exactly one tool call, on turn 2)."""
 import argparse, json, re
 from pathlib import Path
 

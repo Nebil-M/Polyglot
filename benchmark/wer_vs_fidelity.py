@@ -7,8 +7,8 @@ WER, CER, and a transcript-level critical-value check (VoiceCodeBench-style:
 did the transcript contain the expected target value?). Then set these
 against the deterministic grader's target_pass.
 
-Rerunnable: reads benchmark/hard_runs, hard_v3_runs, hard_v3b_runs through
-hard_report.collect (which ignores */superseded/). No network calls.
+Rerunnable: reads benchmark/runs/semantic and runs/exact through
+voice_report.collect (which ignores */superseded/). No network calls.
 
     ../.polyglot-venv/bin/python -m benchmark.wer_vs_fidelity
 """
@@ -20,12 +20,12 @@ import statistics as st
 from collections import Counter, defaultdict
 from pathlib import Path
 
-from benchmark.hard_report import collect, dataset_dir, is_text
-from benchmark.hard_run import caller_turns
+from benchmark.voice_report import collect, dataset_dir, is_text
+from benchmark.voice_run import caller_turns
 from benchmark.textnorm import analyze, base_norm, edit_counts, error_rate
 
 ROOT = Path(__file__).resolve().parent
-RUN_DIRS = [ROOT/"hard_runs", ROOT/"hard_v3_runs", ROOT/"hard_v3b_runs"]
+RUN_DIRS = [ROOT/"runs"/"semantic", ROOT/"runs"/"exact"]
 OUT = ROOT/"wer_results"
 CRITICAL_TURN = 1
 
@@ -299,8 +299,8 @@ def build_report(recs):
     L += ["## Scope and method", "",
           f"- Calls: every `status == ok`, trial-1, **voice** call in "
           f"{', '.join(sorted({r['dataset'] for r in recs}))} (`*/superseded/` ignored via "
-          "`hard_report.collect`), headline cases only (each dataset's `analysis.json` exclusion, "
-          f"e.g. `relative_date` in v3). n = **{len(recs)}** calls "
+          "`voice_report.collect`), headline cases only (each dataset's `analysis.json` exclusion, "
+          f"e.g. `relative_date` in the exact set). n = **{len(recs)}** calls "
           f"({len(P)} pass, {len(F)} fail) across {len(systems)} systems.",
           "- Critical turn = turn 1 (the code-switched / self-repair turn). Hypothesis = the "
           "system's own transcript of that turn (`user_transcripts['1']`): Gemini Live "

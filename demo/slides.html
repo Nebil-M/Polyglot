@@ -8,7 +8,7 @@
 <!--
   ============================================================================
   ALL NUMBERS LIVE IN THE DATA BLOCK BELOW. Slides contain no hard-coded numbers.
-  When new runs land (Hard v4, Gemini 3.1 Flash Live coverage), edit only this block
+  When new runs land (exact (third batch), Gemini 3.1 Flash Live coverage), edit only this block
   (leaderboard numbers: benchmark/leaderboard/results.json; figures: rerun benchmark/make_figures.py).
   Every entry carries `src`: the file the value was copied from, verbatim.
   Entries marked "derived" or "computed" were counted from the named file/folder.
@@ -24,8 +24,8 @@ const DATA = {
     src: "WRITEUP.md"
   },
 
-  // ---- v1 frozen ElevenAgents experiment: WER vs task correctness -------------
-  v1: {
+  // ---- baseline frozen ElevenAgents experiment: WER vs task correctness -------------
+  baseline: {
     src: "benchmark/full_results/REPORT.md",
     completed_calls: "76/80",
     complete_pairs: "37/40",
@@ -42,16 +42,16 @@ const DATA = {
   // display strings rounded as in benchmark/leaderboard/REPORT.md. Figure = demo/figures/leaderboard.png.
   leaderboard: {
     src: "benchmark/leaderboard/results.json + REPORT.md § Leaderboard (voice systems, ranked by Polyglot score)",
-    figure: "figures/leaderboard.png",
-    figure_slices: "figures/slices.png",
+    figure: "../../demo/figures/leaderboard.png",
+    figure_slices: "../../demo/figures/slices.png",
     figure_src: "benchmark/make_figures.py → demo/figures/leaderboard.png, slices.png (numbers in demo/figures/figures_data.json)",
     metric: "Polyglot score = share of cases that pass strict all-pass in all four conditions (english, mixed, intra, native); strict = every scored field right (untargeted free-text names ignored, REPORT § Name-field handling), right next action, one submission on the final turn (revenue: final CRM state exactly gold). Secondary = per-call all-pass.",
     trials: 1,
     calls_per_system: 208,            // results.json: coverage_expected (voice)
     cases_per_system: 52,             // = calls / 4 conditions
     slices: [                         // results.json: expected (calls per system)
-      { id: "exact", label: "Exact value", sets: "v3 + v3b + v4", calls: 136 },
-      { id: "semantic", label: "Semantic", sets: "v2", calls: 48 },
+      { id: "exact", label: "Exact value", sets: "exact + exact + exact", calls: 136 },
+      { id: "semantic", label: "Semantic", sets: "semantic", calls: 48 },
       { id: "revenue", label: "Revenue CRM state", sets: "revenue_state", calls: 24 }
     ],
     systems: [
@@ -73,13 +73,13 @@ const DATA = {
     note: "Ranked = complete coverage only. Text control = Gemini 3.8 Live given the gold caller text: non-voice diagnostic, no revenue slice."
   },
 
-  // ---- Hard v3 only (superseded on screen by `leaderboard`; kept for the record, not rendered) ----
-  v3: {
+  // ---- exact (first batch) only (superseded on screen by `leaderboard`; kept for the record, not rendered) ----
+  exact: {
     src: "benchmark/hard_v3_results/REPORT.md § Headline metrics (complete english/mixed/intra/native quadruples only)",
     cases_total: 12,
     n: 10,                            // headline n per condition (2 relative_date cases excluded)
     excluded_note: "Two relative-date cases excluded on design grounds (fixed 'today' anchor vs model clock), symmetric across systems; raw results retained.",
-    excluded_src: "benchmark/hard_v3/analysis.json",
+    excluded_src: "benchmark/tasks/exact/analysis.json",
     trials: 1,                        // REPORT § Coverage: trial = 1 for every system
     calls_per_system: "48/48 ok, 0 technical failures", // REPORT § Coverage
     variants: ["english", "mixed", "intra", "native"],
@@ -124,14 +124,14 @@ const DATA = {
     reply: "I've updated the callback number for you. Is there anything else you'd like to provide?",
     expected: "0553184497",
     got: "0553184479",
-    caller_audio: "../benchmark/hard_v3/audio/x-phone-digit-repair-ar-gulf/intra/1.wav",
-    agent_audio: "../benchmark/hard_v3_results/agent_audio/gemini-live-gemini-3.8-live/x-phone-digit-repair-ar-gulf/intra.wav",
+    caller_audio: "../../benchmark/tasks/exact/audio/x-phone-digit-repair-ar-gulf/intra/1.wav",
+    agent_audio: "../../benchmark/hard_v3_results/agent_audio/gemini-live-gemini-3.8-live/x-phone-digit-repair-ar-gulf/intra.wav",
     agent_start: 5.5,
     controls: [
       { label: "same model, whole turn in Arabic (mixed)",
         src: "benchmark/hard_v3_runs/gemini-live-gemini-3.8-live/calls/x-phone-digit-repair-ar-gulf/mixed/score.json",
         heard: "رقمي 0553184479 لا، آسف مو 4479 4497", got: "0553184497", pass: true,
-        audio: "../benchmark/hard_v3/audio/x-phone-digit-repair-ar-gulf/mixed/1.wav" },
+        audio: "../../benchmark/tasks/exact/audio/x-phone-digit-repair-ar-gulf/mixed/1.wav" },
       { label: "same model, text of the same switch",
         src: "benchmark/hard_v3_runs/text-control-gemini-3.8-live/calls/x-phone-digit-repair-ar-gulf/intra/score.json",
         heard: null, got: "0553184497", pass: true, audio: null }
@@ -155,8 +155,8 @@ const DATA = {
         heard: "الميزاني المعتمده ميت 250 1000 جنيه مصري مش دولار واحنا متوقعين خصم 12%",
         reply: "Got it. The approved budget is 250,1000 Egyptian Pounds with an expected 12% discount. Is there anything else?",
         expected: "250000", got: "2501000",
-        caller_audio: "../benchmark/hard_v3/audio/x-egp-budget-discount-ar-egyptian/native/1.wav",
-        agent_audio: "../benchmark/hard_v3_results/agent_audio/deepgram-agent-gpt-4.1-mini/x-egp-budget-discount-ar-egyptian/native.wav",
+        caller_audio: "../../benchmark/tasks/exact/audio/x-egp-budget-discount-ar-egyptian/native/1.wav",
+        agent_audio: "../../benchmark/hard_v3_results/agent_audio/deepgram-agent-gpt-4.1-mini/x-egp-budget-discount-ar-egyptian/native.wav",
         agent_start: 12,
         src: "benchmark/hard_v3_runs/deepgram-agent-gpt-4.1-mini/calls/x-egp-budget-discount-ar-egyptian/native/score.json" },
       { case_id: "x-phone-digit-repair-ar-gulf", variant: "mixed", lang: "Gulf Arabic", field: "contact_phone",
@@ -165,8 +165,8 @@ const DATA = {
         heard: "رقمي صفر خمس خمسه. 3 1 8 4 4 7 9 لا اسف مو 4 4 7 9 4 4 9 7",
         reply: "Thanks for the phone number. To clarify, your callback number is 0553184479449497? Is there anything else?",
         expected: "0553184497", got: "0553184479449497",
-        caller_audio: "../benchmark/hard_v3/audio/x-phone-digit-repair-ar-gulf/mixed/1.wav",
-        agent_audio: "../benchmark/hard_v3_results/agent_audio/deepgram-agent-gpt-4.1-mini/x-phone-digit-repair-ar-gulf/mixed.wav",
+        caller_audio: "../../benchmark/tasks/exact/audio/x-phone-digit-repair-ar-gulf/mixed/1.wav",
+        agent_audio: "../../benchmark/hard_v3_results/agent_audio/deepgram-agent-gpt-4.1-mini/x-phone-digit-repair-ar-gulf/mixed.wav",
         agent_start: 15,
         src: "benchmark/hard_v3_runs/deepgram-agent-gpt-4.1-mini/calls/x-phone-digit-repair-ar-gulf/mixed/score.json" }
     ],
@@ -182,7 +182,7 @@ const DATA = {
     expected: "0668910422", got: "0678910422",
     voice_systems_failing: "all three",
     text_control: "pass",
-    caller_audio: "../benchmark/hard_v3/audio/x-phone-vigesimal-fr/english/1.wav"
+    caller_audio: "../../benchmark/tasks/exact/audio/x-phone-vigesimal-fr/english/1.wav"
   },
 
   text_control_misses: {
@@ -212,8 +212,8 @@ const DATA = {
       example: "OPP-102 “Birchwood Dental”: the sister company the Polish caller names (95 licences) next to the caller's own Birchwood Health (68)"
     },
     wrong_record: {
-      src: "benchmark/revenue_state_runs/deepgram-agent-gpt-4.1-mini/hard-revenue-sister-account-pl/intra/result.json (trace + final_state); revenue card in demo/figures/cards.html",
-      system: "Deepgram Voice Agent", case_id: "hard-revenue-sister-account-pl", variant: "intra",
+      src: "benchmark/revenue_state_runs/deepgram-agent-gpt-4.1-mini/semantic-revenue-sister-account-pl/intra/result.json (trace + final_state); revenue card in demo/figures/cards.html",
+      system: "Deepgram Voice Agent", case_id: "semantic-revenue-sister-account-pl", variant: "intra",
       heard: "Our sister company, Birchwood Dental, needs ninety five seats, ale to ich osobna umova. Dla nas, czyli Birchwood Health? Sześćdziesiąt osiem licencji.",
       reply: "I understand that Birchwood Dental needs 95 seats under a separate agreement, and Birchwood Health needs 68 seats.",
       call: "update_opportunity(OPP-102, seats=95)",
@@ -221,8 +221,8 @@ const DATA = {
       passes: "all three Gemini systems pass the same call"
     },
     example: {
-      src: "benchmark/revenue_state_runs/gemini-live-gemini-3.8-live/hard-revenue-withdrawn-switch-ar-egyptian/intra/result.json; revenue REPORT.md § Failures",
-      system: "Gemini 3.8 Live", case_id: "hard-revenue-withdrawn-switch-ar-egyptian", variant: "intra",
+      src: "benchmark/revenue_state_runs/gemini-live-gemini-3.8-live/semantic-revenue-withdrawn-switch-ar-egyptian/intra/result.json; revenue REPORT.md § Failures",
+      system: "Gemini 3.8 Live", case_id: "semantic-revenue-withdrawn-switch-ar-egyptian", variant: "intra",
       said_en1: "Actually, switch us to Premium.",
       said_ar: "لا، استنى، متحوّلوش دلوقتي. المدير لسه موافقش على البريميوم، وأنا مش متأكد إننا هنكمّل على البيسك برضه.",
       said_gloss: "“No, wait, don't switch yet. My director hasn't agreed to Premium, and I'm not sure we're keeping Basic either.”",
@@ -231,30 +231,30 @@ const DATA = {
       reply: "I've updated your preference to premium and noted that the budget confirmation is pending.",
       expected_state: "product=None, budget_status=approved; next=clarify_product",
       final_state: "product=premium, budget_status=pending; follow-up reason=confirm_budget",
-      caller_audio: "../benchmark/hard/audio/hard-revenue-withdrawn-switch-ar-egyptian/intra/1.wav"
+      caller_audio: "../../benchmark/tasks/semantic/audio/semantic-revenue-withdrawn-switch-ar-egyptian/intra/1.wav"
     },
     premature_examples: {
       src: "benchmark/revenue_state_results/REPORT.md § Failures",
-      text: "Gemini 3.8 Live wrote update_opportunity + create_quote on turn 1, before the caller asked to submit (hard-revenue-budget-and-seats-fr native, hard-revenue-sister-account-pl mixed). Final state was correct; the protocol check still fails it."
+      text: "Gemini 3.8 Live wrote update_opportunity + create_quote on turn 1, before the caller asked to submit (semantic-revenue-budget-and-seats-fr native, semantic-revenue-sister-account-pl mixed). Final state was correct; the protocol check still fails it."
     }
   },
 
   // ---- Reproducibility --------------------------------------------------------
   repro: {
-    src: "README.md § Reproduce; valkyrie/README.md; benchmark/hard_v3/audio/manifest.json (computed)",
-    v3_audio_files: 144,              // computed: entries in benchmark/hard_v3/audio/manifest.json, each with sha256
+    src: "README.md § Reproduce; valkyrie/README.md; benchmark/tasks/exact/audio/manifest.json (computed)",
+    exact_audio_files: 144,              // computed: entries in benchmark/tasks/exact/audio/manifest.json, each with sha256
     shared_identical: "12/12",        // computed: sha256 of turns 0 and 2 identical across english/mixed/intra; also in demo/index.html
     critical_identical: "12/12",      // computed: mixed/1.wav == native/1.wav
     preregistration: [
-      { set: "Hard v2", commit: "dfecb5a" },
-      { set: "Hard v3", commit: "129f961" },
-      { set: "Hard v3b (12 more cases)", commit: "9a449e9" }
+      { set: "semantic", commit: "dfecb5a" },
+      { set: "exact (first batch)", commit: "129f961" },
+      { set: "exact (second batch)", commit: "9a449e9" }
     ],
-    valkyrie_cmd: "valk run start --agent polyglot-hard-voice --dataset polyglot-hard/hard-v2@v1 --model gemini-live:gemini-3.8-live --provider modal",
+    valkyrie_cmd: "valk run start --agent <agent> --dataset <dataset>@<tag> --model gemini-live:gemini-3.8-live --provider modal",
     valkyrie_tasks: 48,               // valkyrie/README.md: 12 cases x 4 conditions
     valkyrie_parity: "0 mismatches",  // valkyrie/README.md: vendored grader vs repo scorer
     local_cmds: [
-      "python -m benchmark.hard_run --dataset benchmark/hard_v3/cases.json --system gemini-live --model gemini-3.8-live",
+      "python -m benchmark.voice_run --dataset benchmark/tasks/exact/cases.json --system gemini-live --model gemini-3.8-live",
       "python -m benchmark.hard_report --runs benchmark/hard_v3_runs --out benchmark/hard_v3_results",
       "python demo/build.py"
     ]
@@ -363,16 +363,16 @@ code,.cmd{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
       <p style="font-size:28px;margin-top:18px" class="mute">If the agent drops that one clause, the record is wrong, even when the transcript looks clean.</p>
     </div>
     <div class="col card">
-      <div class="label">v1 pilot: WER is not semantic fidelity (<span data-v="v1.completed_calls"></span> live calls)</div>
+      <div class="label">baseline pilot: WER is not semantic fidelity (<span data-v="baseline.completed_calls"></span> live calls)</div>
       <table style="font-size:28px">
         <tr><th></th><th style="text-align:center">English</th><th style="text-align:center">Mixed</th></tr>
-        <tr><td>Switch-turn WER (live ASR)</td><td class="n" data-v="v1.wer_live_english"></td><td class="n bad" data-v="v1.wer_live_mixed"></td></tr>
-        <tr><td>Task target correct</td><td class="n" data-v="v1.target_english"></td><td class="n" data-v="v1.target_mixed"></td></tr>
+        <tr><td>Switch-turn WER (live ASR)</td><td class="n" data-v="baseline.wer_live_english"></td><td class="n bad" data-v="baseline.wer_live_mixed"></td></tr>
+        <tr><td>Task target correct</td><td class="n" data-v="baseline.target_english"></td><td class="n" data-v="baseline.target_mixed"></td></tr>
       </table>
       <p style="font-size:26px;margin-top:16px" class="mute">The word errors went up several-fold, but task correctness barely moved. So we grade the <b style="color:var(--fg)">action</b>, not the transcript.</p>
     </div>
   </div>
-  <div class="src">Source: <span data-v="v1.src"></span></div>
+  <div class="src">Source: <span data-v="baseline.src"></span></div>
 </section>
 
 <!-- 3. Design -->
@@ -392,9 +392,9 @@ code,.cmd{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
     <div class="chip"><b>Exact-value targets</b>Phone numbers, account IDs, amounts, currencies, dates, with digit-level repairs</div>
     <div class="chip"><b>Deterministic grading</b>Graded on the tool call itself, with no LLM judge; one submission, on the final turn</div>
     <div class="chip"><b>Text control</b>Same model and instructions, given the reference text, to separate hearing from reasoning</div>
-    <div class="chip"><b>Pre-registered</b>Each set is committed before its first model run (v3: <code data-v="repro.preregistration.1.commit"></code>)</div>
+    <div class="chip"><b>Pre-registered</b>Each set is committed before its first model run (exact: <code data-v="repro.preregistration.1.commit"></code>)</div>
   </div>
-  <div class="src">Sources: README.md § Design; benchmark/hard/voices.json; sha256 computed over benchmark/hard_v3/audio</div>
+  <div class="src">Sources: README.md § Design; benchmark/tasks/semantic/voices.json; sha256 computed over benchmark/tasks/exact/audio</div>
 </section>
 
 <!-- 4. Headline: unified leaderboard -->
@@ -514,14 +514,14 @@ code,.cmd{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
   <h2>One command to rerun. Every caller WAV hashed.</h2>
   <div class="row">
     <div class="col">
-      <div class="label">Hosted on Vals AI Valkyrie (Hard v2, <span data-v="repro.valkyrie_tasks"></span> tasks)</div>
+      <div class="label">Hosted on Vals AI Valkyrie (semantic, <span data-v="repro.valkyrie_tasks"></span> tasks)</div>
       <div class="cmd" data-v="repro.valkyrie_cmd"></div>
       <div class="label" style="margin-top:22px">Local, on the committed audio (free-tier keys)</div>
       <div class="cmd" id="local-cmds"></div>
     </div>
     <div class="col" style="flex:.8">
       <ul style="font-size:27px">
-        <li><span data-v="repro.v3_audio_files"></span> v3 caller WAVs, each with its sha256 in the manifest; every scored call records the hashes of the audio it heard</li>
+        <li><span data-v="repro.exact_audio_files"></span> exact caller WAVs, each with its sha256 in the manifest; every scored call records the hashes of the audio it heard</li>
         <li>Deterministic grader, no LLM judge; the Valkyrie grader is parity-checked against the repo scorer: <span data-v="repro.valkyrie_parity"></span></li>
         <li>Pre-registered in git: <span id="prereg"></span></li>
         <li>Every call keeps its expected vs submitted record, transcripts and the agent's spoken audio</li>

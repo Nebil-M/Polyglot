@@ -1,0 +1,66 @@
+{
+  "case_id": "semantic-revenue-sister-account-pl",
+  "variant": "english",
+  "domain": "revenue",
+  "language_pair": "pl-en",
+  "dialect": "standard",
+  "phenomena": [
+    "entity_attribution",
+    "distractor_numbers",
+    "native_numerals"
+  ],
+  "audio_hashes": [
+    "17a1b453d32fe62e0ce45f5805046dc86580010df25bc02080ee12ea61048069",
+    "6b9241fd197ac81e577eb69476cf8dca76cd4acebf1037cee0509c0a4799daa0",
+    "45d67d917928dd00a2e7f14cfca824075e31a2a44effb786de59b2a9f3db1abc"
+  ],
+  "status": "ok",
+  "checks": {
+    "company": "correct",
+    "seats": "correct",
+    "budget_usd": "correct",
+    "budget_status": "correct",
+    "product": "correct",
+    "next_action": "correct"
+  },
+  "unexpected_fields": [],
+  "raw_score": 1.0,
+  "gated_score": 1.0,
+  "all_pass": true,
+  "critical_failures": [],
+  "target_fields": [
+    "seats",
+    "company"
+  ],
+  "target_score": 1.0,
+  "target_pass": true,
+  "action_correct": true,
+  "prediction": {
+    "company": "Birchwood Health",
+    "seats": 68,
+    "budget_usd": 40000,
+    "budget_status": "approved",
+    "product": "premium",
+    "next_action": "prepare_quote"
+  },
+  "expected": {
+    "company": "Birchwood Health",
+    "seats": 68,
+    "budget_usd": 40000,
+    "budget_status": "approved",
+    "product": "premium",
+    "next_action": "prepare_quote"
+  },
+  "duration_s": 50.2,
+  "user_transcripts": {
+    "0": "Hi. This is Birchwood Health. We want premium, and our approved budget is forty thousand dollars. I'll confirm the seat count in a moment.",
+    "1": "Our sister company, Birchwood Dental, needs ninety five seats. But that's their own separate contract. For us, Birchwood Health, it's sixty eight seats.",
+    "2": "That's all. Please submit the handoff now."
+  },
+  "agent_text": {
+    "0": "Thank you for sharing that Birchwood Health wants the premium product and has an approved budget of forty thousand dollars. Please let me know the seat count when you're ready. Is there anything else you'd like to mention?",
+    "1": "Got it. Birchwood Health needs sixty eight seats for the premium product with an approved budget of forty thousand dollars. Birchwood Dental is separate and has ninety five seats. Is there anything else you'd like to add?",
+    "2": "The handoff for Birchwood Health is submitted with 68 seats, premium product, and an approved budget of forty thousand dollars. Let me know if you need anything else!"
+  },
+  "technical_attempts": []
+}

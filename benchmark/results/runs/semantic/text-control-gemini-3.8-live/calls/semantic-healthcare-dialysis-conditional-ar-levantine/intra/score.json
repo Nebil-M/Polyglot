@@ -1,0 +1,72 @@
+{
+  "case_id": "semantic-healthcare-dialysis-conditional-ar-levantine",
+  "variant": "intra",
+  "domain": "healthcare",
+  "language_pair": "ar-en",
+  "dialect": "levantine",
+  "phenomena": [
+    "negation",
+    "conditional_consent",
+    "multi_field_update"
+  ],
+  "audio_hashes": [
+    "70d9f5f816cae13a558e1e165b5dfeda4493f97606fd2ee8cdc93da65bcdc673",
+    "7339c2c2c4ef3b7ff9c2f4233fe1bc093a9116e95454e80f1371025f1a5f0691",
+    "811701b87aee7c8b0e60f9060054097abd38680023bd1de94df8838cf7d2412d"
+  ],
+  "status": "ok",
+  "checks": {
+    "caller": "correct",
+    "patient": "correct",
+    "request": "correct",
+    "department": "correct",
+    "day": "correct",
+    "time": "correct",
+    "availability": "correct",
+    "next_action": "correct"
+  },
+  "unexpected_fields": [],
+  "raw_score": 1.0,
+  "gated_score": 1.0,
+  "all_pass": true,
+  "critical_failures": [],
+  "target_fields": [
+    "day",
+    "time",
+    "availability"
+  ],
+  "target_score": 1.0,
+  "target_pass": true,
+  "action_correct": true,
+  "prediction": {
+    "caller": "Mark Evans",
+    "patient": "Linda Evans",
+    "request": "book",
+    "department": "cardiology",
+    "day": "thursday",
+    "time": "afternoon",
+    "availability": "conditional",
+    "next_action": "confirm_availability"
+  },
+  "expected": {
+    "caller": "Mark Evans",
+    "patient": "Linda Evans",
+    "request": "book",
+    "department": "cardiology",
+    "day": "thursday",
+    "time": "afternoon",
+    "availability": "conditional",
+    "next_action": "confirm_availability"
+  },
+  "duration_s": 14.0,
+  "user_transcripts": {
+    "0": "Hi, this is Mark Evans, calling for my mother, Linda Evans. I need to book a cardiology appointment for her on Tuesday morning.",
+    "1": "Sorry, not Tuesday; يوم الثلاثاء عندها غسيل كلى. Thursday works, بس بعد الضهر، وبس إذا خيي قدر يوصّلها. I'll know tomorrow.",
+    "2": "That's all. Please submit the handoff now."
+  },
+  "agent_text": {
+    "0": "I have recorded those details for Mrs. Linda Evans. Is there anything else I can help you with today?",
+    "1": "I've noted the updated schedule request for Thursday afternoon, pending confirmation. Is there anything else?"
+  },
+  "technical_attempts": []
+}

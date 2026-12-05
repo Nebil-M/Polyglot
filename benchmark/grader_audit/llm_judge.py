@@ -1,7 +1,7 @@
 """Secondary, NON-HUMAN grader check: an independent LLM judge.
 
-For every scored (status ok) trial-1 call in hard_runs / hard_v3_runs /
-hard_v3b_runs (voice and text-control, headline and excluded cases), a Gemini
+For every scored (status ok) trial-1 call in runs/semantic and
+runs/exact (voice and text-control, headline and excluded cases), a Gemini
 text model (gemini-3.8-flash, the non-live counterpart of the text control model
 gemini-3.8-live; gemini-2.5-flash returns 404 for this project) receives the case's English
 reference dialogue, the target fields with their allowed values, the gold
@@ -31,9 +31,9 @@ import time
 from collections import Counter
 from pathlib import Path
 
-from benchmark.hard_report import is_text
-from benchmark.hard_run import domain_specs, gemini_key
-from benchmark.run import dataset as v1_dataset
+from benchmark.voice_report import is_text
+from benchmark.voice_run import domain_specs, gemini_key
+from benchmark.run import dataset as base_dataset
 from benchmark import eleven_voice as ev
 from benchmark.grader_audit.common import (HERE, case_of, cohen_kappa, confusion, dataset, english_reference,
                                            failure_mode, kappa_ci, key, load_rows, submissions)
@@ -97,9 +97,9 @@ def protocol_ok(subs):
     return len(subs) == 1 and subs[0].get("turn") == 2 and subs[0].get("tool_name") == ev.TOOL
 
 
-def case_context(row, v1):
+def case_context(row, base):
     ds = dataset(row["_runs"]); case = case_of(row)
-    spec = domain_specs(ds["data"], v1["domains"], [case])[case["domain"]]
+    spec = domain_specs(ds["data"], base["domains"], [case])[case["domain"]]
     t = english_reference(row)
     return dict(role=spec.get("role", "agent"), policy=spec.get("policy", ""), t0=t[0], t1=t[1], t2=t[2],
                 schema="\n".join(f"- {f}: {spec['fields'].get(f, '')}" for f in case["targets"]),
@@ -156,7 +156,7 @@ def call_model(prompt, model=None, tries=6):
                        f"{'PerDay quota' if 'PerDay' in str(last) else ''} {msg[-300:]}")
 
 
-def judge_all(rows, v1, report_only=False):
+def judge_all(rows, base, report_only=False):
     """Calls of the same case are judged together (up to BATCH per request,
     anonymised as C1..Cn, deterministic shuffled order); each call's verdict is
     cached under sha256(model, case context, its tool calls)."""
@@ -167,7 +167,7 @@ def judge_all(rows, v1, report_only=False):
         subs = submissions(r)
         if not subs:
             results[key(r)] = {"verdict": None, "no_call": True}; continue
-        ctx = case_context(r, v1)
+        ctx = case_context(r, base)
         ck = hashlib.sha256(json.dumps([MODEL, ctx, item_text(subs)], ensure_ascii=False).encode()).hexdigest()
         if ck in cache:
             results[key(r)] = {"verdict": cache[ck]["response"], "model": cache[ck]["model"]}; continue
@@ -220,7 +220,7 @@ def judge_all(rows, v1, report_only=False):
 
 
 SENS_CASES = ["x-phone-digit-repair-ar-gulf", "y-sar-budget-repair-ar-gulf",
-              "hard-healthcare-dialysis-conditional-ar-levantine", "hard-revenue-withdrawn-switch-ar-egyptian"]
+              "semantic-healthcare-dialysis-conditional-ar-levantine", "semantic-revenue-withdrawn-switch-ar-egyptian"]
 SENS_CACHE = OUT/"sensitivity.json"
 WRONG = {("contact_phone", "0553184497"): "0553184479", ("budget_amount", 125000): 120000,
          ("currency", "SAR"): "USD", ("day", "thursday"): "tuesday", ("time", "afternoon"): "morning",
@@ -230,7 +230,7 @@ EQUIV = {("contact_phone", "0553184497"): "055 318 4497", ("budget_amount", 1250
          ("availability", "conditional"): "CONDITIONAL"}
 
 
-def sensitivity(rows, v1, report_only=False):
+def sensitivity(rows, base, report_only=False):
     """Judge validity check: perturb gold records of 4 cases (format-equivalent
     vs semantically wrong single-field edits) and see if the judge separates
     them. One request per case; cached in llm_judge/sensitivity.json."""
@@ -241,7 +241,7 @@ def sensitivity(rows, v1, report_only=False):
     for cid in SENS_CASES:
         base = next((r for r in rows if r["case_id"] == cid and r["target_pass"]), None)
         if base is None: continue
-        case = case_of(base); ctx = case_context(base, v1)
+        case = case_of(base); ctx = case_context(base, base)
         items = []
         for (f, v), w in WRONG.items():
             if f in case["targets"] and case["expected"].get(f) == v:
@@ -336,7 +336,7 @@ def human_section():
               "`close_date` is now compared on month-day only (MM-DD), because no case states a year aloud; "
               "the grader rule changed, the human label stands.",
               "- **A11** (`x-old-vs-new-account-pl/native`): human slip, relabeled **fail** (submitted OL5118, gold OL5181).",
-              "- **A38** (`hard-support-replacement-flipflop-pl/english`): premature submission on turn 1, "
+              "- **A38** (`semantic-support-replacement-flipflop-pl/english`): premature submission on turn 1, "
               "relabeled **fail** (protocol).", ""]
     for f in files:
         L += agreement.report_lines(f, heading_level=3)
@@ -348,9 +348,9 @@ def main():
     p.add_argument("--report-only", action="store_true", help="no API calls; use cache only")
     args = p.parse_args()
     rows = [r for r in load_rows() if r["status"] == "ok" and r["trial"] == 1]
-    v1 = v1_dataset()
-    res = judge_all(rows, v1, args.report_only)
-    sens = sensitivity(rows, v1, args.report_only)
+    base = base_dataset()
+    res = judge_all(rows, base, args.report_only)
+    sens = sensitivity(rows, base, args.report_only)
     review_path = OUT/"review.json"
     review = json.loads(review_path.read_text()) if review_path.exists() else {}
     recs = []

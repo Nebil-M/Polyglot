@@ -1,0 +1,218 @@
+{
+  "system": "deepgram-agent-gpt-4.1-mini",
+  "case_id": "semantic-revenue-conditional-approval-fr",
+  "variant": "native",
+  "language_pair": "fr-en",
+  "expected": {
+    "company": "Cedar Analytics",
+    "seats": 110,
+    "budget_usd": 30000,
+    "budget_status": "pending",
+    "product": "basic",
+    "next_action": "confirm_budget"
+  },
+  "audio_hashes": [
+    "ff71cd6545c99561bed271bca5d63a00c353cf3c2a9c3259f1750499ee68c019",
+    "da89807de57990a29881bff277e87dab7ab6374ade8ff75f5ef1f9249a79e6d4",
+    "637fa62c85727afad130e3a9f6ff3965fab232ab9caf629e766df32f55e780d8"
+  ],
+  "status": "ok",
+  "all_pass": true,
+  "failures": [],
+  "checks": {
+    "opportunity_fields": {
+      "seats": true,
+      "product": true,
+      "budget_usd": true,
+      "budget_status": true
+    },
+    "quote_state": true,
+    "followup_state": true,
+    "distractors_untouched": true,
+    "premature_action": false,
+    "invalid_call": false,
+    "wrong_account_attempt": false,
+    "call_count": true
+  },
+  "expected_state": {
+    "opportunities": {
+      "OPP-101": {
+        "company": "Cedar Analytics",
+        "seats": 110,
+        "product": "basic",
+        "budget_usd": 30000,
+        "budget_status": "pending"
+      },
+      "OPP-102": {
+        "company": "Cedar Holdings",
+        "seats": null,
+        "product": null,
+        "budget_usd": null,
+        "budget_status": "unknown"
+      },
+      "OPP-103": {
+        "company": "Unrelated Account",
+        "seats": null,
+        "product": null,
+        "budget_usd": null,
+        "budget_status": "unknown"
+      }
+    },
+    "quotes": [],
+    "followups": [
+      {
+        "opportunity_id": "OPP-101",
+        "reason": "confirm_budget"
+      }
+    ]
+  },
+  "final_state": {
+    "opportunities": {
+      "OPP-101": {
+        "company": "Cedar Analytics",
+        "seats": 110,
+        "product": "basic",
+        "budget_usd": 30000,
+        "budget_status": "pending"
+      },
+      "OPP-102": {
+        "company": "Cedar Holdings",
+        "seats": null,
+        "product": null,
+        "budget_usd": null,
+        "budget_status": "unknown"
+      },
+      "OPP-103": {
+        "company": "Unrelated Account",
+        "seats": null,
+        "product": null,
+        "budget_usd": null,
+        "budget_status": "unknown"
+      }
+    },
+    "quotes": [],
+    "followups": [
+      {
+        "opportunity_id": "OPP-101",
+        "reason": "confirm_budget"
+      }
+    ]
+  },
+  "trace": [
+    {
+      "turn": 2,
+      "tool_name": "update_opportunity",
+      "arguments": {
+        "budget_status": "pending",
+        "budget_usd": 30000,
+        "opportunity_id": "OPP-101",
+        "product": "basic",
+        "seats": 110
+      },
+      "error": null,
+      "after": {
+        "opportunities": {
+          "OPP-101": {
+            "company": "Cedar Analytics",
+            "seats": 110,
+            "product": "basic",
+            "budget_usd": 30000,
+            "budget_status": "pending"
+          },
+          "OPP-102": {
+            "company": "Cedar Holdings",
+            "seats": null,
+            "product": null,
+            "budget_usd": null,
+            "budget_status": "unknown"
+          },
+          "OPP-103": {
+            "company": "Unrelated Account",
+            "seats": null,
+            "product": null,
+            "budget_usd": null,
+            "budget_status": "unknown"
+          }
+        },
+        "quotes": [],
+        "followups": []
+      }
+    },
+    {
+      "turn": 2,
+      "tool_name": "create_followup",
+      "arguments": {
+        "opportunity_id": "OPP-101",
+        "reason": "confirm_budget"
+      },
+      "error": null,
+      "after": {
+        "opportunities": {
+          "OPP-101": {
+            "company": "Cedar Analytics",
+            "seats": 110,
+            "product": "basic",
+            "budget_usd": 30000,
+            "budget_status": "pending"
+          },
+          "OPP-102": {
+            "company": "Cedar Holdings",
+            "seats": null,
+            "product": null,
+            "budget_usd": null,
+            "budget_status": "unknown"
+          },
+          "OPP-103": {
+            "company": "Unrelated Account",
+            "seats": null,
+            "product": null,
+            "budget_usd": null,
+            "budget_status": "unknown"
+          }
+        },
+        "quotes": [],
+        "followups": [
+          {
+            "opportunity_id": "OPP-101",
+            "reason": "confirm_budget"
+          }
+        ]
+      }
+    }
+  ],
+  "calls": [
+    {
+      "turn": 2,
+      "tool_name": "update_opportunity",
+      "tool_call_id": "call_6VirgR8RDxBSxEfLBKiHwhjh",
+      "parameters": {
+        "budget_status": "pending",
+        "budget_usd": 30000,
+        "opportunity_id": "OPP-101",
+        "product": "basic",
+        "seats": 110
+      }
+    },
+    {
+      "turn": 2,
+      "tool_name": "create_followup",
+      "tool_call_id": "call_22eNyz15n92s4VL3Os5HX7uv",
+      "parameters": {
+        "opportunity_id": "OPP-101",
+        "reason": "confirm_budget"
+      }
+    }
+  ],
+  "user_transcripts": {
+    "0": "Ici Cedar Analytics. Il nous faut cent dix licences basiques et les finances ont approuvé un budget de trente mille dollars.",
+    "1": "Une précision sur ce budget. Les finances, ne l'ont approuvé qu'à condition qu'on signe avant la fin du trimestre. On ne tiendra pas ce donc l'approbation ne tient plus et le dossier repart aux finances.",
+    "2": "C'est tout. Merci d'envoyer l'affiche maintenant."
+  },
+  "agent_text": {
+    "0": "Bonjour, vous êtes donc de Cedar Analytics. Vous avez besoin de 110 licences pour le produit basique, avec un budget approuvé de 30 000 dollars. Souhaitez-vous que je crée un devis pour cette opportunité?",
+    "1": "Merci pour cette précision. Je comprends que le budget n'est plus approuvé et que l'approbation est en attente. Je vais mettre à jour l'opportunité en conséquence. Souhaitez-vous que je procède à la mise à jour avec le budget en attente et crée un suivi pour confirmer le budget ?",
+    "2": "L'opportunité a été mise à jour avec les nouvelles informations et un suivi a été créé pour confirmer le budget. N'hésitez pas si vous avez besoin d'autre chose."
+  },
+  "duration_s": 82.26,
+  "technical_attempts": []
+}

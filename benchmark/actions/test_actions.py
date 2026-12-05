@@ -15,7 +15,7 @@ class StateTests(unittest.TestCase):
     def test_audit(self):
         self.assertEqual(len(audit()),36)
 
-    def test_hard_gate_even_if_later_fixed(self):
+    def test_strict_gate_even_if_later_fixed(self):
         c=build()[0]; s=Sandbox(c)
         s.execute(correct(c),turn=0)
         s.execute(correct(c),turn=1)

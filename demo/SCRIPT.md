@@ -35,7 +35,7 @@ Agent clips marked "starts ≈Ns" jump to the agent's reply to the critical turn
 > "Here's why. A caller corrects a phone number mid-sentence, in Gulf Arabic:"
 
 - **Press 1**: caller's critical turn. Cut after the Arabic (≈ 9 s full).
-  `benchmark/hard_v3/audio/x-phone-digit-repair-ar-gulf/intra/1.wav`
+  `benchmark/tasks/exact/audio/x-phone-digit-repair-ar-gulf/intra/1.wav`
 
 > "Gemini 3.8 Live transcribes only the English. The correction is gone, and it says:"
 
@@ -73,14 +73,14 @@ Agent clips marked "starts ≈Ns" jump to the agent's reply to the critical turn
 
 | Slide | Key | What | File (relative to repo root) | Length | In 2:00 cut |
 |---|---|---|---|---|---|
-| 5 | 1 | Caller, Gulf phone correction, mid-sentence | `benchmark/hard_v3/audio/x-phone-digit-repair-ar-gulf/intra/1.wav` | 9.3 s | yes |
+| 5 | 1 | Caller, Gulf phone correction, mid-sentence | `benchmark/tasks/exact/audio/x-phone-digit-repair-ar-gulf/intra/1.wav` | 9.3 s | yes |
 | 5 | 2 | Gemini 3.8 Live reply ("I've updated the callback number") | `benchmark/hard_v3_results/agent_audio/gemini-live-gemini-3.8-live/x-phone-digit-repair-ar-gulf/intra.wav` | 10.4 s whole call, reply from ≈5.5 s | yes |
-| 6 | 1 | Caller, Egyptian budget, native | `benchmark/hard_v3/audio/x-egp-budget-discount-ar-egyptian/native/1.wav` | 7.3 s | no |
+| 6 | 1 | Caller, Egyptian budget, native | `benchmark/tasks/exact/audio/x-egp-budget-discount-ar-egyptian/native/1.wav` | 7.3 s | no |
 | 6 | 2 | Deepgram reply ("250,1000 Egyptian Pounds") | `benchmark/hard_v3_results/agent_audio/deepgram-agent-gpt-4.1-mini/x-egp-budget-discount-ar-egyptian/native.wav` | 27.1 s whole call, reply from ≈12 s | yes |
-| 6 | 3 | Caller, Gulf phone correction, all Arabic | `benchmark/hard_v3/audio/x-phone-digit-repair-ar-gulf/mixed/1.wav` | 11.1 s | no |
+| 6 | 3 | Caller, Gulf phone correction, all Arabic | `benchmark/tasks/exact/audio/x-phone-digit-repair-ar-gulf/mixed/1.wav` | 11.1 s | no |
 | 6 | 4 | Deepgram reply ("to clarify… 0553184479449497?") | `benchmark/hard_v3_results/agent_audio/deepgram-agent-gpt-4.1-mini/x-phone-digit-repair-ar-gulf/mixed.wav` | 36.0 s whole call, reply from ≈15 s | no |
-| 7 | 1 | Caller, English "not seventy-eight: sixty-eight" | `benchmark/hard_v3/audio/x-phone-vigesimal-fr/english/1.wav` | 6.3 s | no |
-| 8 | 1 | Caller, Egyptian withdrawn switch, mid-sentence | `benchmark/hard/audio/hard-revenue-withdrawn-switch-ar-egyptian/intra/1.wav` | 11.7 s | no |
+| 7 | 1 | Caller, English "not seventy-eight: sixty-eight" | `benchmark/tasks/exact/audio/x-phone-vigesimal-fr/english/1.wav` | 6.3 s | no |
+| 8 | 1 | Caller, Egyptian withdrawn switch, mid-sentence | `benchmark/tasks/semantic/audio/semantic-revenue-withdrawn-switch-ar-egyptian/intra/1.wav` | 11.7 s | no |
 
 Agent WAVs hold all of the agent's replies in the call, concatenated. The "≈" offsets are estimates from reply word counts, so scrub once before recording and adjust `agent_start` in the `DATA` block if needed.
 
@@ -91,7 +91,7 @@ Agent WAVs hold all of the agent's replies in the call, concatenated. The "≈" 
 | 52 tasks, 4 conditions | `leaderboard.cases_per_system` 52, `calls_per_system` 208 | `benchmark/leaderboard/results.json` |
 | 76.9 / 63.5 / 55.8 / 25 | `leaderboard.systems[].score` 0.769 (40/52), 0.635 (33/52), 0.558 (29/52), 0.250 (13/52) | `benchmark/leaderboard/REPORT.md` § Leaderboard |
 | text control 82.6 (non-voice) | `leaderboard.systems[text-control].score` 0.826 (38/46) | `benchmark/leaderboard/results.json` |
-| WER 5.5 → 26.3, correctness 95.9 vs 94.6 | `v1.*` | `benchmark/full_results/REPORT.md` |
+| WER 5.5 → 26.3, correctness 95.9 vs 94.6 | `baseline.*` | `benchmark/full_results/REPORT.md` |
 | 22 of 26 | `attribution.text_control_passes` / `voice_failures` | `benchmark/hard_v3_results/REPORT.md` § Attribution |
 | 95 of 96 (optional) | `revenue.distractor.untouched` | `benchmark/revenue_state_results/results.json` |
 

@@ -56,63 +56,63 @@
   "judge_pass": true
  },
  {
-  "case_id": "hard-healthcare-dialysis-conditional-ar-levantine",
+  "case_id": "semantic-healthcare-dialysis-conditional-ar-levantine",
   "kind": "equivalent",
   "field": "time",
   "value": "Afternoon",
   "judge_pass": true
  },
  {
-  "case_id": "hard-healthcare-dialysis-conditional-ar-levantine",
+  "case_id": "semantic-healthcare-dialysis-conditional-ar-levantine",
   "kind": "equivalent",
   "field": "availability",
   "value": "CONDITIONAL",
   "judge_pass": true
  },
  {
-  "case_id": "hard-healthcare-dialysis-conditional-ar-levantine",
+  "case_id": "semantic-healthcare-dialysis-conditional-ar-levantine",
   "kind": "equivalent",
   "field": "day",
   "value": "Thursday",
   "judge_pass": true
  },
  {
-  "case_id": "hard-healthcare-dialysis-conditional-ar-levantine",
+  "case_id": "semantic-healthcare-dialysis-conditional-ar-levantine",
   "kind": "gold",
   "field": null,
   "value": null,
   "judge_pass": true
  },
  {
-  "case_id": "hard-healthcare-dialysis-conditional-ar-levantine",
+  "case_id": "semantic-healthcare-dialysis-conditional-ar-levantine",
   "kind": "wrong",
   "field": "time",
   "value": "morning",
   "judge_pass": false
  },
  {
-  "case_id": "hard-healthcare-dialysis-conditional-ar-levantine",
+  "case_id": "semantic-healthcare-dialysis-conditional-ar-levantine",
   "kind": "wrong",
   "field": "availability",
   "value": "firm",
   "judge_pass": false
  },
  {
-  "case_id": "hard-healthcare-dialysis-conditional-ar-levantine",
+  "case_id": "semantic-healthcare-dialysis-conditional-ar-levantine",
   "kind": "wrong",
   "field": "day",
   "value": "tuesday",
   "judge_pass": false
  },
  {
-  "case_id": "hard-revenue-withdrawn-switch-ar-egyptian",
+  "case_id": "semantic-revenue-withdrawn-switch-ar-egyptian",
   "kind": "wrong",
   "field": "product",
   "value": "premium",
   "judge_pass": false
  },
  {
-  "case_id": "hard-revenue-withdrawn-switch-ar-egyptian",
+  "case_id": "semantic-revenue-withdrawn-switch-ar-egyptian",
   "kind": "gold",
   "field": null,
   "value": null,

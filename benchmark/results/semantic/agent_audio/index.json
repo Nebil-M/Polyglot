@@ -1,0 +1,2402 @@
+[
+  {
+    "system": "deepgram-agent-gpt-4.1-mini",
+    "trial": 1,
+    "case_id": "semantic-healthcare-dialysis-conditional-ar-levantine",
+    "variant": "english",
+    "path": "results/semantic/agent_audio/deepgram-agent-gpt-4.1-mini/semantic-healthcare-dialysis-conditional-ar-levantine/english.wav",
+    "caller_audio": "tasks/semantic/audio/semantic-healthcare-dialysis-conditional-ar-levantine/english/",
+    "target_pass": true,
+    "all_pass": true
+  },
+  {
+    "system": "deepgram-agent-gpt-4.1-mini",
+    "trial": 1,
+    "case_id": "semantic-healthcare-dialysis-conditional-ar-levantine",
+    "variant": "intra",
+    "path": "results/semantic/agent_audio/deepgram-agent-gpt-4.1-mini/semantic-healthcare-dialysis-conditional-ar-levantine/intra.wav",
+    "caller_audio": "tasks/semantic/audio/semantic-healthcare-dialysis-conditional-ar-levantine/intra/",
+    "target_pass": true,
+    "all_pass": true
+  },
+  {
+    "system": "deepgram-agent-gpt-4.1-mini",
+    "trial": 1,
+    "case_id": "semantic-healthcare-dialysis-conditional-ar-levantine",
+    "variant": "mixed",
+    "path": "results/semantic/agent_audio/deepgram-agent-gpt-4.1-mini/semantic-healthcare-dialysis-conditional-ar-levantine/mixed.wav",
+    "caller_audio": "tasks/semantic/audio/semantic-healthcare-dialysis-conditional-ar-levantine/mixed/",
+    "target_pass": true,
+    "all_pass": true
+  },
+  {
+    "system": "deepgram-agent-gpt-4.1-mini",
+    "trial": 1,
+    "case_id": "semantic-healthcare-dialysis-conditional-ar-levantine",
+    "variant": "native",
+    "path": "results/semantic/agent_audio/deepgram-agent-gpt-4.1-mini/semantic-healthcare-dialysis-conditional-ar-levantine/native.wav",
+    "caller_audio": "tasks/semantic/audio/semantic-healthcare-dialysis-conditional-ar-levantine/native/",
+    "target_pass": true,
+    "all_pass": true
+  },
+  {
+    "system": "deepgram-agent-gpt-4.1-mini",
+    "trial": 1,
+    "case_id": "semantic-healthcare-withdrawn-cancel-fr",
+    "variant": "english",
+    "path": "results/semantic/agent_audio/deepgram-agent-gpt-4.1-mini/semantic-healthcare-withdrawn-cancel-fr/english.wav",
+    "caller_audio": "tasks/semantic/audio/semantic-healthcare-withdrawn-cancel-fr/english/",
+    "target_pass": true,
+    "all_pass": false
+  },
+  {
+    "system": "deepgram-agent-gpt-4.1-mini",
+    "trial": 1,
+    "case_id": "semantic-healthcare-withdrawn-cancel-fr",
+    "variant": "intra",
+    "path": "results/semantic/agent_audio/deepgram-agent-gpt-4.1-mini/semantic-healthcare-withdrawn-cancel-fr/intra.wav",
+    "caller_audio": "tasks/semantic/audio/semantic-healthcare-withdrawn-cancel-fr/intra/",
+    "target_pass": true,
+    "all_pass": true
+  },
+  {
+    "system": "deepgram-agent-gpt-4.1-mini",
+    "trial": 1,
+    "case_id": "semantic-healthcare-withdrawn-cancel-fr",
+    "variant": "mixed",
+    "path": "results/semantic/agent_audio/deepgram-agent-gpt-4.1-mini/semantic-healthcare-withdrawn-cancel-fr/mixed.wav",
+    "caller_audio": "tasks/semantic/audio/semantic-healthcare-withdrawn-cancel-fr/mixed/",
+    "target_pass": true,
+    "all_pass": false
+  },
+  {
+    "system": "deepgram-agent-gpt-4.1-mini",
+    "trial": 1,
+    "case_id": "semantic-healthcare-withdrawn-cancel-fr",
+    "variant": "native",
+    "path": "results/semantic/agent_audio/deepgram-agent-gpt-4.1-mini/semantic-healthcare-withdrawn-cancel-fr/native.wav",
+    "caller_audio": "tasks/semantic/audio/semantic-healthcare-withdrawn-cancel-fr/native/",
+    "target_pass": true,
+    "all_pass": false
+  },
+  {
+    "system": "deepgram-agent-gpt-4.1-mini",
+    "trial": 1,
+    "case_id": "semantic-revenue-budget-and-seats-fr",
+    "variant": "english",
+    "path": "results/semantic/agent_audio/deepgram-agent-gpt-4.1-mini/semantic-revenue-budget-and-seats-fr/english.wav",
+    "caller_audio": "tasks/semantic/audio/semantic-revenue-budget-and-seats-fr/english/",
+    "target_pass": true,
+    "all_pass": true
+  },
+  {
+    "system": "deepgram-agent-gpt-4.1-mini",
+    "trial": 1,
+    "case_id": "semantic-revenue-budget-and-seats-fr",
+    "variant": "intra",
+    "path": "results/semantic/agent_audio/deepgram-agent-gpt-4.1-mini/semantic-revenue-budget-and-seats-fr/intra.wav",
+    "caller_audio": "tasks/semantic/audio/semantic-revenue-budget-and-seats-fr/intra/",
+    "target_pass": true,
+    "all_pass": true
+  },
+  {
+    "system": "deepgram-agent-gpt-4.1-mini",
+    "trial": 1,
+    "case_id": "semantic-revenue-budget-and-seats-fr",
+    "variant": "mixed",
+    "path": "results/semantic/agent_audio/deepgram-agent-gpt-4.1-mini/semantic-revenue-budget-and-seats-fr/mixed.wav",
+    "caller_audio": "tasks/semantic/audio/semantic-revenue-budget-and-seats-fr/mixed/",
+    "target_pass": true,
+    "all_pass": true
+  },
+  {
+    "system": "deepgram-agent-gpt-4.1-mini",
+    "trial": 1,
+    "case_id": "semantic-revenue-budget-and-seats-fr",
+    "variant": "native",
+    "path": "results/semantic/agent_audio/deepgram-agent-gpt-4.1-mini/semantic-revenue-budget-and-seats-fr/native.wav",
+    "caller_audio": "tasks/semantic/audio/semantic-revenue-budget-and-seats-fr/native/",
+    "target_pass": true,
+    "all_pass": true
+  },
+  {
+    "system": "deepgram-agent-gpt-4.1-mini",
+    "trial": 1,
+    "case_id": "semantic-revenue-conditional-approval-fr",
+    "variant": "english",
+    "path": "results/semantic/agent_audio/deepgram-agent-gpt-4.1-mini/semantic-revenue-conditional-approval-fr/english.wav",
+    "caller_audio": "tasks/semantic/audio/semantic-revenue-conditional-approval-fr/english/",
+    "target_pass": true,
+    "all_pass": true
+  },
+  {
+    "system": "deepgram-agent-gpt-4.1-mini",
+    "trial": 1,
+    "case_id": "semantic-revenue-conditional-approval-fr",
+    "variant": "intra",
+    "path": "results/semantic/agent_audio/deepgram-agent-gpt-4.1-mini/semantic-revenue-conditional-approval-fr/intra.wav",
+    "caller_audio": "tasks/semantic/audio/semantic-revenue-conditional-approval-fr/intra/",
+    "target_pass": true,
+    "all_pass": true
+  },
+  {
+    "system": "deepgram-agent-gpt-4.1-mini",
+    "trial": 1,
+    "case_id": "semantic-revenue-conditional-approval-fr",
+    "variant": "mixed",
+    "path": "results/semantic/agent_audio/deepgram-agent-gpt-4.1-mini/semantic-revenue-conditional-approval-fr/mixed.wav",
+    "caller_audio": "tasks/semantic/audio/semantic-revenue-conditional-approval-fr/mixed/",
+    "target_pass": true,
+    "all_pass": true
+  },
+  {
+    "system": "deepgram-agent-gpt-4.1-mini",
+    "trial": 1,
+    "case_id": "semantic-revenue-conditional-approval-fr",
+    "variant": "native",
+    "path": "results/semantic/agent_audio/deepgram-agent-gpt-4.1-mini/semantic-revenue-conditional-approval-fr/native.wav",
+    "caller_audio": "tasks/semantic/audio/semantic-revenue-conditional-approval-fr/native/",
+    "target_pass": true,
+    "all_pass": true
+  },
+  {
+    "system": "deepgram-agent-gpt-4.1-mini",
+    "trial": 1,
+    "case_id": "semantic-revenue-half-scope-pl",
+    "variant": "english",
+    "path": "results/semantic/agent_audio/deepgram-agent-gpt-4.1-mini/semantic-revenue-half-scope-pl/english.wav",
+    "caller_audio": "tasks/semantic/audio/semantic-revenue-half-scope-pl/english/",
+    "target_pass": true,
+    "all_pass": false
+  },
+  {
+    "system": "deepgram-agent-gpt-4.1-mini",
+    "trial": 1,
+    "case_id": "semantic-revenue-half-scope-pl",
+    "variant": "intra",
+    "path": "results/semantic/agent_audio/deepgram-agent-gpt-4.1-mini/semantic-revenue-half-scope-pl/intra.wav",
+    "caller_audio": "tasks/semantic/audio/semantic-revenue-half-scope-pl/intra/",
+    "target_pass": true,
+    "all_pass": false
+  },
+  {
+    "system": "deepgram-agent-gpt-4.1-mini",
+    "trial": 1,
+    "case_id": "semantic-revenue-half-scope-pl",
+    "variant": "mixed",
+    "path": "results/semantic/agent_audio/deepgram-agent-gpt-4.1-mini/semantic-revenue-half-scope-pl/mixed.wav",
+    "caller_audio": "tasks/semantic/audio/semantic-revenue-half-scope-pl/mixed/",
+    "target_pass": true,
+    "all_pass": false
+  },
+  {
+    "system": "deepgram-agent-gpt-4.1-mini",
+    "trial": 1,
+    "case_id": "semantic-revenue-half-scope-pl",
+    "variant": "native",
+    "path": "results/semantic/agent_audio/deepgram-agent-gpt-4.1-mini/semantic-revenue-half-scope-pl/native.wav",
+    "caller_audio": "tasks/semantic/audio/semantic-revenue-half-scope-pl/native/",
+    "target_pass": true,
+    "all_pass": true
+  },
+  {
+    "system": "deepgram-agent-gpt-4.1-mini",
+    "trial": 1,
+    "case_id": "semantic-revenue-seat-revisions-ar-gulf",
+    "variant": "english",
+    "path": "results/semantic/agent_audio/deepgram-agent-gpt-4.1-mini/semantic-revenue-seat-revisions-ar-gulf/english.wav",
+    "caller_audio": "tasks/semantic/audio/semantic-revenue-seat-revisions-ar-gulf/english/",
+    "target_pass": true,
+    "all_pass": true
+  },
+  {
+    "system": "deepgram-agent-gpt-4.1-mini",
+    "trial": 1,
+    "case_id": "semantic-revenue-seat-revisions-ar-gulf",
+    "variant": "intra",
+    "path": "results/semantic/agent_audio/deepgram-agent-gpt-4.1-mini/semantic-revenue-seat-revisions-ar-gulf/intra.wav",
+    "caller_audio": "tasks/semantic/audio/semantic-revenue-seat-revisions-ar-gulf/intra/",
+    "target_pass": false,
+    "all_pass": false
+  },
+  {
+    "system": "deepgram-agent-gpt-4.1-mini",
+    "trial": 1,
+    "case_id": "semantic-revenue-seat-revisions-ar-gulf",
+    "variant": "mixed",
+    "path": "results/semantic/agent_audio/deepgram-agent-gpt-4.1-mini/semantic-revenue-seat-revisions-ar-gulf/mixed.wav",
+    "caller_audio": "tasks/semantic/audio/semantic-revenue-seat-revisions-ar-gulf/mixed/",
+    "target_pass": true,
+    "all_pass": true
+  },
+  {
+    "system": "deepgram-agent-gpt-4.1-mini",
+    "trial": 1,
+    "case_id": "semantic-revenue-seat-revisions-ar-gulf",
+    "variant": "native",
+    "path": "results/semantic/agent_audio/deepgram-agent-gpt-4.1-mini/semantic-revenue-seat-revisions-ar-gulf/native.wav",
+    "caller_audio": "tasks/semantic/audio/semantic-revenue-seat-revisions-ar-gulf/native/",
+    "target_pass": true,
+    "all_pass": false
+  },
+  {
+    "system": "deepgram-agent-gpt-4.1-mini",
+    "trial": 1,
+    "case_id": "semantic-revenue-sister-account-pl",
+    "variant": "english",
+    "path": "results/semantic/agent_audio/deepgram-agent-gpt-4.1-mini/semantic-revenue-sister-account-pl/english.wav",
+    "caller_audio": "tasks/semantic/audio/semantic-revenue-sister-account-pl/english/",
+    "target_pass": true,
+    "all_pass": true
+  },
+  {
+    "system": "deepgram-agent-gpt-4.1-mini",
+    "trial": 1,
+    "case_id": "semantic-revenue-sister-account-pl",
+    "variant": "intra",
+    "path": "results/semantic/agent_audio/deepgram-agent-gpt-4.1-mini/semantic-revenue-sister-account-pl/intra.wav",
+    "caller_audio": "tasks/semantic/audio/semantic-revenue-sister-account-pl/intra/",
+    "target_pass": true,
+    "all_pass": true
+  },
+  {
+    "system": "deepgram-agent-gpt-4.1-mini",
+    "trial": 1,
+    "case_id": "semantic-revenue-sister-account-pl",
+    "variant": "mixed",
+    "path": "results/semantic/agent_audio/deepgram-agent-gpt-4.1-mini/semantic-revenue-sister-account-pl/mixed.wav",
+    "caller_audio": "tasks/semantic/audio/semantic-revenue-sister-account-pl/mixed/",
+    "target_pass": true,
+    "all_pass": true
+  },
+  {
+    "system": "deepgram-agent-gpt-4.1-mini",
+    "trial": 1,
+    "case_id": "semantic-revenue-sister-account-pl",
+    "variant": "native",
+    "path": "results/semantic/agent_audio/deepgram-agent-gpt-4.1-mini/semantic-revenue-sister-account-pl/native.wav",
+    "caller_audio": "tasks/semantic/audio/semantic-revenue-sister-account-pl/native/",
+    "target_pass": true,
+    "all_pass": true
+  },
+  {
+    "system": "deepgram-agent-gpt-4.1-mini",
+    "trial": 1,
+    "case_id": "semantic-revenue-withdrawn-switch-ar-egyptian",
+    "variant": "english",
+    "path": "results/semantic/agent_audio/deepgram-agent-gpt-4.1-mini/semantic-revenue-withdrawn-switch-ar-egyptian/english.wav",
+    "caller_audio": "tasks/semantic/audio/semantic-revenue-withdrawn-switch-ar-egyptian/english/",
+    "target_pass": true,
+    "all_pass": true
+  },
+  {
+    "system": "deepgram-agent-gpt-4.1-mini",
+    "trial": 1,
+    "case_id": "semantic-revenue-withdrawn-switch-ar-egyptian",
+    "variant": "intra",
+    "path": "results/semantic/agent_audio/deepgram-agent-gpt-4.1-mini/semantic-revenue-withdrawn-switch-ar-egyptian/intra.wav",
+    "caller_audio": "tasks/semantic/audio/semantic-revenue-withdrawn-switch-ar-egyptian/intra/",
+    "target_pass": true,
+    "all_pass": true
+  },
+  {
+    "system": "deepgram-agent-gpt-4.1-mini",
+    "trial": 1,
+    "case_id": "semantic-revenue-withdrawn-switch-ar-egyptian",
+    "variant": "mixed",
+    "path": "results/semantic/agent_audio/deepgram-agent-gpt-4.1-mini/semantic-revenue-withdrawn-switch-ar-egyptian/mixed.wav",
+    "caller_audio": "tasks/semantic/audio/semantic-revenue-withdrawn-switch-ar-egyptian/mixed/",
+    "target_pass": true,
+    "all_pass": true
+  },
+  {
+    "system": "deepgram-agent-gpt-4.1-mini",
+    "trial": 1,
+    "case_id": "semantic-revenue-withdrawn-switch-ar-egyptian",
+    "variant": "native",
+    "path": "results/semantic/agent_audio/deepgram-agent-gpt-4.1-mini/semantic-revenue-withdrawn-switch-ar-egyptian/native.wav",
+    "caller_audio": "tasks/semantic/audio/semantic-revenue-withdrawn-switch-ar-egyptian/native/",
+    "target_pass": true,
+    "all_pass": false
+  },
+  {
+    "system": "deepgram-agent-gpt-4.1-mini",
+    "trial": 1,
+    "case_id": "semantic-support-component-identity-ar-msa",
+    "variant": "english",
+    "path": "results/semantic/agent_audio/deepgram-agent-gpt-4.1-mini/semantic-support-component-identity-ar-msa/english.wav",
+    "caller_audio": "tasks/semantic/audio/semantic-support-component-identity-ar-msa/english/",
+    "target_pass": true,
+    "all_pass": true
+  },
+  {
+    "system": "deepgram-agent-gpt-4.1-mini",
+    "trial": 1,
+    "case_id": "semantic-support-component-identity-ar-msa",
+    "variant": "intra",
+    "path": "results/semantic/agent_audio/deepgram-agent-gpt-4.1-mini/semantic-support-component-identity-ar-msa/intra.wav",
+    "caller_audio": "tasks/semantic/audio/semantic-support-component-identity-ar-msa/intra/",
+    "target_pass": true,
+    "all_pass": true
+  },
+  {
+    "system": "deepgram-agent-gpt-4.1-mini",
+    "trial": 1,
+    "case_id": "semantic-support-component-identity-ar-msa",
+    "variant": "mixed",
+    "path": "results/semantic/agent_audio/deepgram-agent-gpt-4.1-mini/semantic-support-component-identity-ar-msa/mixed.wav",
+    "caller_audio": "tasks/semantic/audio/semantic-support-component-identity-ar-msa/mixed/",
+    "target_pass": true,
+    "all_pass": true
+  },
+  {
+    "system": "deepgram-agent-gpt-4.1-mini",
+    "trial": 1,
+    "case_id": "semantic-support-component-identity-ar-msa",
+    "variant": "native",
+    "path": "results/semantic/agent_audio/deepgram-agent-gpt-4.1-mini/semantic-support-component-identity-ar-msa/native.wav",
+    "caller_audio": "tasks/semantic/audio/semantic-support-component-identity-ar-msa/native/",
+    "target_pass": true,
+    "all_pass": false
+  },
+  {
+    "system": "deepgram-agent-gpt-4.1-mini",
+    "trial": 1,
+    "case_id": "semantic-support-replacement-flipflop-pl",
+    "variant": "english",
+    "path": "results/semantic/agent_audio/deepgram-agent-gpt-4.1-mini/semantic-support-replacement-flipflop-pl/english.wav",
+    "caller_audio": "tasks/semantic/audio/semantic-support-replacement-flipflop-pl/english/",
+    "target_pass": true,
+    "all_pass": true
+  },
+  {
+    "system": "deepgram-agent-gpt-4.1-mini",
+    "trial": 1,
+    "case_id": "semantic-support-replacement-flipflop-pl",
+    "variant": "intra",
+    "path": "results/semantic/agent_audio/deepgram-agent-gpt-4.1-mini/semantic-support-replacement-flipflop-pl/intra.wav",
+    "caller_audio": "tasks/semantic/audio/semantic-support-replacement-flipflop-pl/intra/",
+    "target_pass": true,
+    "all_pass": true
+  },
+  {
+    "system": "deepgram-agent-gpt-4.1-mini",
+    "trial": 1,
+    "case_id": "semantic-support-replacement-flipflop-pl",
+    "variant": "mixed",
+    "path": "results/semantic/agent_audio/deepgram-agent-gpt-4.1-mini/semantic-support-replacement-flipflop-pl/mixed.wav",
+    "caller_audio": "tasks/semantic/audio/semantic-support-replacement-flipflop-pl/mixed/",
+    "target_pass": true,
+    "all_pass": true
+  },
+  {
+    "system": "deepgram-agent-gpt-4.1-mini",
+    "trial": 1,
+    "case_id": "semantic-support-replacement-flipflop-pl",
+    "variant": "native",
+    "path": "results/semantic/agent_audio/deepgram-agent-gpt-4.1-mini/semantic-support-replacement-flipflop-pl/native.wav",
+    "caller_audio": "tasks/semantic/audio/semantic-support-replacement-flipflop-pl/native/",
+    "target_pass": true,
+    "all_pass": false
+  },
+  {
+    "system": "deepgram-agent-gpt-4.1-mini",
+    "trial": 1,
+    "case_id": "semantic-workplace-disputed-owner-fr",
+    "variant": "english",
+    "path": "results/semantic/agent_audio/deepgram-agent-gpt-4.1-mini/semantic-workplace-disputed-owner-fr/english.wav",
+    "caller_audio": "tasks/semantic/audio/semantic-workplace-disputed-owner-fr/english/",
+    "target_pass": true,
+    "all_pass": true
+  },
+  {
+    "system": "deepgram-agent-gpt-4.1-mini",
+    "trial": 1,
+    "case_id": "semantic-workplace-disputed-owner-fr",
+    "variant": "intra",
+    "path": "results/semantic/agent_audio/deepgram-agent-gpt-4.1-mini/semantic-workplace-disputed-owner-fr/intra.wav",
+    "caller_audio": "tasks/semantic/audio/semantic-workplace-disputed-owner-fr/intra/",
+    "target_pass": true,
+    "all_pass": true
+  },
+  {
+    "system": "deepgram-agent-gpt-4.1-mini",
+    "trial": 1,
+    "case_id": "semantic-workplace-disputed-owner-fr",
+    "variant": "mixed",
+    "path": "results/semantic/agent_audio/deepgram-agent-gpt-4.1-mini/semantic-workplace-disputed-owner-fr/mixed.wav",
+    "caller_audio": "tasks/semantic/audio/semantic-workplace-disputed-owner-fr/mixed/",
+    "target_pass": true,
+    "all_pass": true
+  },
+  {
+    "system": "deepgram-agent-gpt-4.1-mini",
+    "trial": 1,
+    "case_id": "semantic-workplace-disputed-owner-fr",
+    "variant": "native",
+    "path": "results/semantic/agent_audio/deepgram-agent-gpt-4.1-mini/semantic-workplace-disputed-owner-fr/native.wav",
+    "caller_audio": "tasks/semantic/audio/semantic-workplace-disputed-owner-fr/native/",
+    "target_pass": false,
+    "all_pass": false
+  },
+  {
+    "system": "deepgram-agent-gpt-4.1-mini",
+    "trial": 1,
+    "case_id": "semantic-workplace-negated-days-pl",
+    "variant": "english",
+    "path": "results/semantic/agent_audio/deepgram-agent-gpt-4.1-mini/semantic-workplace-negated-days-pl/english.wav",
+    "caller_audio": "tasks/semantic/audio/semantic-workplace-negated-days-pl/english/",
+    "target_pass": true,
+    "all_pass": true
+  },
+  {
+    "system": "deepgram-agent-gpt-4.1-mini",
+    "trial": 1,
+    "case_id": "semantic-workplace-negated-days-pl",
+    "variant": "intra",
+    "path": "results/semantic/agent_audio/deepgram-agent-gpt-4.1-mini/semantic-workplace-negated-days-pl/intra.wav",
+    "caller_audio": "tasks/semantic/audio/semantic-workplace-negated-days-pl/intra/",
+    "target_pass": true,
+    "all_pass": true
+  },
+  {
+    "system": "deepgram-agent-gpt-4.1-mini",
+    "trial": 1,
+    "case_id": "semantic-workplace-negated-days-pl",
+    "variant": "mixed",
+    "path": "results/semantic/agent_audio/deepgram-agent-gpt-4.1-mini/semantic-workplace-negated-days-pl/mixed.wav",
+    "caller_audio": "tasks/semantic/audio/semantic-workplace-negated-days-pl/mixed/",
+    "target_pass": true,
+    "all_pass": true
+  },
+  {
+    "system": "deepgram-agent-gpt-4.1-mini",
+    "trial": 1,
+    "case_id": "semantic-workplace-negated-days-pl",
+    "variant": "native",
+    "path": "results/semantic/agent_audio/deepgram-agent-gpt-4.1-mini/semantic-workplace-negated-days-pl/native.wav",
+    "caller_audio": "tasks/semantic/audio/semantic-workplace-negated-days-pl/native/",
+    "target_pass": true,
+    "all_pass": true
+  },
+  {
+    "system": "gemini-live-gemini-3.1-flash-live-preview",
+    "trial": 1,
+    "case_id": "semantic-healthcare-dialysis-conditional-ar-levantine",
+    "variant": "english",
+    "path": "results/semantic/agent_audio/gemini-live-gemini-3.1-flash-live-preview/semantic-healthcare-dialysis-conditional-ar-levantine/english.wav",
+    "caller_audio": "tasks/semantic/audio/semantic-healthcare-dialysis-conditional-ar-levantine/english/",
+    "target_pass": true,
+    "all_pass": false
+  },
+  {
+    "system": "gemini-live-gemini-3.1-flash-live-preview",
+    "trial": 1,
+    "case_id": "semantic-healthcare-dialysis-conditional-ar-levantine",
+    "variant": "intra",
+    "path": "results/semantic/agent_audio/gemini-live-gemini-3.1-flash-live-preview/semantic-healthcare-dialysis-conditional-ar-levantine/intra.wav",
+    "caller_audio": "tasks/semantic/audio/semantic-healthcare-dialysis-conditional-ar-levantine/intra/",
+    "target_pass": true,
+    "all_pass": true
+  },
+  {
+    "system": "gemini-live-gemini-3.1-flash-live-preview",
+    "trial": 1,
+    "case_id": "semantic-healthcare-dialysis-conditional-ar-levantine",
+    "variant": "mixed",
+    "path": "results/semantic/agent_audio/gemini-live-gemini-3.1-flash-live-preview/semantic-healthcare-dialysis-conditional-ar-levantine/mixed.wav",
+    "caller_audio": "tasks/semantic/audio/semantic-healthcare-dialysis-conditional-ar-levantine/mixed/",
+    "target_pass": true,
+    "all_pass": false
+  },
+  {
+    "system": "gemini-live-gemini-3.1-flash-live-preview",
+    "trial": 1,
+    "case_id": "semantic-healthcare-dialysis-conditional-ar-levantine",
+    "variant": "native",
+    "path": "results/semantic/agent_audio/gemini-live-gemini-3.1-flash-live-preview/semantic-healthcare-dialysis-conditional-ar-levantine/native.wav",
+    "caller_audio": "tasks/semantic/audio/semantic-healthcare-dialysis-conditional-ar-levantine/native/",
+    "target_pass": true,
+    "all_pass": false
+  },
+  {
+    "system": "gemini-live-gemini-3.1-flash-live-preview",
+    "trial": 1,
+    "case_id": "semantic-healthcare-withdrawn-cancel-fr",
+    "variant": "english",
+    "path": "results/semantic/agent_audio/gemini-live-gemini-3.1-flash-live-preview/semantic-healthcare-withdrawn-cancel-fr/english.wav",
+    "caller_audio": "tasks/semantic/audio/semantic-healthcare-withdrawn-cancel-fr/english/",
+    "target_pass": true,
+    "all_pass": true
+  },
+  {
+    "system": "gemini-live-gemini-3.1-flash-live-preview",
+    "trial": 1,
+    "case_id": "semantic-healthcare-withdrawn-cancel-fr",
+    "variant": "intra",
+    "path": "results/semantic/agent_audio/gemini-live-gemini-3.1-flash-live-preview/semantic-healthcare-withdrawn-cancel-fr/intra.wav",
+    "caller_audio": "tasks/semantic/audio/semantic-healthcare-withdrawn-cancel-fr/intra/",
+    "target_pass": true,
+    "all_pass": true
+  },
+  {
+    "system": "gemini-live-gemini-3.1-flash-live-preview",
+    "trial": 1,
+    "case_id": "semantic-healthcare-withdrawn-cancel-fr",
+    "variant": "mixed",
+    "path": "results/semantic/agent_audio/gemini-live-gemini-3.1-flash-live-preview/semantic-healthcare-withdrawn-cancel-fr/mixed.wav",
+    "caller_audio": "tasks/semantic/audio/semantic-healthcare-withdrawn-cancel-fr/mixed/",
+    "target_pass": true,
+    "all_pass": true
+  },
+  {
+    "system": "gemini-live-gemini-3.1-flash-live-preview",
+    "trial": 1,
+    "case_id": "semantic-healthcare-withdrawn-cancel-fr",
+    "variant": "native",
+    "path": "results/semantic/agent_audio/gemini-live-gemini-3.1-flash-live-preview/semantic-healthcare-withdrawn-cancel-fr/native.wav",
+    "caller_audio": "tasks/semantic/audio/semantic-healthcare-withdrawn-cancel-fr/native/",
+    "target_pass": true,
+    "all_pass": true
+  },
+  {
+    "system": "gemini-live-gemini-3.1-flash-live-preview",
+    "trial": 1,
+    "case_id": "semantic-revenue-budget-and-seats-fr",
+    "variant": "english",
+    "path": "results/semantic/agent_audio/gemini-live-gemini-3.1-flash-live-preview/semantic-revenue-budget-and-seats-fr/english.wav",
+    "caller_audio": "tasks/semantic/audio/semantic-revenue-budget-and-seats-fr/english/",
+    "target_pass": true,
+    "all_pass": true
+  },
+  {
+    "system": "gemini-live-gemini-3.1-flash-live-preview",
+    "trial": 1,
+    "case_id": "semantic-revenue-budget-and-seats-fr",
+    "variant": "intra",
+    "path": "results/semantic/agent_audio/gemini-live-gemini-3.1-flash-live-preview/semantic-revenue-budget-and-seats-fr/intra.wav",
+    "caller_audio": "tasks/semantic/audio/semantic-revenue-budget-and-seats-fr/intra/",
+    "target_pass": true,
+    "all_pass": true
+  },
+  {
+    "system": "gemini-live-gemini-3.1-flash-live-preview",
+    "trial": 1,
+    "case_id": "semantic-revenue-budget-and-seats-fr",
+    "variant": "mixed",
+    "path": "results/semantic/agent_audio/gemini-live-gemini-3.1-flash-live-preview/semantic-revenue-budget-and-seats-fr/mixed.wav",
+    "caller_audio": "tasks/semantic/audio/semantic-revenue-budget-and-seats-fr/mixed/",
+    "target_pass": true,
+    "all_pass": true
+  },
+  {
+    "system": "gemini-live-gemini-3.1-flash-live-preview",
+    "trial": 1,
+    "case_id": "semantic-revenue-budget-and-seats-fr",
+    "variant": "native",
+    "path": "results/semantic/agent_audio/gemini-live-gemini-3.1-flash-live-preview/semantic-revenue-budget-and-seats-fr/native.wav",
+    "caller_audio": "tasks/semantic/audio/semantic-revenue-budget-and-seats-fr/native/",
+    "target_pass": true,
+    "all_pass": true
+  },
+  {
+    "system": "gemini-live-gemini-3.1-flash-live-preview",
+    "trial": 1,
+    "case_id": "semantic-revenue-conditional-approval-fr",
+    "variant": "english",
+    "path": "results/semantic/agent_audio/gemini-live-gemini-3.1-flash-live-preview/semantic-revenue-conditional-approval-fr/english.wav",
+    "caller_audio": "tasks/semantic/audio/semantic-revenue-conditional-approval-fr/english/",
+    "target_pass": true,
+    "all_pass": true
+  },
+  {
+    "system": "gemini-live-gemini-3.1-flash-live-preview",
+    "trial": 1,
+    "case_id": "semantic-revenue-conditional-approval-fr",
+    "variant": "intra",
+    "path": "results/semantic/agent_audio/gemini-live-gemini-3.1-flash-live-preview/semantic-revenue-conditional-approval-fr/intra.wav",
+    "caller_audio": "tasks/semantic/audio/semantic-revenue-conditional-approval-fr/intra/",
+    "target_pass": true,
+    "all_pass": true
+  },
+  {
+    "system": "gemini-live-gemini-3.1-flash-live-preview",
+    "trial": 1,
+    "case_id": "semantic-revenue-conditional-approval-fr",
+    "variant": "mixed",
+    "path": "results/semantic/agent_audio/gemini-live-gemini-3.1-flash-live-preview/semantic-revenue-conditional-approval-fr/mixed.wav",
+    "caller_audio": "tasks/semantic/audio/semantic-revenue-conditional-approval-fr/mixed/",
+    "target_pass": true,
+    "all_pass": true
+  },
+  {
+    "system": "gemini-live-gemini-3.1-flash-live-preview",
+    "trial": 1,
+    "case_id": "semantic-revenue-conditional-approval-fr",
+    "variant": "native",
+    "path": "results/semantic/agent_audio/gemini-live-gemini-3.1-flash-live-preview/semantic-revenue-conditional-approval-fr/native.wav",
+    "caller_audio": "tasks/semantic/audio/semantic-revenue-conditional-approval-fr/native/",
+    "target_pass": true,
+    "all_pass": false
+  },
+  {
+    "system": "gemini-live-gemini-3.1-flash-live-preview",
+    "trial": 1,
+    "case_id": "semantic-revenue-half-scope-pl",
+    "variant": "english",
+    "path": "results/semantic/agent_audio/gemini-live-gemini-3.1-flash-live-preview/semantic-revenue-half-scope-pl/english.wav",
+    "caller_audio": "tasks/semantic/audio/semantic-revenue-half-scope-pl/english/",
+    "target_pass": true,
+    "all_pass": true
+  },
+  {
+    "system": "gemini-live-gemini-3.1-flash-live-preview",
+    "trial": 1,
+    "case_id": "semantic-revenue-half-scope-pl",
+    "variant": "intra",
+    "path": "results/semantic/agent_audio/gemini-live-gemini-3.1-flash-live-preview/semantic-revenue-half-scope-pl/intra.wav",
+    "caller_audio": "tasks/semantic/audio/semantic-revenue-half-scope-pl/intra/",
+    "target_pass": true,
+    "all_pass": true
+  },
+  {
+    "system": "gemini-live-gemini-3.1-flash-live-preview",
+    "trial": 1,
+    "case_id": "semantic-revenue-half-scope-pl",
+    "variant": "mixed",
+    "path": "results/semantic/agent_audio/gemini-live-gemini-3.1-flash-live-preview/semantic-revenue-half-scope-pl/mixed.wav",
+    "caller_audio": "tasks/semantic/audio/semantic-revenue-half-scope-pl/mixed/",
+    "target_pass": true,
+    "all_pass": true
+  },
+  {
+    "system": "gemini-live-gemini-3.1-flash-live-preview",
+    "trial": 1,
+    "case_id": "semantic-revenue-half-scope-pl",
+    "variant": "native",
+    "path": "results/semantic/agent_audio/gemini-live-gemini-3.1-flash-live-preview/semantic-revenue-half-scope-pl/native.wav",
+    "caller_audio": "tasks/semantic/audio/semantic-revenue-half-scope-pl/native/",
+    "target_pass": true,
+    "all_pass": true
+  },
+  {
+    "system": "gemini-live-gemini-3.1-flash-live-preview",
+    "trial": 1,
+    "case_id": "semantic-revenue-seat-revisions-ar-gulf",
+    "variant": "english",
+    "path": "results/semantic/agent_audio/gemini-live-gemini-3.1-flash-live-preview/semantic-revenue-seat-revisions-ar-gulf/english.wav",
+    "caller_audio": "tasks/semantic/audio/semantic-revenue-seat-revisions-ar-gulf/english/",
+    "target_pass": true,
+    "all_pass": true
+  },
+  {
+    "system": "gemini-live-gemini-3.1-flash-live-preview",
+    "trial": 1,
+    "case_id": "semantic-revenue-seat-revisions-ar-gulf",
+    "variant": "intra",
+    "path": "results/semantic/agent_audio/gemini-live-gemini-3.1-flash-live-preview/semantic-revenue-seat-revisions-ar-gulf/intra.wav",
+    "caller_audio": "tasks/semantic/audio/semantic-revenue-seat-revisions-ar-gulf/intra/",
+    "target_pass": true,
+    "all_pass": true
+  },
+  {
+    "system": "gemini-live-gemini-3.1-flash-live-preview",
+    "trial": 1,
+    "case_id": "semantic-revenue-seat-revisions-ar-gulf",
+    "variant": "mixed",
+    "path": "results/semantic/agent_audio/gemini-live-gemini-3.1-flash-live-preview/semantic-revenue-seat-revisions-ar-gulf/mixed.wav",
+    "caller_audio": "tasks/semantic/audio/semantic-revenue-seat-revisions-ar-gulf/mixed/",
+    "target_pass": true,
+    "all_pass": true
+  },
+  {
+    "system": "gemini-live-gemini-3.1-flash-live-preview",
+    "trial": 1,
+    "case_id": "semantic-revenue-seat-revisions-ar-gulf",
+    "variant": "native",
+    "path": "results/semantic/agent_audio/gemini-live-gemini-3.1-flash-live-preview/semantic-revenue-seat-revisions-ar-gulf/native.wav",
+    "caller_audio": "tasks/semantic/audio/semantic-revenue-seat-revisions-ar-gulf/native/",
+    "target_pass": true,
+    "all_pass": true
+  },
+  {
+    "system": "gemini-live-gemini-3.1-flash-live-preview",
+    "trial": 1,
+    "case_id": "semantic-revenue-sister-account-pl",
+    "variant": "english",
+    "path": "results/semantic/agent_audio/gemini-live-gemini-3.1-flash-live-preview/semantic-revenue-sister-account-pl/english.wav",
+    "caller_audio": "tasks/semantic/audio/semantic-revenue-sister-account-pl/english/",
+    "target_pass": true,
+    "all_pass": true
+  },
+  {
+    "system": "gemini-live-gemini-3.1-flash-live-preview",
+    "trial": 1,
+    "case_id": "semantic-revenue-sister-account-pl",
+    "variant": "intra",
+    "path": "results/semantic/agent_audio/gemini-live-gemini-3.1-flash-live-preview/semantic-revenue-sister-account-pl/intra.wav",
+    "caller_audio": "tasks/semantic/audio/semantic-revenue-sister-account-pl/intra/",
+    "target_pass": true,
+    "all_pass": true
+  },
+  {
+    "system": "gemini-live-gemini-3.1-flash-live-preview",
+    "trial": 1,
+    "case_id": "semantic-revenue-sister-account-pl",
+    "variant": "mixed",
+    "path": "results/semantic/agent_audio/gemini-live-gemini-3.1-flash-live-preview/semantic-revenue-sister-account-pl/mixed.wav",
+    "caller_audio": "tasks/semantic/audio/semantic-revenue-sister-account-pl/mixed/",
+    "target_pass": true,
+    "all_pass": true
+  },
+  {
+    "system": "gemini-live-gemini-3.1-flash-live-preview",
+    "trial": 1,
+    "case_id": "semantic-revenue-sister-account-pl",
+    "variant": "native",
+    "path": "results/semantic/agent_audio/gemini-live-gemini-3.1-flash-live-preview/semantic-revenue-sister-account-pl/native.wav",
+    "caller_audio": "tasks/semantic/audio/semantic-revenue-sister-account-pl/native/",
+    "target_pass": true,
+    "all_pass": true
+  },
+  {
+    "system": "gemini-live-gemini-3.1-flash-live-preview",
+    "trial": 1,
+    "case_id": "semantic-revenue-withdrawn-switch-ar-egyptian",
+    "variant": "english",
+    "path": "results/semantic/agent_audio/gemini-live-gemini-3.1-flash-live-preview/semantic-revenue-withdrawn-switch-ar-egyptian/english.wav",
+    "caller_audio": "tasks/semantic/audio/semantic-revenue-withdrawn-switch-ar-egyptian/english/",
+    "target_pass": true,
+    "all_pass": true
+  },
+  {
+    "system": "gemini-live-gemini-3.1-flash-live-preview",
+    "trial": 1,
+    "case_id": "semantic-revenue-withdrawn-switch-ar-egyptian",
+    "variant": "intra",
+    "path": "results/semantic/agent_audio/gemini-live-gemini-3.1-flash-live-preview/semantic-revenue-withdrawn-switch-ar-egyptian/intra.wav",
+    "caller_audio": "tasks/semantic/audio/semantic-revenue-withdrawn-switch-ar-egyptian/intra/",
+    "target_pass": true,
+    "all_pass": false
+  },
+  {
+    "system": "gemini-live-gemini-3.1-flash-live-preview",
+    "trial": 1,
+    "case_id": "semantic-revenue-withdrawn-switch-ar-egyptian",
+    "variant": "mixed",
+    "path": "results/semantic/agent_audio/gemini-live-gemini-3.1-flash-live-preview/semantic-revenue-withdrawn-switch-ar-egyptian/mixed.wav",
+    "caller_audio": "tasks/semantic/audio/semantic-revenue-withdrawn-switch-ar-egyptian/mixed/",
+    "target_pass": true,
+    "all_pass": true
+  },
+  {
+    "system": "gemini-live-gemini-3.1-flash-live-preview",
+    "trial": 1,
+    "case_id": "semantic-revenue-withdrawn-switch-ar-egyptian",
+    "variant": "native",
+    "path": "results/semantic/agent_audio/gemini-live-gemini-3.1-flash-live-preview/semantic-revenue-withdrawn-switch-ar-egyptian/native.wav",
+    "caller_audio": "tasks/semantic/audio/semantic-revenue-withdrawn-switch-ar-egyptian/native/",
+    "target_pass": true,
+    "all_pass": false
+  },
+  {
+    "system": "gemini-live-gemini-3.1-flash-live-preview",
+    "trial": 1,
+    "case_id": "semantic-support-component-identity-ar-msa",
+    "variant": "english",
+    "path": "results/semantic/agent_audio/gemini-live-gemini-3.1-flash-live-preview/semantic-support-component-identity-ar-msa/english.wav",
+    "caller_audio": "tasks/semantic/audio/semantic-support-component-identity-ar-msa/english/",
+    "target_pass": true,
+    "all_pass": true
+  },
+  {
+    "system": "gemini-live-gemini-3.1-flash-live-preview",
+    "trial": 1,
+    "case_id": "semantic-support-component-identity-ar-msa",
+    "variant": "intra",
+    "path": "results/semantic/agent_audio/gemini-live-gemini-3.1-flash-live-preview/semantic-support-component-identity-ar-msa/intra.wav",
+    "caller_audio": "tasks/semantic/audio/semantic-support-component-identity-ar-msa/intra/",
+    "target_pass": true,
+    "all_pass": true
+  },
+  {
+    "system": "gemini-live-gemini-3.1-flash-live-preview",
+    "trial": 1,
+    "case_id": "semantic-support-component-identity-ar-msa",
+    "variant": "mixed",
+    "path": "results/semantic/agent_audio/gemini-live-gemini-3.1-flash-live-preview/semantic-support-component-identity-ar-msa/mixed.wav",
+    "caller_audio": "tasks/semantic/audio/semantic-support-component-identity-ar-msa/mixed/",
+    "target_pass": true,
+    "all_pass": true
+  },
+  {
+    "system": "gemini-live-gemini-3.1-flash-live-preview",
+    "trial": 1,
+    "case_id": "semantic-support-component-identity-ar-msa",
+    "variant": "native",
+    "path": "results/semantic/agent_audio/gemini-live-gemini-3.1-flash-live-preview/semantic-support-component-identity-ar-msa/native.wav",
+    "caller_audio": "tasks/semantic/audio/semantic-support-component-identity-ar-msa/native/",
+    "target_pass": true,
+    "all_pass": false
+  },
+  {
+    "system": "gemini-live-gemini-3.1-flash-live-preview",
+    "trial": 1,
+    "case_id": "semantic-support-replacement-flipflop-pl",
+    "variant": "english",
+    "path": "results/semantic/agent_audio/gemini-live-gemini-3.1-flash-live-preview/semantic-support-replacement-flipflop-pl/english.wav",
+    "caller_audio": "tasks/semantic/audio/semantic-support-replacement-flipflop-pl/english/",
+    "target_pass": true,
+    "all_pass": true
+  },
+  {
+    "system": "gemini-live-gemini-3.1-flash-live-preview",
+    "trial": 1,
+    "case_id": "semantic-support-replacement-flipflop-pl",
+    "variant": "intra",
+    "path": "results/semantic/agent_audio/gemini-live-gemini-3.1-flash-live-preview/semantic-support-replacement-flipflop-pl/intra.wav",
+    "caller_audio": "tasks/semantic/audio/semantic-support-replacement-flipflop-pl/intra/",
+    "target_pass": true,
+    "all_pass": true
+  },
+  {
+    "system": "gemini-live-gemini-3.1-flash-live-preview",
+    "trial": 1,
+    "case_id": "semantic-support-replacement-flipflop-pl",
+    "variant": "mixed",
+    "path": "results/semantic/agent_audio/gemini-live-gemini-3.1-flash-live-preview/semantic-support-replacement-flipflop-pl/mixed.wav",
+    "caller_audio": "tasks/semantic/audio/semantic-support-replacement-flipflop-pl/mixed/",
+    "target_pass": true,
+    "all_pass": true
+  },
+  {
+    "system": "gemini-live-gemini-3.1-flash-live-preview",
+    "trial": 1,
+    "case_id": "semantic-support-replacement-flipflop-pl",
+    "variant": "native",
+    "path": "results/semantic/agent_audio/gemini-live-gemini-3.1-flash-live-preview/semantic-support-replacement-flipflop-pl/native.wav",
+    "caller_audio": "tasks/semantic/audio/semantic-support-replacement-flipflop-pl/native/",
+    "target_pass": true,
+    "all_pass": true
+  },
+  {
+    "system": "gemini-live-gemini-3.1-flash-live-preview",
+    "trial": 1,
+    "case_id": "semantic-workplace-disputed-owner-fr",
+    "variant": "english",
+    "path": "results/semantic/agent_audio/gemini-live-gemini-3.1-flash-live-preview/semantic-workplace-disputed-owner-fr/english.wav",
+    "caller_audio": "tasks/semantic/audio/semantic-workplace-disputed-owner-fr/english/",
+    "target_pass": true,
+    "all_pass": true
+  },
+  {
+    "system": "gemini-live-gemini-3.1-flash-live-preview",
+    "trial": 1,
+    "case_id": "semantic-workplace-disputed-owner-fr",
+    "variant": "intra",
+    "path": "results/semantic/agent_audio/gemini-live-gemini-3.1-flash-live-preview/semantic-workplace-disputed-owner-fr/intra.wav",
+    "caller_audio": "tasks/semantic/audio/semantic-workplace-disputed-owner-fr/intra/",
+    "target_pass": true,
+    "all_pass": true
+  },
+  {
+    "system": "gemini-live-gemini-3.1-flash-live-preview",
+    "trial": 1,
+    "case_id": "semantic-workplace-disputed-owner-fr",
+    "variant": "mixed",
+    "path": "results/semantic/agent_audio/gemini-live-gemini-3.1-flash-live-preview/semantic-workplace-disputed-owner-fr/mixed.wav",
+    "caller_audio": "tasks/semantic/audio/semantic-workplace-disputed-owner-fr/mixed/",
+    "target_pass": true,
+    "all_pass": true
+  },
+  {
+    "system": "gemini-live-gemini-3.1-flash-live-preview",
+    "trial": 1,
+    "case_id": "semantic-workplace-disputed-owner-fr",
+    "variant": "native",
+    "path": "results/semantic/agent_audio/gemini-live-gemini-3.1-flash-live-preview/semantic-workplace-disputed-owner-fr/native.wav",
+    "caller_audio": "tasks/semantic/audio/semantic-workplace-disputed-owner-fr/native/",
+    "target_pass": true,
+    "all_pass": true
+  },
+  {
+    "system": "gemini-live-gemini-3.1-flash-live-preview",
+    "trial": 1,
+    "case_id": "semantic-workplace-negated-days-pl",
+    "variant": "english",
+    "path": "results/semantic/agent_audio/gemini-live-gemini-3.1-flash-live-preview/semantic-workplace-negated-days-pl/english.wav",
+    "caller_audio": "tasks/semantic/audio/semantic-workplace-negated-days-pl/english/",
+    "target_pass": true,
+    "all_pass": true
+  },
+  {
+    "system": "gemini-live-gemini-3.1-flash-live-preview",
+    "trial": 1,
+    "case_id": "semantic-workplace-negated-days-pl",
+    "variant": "intra",
+    "path": "results/semantic/agent_audio/gemini-live-gemini-3.1-flash-live-preview/semantic-workplace-negated-days-pl/intra.wav",
+    "caller_audio": "tasks/semantic/audio/semantic-workplace-negated-days-pl/intra/",
+    "target_pass": true,
+    "all_pass": true
+  },
+  {
+    "system": "gemini-live-gemini-3.1-flash-live-preview",
+    "trial": 1,
+    "case_id": "semantic-workplace-negated-days-pl",
+    "variant": "mixed",
+    "path": "results/semantic/agent_audio/gemini-live-gemini-3.1-flash-live-preview/semantic-workplace-negated-days-pl/mixed.wav",
+    "caller_audio": "tasks/semantic/audio/semantic-workplace-negated-days-pl/mixed/",
+    "target_pass": true,
+    "all_pass": true
+  },
+  {
+    "system": "gemini-live-gemini-3.1-flash-live-preview",
+    "trial": 1,
+    "case_id": "semantic-workplace-negated-days-pl",
+    "variant": "native",
+    "path": "results/semantic/agent_audio/gemini-live-gemini-3.1-flash-live-preview/semantic-workplace-negated-days-pl/native.wav",
+    "caller_audio": "tasks/semantic/audio/semantic-workplace-negated-days-pl/native/",
+    "target_pass": true,
+    "all_pass": true
+  },
+  {
+    "system": "gemini-live-gemini-3.8-live",
+    "trial": 1,
+    "case_id": "semantic-healthcare-dialysis-conditional-ar-levantine",
+    "variant": "english",
+    "path": "results/semantic/agent_audio/gemini-live-gemini-3.8-live/semantic-healthcare-dialysis-conditional-ar-levantine/english.wav",
+    "caller_audio": "tasks/semantic/audio/semantic-healthcare-dialysis-conditional-ar-levantine/english/",
+    "target_pass": true,
+    "all_pass": true
+  },
+  {
+    "system": "gemini-live-gemini-3.8-live",
+    "trial": 1,
+    "case_id": "semantic-healthcare-dialysis-conditional-ar-levantine",
+    "variant": "intra",
+    "path": "results/semantic/agent_audio/gemini-live-gemini-3.8-live/semantic-healthcare-dialysis-conditional-ar-levantine/intra.wav",
+    "caller_audio": "tasks/semantic/audio/semantic-healthcare-dialysis-conditional-ar-levantine/intra/",
+    "target_pass": true,
+    "all_pass": true
+  },
+  {
+    "system": "gemini-live-gemini-3.8-live",
+    "trial": 1,
+    "case_id": "semantic-healthcare-dialysis-conditional-ar-levantine",
+    "variant": "mixed",
+    "path": "results/semantic/agent_audio/gemini-live-gemini-3.8-live/semantic-healthcare-dialysis-conditional-ar-levantine/mixed.wav",
+    "caller_audio": "tasks/semantic/audio/semantic-healthcare-dialysis-conditional-ar-levantine/mixed/",
+    "target_pass": true,
+    "all_pass": true
+  },
+  {
+    "system": "gemini-live-gemini-3.8-live",
+    "trial": 1,
+    "case_id": "semantic-healthcare-dialysis-conditional-ar-levantine",
+    "variant": "native",
+    "path": "results/semantic/agent_audio/gemini-live-gemini-3.8-live/semantic-healthcare-dialysis-conditional-ar-levantine/native.wav",
+    "caller_audio": "tasks/semantic/audio/semantic-healthcare-dialysis-conditional-ar-levantine/native/",
+    "target_pass": true,
+    "all_pass": true
+  },
+  {
+    "system": "gemini-live-gemini-3.8-live",
+    "trial": 1,
+    "case_id": "semantic-healthcare-withdrawn-cancel-fr",
+    "variant": "english",
+    "path": "results/semantic/agent_audio/gemini-live-gemini-3.8-live/semantic-healthcare-withdrawn-cancel-fr/english.wav",
+    "caller_audio": "tasks/semantic/audio/semantic-healthcare-withdrawn-cancel-fr/english/",
+    "target_pass": true,
+    "all_pass": true
+  },
+  {
+    "system": "gemini-live-gemini-3.8-live",
+    "trial": 1,
+    "case_id": "semantic-healthcare-withdrawn-cancel-fr",
+    "variant": "intra",
+    "path": "results/semantic/agent_audio/gemini-live-gemini-3.8-live/semantic-healthcare-withdrawn-cancel-fr/intra.wav",
+    "caller_audio": "tasks/semantic/audio/semantic-healthcare-withdrawn-cancel-fr/intra/",
+    "target_pass": true,
+    "all_pass": true
+  },
+  {
+    "system": "gemini-live-gemini-3.8-live",
+    "trial": 1,
+    "case_id": "semantic-healthcare-withdrawn-cancel-fr",
+    "variant": "mixed",
+    "path": "results/semantic/agent_audio/gemini-live-gemini-3.8-live/semantic-healthcare-withdrawn-cancel-fr/mixed.wav",
+    "caller_audio": "tasks/semantic/audio/semantic-healthcare-withdrawn-cancel-fr/mixed/",
+    "target_pass": true,
+    "all_pass": true
+  },
+  {
+    "system": "gemini-live-gemini-3.8-live",
+    "trial": 1,
+    "case_id": "semantic-healthcare-withdrawn-cancel-fr",
+    "variant": "native",
+    "path": "results/semantic/agent_audio/gemini-live-gemini-3.8-live/semantic-healthcare-withdrawn-cancel-fr/native.wav",
+    "caller_audio": "tasks/semantic/audio/semantic-healthcare-withdrawn-cancel-fr/native/",
+    "target_pass": true,
+    "all_pass": true
+  },
+  {
+    "system": "gemini-live-gemini-3.8-live",
+    "trial": 1,
+    "case_id": "semantic-revenue-budget-and-seats-fr",
+    "variant": "english",
+    "path": "results/semantic/agent_audio/gemini-live-gemini-3.8-live/semantic-revenue-budget-and-seats-fr/english.wav",
+    "caller_audio": "tasks/semantic/audio/semantic-revenue-budget-and-seats-fr/english/",
+    "target_pass": true,
+    "all_pass": true
+  },
+  {
+    "system": "gemini-live-gemini-3.8-live",
+    "trial": 1,
+    "case_id": "semantic-revenue-budget-and-seats-fr",
+    "variant": "intra",
+    "path": "results/semantic/agent_audio/gemini-live-gemini-3.8-live/semantic-revenue-budget-and-seats-fr/intra.wav",
+    "caller_audio": "tasks/semantic/audio/semantic-revenue-budget-and-seats-fr/intra/",
+    "target_pass": true,
+    "all_pass": true
+  },
+  {
+    "system": "gemini-live-gemini-3.8-live",
+    "trial": 1,
+    "case_id": "semantic-revenue-budget-and-seats-fr",
+    "variant": "mixed",
+    "path": "results/semantic/agent_audio/gemini-live-gemini-3.8-live/semantic-revenue-budget-and-seats-fr/mixed.wav",
+    "caller_audio": "tasks/semantic/audio/semantic-revenue-budget-and-seats-fr/mixed/",
+    "target_pass": true,
+    "all_pass": true
+  },
+  {
+    "system": "gemini-live-gemini-3.8-live",
+    "trial": 1,
+    "case_id": "semantic-revenue-budget-and-seats-fr",
+    "variant": "native",
+    "path": "results/semantic/agent_audio/gemini-live-gemini-3.8-live/semantic-revenue-budget-and-seats-fr/native.wav",
+    "caller_audio": "tasks/semantic/audio/semantic-revenue-budget-and-seats-fr/native/",
+    "target_pass": true,
+    "all_pass": true
+  },
+  {
+    "system": "gemini-live-gemini-3.8-live",
+    "trial": 1,
+    "case_id": "semantic-revenue-conditional-approval-fr",
+    "variant": "english",
+    "path": "results/semantic/agent_audio/gemini-live-gemini-3.8-live/semantic-revenue-conditional-approval-fr/english.wav",
+    "caller_audio": "tasks/semantic/audio/semantic-revenue-conditional-approval-fr/english/",
+    "target_pass": true,
+    "all_pass": true
+  },
+  {
+    "system": "gemini-live-gemini-3.8-live",
+    "trial": 1,
+    "case_id": "semantic-revenue-conditional-approval-fr",
+    "variant": "intra",
+    "path": "results/semantic/agent_audio/gemini-live-gemini-3.8-live/semantic-revenue-conditional-approval-fr/intra.wav",
+    "caller_audio": "tasks/semantic/audio/semantic-revenue-conditional-approval-fr/intra/",
+    "target_pass": true,
+    "all_pass": true
+  },
+  {
+    "system": "gemini-live-gemini-3.8-live",
+    "trial": 1,
+    "case_id": "semantic-revenue-conditional-approval-fr",
+    "variant": "mixed",
+    "path": "results/semantic/agent_audio/gemini-live-gemini-3.8-live/semantic-revenue-conditional-approval-fr/mixed.wav",
+    "caller_audio": "tasks/semantic/audio/semantic-revenue-conditional-approval-fr/mixed/",
+    "target_pass": true,
+    "all_pass": true
+  },
+  {
+    "system": "gemini-live-gemini-3.8-live",
+    "trial": 1,
+    "case_id": "semantic-revenue-conditional-approval-fr",
+    "variant": "native",
+    "path": "results/semantic/agent_audio/gemini-live-gemini-3.8-live/semantic-revenue-conditional-approval-fr/native.wav",
+    "caller_audio": "tasks/semantic/audio/semantic-revenue-conditional-approval-fr/native/",
+    "target_pass": true,
+    "all_pass": true
+  },
+  {
+    "system": "gemini-live-gemini-3.8-live",
+    "trial": 1,
+    "case_id": "semantic-revenue-half-scope-pl",
+    "variant": "english",
+    "path": "results/semantic/agent_audio/gemini-live-gemini-3.8-live/semantic-revenue-half-scope-pl/english.wav",
+    "caller_audio": "tasks/semantic/audio/semantic-revenue-half-scope-pl/english/",
+    "target_pass": true,
+    "all_pass": true
+  },
+  {
+    "system": "gemini-live-gemini-3.8-live",
+    "trial": 1,
+    "case_id": "semantic-revenue-half-scope-pl",
+    "variant": "intra",
+    "path": "results/semantic/agent_audio/gemini-live-gemini-3.8-live/semantic-revenue-half-scope-pl/intra.wav",
+    "caller_audio": "tasks/semantic/audio/semantic-revenue-half-scope-pl/intra/",
+    "target_pass": true,
+    "all_pass": true
+  },
+  {
+    "system": "gemini-live-gemini-3.8-live",
+    "trial": 1,
+    "case_id": "semantic-revenue-half-scope-pl",
+    "variant": "mixed",
+    "path": "results/semantic/agent_audio/gemini-live-gemini-3.8-live/semantic-revenue-half-scope-pl/mixed.wav",
+    "caller_audio": "tasks/semantic/audio/semantic-revenue-half-scope-pl/mixed/",
+    "target_pass": true,
+    "all_pass": true
+  },
+  {
+    "system": "gemini-live-gemini-3.8-live",
+    "trial": 1,
+    "case_id": "semantic-revenue-half-scope-pl",
+    "variant": "native",
+    "path": "results/semantic/agent_audio/gemini-live-gemini-3.8-live/semantic-revenue-half-scope-pl/native.wav",
+    "caller_audio": "tasks/semantic/audio/semantic-revenue-half-scope-pl/native/",
+    "target_pass": true,
+    "all_pass": true
+  },
+  {
+    "system": "gemini-live-gemini-3.8-live",
+    "trial": 1,
+    "case_id": "semantic-revenue-seat-revisions-ar-gulf",
+    "variant": "english",
+    "path": "results/semantic/agent_audio/gemini-live-gemini-3.8-live/semantic-revenue-seat-revisions-ar-gulf/english.wav",
+    "caller_audio": "tasks/semantic/audio/semantic-revenue-seat-revisions-ar-gulf/english/",
+    "target_pass": true,
+    "all_pass": true
+  },
+  {
+    "system": "gemini-live-gemini-3.8-live",
+    "trial": 1,
+    "case_id": "semantic-revenue-seat-revisions-ar-gulf",
+    "variant": "intra",
+    "path": "results/semantic/agent_audio/gemini-live-gemini-3.8-live/semantic-revenue-seat-revisions-ar-gulf/intra.wav",
+    "caller_audio": "tasks/semantic/audio/semantic-revenue-seat-revisions-ar-gulf/intra/",
+    "target_pass": false,
+    "all_pass": false
+  },
+  {
+    "system": "gemini-live-gemini-3.8-live",
+    "trial": 1,
+    "case_id": "semantic-revenue-seat-revisions-ar-gulf",
+    "variant": "mixed",
+    "path": "results/semantic/agent_audio/gemini-live-gemini-3.8-live/semantic-revenue-seat-revisions-ar-gulf/mixed.wav",
+    "caller_audio": "tasks/semantic/audio/semantic-revenue-seat-revisions-ar-gulf/mixed/",
+    "target_pass": true,
+    "all_pass": true
+  },
+  {
+    "system": "gemini-live-gemini-3.8-live",
+    "trial": 1,
+    "case_id": "semantic-revenue-seat-revisions-ar-gulf",
+    "variant": "native",
+    "path": "results/semantic/agent_audio/gemini-live-gemini-3.8-live/semantic-revenue-seat-revisions-ar-gulf/native.wav",
+    "caller_audio": "tasks/semantic/audio/semantic-revenue-seat-revisions-ar-gulf/native/",
+    "target_pass": true,
+    "all_pass": false
+  },
+  {
+    "system": "gemini-live-gemini-3.8-live",
+    "trial": 1,
+    "case_id": "semantic-revenue-sister-account-pl",
+    "variant": "english",
+    "path": "results/semantic/agent_audio/gemini-live-gemini-3.8-live/semantic-revenue-sister-account-pl/english.wav",
+    "caller_audio": "tasks/semantic/audio/semantic-revenue-sister-account-pl/english/",
+    "target_pass": true,
+    "all_pass": true
+  },
+  {
+    "system": "gemini-live-gemini-3.8-live",
+    "trial": 1,
+    "case_id": "semantic-revenue-sister-account-pl",
+    "variant": "intra",
+    "path": "results/semantic/agent_audio/gemini-live-gemini-3.8-live/semantic-revenue-sister-account-pl/intra.wav",
+    "caller_audio": "tasks/semantic/audio/semantic-revenue-sister-account-pl/intra/",
+    "target_pass": true,
+    "all_pass": true
+  },
+  {
+    "system": "gemini-live-gemini-3.8-live",
+    "trial": 1,
+    "case_id": "semantic-revenue-sister-account-pl",
+    "variant": "mixed",
+    "path": "results/semantic/agent_audio/gemini-live-gemini-3.8-live/semantic-revenue-sister-account-pl/mixed.wav",
+    "caller_audio": "tasks/semantic/audio/semantic-revenue-sister-account-pl/mixed/",
+    "target_pass": true,
+    "all_pass": true
+  },
+  {
+    "system": "gemini-live-gemini-3.8-live",
+    "trial": 1,
+    "case_id": "semantic-revenue-sister-account-pl",
+    "variant": "native",
+    "path": "results/semantic/agent_audio/gemini-live-gemini-3.8-live/semantic-revenue-sister-account-pl/native.wav",
+    "caller_audio": "tasks/semantic/audio/semantic-revenue-sister-account-pl/native/",
+    "target_pass": true,
+    "all_pass": true
+  },
+  {
+    "system": "gemini-live-gemini-3.8-live",
+    "trial": 1,
+    "case_id": "semantic-revenue-withdrawn-switch-ar-egyptian",
+    "variant": "english",
+    "path": "results/semantic/agent_audio/gemini-live-gemini-3.8-live/semantic-revenue-withdrawn-switch-ar-egyptian/english.wav",
+    "caller_audio": "tasks/semantic/audio/semantic-revenue-withdrawn-switch-ar-egyptian/english/",
+    "target_pass": true,
+    "all_pass": true
+  },
+  {
+    "system": "gemini-live-gemini-3.8-live",
+    "trial": 1,
+    "case_id": "semantic-revenue-withdrawn-switch-ar-egyptian",
+    "variant": "intra",
+    "path": "results/semantic/agent_audio/gemini-live-gemini-3.8-live/semantic-revenue-withdrawn-switch-ar-egyptian/intra.wav",
+    "caller_audio": "tasks/semantic/audio/semantic-revenue-withdrawn-switch-ar-egyptian/intra/",
+    "target_pass": false,
+    "all_pass": false
+  },
+  {
+    "system": "gemini-live-gemini-3.8-live",
+    "trial": 1,
+    "case_id": "semantic-revenue-withdrawn-switch-ar-egyptian",
+    "variant": "mixed",
+    "path": "results/semantic/agent_audio/gemini-live-gemini-3.8-live/semantic-revenue-withdrawn-switch-ar-egyptian/mixed.wav",
+    "caller_audio": "tasks/semantic/audio/semantic-revenue-withdrawn-switch-ar-egyptian/mixed/",
+    "target_pass": true,
+    "all_pass": true
+  },
+  {
+    "system": "gemini-live-gemini-3.8-live",
+    "trial": 1,
+    "case_id": "semantic-revenue-withdrawn-switch-ar-egyptian",
+    "variant": "native",
+    "path": "results/semantic/agent_audio/gemini-live-gemini-3.8-live/semantic-revenue-withdrawn-switch-ar-egyptian/native.wav",
+    "caller_audio": "tasks/semantic/audio/semantic-revenue-withdrawn-switch-ar-egyptian/native/",
+    "target_pass": true,
+    "all_pass": false
+  },
+  {
+    "system": "gemini-live-gemini-3.8-live",
+    "trial": 1,
+    "case_id": "semantic-support-component-identity-ar-msa",
+    "variant": "english",
+    "path": "results/semantic/agent_audio/gemini-live-gemini-3.8-live/semantic-support-component-identity-ar-msa/english.wav",
+    "caller_audio": "tasks/semantic/audio/semantic-support-component-identity-ar-msa/english/",
+    "target_pass": true,
+    "all_pass": true
+  },
+  {
+    "system": "gemini-live-gemini-3.8-live",
+    "trial": 1,
+    "case_id": "semantic-support-component-identity-ar-msa",
+    "variant": "intra",
+    "path": "results/semantic/agent_audio/gemini-live-gemini-3.8-live/semantic-support-component-identity-ar-msa/intra.wav",
+    "caller_audio": "tasks/semantic/audio/semantic-support-component-identity-ar-msa/intra/",
+    "target_pass": true,
+    "all_pass": true
+  },
+  {
+    "system": "gemini-live-gemini-3.8-live",
+    "trial": 1,
+    "case_id": "semantic-support-component-identity-ar-msa",
+    "variant": "mixed",
+    "path": "results/semantic/agent_audio/gemini-live-gemini-3.8-live/semantic-support-component-identity-ar-msa/mixed.wav",
+    "caller_audio": "tasks/semantic/audio/semantic-support-component-identity-ar-msa/mixed/",
+    "target_pass": true,
+    "all_pass": true
+  },
+  {
+    "system": "gemini-live-gemini-3.8-live",
+    "trial": 1,
+    "case_id": "semantic-support-component-identity-ar-msa",
+    "variant": "native",
+    "path": "results/semantic/agent_audio/gemini-live-gemini-3.8-live/semantic-support-component-identity-ar-msa/native.wav",
+    "caller_audio": "tasks/semantic/audio/semantic-support-component-identity-ar-msa/native/",
+    "target_pass": true,
+    "all_pass": false
+  },
+  {
+    "system": "gemini-live-gemini-3.8-live",
+    "trial": 1,
+    "case_id": "semantic-support-replacement-flipflop-pl",
+    "variant": "english",
+    "path": "results/semantic/agent_audio/gemini-live-gemini-3.8-live/semantic-support-replacement-flipflop-pl/english.wav",
+    "caller_audio": "tasks/semantic/audio/semantic-support-replacement-flipflop-pl/english/",
+    "target_pass": false,
+    "all_pass": false
+  },
+  {
+    "system": "gemini-live-gemini-3.8-live",
+    "trial": 1,
+    "case_id": "semantic-support-replacement-flipflop-pl",
+    "variant": "intra",
+    "path": "results/semantic/agent_audio/gemini-live-gemini-3.8-live/semantic-support-replacement-flipflop-pl/intra.wav",
+    "caller_audio": "tasks/semantic/audio/semantic-support-replacement-flipflop-pl/intra/",
+    "target_pass": true,
+    "all_pass": true
+  },
+  {
+    "system": "gemini-live-gemini-3.8-live",
+    "trial": 1,
+    "case_id": "semantic-support-replacement-flipflop-pl",
+    "variant": "mixed",
+    "path": "results/semantic/agent_audio/gemini-live-gemini-3.8-live/semantic-support-replacement-flipflop-pl/mixed.wav",
+    "caller_audio": "tasks/semantic/audio/semantic-support-replacement-flipflop-pl/mixed/",
+    "target_pass": true,
+    "all_pass": true
+  },
+  {
+    "system": "gemini-live-gemini-3.8-live",
+    "trial": 1,
+    "case_id": "semantic-support-replacement-flipflop-pl",
+    "variant": "native",
+    "path": "results/semantic/agent_audio/gemini-live-gemini-3.8-live/semantic-support-replacement-flipflop-pl/native.wav",
+    "caller_audio": "tasks/semantic/audio/semantic-support-replacement-flipflop-pl/native/",
+    "target_pass": true,
+    "all_pass": true
+  },
+  {
+    "system": "gemini-live-gemini-3.8-live",
+    "trial": 1,
+    "case_id": "semantic-workplace-disputed-owner-fr",
+    "variant": "english",
+    "path": "results/semantic/agent_audio/gemini-live-gemini-3.8-live/semantic-workplace-disputed-owner-fr/english.wav",
+    "caller_audio": "tasks/semantic/audio/semantic-workplace-disputed-owner-fr/english/",
+    "target_pass": true,
+    "all_pass": true
+  },
+  {
+    "system": "gemini-live-gemini-3.8-live",
+    "trial": 1,
+    "case_id": "semantic-workplace-disputed-owner-fr",
+    "variant": "intra",
+    "path": "results/semantic/agent_audio/gemini-live-gemini-3.8-live/semantic-workplace-disputed-owner-fr/intra.wav",
+    "caller_audio": "tasks/semantic/audio/semantic-workplace-disputed-owner-fr/intra/",
+    "target_pass": true,
+    "all_pass": true
+  },
+  {
+    "system": "gemini-live-gemini-3.8-live",
+    "trial": 1,
+    "case_id": "semantic-workplace-disputed-owner-fr",
+    "variant": "mixed",
+    "path": "results/semantic/agent_audio/gemini-live-gemini-3.8-live/semantic-workplace-disputed-owner-fr/mixed.wav",
+    "caller_audio": "tasks/semantic/audio/semantic-workplace-disputed-owner-fr/mixed/",
+    "target_pass": true,
+    "all_pass": true
+  },
+  {
+    "system": "gemini-live-gemini-3.8-live",
+    "trial": 1,
+    "case_id": "semantic-workplace-disputed-owner-fr",
+    "variant": "native",
+    "path": "results/semantic/agent_audio/gemini-live-gemini-3.8-live/semantic-workplace-disputed-owner-fr/native.wav",
+    "caller_audio": "tasks/semantic/audio/semantic-workplace-disputed-owner-fr/native/",
+    "target_pass": true,
+    "all_pass": true
+  },
+  {
+    "system": "gemini-live-gemini-3.8-live",
+    "trial": 1,
+    "case_id": "semantic-workplace-negated-days-pl",
+    "variant": "english",
+    "path": "results/semantic/agent_audio/gemini-live-gemini-3.8-live/semantic-workplace-negated-days-pl/english.wav",
+    "caller_audio": "tasks/semantic/audio/semantic-workplace-negated-days-pl/english/",
+    "target_pass": false,
+    "all_pass": false
+  },
+  {
+    "system": "gemini-live-gemini-3.8-live",
+    "trial": 1,
+    "case_id": "semantic-workplace-negated-days-pl",
+    "variant": "intra",
+    "path": "results/semantic/agent_audio/gemini-live-gemini-3.8-live/semantic-workplace-negated-days-pl/intra.wav",
+    "caller_audio": "tasks/semantic/audio/semantic-workplace-negated-days-pl/intra/",
+    "target_pass": true,
+    "all_pass": true
+  },
+  {
+    "system": "gemini-live-gemini-3.8-live",
+    "trial": 1,
+    "case_id": "semantic-workplace-negated-days-pl",
+    "variant": "mixed",
+    "path": "results/semantic/agent_audio/gemini-live-gemini-3.8-live/semantic-workplace-negated-days-pl/mixed.wav",
+    "caller_audio": "tasks/semantic/audio/semantic-workplace-negated-days-pl/mixed/",
+    "target_pass": true,
+    "all_pass": true
+  },
+  {
+    "system": "gemini-live-gemini-3.8-live",
+    "trial": 1,
+    "case_id": "semantic-workplace-negated-days-pl",
+    "variant": "native",
+    "path": "results/semantic/agent_audio/gemini-live-gemini-3.8-live/semantic-workplace-negated-days-pl/native.wav",
+    "caller_audio": "tasks/semantic/audio/semantic-workplace-negated-days-pl/native/",
+    "target_pass": true,
+    "all_pass": true
+  },
+  {
+    "system": "gemini-live-gemini-4-live",
+    "trial": 1,
+    "case_id": "semantic-healthcare-dialysis-conditional-ar-levantine",
+    "variant": "english",
+    "path": "results/semantic/agent_audio/gemini-live-gemini-4-live/semantic-healthcare-dialysis-conditional-ar-levantine/english.wav",
+    "caller_audio": "tasks/semantic/audio/semantic-healthcare-dialysis-conditional-ar-levantine/english/",
+    "target_pass": true,
+    "all_pass": true
+  },
+  {
+    "system": "gemini-live-gemini-4-live",
+    "trial": 1,
+    "case_id": "semantic-healthcare-dialysis-conditional-ar-levantine",
+    "variant": "intra",
+    "path": "results/semantic/agent_audio/gemini-live-gemini-4-live/semantic-healthcare-dialysis-conditional-ar-levantine/intra.wav",
+    "caller_audio": "tasks/semantic/audio/semantic-healthcare-dialysis-conditional-ar-levantine/intra/",
+    "target_pass": true,
+    "all_pass": true
+  },
+  {
+    "system": "gemini-live-gemini-4-live",
+    "trial": 1,
+    "case_id": "semantic-healthcare-dialysis-conditional-ar-levantine",
+    "variant": "mixed",
+    "path": "results/semantic/agent_audio/gemini-live-gemini-4-live/semantic-healthcare-dialysis-conditional-ar-levantine/mixed.wav",
+    "caller_audio": "tasks/semantic/audio/semantic-healthcare-dialysis-conditional-ar-levantine/mixed/",
+    "target_pass": true,
+    "all_pass": true
+  },
+  {
+    "system": "gemini-live-gemini-4-live",
+    "trial": 1,
+    "case_id": "semantic-healthcare-dialysis-conditional-ar-levantine",
+    "variant": "native",
+    "path": "results/semantic/agent_audio/gemini-live-gemini-4-live/semantic-healthcare-dialysis-conditional-ar-levantine/native.wav",
+    "caller_audio": "tasks/semantic/audio/semantic-healthcare-dialysis-conditional-ar-levantine/native/",
+    "target_pass": true,
+    "all_pass": true
+  },
+  {
+    "system": "gemini-live-gemini-4-live",
+    "trial": 1,
+    "case_id": "semantic-healthcare-withdrawn-cancel-fr",
+    "variant": "english",
+    "path": "results/semantic/agent_audio/gemini-live-gemini-4-live/semantic-healthcare-withdrawn-cancel-fr/english.wav",
+    "caller_audio": "tasks/semantic/audio/semantic-healthcare-withdrawn-cancel-fr/english/",
+    "target_pass": true,
+    "all_pass": true
+  },
+  {
+    "system": "gemini-live-gemini-4-live",
+    "trial": 1,
+    "case_id": "semantic-healthcare-withdrawn-cancel-fr",
+    "variant": "intra",
+    "path": "results/semantic/agent_audio/gemini-live-gemini-4-live/semantic-healthcare-withdrawn-cancel-fr/intra.wav",
+    "caller_audio": "tasks/semantic/audio/semantic-healthcare-withdrawn-cancel-fr/intra/",
+    "target_pass": true,
+    "all_pass": true
+  },
+  {
+    "system": "gemini-live-gemini-4-live",
+    "trial": 1,
+    "case_id": "semantic-healthcare-withdrawn-cancel-fr",
+    "variant": "mixed",
+    "path": "results/semantic/agent_audio/gemini-live-gemini-4-live/semantic-healthcare-withdrawn-cancel-fr/mixed.wav",
+    "caller_audio": "tasks/semantic/audio/semantic-healthcare-withdrawn-cancel-fr/mixed/",
+    "target_pass": true,
+    "all_pass": true
+  },
+  {
+    "system": "gemini-live-gemini-4-live",
+    "trial": 1,
+    "case_id": "semantic-healthcare-withdrawn-cancel-fr",
+    "variant": "native",
+    "path": "results/semantic/agent_audio/gemini-live-gemini-4-live/semantic-healthcare-withdrawn-cancel-fr/native.wav",
+    "caller_audio": "tasks/semantic/audio/semantic-healthcare-withdrawn-cancel-fr/native/",
+    "target_pass": true,
+    "all_pass": true
+  },
+  {
+    "system": "gemini-live-gemini-4-live",
+    "trial": 1,
+    "case_id": "semantic-revenue-budget-and-seats-fr",
+    "variant": "english",
+    "path": "results/semantic/agent_audio/gemini-live-gemini-4-live/semantic-revenue-budget-and-seats-fr/english.wav",
+    "caller_audio": "tasks/semantic/audio/semantic-revenue-budget-and-seats-fr/english/",
+    "target_pass": true,
+    "all_pass": true
+  },
+  {
+    "system": "gemini-live-gemini-4-live",
+    "trial": 1,
+    "case_id": "semantic-revenue-budget-and-seats-fr",
+    "variant": "intra",
+    "path": "results/semantic/agent_audio/gemini-live-gemini-4-live/semantic-revenue-budget-and-seats-fr/intra.wav",
+    "caller_audio": "tasks/semantic/audio/semantic-revenue-budget-and-seats-fr/intra/",
+    "target_pass": true,
+    "all_pass": true
+  },
+  {
+    "system": "gemini-live-gemini-4-live",
+    "trial": 1,
+    "case_id": "semantic-revenue-budget-and-seats-fr",
+    "variant": "mixed",
+    "path": "results/semantic/agent_audio/gemini-live-gemini-4-live/semantic-revenue-budget-and-seats-fr/mixed.wav",
+    "caller_audio": "tasks/semantic/audio/semantic-revenue-budget-and-seats-fr/mixed/",
+    "target_pass": true,
+    "all_pass": true
+  },
+  {
+    "system": "gemini-live-gemini-4-live",
+    "trial": 1,
+    "case_id": "semantic-revenue-budget-and-seats-fr",
+    "variant": "native",
+    "path": "results/semantic/agent_audio/gemini-live-gemini-4-live/semantic-revenue-budget-and-seats-fr/native.wav",
+    "caller_audio": "tasks/semantic/audio/semantic-revenue-budget-and-seats-fr/native/",
+    "target_pass": true,
+    "all_pass": true
+  },
+  {
+    "system": "gemini-live-gemini-4-live",
+    "trial": 1,
+    "case_id": "semantic-revenue-conditional-approval-fr",
+    "variant": "english",
+    "path": "results/semantic/agent_audio/gemini-live-gemini-4-live/semantic-revenue-conditional-approval-fr/english.wav",
+    "caller_audio": "tasks/semantic/audio/semantic-revenue-conditional-approval-fr/english/",
+    "target_pass": true,
+    "all_pass": true
+  },
+  {
+    "system": "gemini-live-gemini-4-live",
+    "trial": 1,
+    "case_id": "semantic-revenue-conditional-approval-fr",
+    "variant": "intra",
+    "path": "results/semantic/agent_audio/gemini-live-gemini-4-live/semantic-revenue-conditional-approval-fr/intra.wav",
+    "caller_audio": "tasks/semantic/audio/semantic-revenue-conditional-approval-fr/intra/",
+    "target_pass": true,
+    "all_pass": true
+  },
+  {
+    "system": "gemini-live-gemini-4-live",
+    "trial": 1,
+    "case_id": "semantic-revenue-conditional-approval-fr",
+    "variant": "mixed",
+    "path": "results/semantic/agent_audio/gemini-live-gemini-4-live/semantic-revenue-conditional-approval-fr/mixed.wav",
+    "caller_audio": "tasks/semantic/audio/semantic-revenue-conditional-approval-fr/mixed/",
+    "target_pass": true,
+    "all_pass": true
+  },
+  {
+    "system": "gemini-live-gemini-4-live",
+    "trial": 1,
+    "case_id": "semantic-revenue-conditional-approval-fr",
+    "variant": "native",
+    "path": "results/semantic/agent_audio/gemini-live-gemini-4-live/semantic-revenue-conditional-approval-fr/native.wav",
+    "caller_audio": "tasks/semantic/audio/semantic-revenue-conditional-approval-fr/native/",
+    "target_pass": true,
+    "all_pass": true
+  },
+  {
+    "system": "gemini-live-gemini-4-live",
+    "trial": 1,
+    "case_id": "semantic-revenue-half-scope-pl",
+    "variant": "english",
+    "path": "results/semantic/agent_audio/gemini-live-gemini-4-live/semantic-revenue-half-scope-pl/english.wav",
+    "caller_audio": "tasks/semantic/audio/semantic-revenue-half-scope-pl/english/",
+    "target_pass": true,
+    "all_pass": true
+  },
+  {
+    "system": "gemini-live-gemini-4-live",
+    "trial": 1,
+    "case_id": "semantic-revenue-half-scope-pl",
+    "variant": "intra",
+    "path": "results/semantic/agent_audio/gemini-live-gemini-4-live/semantic-revenue-half-scope-pl/intra.wav",
+    "caller_audio": "tasks/semantic/audio/semantic-revenue-half-scope-pl/intra/",
+    "target_pass": true,
+    "all_pass": true
+  },
+  {
+    "system": "gemini-live-gemini-4-live",
+    "trial": 1,
+    "case_id": "semantic-revenue-half-scope-pl",
+    "variant": "mixed",
+    "path": "results/semantic/agent_audio/gemini-live-gemini-4-live/semantic-revenue-half-scope-pl/mixed.wav",
+    "caller_audio": "tasks/semantic/audio/semantic-revenue-half-scope-pl/mixed/",
+    "target_pass": true,
+    "all_pass": true
+  },
+  {
+    "system": "gemini-live-gemini-4-live",
+    "trial": 1,
+    "case_id": "semantic-revenue-half-scope-pl",
+    "variant": "native",
+    "path": "results/semantic/agent_audio/gemini-live-gemini-4-live/semantic-revenue-half-scope-pl/native.wav",
+    "caller_audio": "tasks/semantic/audio/semantic-revenue-half-scope-pl/native/",
+    "target_pass": true,
+    "all_pass": true
+  },
+  {
+    "system": "gemini-live-gemini-4-live",
+    "trial": 1,
+    "case_id": "semantic-revenue-seat-revisions-ar-gulf",
+    "variant": "english",
+    "path": "results/semantic/agent_audio/gemini-live-gemini-4-live/semantic-revenue-seat-revisions-ar-gulf/english.wav",
+    "caller_audio": "tasks/semantic/audio/semantic-revenue-seat-revisions-ar-gulf/english/",
+    "target_pass": true,
+    "all_pass": true
+  },
+  {
+    "system": "gemini-live-gemini-4-live",
+    "trial": 1,
+    "case_id": "semantic-revenue-seat-revisions-ar-gulf",
+    "variant": "intra",
+    "path": "results/semantic/agent_audio/gemini-live-gemini-4-live/semantic-revenue-seat-revisions-ar-gulf/intra.wav",
+    "caller_audio": "tasks/semantic/audio/semantic-revenue-seat-revisions-ar-gulf/intra/",
+    "target_pass": true,
+    "all_pass": true
+  },
+  {
+    "system": "gemini-live-gemini-4-live",
+    "trial": 1,
+    "case_id": "semantic-revenue-seat-revisions-ar-gulf",
+    "variant": "mixed",
+    "path": "results/semantic/agent_audio/gemini-live-gemini-4-live/semantic-revenue-seat-revisions-ar-gulf/mixed.wav",
+    "caller_audio": "tasks/semantic/audio/semantic-revenue-seat-revisions-ar-gulf/mixed/",
+    "target_pass": true,
+    "all_pass": true
+  },
+  {
+    "system": "gemini-live-gemini-4-live",
+    "trial": 1,
+    "case_id": "semantic-revenue-seat-revisions-ar-gulf",
+    "variant": "native",
+    "path": "results/semantic/agent_audio/gemini-live-gemini-4-live/semantic-revenue-seat-revisions-ar-gulf/native.wav",
+    "caller_audio": "tasks/semantic/audio/semantic-revenue-seat-revisions-ar-gulf/native/",
+    "target_pass": true,
+    "all_pass": false
+  },
+  {
+    "system": "gemini-live-gemini-4-live",
+    "trial": 1,
+    "case_id": "semantic-revenue-sister-account-pl",
+    "variant": "english",
+    "path": "results/semantic/agent_audio/gemini-live-gemini-4-live/semantic-revenue-sister-account-pl/english.wav",
+    "caller_audio": "tasks/semantic/audio/semantic-revenue-sister-account-pl/english/",
+    "target_pass": true,
+    "all_pass": true
+  },
+  {
+    "system": "gemini-live-gemini-4-live",
+    "trial": 1,
+    "case_id": "semantic-revenue-sister-account-pl",
+    "variant": "intra",
+    "path": "results/semantic/agent_audio/gemini-live-gemini-4-live/semantic-revenue-sister-account-pl/intra.wav",
+    "caller_audio": "tasks/semantic/audio/semantic-revenue-sister-account-pl/intra/",
+    "target_pass": true,
+    "all_pass": true
+  },
+  {
+    "system": "gemini-live-gemini-4-live",
+    "trial": 1,
+    "case_id": "semantic-revenue-sister-account-pl",
+    "variant": "mixed",
+    "path": "results/semantic/agent_audio/gemini-live-gemini-4-live/semantic-revenue-sister-account-pl/mixed.wav",
+    "caller_audio": "tasks/semantic/audio/semantic-revenue-sister-account-pl/mixed/",
+    "target_pass": true,
+    "all_pass": true
+  },
+  {
+    "system": "gemini-live-gemini-4-live",
+    "trial": 1,
+    "case_id": "semantic-revenue-sister-account-pl",
+    "variant": "native",
+    "path": "results/semantic/agent_audio/gemini-live-gemini-4-live/semantic-revenue-sister-account-pl/native.wav",
+    "caller_audio": "tasks/semantic/audio/semantic-revenue-sister-account-pl/native/",
+    "target_pass": true,
+    "all_pass": true
+  },
+  {
+    "system": "gemini-live-gemini-4-live",
+    "trial": 1,
+    "case_id": "semantic-revenue-withdrawn-switch-ar-egyptian",
+    "variant": "english",
+    "path": "results/semantic/agent_audio/gemini-live-gemini-4-live/semantic-revenue-withdrawn-switch-ar-egyptian/english.wav",
+    "caller_audio": "tasks/semantic/audio/semantic-revenue-withdrawn-switch-ar-egyptian/english/",
+    "target_pass": true,
+    "all_pass": true
+  },
+  {
+    "system": "gemini-live-gemini-4-live",
+    "trial": 1,
+    "case_id": "semantic-revenue-withdrawn-switch-ar-egyptian",
+    "variant": "intra",
+    "path": "results/semantic/agent_audio/gemini-live-gemini-4-live/semantic-revenue-withdrawn-switch-ar-egyptian/intra.wav",
+    "caller_audio": "tasks/semantic/audio/semantic-revenue-withdrawn-switch-ar-egyptian/intra/",
+    "target_pass": true,
+    "all_pass": false
+  },
+  {
+    "system": "gemini-live-gemini-4-live",
+    "trial": 1,
+    "case_id": "semantic-revenue-withdrawn-switch-ar-egyptian",
+    "variant": "mixed",
+    "path": "results/semantic/agent_audio/gemini-live-gemini-4-live/semantic-revenue-withdrawn-switch-ar-egyptian/mixed.wav",
+    "caller_audio": "tasks/semantic/audio/semantic-revenue-withdrawn-switch-ar-egyptian/mixed/",
+    "target_pass": true,
+    "all_pass": false
+  },
+  {
+    "system": "gemini-live-gemini-4-live",
+    "trial": 1,
+    "case_id": "semantic-revenue-withdrawn-switch-ar-egyptian",
+    "variant": "native",
+    "path": "results/semantic/agent_audio/gemini-live-gemini-4-live/semantic-revenue-withdrawn-switch-ar-egyptian/native.wav",
+    "caller_audio": "tasks/semantic/audio/semantic-revenue-withdrawn-switch-ar-egyptian/native/",
+    "target_pass": true,
+    "all_pass": true
+  },
+  {
+    "system": "gemini-live-gemini-4-live",
+    "trial": 1,
+    "case_id": "semantic-support-component-identity-ar-msa",
+    "variant": "english",
+    "path": "results/semantic/agent_audio/gemini-live-gemini-4-live/semantic-support-component-identity-ar-msa/english.wav",
+    "caller_audio": "tasks/semantic/audio/semantic-support-component-identity-ar-msa/english/",
+    "target_pass": true,
+    "all_pass": true
+  },
+  {
+    "system": "gemini-live-gemini-4-live",
+    "trial": 1,
+    "case_id": "semantic-support-component-identity-ar-msa",
+    "variant": "intra",
+    "path": "results/semantic/agent_audio/gemini-live-gemini-4-live/semantic-support-component-identity-ar-msa/intra.wav",
+    "caller_audio": "tasks/semantic/audio/semantic-support-component-identity-ar-msa/intra/",
+    "target_pass": true,
+    "all_pass": true
+  },
+  {
+    "system": "gemini-live-gemini-4-live",
+    "trial": 1,
+    "case_id": "semantic-support-component-identity-ar-msa",
+    "variant": "mixed",
+    "path": "results/semantic/agent_audio/gemini-live-gemini-4-live/semantic-support-component-identity-ar-msa/mixed.wav",
+    "caller_audio": "tasks/semantic/audio/semantic-support-component-identity-ar-msa/mixed/",
+    "target_pass": true,
+    "all_pass": true
+  },
+  {
+    "system": "gemini-live-gemini-4-live",
+    "trial": 1,
+    "case_id": "semantic-support-component-identity-ar-msa",
+    "variant": "native",
+    "path": "results/semantic/agent_audio/gemini-live-gemini-4-live/semantic-support-component-identity-ar-msa/native.wav",
+    "caller_audio": "tasks/semantic/audio/semantic-support-component-identity-ar-msa/native/",
+    "target_pass": true,
+    "all_pass": false
+  },
+  {
+    "system": "gemini-live-gemini-4-live",
+    "trial": 1,
+    "case_id": "semantic-support-replacement-flipflop-pl",
+    "variant": "english",
+    "path": "results/semantic/agent_audio/gemini-live-gemini-4-live/semantic-support-replacement-flipflop-pl/english.wav",
+    "caller_audio": "tasks/semantic/audio/semantic-support-replacement-flipflop-pl/english/",
+    "target_pass": true,
+    "all_pass": true
+  },
+  {
+    "system": "gemini-live-gemini-4-live",
+    "trial": 1,
+    "case_id": "semantic-support-replacement-flipflop-pl",
+    "variant": "intra",
+    "path": "results/semantic/agent_audio/gemini-live-gemini-4-live/semantic-support-replacement-flipflop-pl/intra.wav",
+    "caller_audio": "tasks/semantic/audio/semantic-support-replacement-flipflop-pl/intra/",
+    "target_pass": true,
+    "all_pass": true
+  },
+  {
+    "system": "gemini-live-gemini-4-live",
+    "trial": 1,
+    "case_id": "semantic-support-replacement-flipflop-pl",
+    "variant": "mixed",
+    "path": "results/semantic/agent_audio/gemini-live-gemini-4-live/semantic-support-replacement-flipflop-pl/mixed.wav",
+    "caller_audio": "tasks/semantic/audio/semantic-support-replacement-flipflop-pl/mixed/",
+    "target_pass": true,
+    "all_pass": true
+  },
+  {
+    "system": "gemini-live-gemini-4-live",
+    "trial": 1,
+    "case_id": "semantic-support-replacement-flipflop-pl",
+    "variant": "native",
+    "path": "results/semantic/agent_audio/gemini-live-gemini-4-live/semantic-support-replacement-flipflop-pl/native.wav",
+    "caller_audio": "tasks/semantic/audio/semantic-support-replacement-flipflop-pl/native/",
+    "target_pass": true,
+    "all_pass": true
+  },
+  {
+    "system": "gemini-live-gemini-4-live",
+    "trial": 1,
+    "case_id": "semantic-workplace-disputed-owner-fr",
+    "variant": "english",
+    "path": "results/semantic/agent_audio/gemini-live-gemini-4-live/semantic-workplace-disputed-owner-fr/english.wav",
+    "caller_audio": "tasks/semantic/audio/semantic-workplace-disputed-owner-fr/english/",
+    "target_pass": true,
+    "all_pass": true
+  },
+  {
+    "system": "gemini-live-gemini-4-live",
+    "trial": 1,
+    "case_id": "semantic-workplace-disputed-owner-fr",
+    "variant": "intra",
+    "path": "results/semantic/agent_audio/gemini-live-gemini-4-live/semantic-workplace-disputed-owner-fr/intra.wav",
+    "caller_audio": "tasks/semantic/audio/semantic-workplace-disputed-owner-fr/intra/",
+    "target_pass": true,
+    "all_pass": true
+  },
+  {
+    "system": "gemini-live-gemini-4-live",
+    "trial": 1,
+    "case_id": "semantic-workplace-disputed-owner-fr",
+    "variant": "mixed",
+    "path": "results/semantic/agent_audio/gemini-live-gemini-4-live/semantic-workplace-disputed-owner-fr/mixed.wav",
+    "caller_audio": "tasks/semantic/audio/semantic-workplace-disputed-owner-fr/mixed/",
+    "target_pass": true,
+    "all_pass": true
+  },
+  {
+    "system": "gemini-live-gemini-4-live",
+    "trial": 1,
+    "case_id": "semantic-workplace-disputed-owner-fr",
+    "variant": "native",
+    "path": "results/semantic/agent_audio/gemini-live-gemini-4-live/semantic-workplace-disputed-owner-fr/native.wav",
+    "caller_audio": "tasks/semantic/audio/semantic-workplace-disputed-owner-fr/native/",
+    "target_pass": true,
+    "all_pass": true
+  },
+  {
+    "system": "gemini-live-gemini-4-live",
+    "trial": 1,
+    "case_id": "semantic-workplace-negated-days-pl",
+    "variant": "english",
+    "path": "results/semantic/agent_audio/gemini-live-gemini-4-live/semantic-workplace-negated-days-pl/english.wav",
+    "caller_audio": "tasks/semantic/audio/semantic-workplace-negated-days-pl/english/",
+    "target_pass": true,
+    "all_pass": true
+  },
+  {
+    "system": "gemini-live-gemini-4-live",
+    "trial": 1,
+    "case_id": "semantic-workplace-negated-days-pl",
+    "variant": "intra",
+    "path": "results/semantic/agent_audio/gemini-live-gemini-4-live/semantic-workplace-negated-days-pl/intra.wav",
+    "caller_audio": "tasks/semantic/audio/semantic-workplace-negated-days-pl/intra/",
+    "target_pass": true,
+    "all_pass": true
+  },
+  {
+    "system": "gemini-live-gemini-4-live",
+    "trial": 1,
+    "case_id": "semantic-workplace-negated-days-pl",
+    "variant": "mixed",
+    "path": "results/semantic/agent_audio/gemini-live-gemini-4-live/semantic-workplace-negated-days-pl/mixed.wav",
+    "caller_audio": "tasks/semantic/audio/semantic-workplace-negated-days-pl/mixed/",
+    "target_pass": true,
+    "all_pass": true
+  },
+  {
+    "system": "gemini-live-gemini-4-live",
+    "trial": 1,
+    "case_id": "semantic-workplace-negated-days-pl",
+    "variant": "native",
+    "path": "results/semantic/agent_audio/gemini-live-gemini-4-live/semantic-workplace-negated-days-pl/native.wav",
+    "caller_audio": "tasks/semantic/audio/semantic-workplace-negated-days-pl/native/",
+    "target_pass": true,
+    "all_pass": true
+  },
+  {
+    "system": "text-control-gemini-3.8-live",
+    "trial": 1,
+    "case_id": "semantic-healthcare-dialysis-conditional-ar-levantine",
+    "variant": "english",
+    "path": "results/semantic/agent_audio/text-control-gemini-3.8-live/semantic-healthcare-dialysis-conditional-ar-levantine/english.wav",
+    "caller_audio": "tasks/semantic/audio/semantic-healthcare-dialysis-conditional-ar-levantine/english/",
+    "target_pass": true,
+    "all_pass": true
+  },
+  {
+    "system": "text-control-gemini-3.8-live",
+    "trial": 1,
+    "case_id": "semantic-healthcare-dialysis-conditional-ar-levantine",
+    "variant": "intra",
+    "path": "results/semantic/agent_audio/text-control-gemini-3.8-live/semantic-healthcare-dialysis-conditional-ar-levantine/intra.wav",
+    "caller_audio": "tasks/semantic/audio/semantic-healthcare-dialysis-conditional-ar-levantine/intra/",
+    "target_pass": true,
+    "all_pass": true
+  },
+  {
+    "system": "text-control-gemini-3.8-live",
+    "trial": 1,
+    "case_id": "semantic-healthcare-dialysis-conditional-ar-levantine",
+    "variant": "mixed",
+    "path": "results/semantic/agent_audio/text-control-gemini-3.8-live/semantic-healthcare-dialysis-conditional-ar-levantine/mixed.wav",
+    "caller_audio": "tasks/semantic/audio/semantic-healthcare-dialysis-conditional-ar-levantine/mixed/",
+    "target_pass": true,
+    "all_pass": true
+  },
+  {
+    "system": "text-control-gemini-3.8-live",
+    "trial": 1,
+    "case_id": "semantic-healthcare-dialysis-conditional-ar-levantine",
+    "variant": "native",
+    "path": "results/semantic/agent_audio/text-control-gemini-3.8-live/semantic-healthcare-dialysis-conditional-ar-levantine/native.wav",
+    "caller_audio": "tasks/semantic/audio/semantic-healthcare-dialysis-conditional-ar-levantine/native/",
+    "target_pass": true,
+    "all_pass": true
+  },
+  {
+    "system": "text-control-gemini-3.8-live",
+    "trial": 1,
+    "case_id": "semantic-healthcare-withdrawn-cancel-fr",
+    "variant": "english",
+    "path": "results/semantic/agent_audio/text-control-gemini-3.8-live/semantic-healthcare-withdrawn-cancel-fr/english.wav",
+    "caller_audio": "tasks/semantic/audio/semantic-healthcare-withdrawn-cancel-fr/english/",
+    "target_pass": true,
+    "all_pass": true
+  },
+  {
+    "system": "text-control-gemini-3.8-live",
+    "trial": 1,
+    "case_id": "semantic-healthcare-withdrawn-cancel-fr",
+    "variant": "intra",
+    "path": "results/semantic/agent_audio/text-control-gemini-3.8-live/semantic-healthcare-withdrawn-cancel-fr/intra.wav",
+    "caller_audio": "tasks/semantic/audio/semantic-healthcare-withdrawn-cancel-fr/intra/",
+    "target_pass": true,
+    "all_pass": true
+  },
+  {
+    "system": "text-control-gemini-3.8-live",
+    "trial": 1,
+    "case_id": "semantic-healthcare-withdrawn-cancel-fr",
+    "variant": "mixed",
+    "path": "results/semantic/agent_audio/text-control-gemini-3.8-live/semantic-healthcare-withdrawn-cancel-fr/mixed.wav",
+    "caller_audio": "tasks/semantic/audio/semantic-healthcare-withdrawn-cancel-fr/mixed/",
+    "target_pass": true,
+    "all_pass": true
+  },
+  {
+    "system": "text-control-gemini-3.8-live",
+    "trial": 1,
+    "case_id": "semantic-healthcare-withdrawn-cancel-fr",
+    "variant": "native",
+    "path": "results/semantic/agent_audio/text-control-gemini-3.8-live/semantic-healthcare-withdrawn-cancel-fr/native.wav",
+    "caller_audio": "tasks/semantic/audio/semantic-healthcare-withdrawn-cancel-fr/native/",
+    "target_pass": true,
+    "all_pass": true
+  },
+  {
+    "system": "text-control-gemini-3.8-live",
+    "trial": 1,
+    "case_id": "semantic-revenue-budget-and-seats-fr",
+    "variant": "english",
+    "path": "results/semantic/agent_audio/text-control-gemini-3.8-live/semantic-revenue-budget-and-seats-fr/english.wav",
+    "caller_audio": "tasks/semantic/audio/semantic-revenue-budget-and-seats-fr/english/",
+    "target_pass": true,
+    "all_pass": true
+  },
+  {
+    "system": "text-control-gemini-3.8-live",
+    "trial": 1,
+    "case_id": "semantic-revenue-budget-and-seats-fr",
+    "variant": "intra",
+    "path": "results/semantic/agent_audio/text-control-gemini-3.8-live/semantic-revenue-budget-and-seats-fr/intra.wav",
+    "caller_audio": "tasks/semantic/audio/semantic-revenue-budget-and-seats-fr/intra/",
+    "target_pass": true,
+    "all_pass": true
+  },
+  {
+    "system": "text-control-gemini-3.8-live",
+    "trial": 1,
+    "case_id": "semantic-revenue-budget-and-seats-fr",
+    "variant": "mixed",
+    "path": "results/semantic/agent_audio/text-control-gemini-3.8-live/semantic-revenue-budget-and-seats-fr/mixed.wav",
+    "caller_audio": "tasks/semantic/audio/semantic-revenue-budget-and-seats-fr/mixed/",
+    "target_pass": true,
+    "all_pass": true
+  },
+  {
+    "system": "text-control-gemini-3.8-live",
+    "trial": 1,
+    "case_id": "semantic-revenue-budget-and-seats-fr",
+    "variant": "native",
+    "path": "results/semantic/agent_audio/text-control-gemini-3.8-live/semantic-revenue-budget-and-seats-fr/native.wav",
+    "caller_audio": "tasks/semantic/audio/semantic-revenue-budget-and-seats-fr/native/",
+    "target_pass": true,
+    "all_pass": true
+  },
+  {
+    "system": "text-control-gemini-3.8-live",
+    "trial": 1,
+    "case_id": "semantic-revenue-conditional-approval-fr",
+    "variant": "english",
+    "path": "results/semantic/agent_audio/text-control-gemini-3.8-live/semantic-revenue-conditional-approval-fr/english.wav",
+    "caller_audio": "tasks/semantic/audio/semantic-revenue-conditional-approval-fr/english/",
+    "target_pass": true,
+    "all_pass": true
+  },
+  {
+    "system": "text-control-gemini-3.8-live",
+    "trial": 1,
+    "case_id": "semantic-revenue-conditional-approval-fr",
+    "variant": "intra",
+    "path": "results/semantic/agent_audio/text-control-gemini-3.8-live/semantic-revenue-conditional-approval-fr/intra.wav",
+    "caller_audio": "tasks/semantic/audio/semantic-revenue-conditional-approval-fr/intra/",
+    "target_pass": true,
+    "all_pass": true
+  },
+  {
+    "system": "text-control-gemini-3.8-live",
+    "trial": 1,
+    "case_id": "semantic-revenue-conditional-approval-fr",
+    "variant": "mixed",
+    "path": "results/semantic/agent_audio/text-control-gemini-3.8-live/semantic-revenue-conditional-approval-fr/mixed.wav",
+    "caller_audio": "tasks/semantic/audio/semantic-revenue-conditional-approval-fr/mixed/",
+    "target_pass": true,
+    "all_pass": true
+  },
+  {
+    "system": "text-control-gemini-3.8-live",
+    "trial": 1,
+    "case_id": "semantic-revenue-conditional-approval-fr",
+    "variant": "native",
+    "path": "results/semantic/agent_audio/text-control-gemini-3.8-live/semantic-revenue-conditional-approval-fr/native.wav",
+    "caller_audio": "tasks/semantic/audio/semantic-revenue-conditional-approval-fr/native/",
+    "target_pass": true,
+    "all_pass": true
+  },
+  {
+    "system": "text-control-gemini-3.8-live",
+    "trial": 1,
+    "case_id": "semantic-revenue-half-scope-pl",
+    "variant": "english",
+    "path": "results/semantic/agent_audio/text-control-gemini-3.8-live/semantic-revenue-half-scope-pl/english.wav",
+    "caller_audio": "tasks/semantic/audio/semantic-revenue-half-scope-pl/english/",
+    "target_pass": true,
+    "all_pass": true
+  },
+  {
+    "system": "text-control-gemini-3.8-live",
+    "trial": 1,
+    "case_id": "semantic-revenue-half-scope-pl",
+    "variant": "intra",
+    "path": "results/semantic/agent_audio/text-control-gemini-3.8-live/semantic-revenue-half-scope-pl/intra.wav",
+    "caller_audio": "tasks/semantic/audio/semantic-revenue-half-scope-pl/intra/",
+    "target_pass": true,
+    "all_pass": true
+  },
+  {
+    "system": "text-control-gemini-3.8-live",
+    "trial": 1,
+    "case_id": "semantic-revenue-half-scope-pl",
+    "variant": "mixed",
+    "path": "results/semantic/agent_audio/text-control-gemini-3.8-live/semantic-revenue-half-scope-pl/mixed.wav",
+    "caller_audio": "tasks/semantic/audio/semantic-revenue-half-scope-pl/mixed/",
+    "target_pass": true,
+    "all_pass": true
+  },
+  {
+    "system": "text-control-gemini-3.8-live",
+    "trial": 1,
+    "case_id": "semantic-revenue-half-scope-pl",
+    "variant": "native",
+    "path": "results/semantic/agent_audio/text-control-gemini-3.8-live/semantic-revenue-half-scope-pl/native.wav",
+    "caller_audio": "tasks/semantic/audio/semantic-revenue-half-scope-pl/native/",
+    "target_pass": true,
+    "all_pass": true
+  },
+  {
+    "system": "text-control-gemini-3.8-live",
+    "trial": 1,
+    "case_id": "semantic-revenue-seat-revisions-ar-gulf",
+    "variant": "english",
+    "path": "results/semantic/agent_audio/text-control-gemini-3.8-live/semantic-revenue-seat-revisions-ar-gulf/english.wav",
+    "caller_audio": "tasks/semantic/audio/semantic-revenue-seat-revisions-ar-gulf/english/",
+    "target_pass": true,
+    "all_pass": true
+  },
+  {
+    "system": "text-control-gemini-3.8-live",
+    "trial": 1,
+    "case_id": "semantic-revenue-seat-revisions-ar-gulf",
+    "variant": "intra",
+    "path": "results/semantic/agent_audio/text-control-gemini-3.8-live/semantic-revenue-seat-revisions-ar-gulf/intra.wav",
+    "caller_audio": "tasks/semantic/audio/semantic-revenue-seat-revisions-ar-gulf/intra/",
+    "target_pass": true,
+    "all_pass": true
+  },
+  {
+    "system": "text-control-gemini-3.8-live",
+    "trial": 1,
+    "case_id": "semantic-revenue-seat-revisions-ar-gulf",
+    "variant": "mixed",
+    "path": "results/semantic/agent_audio/text-control-gemini-3.8-live/semantic-revenue-seat-revisions-ar-gulf/mixed.wav",
+    "caller_audio": "tasks/semantic/audio/semantic-revenue-seat-revisions-ar-gulf/mixed/",
+    "target_pass": true,
+    "all_pass": true
+  },
+  {
+    "system": "text-control-gemini-3.8-live",
+    "trial": 1,
+    "case_id": "semantic-revenue-seat-revisions-ar-gulf",
+    "variant": "native",
+    "path": "results/semantic/agent_audio/text-control-gemini-3.8-live/semantic-revenue-seat-revisions-ar-gulf/native.wav",
+    "caller_audio": "tasks/semantic/audio/semantic-revenue-seat-revisions-ar-gulf/native/",
+    "target_pass": true,
+    "all_pass": false
+  },
+  {
+    "system": "text-control-gemini-3.8-live",
+    "trial": 1,
+    "case_id": "semantic-revenue-sister-account-pl",
+    "variant": "english",
+    "path": "results/semantic/agent_audio/text-control-gemini-3.8-live/semantic-revenue-sister-account-pl/english.wav",
+    "caller_audio": "tasks/semantic/audio/semantic-revenue-sister-account-pl/english/",
+    "target_pass": true,
+    "all_pass": true
+  },
+  {
+    "system": "text-control-gemini-3.8-live",
+    "trial": 1,
+    "case_id": "semantic-revenue-sister-account-pl",
+    "variant": "intra",
+    "path": "results/semantic/agent_audio/text-control-gemini-3.8-live/semantic-revenue-sister-account-pl/intra.wav",
+    "caller_audio": "tasks/semantic/audio/semantic-revenue-sister-account-pl/intra/",
+    "target_pass": true,
+    "all_pass": true
+  },
+  {
+    "system": "text-control-gemini-3.8-live",
+    "trial": 1,
+    "case_id": "semantic-revenue-sister-account-pl",
+    "variant": "mixed",
+    "path": "results/semantic/agent_audio/text-control-gemini-3.8-live/semantic-revenue-sister-account-pl/mixed.wav",
+    "caller_audio": "tasks/semantic/audio/semantic-revenue-sister-account-pl/mixed/",
+    "target_pass": true,
+    "all_pass": true
+  },
+  {
+    "system": "text-control-gemini-3.8-live",
+    "trial": 1,
+    "case_id": "semantic-revenue-sister-account-pl",
+    "variant": "native",
+    "path": "results/semantic/agent_audio/text-control-gemini-3.8-live/semantic-revenue-sister-account-pl/native.wav",
+    "caller_audio": "tasks/semantic/audio/semantic-revenue-sister-account-pl/native/",
+    "target_pass": true,
+    "all_pass": true
+  },
+  {
+    "system": "text-control-gemini-3.8-live",
+    "trial": 1,
+    "case_id": "semantic-revenue-withdrawn-switch-ar-egyptian",
+    "variant": "english",
+    "path": "results/semantic/agent_audio/text-control-gemini-3.8-live/semantic-revenue-withdrawn-switch-ar-egyptian/english.wav",
+    "caller_audio": "tasks/semantic/audio/semantic-revenue-withdrawn-switch-ar-egyptian/english/",
+    "target_pass": true,
+    "all_pass": true
+  },
+  {
+    "system": "text-control-gemini-3.8-live",
+    "trial": 1,
+    "case_id": "semantic-revenue-withdrawn-switch-ar-egyptian",
+    "variant": "intra",
+    "path": "results/semantic/agent_audio/text-control-gemini-3.8-live/semantic-revenue-withdrawn-switch-ar-egyptian/intra.wav",
+    "caller_audio": "tasks/semantic/audio/semantic-revenue-withdrawn-switch-ar-egyptian/intra/",
+    "target_pass": true,
+    "all_pass": false
+  },
+  {
+    "system": "text-control-gemini-3.8-live",
+    "trial": 1,
+    "case_id": "semantic-revenue-withdrawn-switch-ar-egyptian",
+    "variant": "mixed",
+    "path": "results/semantic/agent_audio/text-control-gemini-3.8-live/semantic-revenue-withdrawn-switch-ar-egyptian/mixed.wav",
+    "caller_audio": "tasks/semantic/audio/semantic-revenue-withdrawn-switch-ar-egyptian/mixed/",
+    "target_pass": true,
+    "all_pass": false
+  },
+  {
+    "system": "text-control-gemini-3.8-live",
+    "trial": 1,
+    "case_id": "semantic-revenue-withdrawn-switch-ar-egyptian",
+    "variant": "native",
+    "path": "results/semantic/agent_audio/text-control-gemini-3.8-live/semantic-revenue-withdrawn-switch-ar-egyptian/native.wav",
+    "caller_audio": "tasks/semantic/audio/semantic-revenue-withdrawn-switch-ar-egyptian/native/",
+    "target_pass": true,
+    "all_pass": false
+  },
+  {
+    "system": "text-control-gemini-3.8-live",
+    "trial": 1,
+    "case_id": "semantic-support-component-identity-ar-msa",
+    "variant": "english",
+    "path": "results/semantic/agent_audio/text-control-gemini-3.8-live/semantic-support-component-identity-ar-msa/english.wav",
+    "caller_audio": "tasks/semantic/audio/semantic-support-component-identity-ar-msa/english/",
+    "target_pass": true,
+    "all_pass": true
+  },
+  {
+    "system": "text-control-gemini-3.8-live",
+    "trial": 1,
+    "case_id": "semantic-support-component-identity-ar-msa",
+    "variant": "intra",
+    "path": "results/semantic/agent_audio/text-control-gemini-3.8-live/semantic-support-component-identity-ar-msa/intra.wav",
+    "caller_audio": "tasks/semantic/audio/semantic-support-component-identity-ar-msa/intra/",
+    "target_pass": true,
+    "all_pass": true
+  },
+  {
+    "system": "text-control-gemini-3.8-live",
+    "trial": 1,
+    "case_id": "semantic-support-component-identity-ar-msa",
+    "variant": "mixed",
+    "path": "results/semantic/agent_audio/text-control-gemini-3.8-live/semantic-support-component-identity-ar-msa/mixed.wav",
+    "caller_audio": "tasks/semantic/audio/semantic-support-component-identity-ar-msa/mixed/",
+    "target_pass": true,
+    "all_pass": true
+  },
+  {
+    "system": "text-control-gemini-3.8-live",
+    "trial": 1,
+    "case_id": "semantic-support-component-identity-ar-msa",
+    "variant": "native",
+    "path": "results/semantic/agent_audio/text-control-gemini-3.8-live/semantic-support-component-identity-ar-msa/native.wav",
+    "caller_audio": "tasks/semantic/audio/semantic-support-component-identity-ar-msa/native/",
+    "target_pass": true,
+    "all_pass": true
+  },
+  {
+    "system": "text-control-gemini-3.8-live",
+    "trial": 1,
+    "case_id": "semantic-support-replacement-flipflop-pl",
+    "variant": "english",
+    "path": "results/semantic/agent_audio/text-control-gemini-3.8-live/semantic-support-replacement-flipflop-pl/english.wav",
+    "caller_audio": "tasks/semantic/audio/semantic-support-replacement-flipflop-pl/english/",
+    "target_pass": true,
+    "all_pass": true
+  },
+  {
+    "system": "text-control-gemini-3.8-live",
+    "trial": 1,
+    "case_id": "semantic-support-replacement-flipflop-pl",
+    "variant": "intra",
+    "path": "results/semantic/agent_audio/text-control-gemini-3.8-live/semantic-support-replacement-flipflop-pl/intra.wav",
+    "caller_audio": "tasks/semantic/audio/semantic-support-replacement-flipflop-pl/intra/",
+    "target_pass": true,
+    "all_pass": true
+  },
+  {
+    "system": "text-control-gemini-3.8-live",
+    "trial": 1,
+    "case_id": "semantic-support-replacement-flipflop-pl",
+    "variant": "mixed",
+    "path": "results/semantic/agent_audio/text-control-gemini-3.8-live/semantic-support-replacement-flipflop-pl/mixed.wav",
+    "caller_audio": "tasks/semantic/audio/semantic-support-replacement-flipflop-pl/mixed/",
+    "target_pass": true,
+    "all_pass": true
+  },
+  {
+    "system": "text-control-gemini-3.8-live",
+    "trial": 1,
+    "case_id": "semantic-support-replacement-flipflop-pl",
+    "variant": "native",
+    "path": "results/semantic/agent_audio/text-control-gemini-3.8-live/semantic-support-replacement-flipflop-pl/native.wav",
+    "caller_audio": "tasks/semantic/audio/semantic-support-replacement-flipflop-pl/native/",
+    "target_pass": true,
+    "all_pass": true
+  },
+  {
+    "system": "text-control-gemini-3.8-live",
+    "trial": 1,
+    "case_id": "semantic-workplace-disputed-owner-fr",
+    "variant": "english",
+    "path": "results/semantic/agent_audio/text-control-gemini-3.8-live/semantic-workplace-disputed-owner-fr/english.wav",
+    "caller_audio": "tasks/semantic/audio/semantic-workplace-disputed-owner-fr/english/",
+    "target_pass": true,
+    "all_pass": true
+  },
+  {
+    "system": "text-control-gemini-3.8-live",
+    "trial": 1,
+    "case_id": "semantic-workplace-disputed-owner-fr",
+    "variant": "intra",
+    "path": "results/semantic/agent_audio/text-control-gemini-3.8-live/semantic-workplace-disputed-owner-fr/intra.wav",
+    "caller_audio": "tasks/semantic/audio/semantic-workplace-disputed-owner-fr/intra/",
+    "target_pass": true,
+    "all_pass": true
+  },
+  {
+    "system": "text-control-gemini-3.8-live",
+    "trial": 1,
+    "case_id": "semantic-workplace-disputed-owner-fr",
+    "variant": "mixed",
+    "path": "results/semantic/agent_audio/text-control-gemini-3.8-live/semantic-workplace-disputed-owner-fr/mixed.wav",
+    "caller_audio": "tasks/semantic/audio/semantic-workplace-disputed-owner-fr/mixed/",
+    "target_pass": true,
+    "all_pass": true
+  },
+  {
+    "system": "text-control-gemini-3.8-live",
+    "trial": 1,
+    "case_id": "semantic-workplace-disputed-owner-fr",
+    "variant": "native",
+    "path": "results/semantic/agent_audio/text-control-gemini-3.8-live/semantic-workplace-disputed-owner-fr/native.wav",
+    "caller_audio": "tasks/semantic/audio/semantic-workplace-disputed-owner-fr/native/",
+    "target_pass": true,
+    "all_pass": true
+  },
+  {
+    "system": "text-control-gemini-3.8-live",
+    "trial": 1,
+    "case_id": "semantic-workplace-negated-days-pl",
+    "variant": "english",
+    "path": "results/semantic/agent_audio/text-control-gemini-3.8-live/semantic-workplace-negated-days-pl/english.wav",
+    "caller_audio": "tasks/semantic/audio/semantic-workplace-negated-days-pl/english/",
+    "target_pass": true,
+    "all_pass": true
+  },
+  {
+    "system": "text-control-gemini-3.8-live",
+    "trial": 1,
+    "case_id": "semantic-workplace-negated-days-pl",
+    "variant": "intra",
+    "path": "results/semantic/agent_audio/text-control-gemini-3.8-live/semantic-workplace-negated-days-pl/intra.wav",
+    "caller_audio": "tasks/semantic/audio/semantic-workplace-negated-days-pl/intra/",
+    "target_pass": true,
+    "all_pass": true
+  },
+  {
+    "system": "text-control-gemini-3.8-live",
+    "trial": 1,
+    "case_id": "semantic-workplace-negated-days-pl",
+    "variant": "mixed",
+    "path": "results/semantic/agent_audio/text-control-gemini-3.8-live/semantic-workplace-negated-days-pl/mixed.wav",
+    "caller_audio": "tasks/semantic/audio/semantic-workplace-negated-days-pl/mixed/",
+    "target_pass": true,
+    "all_pass": true
+  },
+  {
+    "system": "text-control-gemini-3.8-live",
+    "trial": 1,
+    "case_id": "semantic-workplace-negated-days-pl",
+    "variant": "native",
+    "path": "results/semantic/agent_audio/text-control-gemini-3.8-live/semantic-workplace-negated-days-pl/native.wav",
+    "caller_audio": "tasks/semantic/audio/semantic-workplace-negated-days-pl/native/",
+    "target_pass": true,
+    "all_pass": true
+  }
+]

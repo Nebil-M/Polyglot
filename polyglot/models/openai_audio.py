@@ -15,7 +15,7 @@ def _audio_part(pcm: bytes) -> dict:
 
 
 class OpenAIAudioModel(VoiceModel):
-    """gpt-audio over Chat Completions: one request with the call and the follow-up as two WAV parts (as in pilots/pl-en-correction)."""
+    """gpt-audio over Chat Completions: one request with the call and the follow-up as two WAV parts."""
 
     def __init__(self, model: str = "gpt-audio-1.5", voice: str = "alloy"):
         self.model = model

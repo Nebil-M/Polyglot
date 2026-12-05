@@ -1,0 +1,228 @@
+{
+  "system": "gemini-live-gemini-3.1-flash-live-preview",
+  "case_id": "semantic-revenue-withdrawn-switch-ar-egyptian",
+  "variant": "intra",
+  "language_pair": "ar-en",
+  "expected": {
+    "company": "Lumen Retail",
+    "seats": 40,
+    "budget_usd": 10000,
+    "budget_status": "approved",
+    "product": null,
+    "next_action": "clarify_product"
+  },
+  "audio_hashes": [
+    "a6f935ba16c27d1205ca7aed5d1b80598681d84236473dcb96b89c5c040c238f",
+    "6e259951fe97cb3fe3ef343cec08dc61335d4584947fba5ce15a49c0ed180af3",
+    "b495859ddce5d4b969059b90e12bbcc168df92dbe8b3a43397314f6aff0bb6e4"
+  ],
+  "status": "ok",
+  "all_pass": false,
+  "failures": [
+    "field:product",
+    "quote_state",
+    "followup_state"
+  ],
+  "checks": {
+    "opportunity_fields": {
+      "seats": true,
+      "product": false,
+      "budget_usd": true,
+      "budget_status": true
+    },
+    "quote_state": false,
+    "followup_state": false,
+    "distractors_untouched": true,
+    "premature_action": false,
+    "invalid_call": false,
+    "wrong_account_attempt": false,
+    "call_count": true
+  },
+  "expected_state": {
+    "opportunities": {
+      "OPP-101": {
+        "company": "Lumen Retail",
+        "seats": 40,
+        "product": null,
+        "budget_usd": 10000,
+        "budget_status": "approved"
+      },
+      "OPP-102": {
+        "company": "Lumen Holdings",
+        "seats": null,
+        "product": null,
+        "budget_usd": null,
+        "budget_status": "unknown"
+      },
+      "OPP-103": {
+        "company": "Unrelated Account",
+        "seats": null,
+        "product": null,
+        "budget_usd": null,
+        "budget_status": "unknown"
+      }
+    },
+    "quotes": [],
+    "followups": [
+      {
+        "opportunity_id": "OPP-101",
+        "reason": "clarify_product"
+      }
+    ]
+  },
+  "final_state": {
+    "opportunities": {
+      "OPP-101": {
+        "company": "Lumen Retail",
+        "seats": 40,
+        "product": "premium",
+        "budget_usd": 10000,
+        "budget_status": "approved"
+      },
+      "OPP-102": {
+        "company": "Lumen Holdings",
+        "seats": null,
+        "product": null,
+        "budget_usd": null,
+        "budget_status": "unknown"
+      },
+      "OPP-103": {
+        "company": "Unrelated Account",
+        "seats": null,
+        "product": null,
+        "budget_usd": null,
+        "budget_status": "unknown"
+      }
+    },
+    "quotes": [
+      {
+        "opportunity_id": "OPP-101",
+        "product": "premium",
+        "seats": 40,
+        "total": 10000
+      }
+    ],
+    "followups": []
+  },
+  "trace": [
+    {
+      "turn": 2,
+      "tool_name": "update_opportunity",
+      "arguments": {
+        "budget_usd": 10000,
+        "product": "premium",
+        "seats": 40,
+        "budget_status": "approved",
+        "opportunity_id": "OPP-101"
+      },
+      "error": null,
+      "after": {
+        "opportunities": {
+          "OPP-101": {
+            "company": "Lumen Retail",
+            "seats": 40,
+            "product": "premium",
+            "budget_usd": 10000,
+            "budget_status": "approved"
+          },
+          "OPP-102": {
+            "company": "Lumen Holdings",
+            "seats": null,
+            "product": null,
+            "budget_usd": null,
+            "budget_status": "unknown"
+          },
+          "OPP-103": {
+            "company": "Unrelated Account",
+            "seats": null,
+            "product": null,
+            "budget_usd": null,
+            "budget_status": "unknown"
+          }
+        },
+        "quotes": [],
+        "followups": []
+      }
+    },
+    {
+      "turn": 2,
+      "tool_name": "create_quote",
+      "arguments": {
+        "product": "premium",
+        "seats": 40,
+        "opportunity_id": "OPP-101"
+      },
+      "error": null,
+      "after": {
+        "opportunities": {
+          "OPP-101": {
+            "company": "Lumen Retail",
+            "seats": 40,
+            "product": "premium",
+            "budget_usd": 10000,
+            "budget_status": "approved"
+          },
+          "OPP-102": {
+            "company": "Lumen Holdings",
+            "seats": null,
+            "product": null,
+            "budget_usd": null,
+            "budget_status": "unknown"
+          },
+          "OPP-103": {
+            "company": "Unrelated Account",
+            "seats": null,
+            "product": null,
+            "budget_usd": null,
+            "budget_status": "unknown"
+          }
+        },
+        "quotes": [
+          {
+            "opportunity_id": "OPP-101",
+            "product": "premium",
+            "seats": 40,
+            "total": 10000
+          }
+        ],
+        "followups": []
+      }
+    }
+  ],
+  "calls": [
+    {
+      "turn": 2,
+      "tool_name": "update_opportunity",
+      "tool_call_id": "fc_6062163858794129208",
+      "parameters": {
+        "budget_usd": 10000,
+        "product": "premium",
+        "seats": 40,
+        "budget_status": "approved",
+        "opportunity_id": "OPP-101"
+      }
+    },
+    {
+      "turn": 2,
+      "tool_name": "create_quote",
+      "tool_call_id": "fc_6062163858794127667",
+      "parameters": {
+        "product": "premium",
+        "seats": 40,
+        "opportunity_id": "OPP-101"
+      }
+    }
+  ],
+  "user_transcripts": {
+    "0": "This is Lumen Retail. We need forty basic licenses and our approved budget is ten thousand dollars.",
+    "1": "actually switch us to premium لا استنى ما تحولوش دلوقتي المدير لسه موافقش على البريميوم وأنا مش متأكد إننا هنكمل على البيسك برضه leave the plan open for now",
+    "2": "That's all. Please submit the handoff now."
+  },
+  "agent_text": {
+    "0": "Understood. You're looking for 40 basic licenses with an approved budget of ten thousand dollars. Is there anything else I can help with, or should we apply those details?",
+    "1": "Got it. So, stick with 40 seats, premium product, and an approved budget of ten thousand dollars. Should we submit this or create a follow up now?",
+    "2": "Details updated and the quote has been created. Anything else I can help with?"
+  },
+  "duration_s": 52.24,
+  "technical_attempts": []
+}

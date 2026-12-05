@@ -1,6 +1,6 @@
-"""Polyglot-Hard v2 Valkyrie agent: stream the 3 caller WAVs into one live voice session
+"""semantic Valkyrie agent: stream the 3 caller WAVs into one live voice session
 (Gemini Live or Deepgram Voice Agent) and save the tool calls. Self-contained; replay logic
-vendored from benchmark/hard_run.py (gemini_replay / deepgram_replay)."""
+vendored from benchmark/voice_run.py (gemini_replay / deepgram_replay)."""
 import argparse, asyncio, io, json, os, re, sys, time, wave
 from pathlib import Path
 

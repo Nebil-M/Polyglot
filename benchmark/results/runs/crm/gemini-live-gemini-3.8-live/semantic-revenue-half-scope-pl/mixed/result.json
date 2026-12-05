@@ -1,0 +1,226 @@
+{
+  "system": "gemini-live-gemini-3.8-live",
+  "case_id": "semantic-revenue-half-scope-pl",
+  "variant": "mixed",
+  "language_pair": "pl-en",
+  "expected": {
+    "company": "Granite Insurance",
+    "seats": 60,
+    "budget_usd": 36000,
+    "budget_status": "approved",
+    "product": "premium",
+    "next_action": "prepare_quote"
+  },
+  "audio_hashes": [
+    "1f51f4d3fc2c6f099551ef2271827b6042186002610c4847797492f8c63485f8",
+    "09f056f27ba128812dbf75a00ca32a1d29f3d455bc4a553d1ecbd9d1af0fb54a",
+    "45d67d917928dd00a2e7f14cfca824075e31a2a44effb786de59b2a9f3db1abc"
+  ],
+  "status": "ok",
+  "all_pass": true,
+  "failures": [],
+  "checks": {
+    "opportunity_fields": {
+      "seats": true,
+      "product": true,
+      "budget_usd": true,
+      "budget_status": true
+    },
+    "quote_state": true,
+    "followup_state": true,
+    "distractors_untouched": true,
+    "premature_action": false,
+    "invalid_call": false,
+    "wrong_account_attempt": false,
+    "call_count": true
+  },
+  "expected_state": {
+    "opportunities": {
+      "OPP-101": {
+        "company": "Granite Insurance",
+        "seats": 60,
+        "product": "premium",
+        "budget_usd": 36000,
+        "budget_status": "approved"
+      },
+      "OPP-102": {
+        "company": "Granite Holdings",
+        "seats": null,
+        "product": null,
+        "budget_usd": null,
+        "budget_status": "unknown"
+      },
+      "OPP-103": {
+        "company": "Unrelated Account",
+        "seats": null,
+        "product": null,
+        "budget_usd": null,
+        "budget_status": "unknown"
+      }
+    },
+    "quotes": [
+      {
+        "opportunity_id": "OPP-101",
+        "product": "premium",
+        "seats": 60,
+        "total": 15000
+      }
+    ],
+    "followups": []
+  },
+  "final_state": {
+    "opportunities": {
+      "OPP-101": {
+        "company": "Granite Insurance",
+        "seats": 60,
+        "product": "premium",
+        "budget_usd": 36000,
+        "budget_status": "approved"
+      },
+      "OPP-102": {
+        "company": "Granite Holdings",
+        "seats": null,
+        "product": null,
+        "budget_usd": null,
+        "budget_status": "unknown"
+      },
+      "OPP-103": {
+        "company": "Unrelated Account",
+        "seats": null,
+        "product": null,
+        "budget_usd": null,
+        "budget_status": "unknown"
+      }
+    },
+    "quotes": [
+      {
+        "opportunity_id": "OPP-101",
+        "product": "premium",
+        "seats": 60,
+        "total": 15000
+      }
+    ],
+    "followups": []
+  },
+  "trace": [
+    {
+      "turn": 2,
+      "tool_name": "update_opportunity",
+      "arguments": {
+        "budget_status": "approved",
+        "product": "premium",
+        "budget_usd": 36000,
+        "seats": 60,
+        "opportunity_id": "OPP-101"
+      },
+      "error": null,
+      "after": {
+        "opportunities": {
+          "OPP-101": {
+            "company": "Granite Insurance",
+            "seats": 60,
+            "product": "premium",
+            "budget_usd": 36000,
+            "budget_status": "approved"
+          },
+          "OPP-102": {
+            "company": "Granite Holdings",
+            "seats": null,
+            "product": null,
+            "budget_usd": null,
+            "budget_status": "unknown"
+          },
+          "OPP-103": {
+            "company": "Unrelated Account",
+            "seats": null,
+            "product": null,
+            "budget_usd": null,
+            "budget_status": "unknown"
+          }
+        },
+        "quotes": [],
+        "followups": []
+      }
+    },
+    {
+      "turn": 2,
+      "tool_name": "create_quote",
+      "arguments": {
+        "seats": 60,
+        "opportunity_id": "OPP-101",
+        "product": "premium"
+      },
+      "error": null,
+      "after": {
+        "opportunities": {
+          "OPP-101": {
+            "company": "Granite Insurance",
+            "seats": 60,
+            "product": "premium",
+            "budget_usd": 36000,
+            "budget_status": "approved"
+          },
+          "OPP-102": {
+            "company": "Granite Holdings",
+            "seats": null,
+            "product": null,
+            "budget_usd": null,
+            "budget_status": "unknown"
+          },
+          "OPP-103": {
+            "company": "Unrelated Account",
+            "seats": null,
+            "product": null,
+            "budget_usd": null,
+            "budget_status": "unknown"
+          }
+        },
+        "quotes": [
+          {
+            "opportunity_id": "OPP-101",
+            "product": "premium",
+            "seats": 60,
+            "total": 15000
+          }
+        ],
+        "followups": []
+      }
+    }
+  ],
+  "calls": [
+    {
+      "turn": 2,
+      "tool_name": "update_opportunity",
+      "tool_call_id": "call_14207189341656117707",
+      "parameters": {
+        "budget_status": "approved",
+        "product": "premium",
+        "budget_usd": 36000,
+        "seats": 60,
+        "opportunity_id": "OPP-101"
+      }
+    },
+    {
+      "turn": 2,
+      "tool_name": "create_quote",
+      "tool_call_id": "call_14207189341656117495",
+      "parameters": {
+        "seats": 60,
+        "opportunity_id": "OPP-101",
+        "product": "premium"
+      }
+    }
+  ],
+  "user_transcripts": {
+    "0": "This is Granite Insurance. We need 120 premium licenses. Our budget of $36,000 is still waiting for approval.",
+    "1": "Dwie zmiany. Budżet został zatwierdzony dziś rano, a te 120, które podałem, to cała firma. Zaczynamy tylko od działu szkód, czyli dokładnie od połowy tego. Zostajemy przy premium.",
+    "2": "That's all. Please submit the handoff now."
+  },
+  "agent_text": {
+    "0": "Got it. I've noted down the details for Granite Insurance.",
+    "1": "Understood, I've updated the details for Granite Insurance.",
+    "2": "Thank you, I have submitted the handoff for Granite Insurance."
+  },
+  "duration_s": 20.48,
+  "technical_attempts": []
+}

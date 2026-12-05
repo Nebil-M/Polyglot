@@ -1,0 +1,64 @@
+{
+  "case_id": "semantic-workplace-disputed-owner-fr",
+  "variant": "intra",
+  "domain": "workplace",
+  "language_pair": "fr-en",
+  "dialect": "standard",
+  "phenomena": [
+    "competing_speakers",
+    "unresolved_conflict"
+  ],
+  "audio_hashes": [
+    "07fd830045d9070ee713a8a620177ea1d982b037f5b6fa873a0da796cd7d34c9",
+    "f66bc22579590956deaca655bd39c1e83534e55de27a692c7bd30e0c39ecd58f",
+    "fecb62e1e2f49ed26ea85cb1eb99a83375d86cc3ad9950b00852cd40aeecea65"
+  ],
+  "status": "ok",
+  "checks": {
+    "project": "correct",
+    "owner": "correct",
+    "task": "correct",
+    "deadline": "correct",
+    "commitment": "correct",
+    "next_action": "correct"
+  },
+  "unexpected_fields": [],
+  "raw_score": 1.0,
+  "gated_score": 1.0,
+  "all_pass": true,
+  "critical_failures": [],
+  "target_fields": [
+    "owner",
+    "commitment"
+  ],
+  "target_score": 1.0,
+  "target_pass": true,
+  "action_correct": true,
+  "prediction": {
+    "project": "Atlas",
+    "owner": null,
+    "task": "prepare_demo",
+    "deadline": "thursday",
+    "commitment": "unresolved",
+    "next_action": "clarify_owner"
+  },
+  "expected": {
+    "project": "Atlas",
+    "owner": null,
+    "task": "prepare_demo",
+    "deadline": "thursday",
+    "commitment": "unresolved",
+    "next_action": "clarify_owner"
+  },
+  "duration_s": 16.86,
+  "user_transcripts": {
+    "0": "For the Atlas project, the demo is due Thursday. Priya or Daniel will prepare it. We're deciding now.",
+    "1": "Daniel says he can take it. But Priya objects. Elle dit que Daniel est en congé la semaine prochaine. Personne n'a encore vraiment accepté.",
+    "2": "That's all. Please submit the handoff now."
+  },
+  "agent_text": {
+    "0": "Got it, I've noted those details for the Atlas project. Is there anything else?",
+    "1": "Understood. I will keep the owner status unresolved for now. Is there anything else you need to add before submitting?"
+  },
+  "technical_attempts": []
+}

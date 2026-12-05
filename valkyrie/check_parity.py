@@ -1,5 +1,5 @@
 """Parity check: vendored grader (grader/grade.py) vs repo scorer
-(benchmark/hard_run.evaluate_submissions) on synthetic submissions.
+(benchmark/voice_run.evaluate_submissions) on synthetic submissions.
 
 Run from repo root: ../.polyglot-venv/bin/python -m valkyrie.check_parity
 """
@@ -8,8 +8,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
-from benchmark import hard_run as hr
-from benchmark.run import dataset as v1_dataset
+from benchmark import voice_run as hr
+from benchmark.run import dataset as base_dataset
 
 _spec = importlib.util.spec_from_file_location("vendored_grade", Path(__file__).parent/"grader"/"grade.py")
 grade = importlib.util.module_from_spec(_spec)
@@ -46,7 +46,7 @@ def scenarios(case):
 
 def check(data_path):
     data = json.loads(data_path.read_text())
-    domains = hr.domain_specs(data, v1_dataset()["domains"], data["cases"])
+    domains = hr.domain_specs(data, base_dataset()["domains"], data["cases"])
     bad = 0
     for case in data["cases"]:
         spec = domains[case["domain"]]
@@ -67,7 +67,7 @@ def check(data_path):
 
 
 def main():
-    bad = sum(check(hr.HARD.parent/d/"cases.json") for d in ("hard", "hard_v3", "hard_v3b"))
+    bad = sum(check(hr.TASKS/d/"cases.json") for d in ("semantic", "exact"))
     print("parity:", "FAIL" if bad else "0 mismatches")
     return bool(bad)
 

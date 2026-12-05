@@ -1,17 +1,17 @@
 """Rescore stored hard calls from submissions.json with the current grader (no API calls).
 
-Rewrites the scoring fields of every ok score.json under benchmark/<dataset>_runs (not superseded).
+Rewrites the scoring fields of every ok score.json under benchmark/runs/<slice> (not superseded).
     python -m benchmark.rescore
 """
 import json
 from pathlib import Path
 
 from benchmark import full_run as fr
-from benchmark.hard_run import domain_specs, evaluate_submissions
-from benchmark.run import dataset as v1_dataset
+from benchmark.voice_run import domain_specs, evaluate_submissions
+from benchmark.run import dataset as base_dataset
 
 ROOT = Path(__file__).resolve().parent
-DATASETS = {"hard": "hard_runs", "hard_v3": "hard_v3_runs", "hard_v3b": "hard_v3b_runs", "hard_v4": "hard_v4_runs"}
+DATASETS = {"semantic": "runs/semantic", "exact": "runs/exact"}
 FIELDS = ("checks", "unexpected_fields", "raw_score", "gated_score", "all_pass", "critical_failures",
           "target_fields", "target_score", "target_pass", "action_correct")
 
@@ -19,8 +19,8 @@ FIELDS = ("checks", "unexpected_fields", "raw_score", "gated_score", "all_pass",
 def main():
     changed = total = 0
     for ds, runs in DATASETS.items():
-        data = json.loads((ROOT/ds/"cases.json").read_text())
-        specs = domain_specs(data, v1_dataset()["domains"], data["cases"])
+        data = json.loads((ROOT/"tasks"/ds/"cases.json").read_text())
+        specs = domain_specs(data, base_dataset()["domains"], data["cases"])
         cases = {c["id"]: c for c in data["cases"]}
         for path in sorted((ROOT/runs).rglob("score.json")):
             if "superseded" in path.parts: continue

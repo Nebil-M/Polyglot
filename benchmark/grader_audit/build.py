@@ -18,8 +18,8 @@ import json
 import random
 from collections import defaultdict
 
-from benchmark.hard_run import domain_specs
-from benchmark.run import dataset as v1_dataset
+from benchmark.voice_run import domain_specs
+from benchmark.run import dataset as base_dataset
 from benchmark.grader_audit.common import (HERE, TURN_NAMES, caller_audio, call_dir, case_of, dataset,
                                            english_reference, key, load_rows, reference_turn, rel,
                                            rows_by_key, scored, submissions)
@@ -51,9 +51,9 @@ def draw(population, n=N_ITEMS, seed=SEED):
     return picked
 
 
-def item_payload(item_id, row, v1):
+def item_payload(item_id, row, base):
     ds = dataset(row["_runs"]); case = case_of(row)
-    spec = domain_specs(ds["data"], v1["domains"], [case])[case["domain"]]
+    spec = domain_specs(ds["data"], base["domains"], [case])[case["domain"]]
     turns = []
     for i in range(3):
         text, _ = reference_turn(row, i)
@@ -292,13 +292,13 @@ def main():
             json.dumps(sample["items"]).encode()).hexdigest()[:12]
         sample_path.write_text(json.dumps(sample, indent=1)+"\n")
         print("Drew new sample:", len(picked), "items")
-    v1 = v1_dataset()
+    base = base_dataset()
     items = []
     for it in sample["items"]:
         row = by_key.get(it["key"])
         if row is None:
             print("WARNING: sampled call no longer present (superseded?):", it["key"]); continue
-        items.append(item_payload(it["item_id"], row, v1))
+        items.append(item_payload(it["item_id"], row, base))
     write_csv(items, HERE/"sheet.csv")
     page = (HTML.replace("__ITEMS__", json.dumps(items, ensure_ascii=False).replace("</", "<\\/"))
                 .replace("__SAMPLE_ID__", sample["sample_id"]))

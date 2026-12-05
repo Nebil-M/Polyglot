@@ -1,7 +1,7 @@
-name: polyglot-hard-voice
+name: polyglot-bench-agent
 install_cmd: bash setup.sh
 run_cmd: >-
-  python3 /bundle/polyglot-hard-voice/run_agent.py "{problem_statement_path}" "{task_id}"
+  python3 /bundle/polyglot-bench-agent/run_agent.py "{problem_statement_path}" "{task_id}"
   --model "{model}"
 final_output: /logs/artifacts
 output_artifacts:
@@ -14,8 +14,8 @@ output_artifacts:
   source: /logs/artifacts/agent.wav
   required: false
 secrets:
-  GEMINI_API_KEY: polyglot-hard-gemini
-  DEEPGRAM_API_KEY: polyglot-hard-deepgram
+  GEMINI_API_KEY: polyglot-bench-gemini
+  DEEPGRAM_API_KEY: polyglot-bench-deepgram
 defaults:
   model:
     type: str

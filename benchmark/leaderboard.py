@@ -1,14 +1,14 @@
-"""Unified Polyglot leaderboard from the tracked slim runs (benchmark/runs_slim).
+"""Unified Polyglot leaderboard from the tracked slim runs (benchmark/results/runs).
 
 One benchmark, three slices, per-call metric = strict all-pass (every expected field correct,
 correct next action, exactly one submission on the final turn; revenue slice: CRM-state all_pass):
-  exact     Hard v3 + v3b (+ v4 when present), headline exclusions from each dataset's analysis.json
-  semantic  Hard v2
+  exact     exact-value tasks, headline exclusions from each dataset's analysis.json
+  semantic  semantic
   revenue   revenue_state CRM slice
 Headline score = mean all-pass over all trial-1 voice calls in all slices. Wilson 95% intervals.
 Only systems with complete coverage are ranked; text control is a separate non-voice row.
 
-    python -m benchmark.leaderboard [--runs benchmark/runs_slim] [--out benchmark/leaderboard]
+    python -m benchmark.leaderboard [--runs benchmark/results/runs] [--out benchmark/results]
 """
 import argparse
 import json
@@ -16,12 +16,12 @@ import math
 from pathlib import Path
 
 from benchmark import full_run as fr
-from benchmark import hard_report as rep
+from benchmark import voice_report as rep
 from benchmark import revenue_state as rs
-from benchmark.hard_run import VARIANTS, hard_dataset, api
+from benchmark.voice_run import VARIANTS, task_dataset, api
 
 ROOT = Path(__file__).resolve().parent
-SLICES = (("exact", ("hard_v3", "hard_v3b", "hard_v4")), ("semantic", ("hard",)), ("revenue", ("revenue_state",)))
+SLICES = (("exact", ("exact",)), ("semantic", ("semantic",)), ("revenue", ("crm",)))
 
 
 def wilson(k, n, z=1.96):
@@ -40,7 +40,7 @@ def cell(k, n, with_n=True):
 
 
 def revenue_rows(runs):
-    ids = [c["id"] for c in rs.revenue_cases(hard_dataset())]
+    ids = [c["id"] for c in rs.revenue_cases(task_dataset())]
     current = {(c, v): [api.sha((rs.AUDIO/c/v/f"{i}.wav").read_bytes()) for i in range(3)]
                for c in ids for v in VARIANTS}
     out = []
@@ -52,7 +52,7 @@ def revenue_rows(runs):
     return out, len(ids)*len(VARIANTS)
 
 
-def hard_rows(runs_root, sl, datasets):
+def task_rows(runs_root, sl, datasets):
     out, expected = [], {}
     for ds in datasets:
         runs = runs_root/ds
@@ -62,9 +62,10 @@ def hard_rows(runs_root, sl, datasets):
         excl = set(rep.analysis_config(runs).get("headline_exclude_phenomena") or [])
         keep = [c for c in data["cases"] if not excl & set(c["phenomena"])]
         expected[ds] = len(keep)*len(VARIANTS)
+        label = {c["id"]: ds for c in data["cases"]}
         for r in rep.collect(runs):
             if r["_excluded"]: continue
-            out.append({"slice": sl, "dataset": ds, "trial": r["trial"], "system": r["system"], "case_id": r["case_id"],
+            out.append({"slice": sl, "dataset": label[r["case_id"]], "trial": r["trial"], "system": r["system"], "case_id": r["case_id"],
                         "variant": r["variant"], "ok": r["status"] == "ok",
                         "all_pass": r["status"] == "ok" and bool(r["all_pass"])})
     return out, expected
@@ -74,10 +75,10 @@ def build(runs_root):
     rows, expected = [], {}
     for sl, datasets in SLICES:
         if sl == "revenue":
-            r, n = revenue_rows(runs_root/"revenue_state") if (runs_root/"revenue_state").exists() else ([], 0)
-            rows += r; expected[("revenue", "revenue_state")] = n
+            r, n = revenue_rows(runs_root/"crm") if (runs_root/"crm").exists() else ([], 0)
+            rows += r; expected[("revenue", "crm")] = n
         else:
-            r, e = hard_rows(runs_root, sl, datasets)
+            r, e = task_rows(runs_root, sl, datasets)
             rows += r
             expected.update({(sl, ds): n for ds, n in e.items()})
     systems = sorted({r["system"] for r in rows})
@@ -131,12 +132,12 @@ def build(runs_root):
          "Intervals are Wilson 95%. Only complete-coverage systems are ranked.", "",
          "Slices: " + "; ".join(f"**{sl}** = {', '.join(ds for (s2, ds) in expected if s2 == sl)} "
                                 f"({need[sl]} calls/system)" for sl in slices), ""]
-    ex = [rep.analysis_config(runs_root/d).get("headline_exclude_phenomena") for d in ("hard_v3", "hard_v3b", "hard_v4")
+    ex = [rep.analysis_config(runs_root/d).get("headline_exclude_phenomena") for d in ("exact",)
           if (runs_root/d).exists()]
     excl = sorted({p for e in ex if e for p in e})
     if excl:
         L += [f"Exact slice excludes only cases tagged `{'`, `'.join(excl)}` (design decision from each dataset's "
-              "`analysis.json`; the date-anchor confound is explained in `benchmark/hard_v3_results/REPORT.md`).", ""]
+              "`analysis.json`; the date-anchor confound is explained in `benchmark/results/exact/REPORT.md`).", ""]
     L += ["## Leaderboard (voice systems, ranked by Polyglot score)", "",
           "**Polyglot score** = fraction of cases passed in ALL four conditions (english, mixed, intra, native) with strict "
           "all-pass (n = cases). Per-call all-pass (n = calls) is the secondary column.", "",
@@ -148,17 +149,15 @@ def build(runs_root):
         L.append(f"| {rank} | {s} | {m['coverage_ok']}/{m['coverage_expected']} | "
                  f"{cell(m['robust']['k'], m['robust']['n'], False)} | {m['robust']['n']} | "
                  f"{cell(m['all_pass'], m['n'], False)} | {m['n']} |")
-    cols = slices+[f"exact:{d}" for d in ds_all]
+    cols = slices
     L += ["", "## Language-robust pass by slice (cases passing all four conditions; [95% CI] n=cases)", "",
           "| system | "+" | ".join(cols)+" |", "|---|"+"---|"*len(cols)]
     for s in voice+text:
         cells = [cell(summary[s]["robust_slices"][c]["k"], summary[s]["robust_slices"][c]["n"]) for c in slices]
-        cells += [cell(summary[s]["datasets"][d]["robust"]["k"], summary[s]["datasets"][d]["robust"]["n"]) for d in ds_all]
         L.append(f"| {s}{' (text, non-voice)' if rep.is_text(s) else ''} | "+" | ".join(cells)+" |")
     L += ["", "## Per-call all-pass by slice ([95% CI] n=calls)", "", "| system | "+" | ".join(cols)+" |", "|---|"+"---|"*len(cols)]
     for s in voice+text:
         cells = [cell(summary[s]["slices"][c]["k"], summary[s]["slices"][c]["n"]) for c in slices]
-        cells += [cell(summary[s]["datasets"][d]["call"]["k"], summary[s]["datasets"][d]["call"]["n"]) for d in ds_all]
         L.append(f"| {s}{' (text, non-voice)' if rep.is_text(s) else ''} | "+" | ".join(cells)+" |")
     # pass^k on the exact slice
     L += ["", "## Exact slice: pass@1 vs pass^k over repeated trials", "",
@@ -201,8 +200,8 @@ def build(runs_root):
 
 def main():
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("--runs", type=Path, default=ROOT/"runs_slim")
-    p.add_argument("--out", type=Path, default=ROOT/"leaderboard")
+    p.add_argument("--runs", type=Path, default=ROOT/"results"/"runs")
+    p.add_argument("--out", type=Path, default=ROOT/"results")
     a = p.parse_args()
     text, data = build(a.runs)
     a.out.mkdir(parents=True, exist_ok=True)

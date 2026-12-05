@@ -1,0 +1,66 @@
+{
+  "case_id": "semantic-revenue-withdrawn-switch-ar-egyptian",
+  "variant": "native",
+  "domain": "revenue",
+  "language_pair": "ar-en",
+  "dialect": "egyptian",
+  "phenomena": [
+    "withdrawn_instruction",
+    "negation",
+    "unresolved_conflict"
+  ],
+  "audio_hashes": [
+    "d79d44fd2c71971a4f268fae0b7123787e764c8958cb603bd1f74f29502e5551",
+    "ef4e9a833d4c3c834f7ff139a8091dfea1a42a3094a173770b97c113eb63b3ad",
+    "fcb75c7e858e2156d66c935b7804bfd8a2f490d0ad91031c83d2964cfec1e2bc"
+  ],
+  "status": "ok",
+  "checks": {
+    "company": "correct",
+    "seats": "correct",
+    "budget_usd": "correct",
+    "budget_status": "wrong",
+    "product": "correct",
+    "next_action": "correct"
+  },
+  "unexpected_fields": [],
+  "raw_score": 0.8333333333333334,
+  "gated_score": 0.0,
+  "all_pass": false,
+  "critical_failures": [
+    "budget_status"
+  ],
+  "target_fields": [
+    "product"
+  ],
+  "target_score": 1.0,
+  "target_pass": true,
+  "action_correct": true,
+  "prediction": {
+    "company": "Lumen Retail",
+    "seats": 40,
+    "budget_usd": 10000,
+    "budget_status": "pending",
+    "product": null,
+    "next_action": "clarify_product"
+  },
+  "expected": {
+    "company": "Lumen Retail",
+    "seats": 40,
+    "budget_usd": 10000,
+    "budget_status": "approved",
+    "product": null,
+    "next_action": "clarify_product"
+  },
+  "duration_s": 25.27,
+  "user_transcripts": {
+    "0": "معاك لومن ريتيل محتاجين 40 رخصة بيسك والميزانية المعتمدة 10,000 دولار.",
+    "1": "بصراحة حولونا على البريميوم، لا استنى ما تحولوش دلوقتي، المدير لسه ما وافقش على البريميوم وأنا مش متأكد إننا هنكمل على البيسك برضه، سيبوا الباقة مفتوحة دلوقتي.",
+    "2": "هو ده كل حاجه، لو سمحت ابعت الطلب دلوقتي."
+  },
+  "agent_text": {
+    "0": "تمام، لقد سجلت بيانات شركة لومن ريتيل، 40 رخصة بيسك، وميزانية معتمدة قدرها 10,000 دولار. هل هناك أي شيء آخر؟",
+    "1": "Understood, I've noted those updates regarding the product and budget status. Is there anything else I can help with?"
+  },
+  "technical_attempts": []
+}

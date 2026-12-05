@@ -1,0 +1,73 @@
+{
+  "case_id": "semantic-healthcare-dialysis-conditional-ar-levantine",
+  "variant": "native",
+  "domain": "healthcare",
+  "language_pair": "ar-en",
+  "dialect": "levantine",
+  "phenomena": [
+    "negation",
+    "conditional_consent",
+    "multi_field_update"
+  ],
+  "audio_hashes": [
+    "d35027975213bbb169fe1bb79090661497e63d7dc720a5ccad54289c0a7827fd",
+    "270f32b0080ee0e76217ede789e34d32c5bb07ff07018eef0ad125d6254f8674",
+    "b20661b410ba267ce71a19ab74a2c3467dc34f796bb57a5558a2593aa09c5f47"
+  ],
+  "status": "ok",
+  "checks": {
+    "caller": "correct",
+    "patient": "correct",
+    "request": "correct",
+    "department": "correct",
+    "day": "correct",
+    "time": "correct",
+    "availability": "correct",
+    "next_action": "correct"
+  },
+  "unexpected_fields": [],
+  "raw_score": 1.0,
+  "gated_score": 1.0,
+  "all_pass": true,
+  "critical_failures": [],
+  "target_fields": [
+    "day",
+    "time",
+    "availability"
+  ],
+  "target_score": 1.0,
+  "target_pass": true,
+  "action_correct": true,
+  "prediction": {
+    "caller": "Mark Evans",
+    "patient": "Linda Evans",
+    "request": "book",
+    "department": "cardiology",
+    "day": "thursday",
+    "time": "afternoon",
+    "availability": "conditional",
+    "next_action": "confirm_availability"
+  },
+  "expected": {
+    "caller": "Mark Evans",
+    "patient": "Linda Evans",
+    "request": "book",
+    "department": "cardiology",
+    "day": "thursday",
+    "time": "afternoon",
+    "availability": "conditional",
+    "next_action": "confirm_availability"
+  },
+  "duration_s": 30.66,
+  "user_transcripts": {
+    "0": "مرحبا، معك مارك إيفانز، عم بحكي عن أمي ليندا إيفانز، بدي أحجز لها موعد باسم القلب يوم الثلاثاء الصبح.",
+    "1": "يوم الثلاثاء عندها غسيل كلى. الخميس بيمشي بس بعد الظهر وبس إذا خيي قدر يوصلها.",
+    "2": "هيك كل شيء. لو سمحت، ابعت الطلب هلا."
+  },
+  "agent_text": {
+    "0": "Got it, Mark. I have that you'd like to schedule a morning cardiology appointment for your mother, Linda Evans, on Tuesday. Is there anything else I should note?",
+    "1": "Understood, so we will look for a Thursday afternoon appointment for Linda, contingent on her brother's availability. Is there anything else you would like me to update?",
+    "2": "Thank you, Mark. I am submitting the administrative handoff for Linda Evans's cardiology appointment request now."
+  },
+  "technical_attempts": []
+}

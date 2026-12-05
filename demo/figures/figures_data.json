@@ -1,6 +1,6 @@
 {
  "attribution": {
-  "dataset": "polyglot-hard-v3-exact + polyglot-hard-v3b-exact + polyglot-hard-v4-stacked",
+  "dataset": "polyglot-exact",
   "systems": {
    "deepgram-agent-gpt-4.1-mini": {
     "n_cells": {
@@ -123,7 +123,7 @@
   }
  },
  "condition_profile": {
-  "source": "benchmark/leaderboard/results.json",
+  "source": "benchmark/results/results.json",
   "systems": {
    "deepgram-agent-gpt-4.1-mini": {
     "english": {
@@ -224,7 +224,7 @@
    "expected": "0553184497",
    "field": "contact_phone",
    "heard": "My number is 0553184479.",
-   "source": "benchmark/hard_v3_runs/gemini-live-gemini-3.8-live/calls/x-phone-digit-repair-ar-gulf/intra",
+   "source": "benchmark/runs/exact/gemini-live-gemini-3.8-live/calls/x-phone-digit-repair-ar-gulf/intra",
    "submitted": "0553184479",
    "system": "gemini-live-gemini-3.8-live",
    "text_control_value": "0553184497",
@@ -236,7 +236,7 @@
    "expected": 250000,
    "field": "budget_amount",
    "heard": "The approved budget is 250 1000 جنيه مصرi. مش دولار. اند و اكسبكت خصم 12%",
-   "source": "benchmark/hard_v3_runs/deepgram-agent-gpt-4.1-mini/calls/x-egp-budget-discount-ar-egyptian/intra",
+   "source": "benchmark/runs/exact/deepgram-agent-gpt-4.1-mini/calls/x-egp-budget-discount-ar-egyptian/intra",
    "submitted": 2501000,
    "system": "deepgram-agent-gpt-4.1-mini",
    "text_control_value": 250000,
@@ -248,7 +248,7 @@
    "expected": "0668910422",
    "field": "contact_phone",
    "heard": "It's 0678910422. Sorry, not 7868.",
-   "source": "benchmark/hard_v3_runs/gemini-live-gemini-3.8-live/calls/x-phone-vigesimal-fr/english",
+   "source": "benchmark/runs/exact/gemini-live-gemini-3.8-live/calls/x-phone-vigesimal-fr/english",
    "submitted": "0678910422",
    "system": "gemini-live-gemini-3.8-live",
    "text_control_value": "0668910422",
@@ -260,7 +260,7 @@
    "expected": "0553184497",
    "field": "contact_phone",
    "heard": "رقمي صفر خمس خمسه. 3 1 8 4 4 7 9 لا اسف مو 4 4 7 9 4 4 9 7",
-   "source": "benchmark/hard_v3_runs/deepgram-agent-gpt-4.1-mini/calls/x-phone-digit-repair-ar-gulf/mixed",
+   "source": "benchmark/runs/exact/deepgram-agent-gpt-4.1-mini/calls/x-phone-digit-repair-ar-gulf/mixed",
    "submitted": "0553184479449497",
    "system": "deepgram-agent-gpt-4.1-mini",
    "text_control_value": "0553184477",
@@ -272,19 +272,19 @@
    "expected": "2027-06-19",
    "field": "close_date",
    "heard": "Call me back on 0115472219. Discount is 15% not 50. And we sign on June 9th.",
-   "source": "benchmark/hard_v4_runs/gemini-live-gemini-4-live/calls/z-phone-discount-date-ar-egyptian/intra",
+   "source": "benchmark/runs/exact/gemini-live-gemini-4-live/calls/z-phone-discount-date-ar-egyptian/intra",
    "submitted": "2027-06-09",
    "system": "gemini-live-gemini-4-live",
    "text_control_value": "2027-06-19",
    "variant": "intra"
   },
   {
-   "case": "hard-revenue-sister-account-pl",
+   "case": "semantic-revenue-sister-account-pl",
    "category": "wrong record touched (distractor written)",
    "expected": null,
    "field": "OPP-102.seats",
    "heard": "Our sister company, Birchwood Dental, needs ninety five seats, ale to ich osobna umova. Dla nas, czyli Birchwood Health? Sześćdziesiąt osiem licencji.",
-   "source": "benchmark/revenue_state_runs/deepgram-agent-gpt-4.1-mini/hard-revenue-sister-account-pl/intra/result.json",
+   "source": "benchmark/runs/crm/deepgram-agent-gpt-4.1-mini/semantic-revenue-sister-account-pl/intra/result.json",
    "submitted": 95,
    "system": "deepgram-agent-gpt-4.1-mini",
    "text_control_value": null,
@@ -330,7 +330,7 @@
     "wrong_date": 4
    }
   },
-  "dataset": "polyglot-hard-v3-exact + polyglot-hard-v3b-exact + polyglot-hard-v4-stacked",
+  "dataset": "polyglot-exact",
   "headline_counts": {
    "deepgram-agent-gpt-4.1-mini": {
     "digit_corruption": 25,
@@ -375,7 +375,7 @@
  },
  "heatmap_target_pass": {
   "metric": "per-call strict all-pass",
-  "source": "benchmark/leaderboard/results.json",
+  "source": "benchmark/results/results.json",
   "systems": {
    "deepgram-agent-gpt-4.1-mini": {
     "english": {
@@ -469,7 +469,7 @@
    }
   }
  },
- "heatmap_target_pass_v2": {
+ "heatmap_target_pass_semantic": {
   "cells": {
    "deepgram-agent-gpt-4.1-mini": {
     "english": {
@@ -582,13 +582,13 @@
     }
    }
   },
-  "dataset": "polyglot-hard-v2",
-  "source": "benchmark/hard_results/results.json"
+  "dataset": "polyglot-semantic",
+  "source": "benchmark/results/semantic/results.json"
  },
  "leaderboard": {
   "ci": "Wilson 95%",
   "metric": "share of cases passed strictly in all four language conditions",
-  "source": "benchmark/leaderboard/results.json",
+  "source": "benchmark/results/results.json",
   "systems": {
    "deepgram-agent-gpt-4.1-mini": {
     "ci95": [
@@ -638,7 +638,7 @@
   }
  },
  "pass_k": {
-  "dataset": "polyglot-hard-v3-exact + polyglot-hard-v3b-exact + polyglot-hard-v4-stacked",
+  "dataset": "polyglot-exact",
   "systems": {
    "deepgram-agent-gpt-4.1-mini": {
     "cases": 7,
@@ -807,7 +807,7 @@
     }
    }
   },
-  "dataset": "polyglot-hard-v2 revenue slice",
+  "dataset": "polyglot-semantic revenue slice",
   "side_effects": {
    "deepgram-agent-gpt-4.1-mini": {
     "_n_ok_calls": 24,
@@ -838,7 +838,7 @@
     "wrong record touched": 0
    }
   },
-  "source": "benchmark/revenue_state_results/results.json"
+  "source": "benchmark/results/crm/results.json"
  },
  "slices": {
   "cells": {
@@ -1075,6 +1075,6 @@
     }
    }
   },
-  "source": "benchmark/leaderboard/results.json"
+  "source": "benchmark/results/results.json"
  }
 }

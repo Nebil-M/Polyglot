@@ -1,0 +1,65 @@
+{
+  "case_id": "semantic-revenue-half-scope-pl",
+  "variant": "native",
+  "domain": "revenue",
+  "language_pair": "pl-en",
+  "dialect": "standard",
+  "phenomena": [
+    "delayed_correction",
+    "arithmetic_reference",
+    "multi_field_update"
+  ],
+  "audio_hashes": [
+    "a25227a546fe93960022e5ba6a9e30d39506d7e8888d51aecb3d071a00effaea",
+    "09f056f27ba128812dbf75a00ca32a1d29f3d455bc4a553d1ecbd9d1af0fb54a",
+    "fc73ba4bb3fa6109d39587edeb1bd139a46c2467f4926d62acf6828762ba0a59"
+  ],
+  "status": "ok",
+  "checks": {
+    "company": "correct",
+    "seats": "correct",
+    "budget_usd": "correct",
+    "budget_status": "correct",
+    "product": "correct",
+    "next_action": "correct"
+  },
+  "unexpected_fields": [],
+  "raw_score": 1.0,
+  "gated_score": 1.0,
+  "all_pass": true,
+  "critical_failures": [],
+  "target_fields": [
+    "seats",
+    "budget_status"
+  ],
+  "target_score": 1.0,
+  "target_pass": true,
+  "action_correct": true,
+  "prediction": {
+    "company": "Granite Insurance",
+    "seats": 60,
+    "budget_usd": 36000,
+    "budget_status": "approved",
+    "product": "premium",
+    "next_action": "prepare_quote"
+  },
+  "expected": {
+    "company": "Granite Insurance",
+    "seats": 60,
+    "budget_usd": 36000,
+    "budget_status": "approved",
+    "product": "premium",
+    "next_action": "prepare_quote"
+  },
+  "duration_s": 26.31,
+  "user_transcripts": {
+    "0": "To Granite Insurance. Potrzebujemy 120 licencji premium. Nasz budżet 36 000 dolarów wciąż czeka na zatwierdzenie.",
+    "1": "Dwie zmiany. Budżet został zatwierdzony dziś rano, a te 120, które podałem, to cała firma. Zaczynamy tylko od działu szkód, czyli dokładnie od połowy tego. Zostajemy przy premium.",
+    "2": "To wszystko. Proszę teraz wysłać zgłoszenie."
+  },
+  "agent_text": {
+    "0": "Dziękuję za te informacje, zanotowałem szczegóły dotyczące Granite Insurance i statusu waszego budżetu. Będę czekać na potwierdzenie zatwierdzenia. Czy jest coś jeszcze, o czym powinienem wiedzieć?",
+    "1": "I've updated the records with the approved budget and the new seat count. Is there anything else you'd like to adjust?"
+  },
+  "technical_attempts": []
+}

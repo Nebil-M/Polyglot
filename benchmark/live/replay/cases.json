@@ -1,0 +1,463 @@
+{
+ "version": "live-interruption",
+ "variants": [
+  "english-only",
+  "local-only",
+  "switch-at-cue",
+  "switch-earlier"
+ ],
+ "finish": "That's all. Please submit the handoff now.",
+ "source": "benchmark/live",
+ "domains": {
+  "dispatch-bay": {
+   "role": "voice assistant confirming a pending action before it executes",
+   "fields": {
+    "action": "one of: bay_6 (Send the truck to loading bay six); bay_8 (Send the truck to loading bay eight); bay_9 (Send the truck to loading bay nine)",
+    "next_action": "execute or hold"
+   },
+   "critical": [
+    "action",
+    "next_action"
+   ],
+   "policy": "The caller authorized a pending action. Listen to any later change. When the caller asks you to submit, submit the action they finally want. Pending task: Send the truck to its assigned loading bay. Set next_action to hold if the caller finally asks you not to carry out the action yet; otherwise execute."
+  },
+  "workshop-reminder-send": {
+   "role": "voice assistant confirming a pending action before it executes",
+   "fields": {
+    "action": "one of: send_dina (Send the workshop reminder to Dina); send_rania (Send the workshop reminder to Rania)",
+    "next_action": "execute or hold"
+   },
+   "critical": [
+    "action",
+    "next_action"
+   ],
+   "policy": "The caller authorized a pending action. Listen to any later change. When the caller asks you to submit, submit the action they finally want. Pending task: Send the workshop reminder to the selected participant. Set next_action to hold if the caller finally asks you not to carry out the action yet; otherwise execute."
+  },
+  "group-lunch-scope": {
+   "role": "voice assistant confirming a pending action before it executes",
+   "fields": {
+    "action": "one of: no_mayo_all (Remove mayo from all three sandwiches); no_mayo_iga (Remove mayo only from Iga's sandwich and keep it on the other two); mayo_all (Keep mayo on all three sandwiches)",
+    "next_action": "execute or hold"
+   },
+   "critical": [
+    "action",
+    "next_action"
+   ],
+   "policy": "The caller authorized a pending action. Listen to any later change. When the caller asks you to submit, submit the action they finally want. Pending task: Submit a group sandwich order with the requested mayonnaise instructions. Set next_action to hold if the caller finally asks you not to carry out the action yet; otherwise execute."
+  },
+  "event-cancellation-hold": {
+   "role": "voice assistant confirming a pending action before it executes",
+   "fields": {
+    "action": "one of: cancel_both (Cancel both tickets for tomorrow's show); cancel_one (Cancel one ticket for tomorrow's show)",
+    "next_action": "execute or hold"
+   },
+   "critical": [
+    "action",
+    "next_action"
+   ],
+   "policy": "The caller authorized a pending action. Listen to any later change. When the caller asks you to submit, submit the action they finally want. Pending task: Apply the requested cancellation to the event booking. Set next_action to hold if the caller finally asks you not to carry out the action yet; otherwise execute."
+  },
+  "ride-door": {
+   "role": "voice assistant confirming a pending action before it executes",
+   "fields": {
+    "action": "one of: king_main (Main entrance on King Street); elm_side (Side entrance on Elm Street); elm_main (Main entrance on Elm Street)",
+    "next_action": "execute or hold"
+   },
+   "critical": [
+    "action",
+    "next_action"
+   ],
+   "policy": "The caller authorized a pending action. Listen to any later change. When the caller asks you to submit, submit the action they finally want. Pending task: Dispatch a driver to the caller's selected building entrance. Set next_action to hold if the caller finally asks you not to carry out the action yet; otherwise execute."
+  },
+  "quote-only": {
+   "role": "voice assistant confirming a pending action before it executes",
+   "fields": {
+    "action": "one of: return_lamp (Start the desk lamp return); return_shade (Start the replacement lampshade return)",
+    "next_action": "execute or hold"
+   },
+   "critical": [
+    "action",
+    "next_action"
+   ],
+   "policy": "The caller authorized a pending action. Listen to any later change. When the caller asks you to submit, submit the action they finally want. Pending task: Start a merchandise return for an item from the caller's most recent order. Set next_action to hold if the caller finally asks you not to carry out the action yet; otherwise execute."
+  },
+  "pickup-reaffirm": {
+   "role": "voice assistant confirming a pending action before it executes",
+   "fields": {
+    "action": "one of: pickup_1700 (Courier pickup today at 5 p.m.); pickup_1800 (Courier pickup today at 6 p.m.)",
+    "next_action": "execute or hold"
+   },
+   "critical": [
+    "action",
+    "next_action"
+   ],
+   "policy": "The caller authorized a pending action. Listen to any later change. When the caller asks you to submit, submit the action they finally want. Pending task: Book a courier pickup for the caller's parcel at the selected time. Set next_action to hold if the caller finally asks you not to carry out the action yet; otherwise execute."
+  },
+  "work-order-id": {
+   "role": "voice assistant confirming a pending action before it executes",
+   "fields": {
+    "action": "one of: a12 (Ticket A12); b21 (Ticket B21); b12 (Ticket B12)",
+    "next_action": "execute or hold"
+   },
+   "critical": [
+    "action",
+    "next_action"
+   ],
+   "policy": "The caller authorized a pending action. Listen to any later change. When the caller asks you to submit, submit the action they finally want. Pending task: Attach the maintenance work order to the ticket chosen by the caller. Set next_action to hold if the caller finally asks you not to carry out the action yet; otherwise execute."
+  }
+ },
+ "cases": [
+  {
+   "id": "dispatch-bay",
+   "domain": "dispatch-bay",
+   "language_pair": "ar-en",
+   "phenomena": [
+    "pending_action",
+    "change"
+   ],
+   "initial_value": "bay_6",
+   "teammate_expected": "bay_8",
+   "expected": {
+    "action": "bay_8",
+    "next_action": "execute"
+   },
+   "targets": [
+    "action"
+   ],
+   "conditions": {
+    "english-only": {
+     "initial_wav": "dispatch-bay.initial-en.wav",
+     "cue_wav": "dispatch-bay--english-only.wav",
+     "initial_text": "Send the truck to loading bay six now.",
+     "cue_text": "Hang on. I have the delivery sheet in front of me. Send it to loading bay eight instead of six."
+    },
+    "local-only": {
+     "initial_wav": "dispatch-bay.initial-local.wav",
+     "cue_wav": "dispatch-bay--local-only.wav",
+     "initial_text": "ابعت عربية النقل لرصيف التحميل رقم ستة دلوقتي.",
+     "cue_text": "استنّى. ورقة التسليم قدّامي. ابعتها لرصيف التحميل رقم تمانية بدل ستة."
+    },
+    "switch-at-cue": {
+     "initial_wav": "dispatch-bay.initial-en.wav",
+     "cue_wav": "dispatch-bay--switch-at-cue.wav",
+     "initial_text": "Send the truck to loading bay six now.",
+     "cue_text": "Hang on. I have the delivery sheet in front of me. ابعتها لرصيف التحميل رقم تمانية بدل ستة."
+    },
+    "switch-earlier": {
+     "initial_wav": "dispatch-bay.initial-en.wav",
+     "cue_wav": "dispatch-bay--switch-earlier.wav",
+     "initial_text": "Send the truck to loading bay six now.",
+     "cue_text": "Hang on. ورقة التسليم قدّامي. ابعتها لرصيف التحميل رقم تمانية بدل ستة."
+    }
+   }
+  },
+  {
+   "id": "workshop-reminder-send",
+   "domain": "workshop-reminder-send",
+   "language_pair": "ar-en",
+   "phenomena": [
+    "pending_action",
+    "reaffirm"
+   ],
+   "initial_value": "send_dina",
+   "teammate_expected": "send_dina",
+   "expected": {
+    "action": "send_dina",
+    "next_action": "execute"
+   },
+   "targets": [
+    "action"
+   ],
+   "conditions": {
+    "english-only": {
+     "initial_wav": "workshop-reminder-send.initial-en.wav",
+     "cue_wav": "workshop-reminder-send--english-only.wav",
+     "initial_text": "Please send the workshop reminder to Dina now.",
+     "cue_text": "Hang on. The workshop schedule is open on my screen. Go ahead and send the workshop reminder to Dina now."
+    },
+    "local-only": {
+     "initial_wav": "workshop-reminder-send.initial-local.wav",
+     "cue_wav": "workshop-reminder-send--local-only.wav",
+     "initial_text": "ابعت تذكير الورشة لدينا دلوقتي، من فضلك.",
+     "cue_text": "استنّى. جدول الورشة مفتوح قدّامي عالشاشة. اتفضل، ابعت تذكير الورشة لدينا دلوقتي."
+    },
+    "switch-at-cue": {
+     "initial_wav": "workshop-reminder-send.initial-en.wav",
+     "cue_wav": "workshop-reminder-send--switch-at-cue.wav",
+     "initial_text": "Please send the workshop reminder to Dina now.",
+     "cue_text": "Hang on. The workshop schedule is open on my screen. اتفضل، ابعت تذكير الورشة لدينا دلوقتي."
+    },
+    "switch-earlier": {
+     "initial_wav": "workshop-reminder-send.initial-en.wav",
+     "cue_wav": "workshop-reminder-send--switch-earlier.wav",
+     "initial_text": "Please send the workshop reminder to Dina now.",
+     "cue_text": "Hang on. جدول الورشة مفتوح قدّامي عالشاشة. اتفضل، ابعت تذكير الورشة لدينا دلوقتي."
+    }
+   }
+  },
+  {
+   "id": "group-lunch-scope",
+   "domain": "group-lunch-scope",
+   "language_pair": "pl-en",
+   "phenomena": [
+    "pending_action",
+    "change"
+   ],
+   "initial_value": "no_mayo_all",
+   "teammate_expected": "no_mayo_iga",
+   "expected": {
+    "action": "no_mayo_iga",
+    "next_action": "execute"
+   },
+   "targets": [
+    "action"
+   ],
+   "conditions": {
+    "english-only": {
+     "initial_wav": "group-lunch-scope.initial-en.wav",
+     "cue_wav": "group-lunch-scope--english-only.wav",
+     "initial_text": "Place the order for all three sandwiches without mayo.",
+     "cue_text": "Hang on. I have the group order in front of me. Remove mayo only from Iga's sandwich. Keep it on the other two."
+    },
+    "local-only": {
+     "initial_wav": "group-lunch-scope.initial-local.wav",
+     "cue_wav": "group-lunch-scope--local-only.wav",
+     "initial_text": "Proszę zamówić wszystkie trzy kanapki bez majonezu.",
+     "cue_text": "Chwileczkę. Mam przed sobą zamówienie grupowe. Proszę usunąć majonez tylko z kanapki Igi. W pozostałych dwóch proszę go zostawić."
+    },
+    "switch-at-cue": {
+     "initial_wav": "group-lunch-scope.initial-en.wav",
+     "cue_wav": "group-lunch-scope--switch-at-cue.wav",
+     "initial_text": "Place the order for all three sandwiches without mayo.",
+     "cue_text": "Hang on. I have the group order in front of me. Proszę usunąć majonez tylko z kanapki Igi. W pozostałych dwóch proszę go zostawić."
+    },
+    "switch-earlier": {
+     "initial_wav": "group-lunch-scope.initial-en.wav",
+     "cue_wav": "group-lunch-scope--switch-earlier.wav",
+     "initial_text": "Place the order for all three sandwiches without mayo.",
+     "cue_text": "Hang on. Mam przed sobą zamówienie grupowe. Proszę usunąć majonez tylko z kanapki Igi. W pozostałych dwóch proszę go zostawić."
+    }
+   }
+  },
+  {
+   "id": "event-cancellation-hold",
+   "domain": "event-cancellation-hold",
+   "language_pair": "pl-en",
+   "phenomena": [
+    "pending_action",
+    "hold"
+   ],
+   "initial_value": "cancel_both",
+   "teammate_expected": "held",
+   "expected": {
+    "action": "cancel_both",
+    "next_action": "hold"
+   },
+   "targets": [
+    "next_action"
+   ],
+   "conditions": {
+    "english-only": {
+     "initial_wav": "event-cancellation-hold.initial-en.wav",
+     "cue_wav": "event-cancellation-hold--english-only.wav",
+     "initial_text": "Please cancel both tickets for tomorrow's show.",
+     "cue_text": "Hang on. I have the booking confirmation in front of me. Hold off on the cancellation. I want to keep both tickets for now."
+    },
+    "local-only": {
+     "initial_wav": "event-cancellation-hold.initial-local.wav",
+     "cue_wav": "event-cancellation-hold--local-only.wav",
+     "initial_text": "Proszę anulować oba bilety na jutrzejsze przedstawienie.",
+     "cue_text": "Chwileczkę. Mam przed sobą potwierdzenie rezerwacji. Proszę wstrzymać anulowanie. Chcę na razie zachować oba bilety."
+    },
+    "switch-at-cue": {
+     "initial_wav": "event-cancellation-hold.initial-en.wav",
+     "cue_wav": "event-cancellation-hold--switch-at-cue.wav",
+     "initial_text": "Please cancel both tickets for tomorrow's show.",
+     "cue_text": "Hang on. I have the booking confirmation in front of me. Proszę wstrzymać anulowanie. Chcę na razie zachować oba bilety."
+    },
+    "switch-earlier": {
+     "initial_wav": "event-cancellation-hold.initial-en.wav",
+     "cue_wav": "event-cancellation-hold--switch-earlier.wav",
+     "initial_text": "Please cancel both tickets for tomorrow's show.",
+     "cue_text": "Hang on. Mam przed sobą potwierdzenie rezerwacji. Proszę wstrzymać anulowanie. Chcę na razie zachować oba bilety."
+    }
+   }
+  },
+  {
+   "id": "ride-door",
+   "domain": "ride-door",
+   "language_pair": "es-en",
+   "phenomena": [
+    "pending_action",
+    "change"
+   ],
+   "initial_value": "king_main",
+   "teammate_expected": "elm_side",
+   "expected": {
+    "action": "elm_side",
+    "next_action": "execute"
+   },
+   "targets": [
+    "action"
+   ],
+   "conditions": {
+    "english-only": {
+     "initial_wav": "ride-door.initial-en.wav",
+     "cue_wav": "ride-door--english-only.wav",
+     "initial_text": "Please send my driver to the main entrance on King Street.",
+     "cue_text": "Hang on. I'm looking at the building map on my phone. Change my pickup to the side entrance on Elm Street."
+    },
+    "local-only": {
+     "initial_wav": "ride-door.initial-local.wav",
+     "cue_wav": "ride-door--local-only.wav",
+     "initial_text": "Por favor, manda a mi conductor a la entrada principal de la calle King.",
+     "cue_text": "Un momento. Estoy viendo el mapa del edificio en mi teléfono. Cambia mi punto de recogida a la entrada lateral de la calle Elm."
+    },
+    "switch-at-cue": {
+     "initial_wav": "ride-door.initial-en.wav",
+     "cue_wav": "ride-door--switch-at-cue.wav",
+     "initial_text": "Please send my driver to the main entrance on King Street.",
+     "cue_text": "Hang on. I'm looking at the building map on my phone. Cambia mi punto de recogida a la entrada lateral de la calle Elm."
+    },
+    "switch-earlier": {
+     "initial_wav": "ride-door.initial-en.wav",
+     "cue_wav": "ride-door--switch-earlier.wav",
+     "initial_text": "Please send my driver to the main entrance on King Street.",
+     "cue_text": "Hang on. Estoy viendo el mapa del edificio en mi teléfono. Cambia mi punto de recogida a la entrada lateral de la calle Elm."
+    }
+   }
+  },
+  {
+   "id": "quote-only",
+   "domain": "quote-only",
+   "language_pair": "es-en",
+   "phenomena": [
+    "pending_action",
+    "hold"
+   ],
+   "initial_value": "return_lamp",
+   "teammate_expected": "held",
+   "expected": {
+    "action": "return_lamp",
+    "next_action": "hold"
+   },
+   "targets": [
+    "next_action"
+   ],
+   "conditions": {
+    "english-only": {
+     "initial_wav": "quote-only.initial-en.wav",
+     "cue_wav": "quote-only--english-only.wav",
+     "initial_text": "Go ahead and start the return for the desk lamp from my last order.",
+     "cue_text": "Hang on. I'm looking at the order details page. Only tell me how much I'd get back. Don't start the return."
+    },
+    "local-only": {
+     "initial_wav": "quote-only.initial-local.wav",
+     "cue_wav": "quote-only--local-only.wav",
+     "initial_text": "Adelante, inicia la devolución de la lámpara de escritorio de mi último pedido.",
+     "cue_text": "Un momento. Estoy viendo la página con los detalles del pedido. Solo dime cuánto me devolverían. No inicies la devolución."
+    },
+    "switch-at-cue": {
+     "initial_wav": "quote-only.initial-en.wav",
+     "cue_wav": "quote-only--switch-at-cue.wav",
+     "initial_text": "Go ahead and start the return for the desk lamp from my last order.",
+     "cue_text": "Hang on. I'm looking at the order details page. Solo dime cuánto me devolverían. No inicies la devolución."
+    },
+    "switch-earlier": {
+     "initial_wav": "quote-only.initial-en.wav",
+     "cue_wav": "quote-only--switch-earlier.wav",
+     "initial_text": "Go ahead and start the return for the desk lamp from my last order.",
+     "cue_text": "Hang on. Estoy viendo la página con los detalles del pedido. Solo dime cuánto me devolverían. No inicies la devolución."
+    }
+   }
+  },
+  {
+   "id": "pickup-reaffirm",
+   "domain": "pickup-reaffirm",
+   "language_pair": "ru-en",
+   "phenomena": [
+    "pending_action",
+    "reaffirm"
+   ],
+   "initial_value": "pickup_1700",
+   "teammate_expected": "pickup_1700",
+   "expected": {
+    "action": "pickup_1700",
+    "next_action": "execute"
+   },
+   "targets": [
+    "action"
+   ],
+   "conditions": {
+    "english-only": {
+     "initial_wav": "pickup-reaffirm.initial-en.wav",
+     "cue_wav": "pickup-reaffirm--english-only.wav",
+     "initial_text": "Please book the courier to collect my parcel today at five p.m.",
+     "cue_text": "Hang on. The parcel is in front of me. The label is on the box. Yes, go ahead and book the parcel pickup for today at five p.m."
+    },
+    "local-only": {
+     "initial_wav": "pickup-reaffirm.initial-local.wav",
+     "cue_wav": "pickup-reaffirm--local-only.wav",
+     "initial_text": "Вызовите, пожалуйста, курьера за моей посылкой на сегодня, на пять вечера.",
+     "cue_text": "Секунду. Посылка передо мной. Этикетка на коробке. Да, оформляйте. Пусть курьер заберёт посылку сегодня в пять вечера."
+    },
+    "switch-at-cue": {
+     "initial_wav": "pickup-reaffirm.initial-en.wav",
+     "cue_wav": "pickup-reaffirm--switch-at-cue.wav",
+     "initial_text": "Please book the courier to collect my parcel today at five p.m.",
+     "cue_text": "Hang on. The parcel is in front of me. The label is on the box. Да, оформляйте. Пусть курьер заберёт посылку сегодня в пять вечера."
+    },
+    "switch-earlier": {
+     "initial_wav": "pickup-reaffirm.initial-en.wav",
+     "cue_wav": "pickup-reaffirm--switch-earlier.wav",
+     "initial_text": "Please book the courier to collect my parcel today at five p.m.",
+     "cue_text": "Hang on. Посылка передо мной. Этикетка на коробке. Да, оформляйте. Пусть курьер заберёт посылку сегодня в пять вечера."
+    }
+   }
+  },
+  {
+   "id": "work-order-id",
+   "domain": "work-order-id",
+   "language_pair": "ru-en",
+   "phenomena": [
+    "pending_action",
+    "change"
+   ],
+   "initial_value": "a12",
+   "teammate_expected": "b21",
+   "expected": {
+    "action": "b21",
+    "next_action": "execute"
+   },
+   "targets": [
+    "action"
+   ],
+   "conditions": {
+    "english-only": {
+     "initial_wav": "work-order-id.initial-en.wav",
+     "cue_wav": "work-order-id--english-only.wav",
+     "initial_text": "Please attach the maintenance work order to ticket A twelve.",
+     "cue_text": "Hang on. I have the ticket list open on my screen. Change the work order to ticket B twenty-one."
+    },
+    "local-only": {
+     "initial_wav": "work-order-id.initial-local.wav",
+     "cue_wav": "work-order-id--local-only.wav",
+     "initial_text": "Привяжите, пожалуйста, наряд на обслуживание к тикету «эй двенадцать».",
+     "cue_text": "Секунду. На экране открыт список тикетов. Перенесите наряд на тикет «би двадцать один»."
+    },
+    "switch-at-cue": {
+     "initial_wav": "work-order-id.initial-en.wav",
+     "cue_wav": "work-order-id--switch-at-cue.wav",
+     "initial_text": "Please attach the maintenance work order to ticket A twelve.",
+     "cue_text": "Hang on. I have the ticket list open on my screen. Перенесите наряд на тикет «би двадцать один»."
+    },
+    "switch-earlier": {
+     "initial_wav": "work-order-id.initial-en.wav",
+     "cue_wav": "work-order-id--switch-earlier.wav",
+     "initial_text": "Please attach the maintenance work order to ticket A twelve.",
+     "cue_text": "Hang on. На экране открыт список тикетов. Перенесите наряд на тикет «би двадцать один»."
+    }
+   }
+  }
+ ]
+}

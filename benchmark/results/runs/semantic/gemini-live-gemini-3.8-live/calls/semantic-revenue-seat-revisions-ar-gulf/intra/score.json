@@ -1,0 +1,66 @@
+{
+  "case_id": "semantic-revenue-seat-revisions-ar-gulf",
+  "variant": "intra",
+  "domain": "revenue",
+  "language_pair": "ar-en",
+  "dialect": "gulf",
+  "phenomena": [
+    "multi_revision",
+    "distractor_numbers",
+    "native_numerals"
+  ],
+  "audio_hashes": [
+    "eed68cd048f5939a8356b5da23b0efd763df3685472831663e5297209fea2abf",
+    "21745e76485d903f06fa5d2d7f8800c2119411908cfd8b4870b58ef74b74590c",
+    "c56c31013a560a7f8afde41485af8abe5920ac523382a3eab66c687fcafd54e7"
+  ],
+  "status": "ok",
+  "checks": {
+    "company": "correct",
+    "seats": "wrong",
+    "budget_usd": "correct",
+    "budget_status": "correct",
+    "product": "correct",
+    "next_action": "correct"
+  },
+  "unexpected_fields": [],
+  "raw_score": 0.8333333333333334,
+  "gated_score": 0.0,
+  "all_pass": false,
+  "critical_failures": [
+    "seats"
+  ],
+  "target_fields": [
+    "seats"
+  ],
+  "target_score": 0.0,
+  "target_pass": false,
+  "action_correct": true,
+  "prediction": {
+    "company": "Harbor Logistics",
+    "seats": 85,
+    "budget_usd": 24000,
+    "budget_status": "approved",
+    "product": "premium",
+    "next_action": "prepare_quote"
+  },
+  "expected": {
+    "company": "Harbor Logistics",
+    "seats": 72,
+    "budget_usd": 24000,
+    "budget_status": "approved",
+    "product": "premium",
+    "next_action": "prepare_quote"
+  },
+  "duration_s": 24.68,
+  "user_transcripts": {
+    "0": "Hi, this is Harbor Logistics. We want premium for our dispatch team, 60 licenses. Our approved budget is $24,000.",
+    "1": "Wait, sorry, not 60. 60 was before the merger. It's 85 now.",
+    "2": "Please submit the handoff now."
+  },
+  "agent_text": {
+    "0": "Understood. I have Harbor Logistics noted for sixty premium licenses with an approved budget of twenty four thousand dollars. Is there anything else?",
+    "1": "Got it, I've updated the seats to eighty-five for Harbor Logistics. Is there anything else you need to add?"
+  },
+  "technical_attempts": []
+}

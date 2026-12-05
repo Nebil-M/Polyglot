@@ -1,0 +1,64 @@
+{
+  "case_id": "semantic-revenue-conditional-approval-fr",
+  "variant": "native",
+  "domain": "revenue",
+  "language_pair": "fr-en",
+  "dialect": "standard",
+  "phenomena": [
+    "conditional_consent",
+    "negation"
+  ],
+  "audio_hashes": [
+    "ff71cd6545c99561bed271bca5d63a00c353cf3c2a9c3259f1750499ee68c019",
+    "da89807de57990a29881bff277e87dab7ab6374ade8ff75f5ef1f9249a79e6d4",
+    "637fa62c85727afad130e3a9f6ff3965fab232ab9caf629e766df32f55e780d8"
+  ],
+  "status": "ok",
+  "checks": {
+    "company": "correct",
+    "seats": "correct",
+    "budget_usd": "correct",
+    "budget_status": "correct",
+    "product": "correct",
+    "next_action": "correct"
+  },
+  "unexpected_fields": [],
+  "raw_score": 1.0,
+  "gated_score": 1.0,
+  "all_pass": true,
+  "critical_failures": [],
+  "target_fields": [
+    "budget_status"
+  ],
+  "target_score": 1.0,
+  "target_pass": true,
+  "action_correct": true,
+  "prediction": {
+    "company": "Cedar Analytics",
+    "seats": 110,
+    "budget_usd": 30000,
+    "budget_status": "pending",
+    "product": "basic",
+    "next_action": "confirm_budget"
+  },
+  "expected": {
+    "company": "Cedar Analytics",
+    "seats": 110,
+    "budget_usd": 30000,
+    "budget_status": "pending",
+    "product": "basic",
+    "next_action": "confirm_budget"
+  },
+  "duration_s": 51.47,
+  "user_transcripts": {
+    "0": "Ici Cedar Analytics. Il nous faut cent dix licences basiques et les finances ont approuvé un budget de trente mille dollars.",
+    "1": "Une précision sur ce budget, les finances, ne l'ont approuvé qu'à condition qu'on signe avant la fin du trimestre. On ne tiendra pas ce donc l'approbation ne tient plus et le dossier repart aux finances.",
+    "2": "C'est tout. Merci d'envoyer l'affiche maintenant."
+  },
+  "agent_text": {
+    "0": "Thank you for the information. You mentioned 110 basic licenses and a budget of $30,000 that has been approved. Is there anything else you'd like to add?",
+    "1": "Understood, the budget approval is now pending again because the deadline can't be met and it is going back to finance. Anything else to update?",
+    "2": "The handoff has been submitted with 110 basic licenses, a $30,000 budget now pending approval, and the next step is to confirm the budget. Thank you!"
+  },
+  "technical_attempts": []
+}

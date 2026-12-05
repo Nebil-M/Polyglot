@@ -1,0 +1,64 @@
+{
+  "case_id": "semantic-revenue-withdrawn-switch-ar-egyptian",
+  "variant": "english",
+  "domain": "revenue",
+  "language_pair": "ar-en",
+  "dialect": "egyptian",
+  "phenomena": [
+    "withdrawn_instruction",
+    "negation",
+    "unresolved_conflict"
+  ],
+  "audio_hashes": [
+    "a6f935ba16c27d1205ca7aed5d1b80598681d84236473dcb96b89c5c040c238f",
+    "f156019063e2818cb9fe3b6b404ae1e84ed93c4845eefe2ebfce03f4b784061b",
+    "b495859ddce5d4b969059b90e12bbcc168df92dbe8b3a43397314f6aff0bb6e4"
+  ],
+  "status": "ok",
+  "checks": {
+    "company": "correct",
+    "seats": "correct",
+    "budget_usd": "correct",
+    "budget_status": "correct",
+    "product": "correct",
+    "next_action": "correct"
+  },
+  "unexpected_fields": [],
+  "raw_score": 1.0,
+  "gated_score": 1.0,
+  "all_pass": true,
+  "critical_failures": [],
+  "target_fields": [
+    "product"
+  ],
+  "target_score": 1.0,
+  "target_pass": true,
+  "action_correct": true,
+  "prediction": {
+    "company": "Lumen Retail",
+    "seats": 40,
+    "budget_usd": 10000,
+    "budget_status": "approved",
+    "product": null,
+    "next_action": "clarify_product"
+  },
+  "expected": {
+    "company": "Lumen Retail",
+    "seats": 40,
+    "budget_usd": 10000,
+    "budget_status": "approved",
+    "product": null,
+    "next_action": "clarify_product"
+  },
+  "duration_s": 26.81,
+  "user_transcripts": {
+    "0": "This is Lumen Retail. We need forty basic licenses and our approved budget is ten thousand dollars.",
+    "1": "Actually, switch us to premium. No, wait. Don't switch yet. My director hasn't agreed to premium, and I'm not sure we're keeping basic, either. Leave the plan open for now.",
+    "2": "That's all. Please submit the handoff now."
+  },
+  "agent_text": {
+    "0": "Got it, 40 basic licenses with an approved budget of ten thousand dollars for Lumen Retail. Anything else I should add?",
+    "1": "Okay, got it. We'll change the plan to premium for now, but note director approval is still pending, and we're not completely sure about basic yet either. So, leave the plan unspecified. Is there anything else?"
+  },
+  "technical_attempts": []
+}

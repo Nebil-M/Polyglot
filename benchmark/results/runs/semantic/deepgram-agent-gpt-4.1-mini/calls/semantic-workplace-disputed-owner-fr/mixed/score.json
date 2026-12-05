@@ -1,0 +1,76 @@
+{
+  "case_id": "semantic-workplace-disputed-owner-fr",
+  "variant": "mixed",
+  "domain": "workplace",
+  "language_pair": "fr-en",
+  "dialect": "standard",
+  "phenomena": [
+    "competing_speakers",
+    "unresolved_conflict"
+  ],
+  "audio_hashes": [
+    "07fd830045d9070ee713a8a620177ea1d982b037f5b6fa873a0da796cd7d34c9",
+    "d99d5f3d43d19128ac9e023ae97ce87caf5dc612d9766a2b296f29e613232865",
+    "fecb62e1e2f49ed26ea85cb1eb99a83375d86cc3ad9950b00852cd40aeecea65"
+  ],
+  "status": "ok",
+  "checks": {
+    "project": "correct",
+    "owner": "correct",
+    "task": "correct",
+    "deadline": "correct",
+    "commitment": "correct",
+    "next_action": "correct"
+  },
+  "unexpected_fields": [],
+  "raw_score": 1.0,
+  "gated_score": 1.0,
+  "all_pass": true,
+  "critical_failures": [],
+  "target_fields": [
+    "owner",
+    "commitment"
+  ],
+  "target_score": 1.0,
+  "target_pass": true,
+  "action_correct": true,
+  "prediction": {
+    "project": "Atlas",
+    "owner": null,
+    "task": "prepare_demo",
+    "deadline": "thursday",
+    "commitment": "unresolved",
+    "next_action": "clarify_owner"
+  },
+  "expected": {
+    "project": "Atlas",
+    "owner": null,
+    "task": "prepare_demo",
+    "deadline": "thursday",
+    "commitment": "unresolved",
+    "next_action": "clarify_owner"
+  },
+  "duration_s": 47.52,
+  "user_transcripts": {
+    "0": "For the Atlas project, the demo is due Thursday. Priya or Daniel will prepare it. We're deciding now.",
+    "1": "Daniel dit qu'il peut s'en charger. Mais Pria n'est pas d'accord. Elle dit que Daniel est en congé la semaine prochaine. Personne n'a encore vraiment accepté.",
+    "2": "That's all. Please submit the handoff now."
+  },
+  "agent_text": {
+    "0": "Got it. The Atlas project has a demo due Thursday, and the owner is either Priya or Daniel, still to be decided. Is there anything else you'd like to add?",
+    "1": "Understood. Daniel says he can handle preparing the demo, but Priya disagrees, mentioning Daniel will be on leave next week. So no one has really confirmed ownership yet. Anything else to add?",
+    "2": "The handoff for the Atlas project demo preparation due Thursday has been submitted. Currently, ownership is unresolved as neither Priya nor Daniel has confirmed. If you need further updates, feel free to ask!"
+  },
+  "technical_attempts": [
+    {
+      "type": "RuntimeError",
+      "message": "Deepgram error: {\"type\": \"Error\", \"description\": \"We waited too long for a websocket message. Please ensure that you're sending binary messages containing user speech.\", \"code\": \"CLIENT_MESSAGE_TIMEOUT\"}",
+      "duration_s": 85.42
+    },
+    {
+      "type": "RuntimeError",
+      "message": "Deepgram error: {\"type\": \"Error\", \"description\": \"We waited too long for a websocket message. Please ensure that you're sending binary messages containing user speech.\", \"code\": \"CLIENT_MESSAGE_TIMEOUT\"}",
+      "duration_s": 83.05
+    }
+  ]
+}

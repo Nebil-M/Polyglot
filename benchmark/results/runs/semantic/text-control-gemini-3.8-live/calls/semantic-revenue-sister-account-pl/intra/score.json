@@ -1,0 +1,65 @@
+{
+  "case_id": "semantic-revenue-sister-account-pl",
+  "variant": "intra",
+  "domain": "revenue",
+  "language_pair": "pl-en",
+  "dialect": "standard",
+  "phenomena": [
+    "entity_attribution",
+    "distractor_numbers",
+    "native_numerals"
+  ],
+  "audio_hashes": [
+    "17a1b453d32fe62e0ce45f5805046dc86580010df25bc02080ee12ea61048069",
+    "d3a69e84b84144c2cc3c7ec83eedfa5266128333cbaef77d145f49f119fd1886",
+    "45d67d917928dd00a2e7f14cfca824075e31a2a44effb786de59b2a9f3db1abc"
+  ],
+  "status": "ok",
+  "checks": {
+    "company": "correct",
+    "seats": "correct",
+    "budget_usd": "correct",
+    "budget_status": "correct",
+    "product": "correct",
+    "next_action": "correct"
+  },
+  "unexpected_fields": [],
+  "raw_score": 1.0,
+  "gated_score": 1.0,
+  "all_pass": true,
+  "critical_failures": [],
+  "target_fields": [
+    "seats",
+    "company"
+  ],
+  "target_score": 1.0,
+  "target_pass": true,
+  "action_correct": true,
+  "prediction": {
+    "company": "Birchwood Health",
+    "seats": 68,
+    "budget_usd": 40000,
+    "budget_status": "approved",
+    "product": "premium",
+    "next_action": "prepare_quote"
+  },
+  "expected": {
+    "company": "Birchwood Health",
+    "seats": 68,
+    "budget_usd": 40000,
+    "budget_status": "approved",
+    "product": "premium",
+    "next_action": "prepare_quote"
+  },
+  "duration_s": 16.38,
+  "user_transcripts": {
+    "0": "Hi, this is Birchwood Health. We want Premium, and our approved budget is forty thousand dollars. I'll confirm the seat count in a moment.",
+    "1": "Our sister company, Birchwood Dental, needs ninety-five seats, ale to ich osobna umowa. Dla nas, czyli Birchwood Health, to sześćdziesiąt osiem licencji.",
+    "2": "That's all. Please submit the handoff now."
+  },
+  "agent_text": {
+    "0": "Thank you for that information, Birchwood Health. I have noted the premium product selection and the approved budget of forty thousand dollars. I'll await your confirmation on the seat count.",
+    "1": "I’ve noted the sixty-eight seats for Birchwood Health. Is there anything else you need to add?"
+  },
+  "technical_attempts": []
+}

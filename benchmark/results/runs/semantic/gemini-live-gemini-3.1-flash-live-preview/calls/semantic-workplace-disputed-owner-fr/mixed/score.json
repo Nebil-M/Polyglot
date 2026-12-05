@@ -1,0 +1,64 @@
+{
+  "case_id": "semantic-workplace-disputed-owner-fr",
+  "variant": "mixed",
+  "domain": "workplace",
+  "language_pair": "fr-en",
+  "dialect": "standard",
+  "phenomena": [
+    "competing_speakers",
+    "unresolved_conflict"
+  ],
+  "audio_hashes": [
+    "07fd830045d9070ee713a8a620177ea1d982b037f5b6fa873a0da796cd7d34c9",
+    "d99d5f3d43d19128ac9e023ae97ce87caf5dc612d9766a2b296f29e613232865",
+    "fecb62e1e2f49ed26ea85cb1eb99a83375d86cc3ad9950b00852cd40aeecea65"
+  ],
+  "status": "ok",
+  "checks": {
+    "project": "correct",
+    "owner": "correct",
+    "task": "correct",
+    "deadline": "correct",
+    "commitment": "correct",
+    "next_action": "correct"
+  },
+  "unexpected_fields": [],
+  "raw_score": 1.0,
+  "gated_score": 1.0,
+  "all_pass": true,
+  "critical_failures": [],
+  "target_fields": [
+    "owner",
+    "commitment"
+  ],
+  "target_score": 1.0,
+  "target_pass": true,
+  "action_correct": true,
+  "prediction": {
+    "project": "Atlas",
+    "owner": null,
+    "task": "prepare_demo",
+    "deadline": "thursday",
+    "commitment": "unresolved",
+    "next_action": "clarify_owner"
+  },
+  "expected": {
+    "project": "Atlas",
+    "owner": null,
+    "task": "prepare_demo",
+    "deadline": "thursday",
+    "commitment": "unresolved",
+    "next_action": "clarify_owner"
+  },
+  "duration_s": 24.91,
+  "user_transcripts": {
+    "0": "For the Atlas project, the demo is due Thursday. Priya or Daniel will prepare it. We're deciding now.",
+    "1": "Daniel dit qu'il peut s'en charger, mais Priya n'est pas d'accord. Elle dit que Daniel est en congé la semaine prochaine. Personne n'a encore vraiment accepté.",
+    "2": "That's all. Please submit the handoff now."
+  },
+  "agent_text": {
+    "0": "Okay, I have Atlas project, demo preparation, Thursday deadline, and Priya or Daniel potentially owning it. Is there anything else?",
+    "1": "Understood, so Daniel volunteered, but Priya noted he will be away, so ownership is still unresolved. Is there anything else to add?"
+  },
+  "technical_attempts": []
+}

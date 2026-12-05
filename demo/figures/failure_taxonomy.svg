@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8" standalone="no"?>
 <!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
   "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
-<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="1264.601953pt" height="573.689166pt" viewBox="0 0 1264.601953 573.689166" xmlns="http://www.w3.org/2000/svg" version="1.1">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="932.04pt" height="573.689166pt" viewBox="0 0 932.04 573.689166" xmlns="http://www.w3.org/2000/svg" version="1.1">
  <metadata>
   <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
    <cc:Work>
@@ -21,8 +21,8 @@
  <g id="figure_1">
   <g id="patch_1">
    <path d="M 0 573.689166 
-L 1264.601953 573.689166 
-L 1264.601953 0 
+L 932.04 573.689166 
+L 932.04 0 
 L 0 0 
 z
 " style="fill: #ffffff"/>
@@ -3136,7 +3136,7 @@ z
    </g>
   </g>
   <g id="text_48">
-   <!-- polyglot-hard-v3-exact + polyglot-hard-v3b-exact + polyglot-hard-v4-stacked  ·  headline: 2 relative_date case(s) excluded  ·  trial 1  ·  rule-based classes from submitted vs expected (see failure_taxonomy.csv) -->
+   <!-- polyglot-exact  ·  headline: 2 relative_date case(s) excluded  ·  trial 1  ·  rule-based classes from submitted vs expected (see failure_taxonomy.csv) -->
    <g style="fill: #444444" transform="translate(10.8 46.008) scale(0.135 -0.135)">
     <defs>
      <path id="ArialMT-78" d="M 47 0 
@@ -3155,36 +3155,6 @@ L 1781 1031
 L 1600 1309 
 L 728 0 
 L 47 0 
-z
-" transform="scale(0.015625)"/>
-     <path id="ArialMT-2b" d="M 1603 741 
-L 1603 1997 
-L 356 1997 
-L 356 2522 
-L 1603 2522 
-L 1603 3769 
-L 2134 3769 
-L 2134 2522 
-L 3381 2522 
-L 3381 1997 
-L 2134 1997 
-L 2134 741 
-L 1603 741 
-z
-" transform="scale(0.015625)"/>
-     <path id="ArialMT-6b" d="M 425 0 
-L 425 4581 
-L 988 4581 
-L 988 1969 
-L 2319 3319 
-L 3047 3319 
-L 1778 2088 
-L 3175 0 
-L 2481 0 
-L 1384 1697 
-L 988 1316 
-L 988 0 
-L 425 0 
 z
 " transform="scale(0.015625)"/>
      <path id="ArialMT-b7" d="M 744 1991 
@@ -3224,208 +3194,147 @@ z
     <use xlink:href="#ArialMT-6f" transform="translate(261.279297 0)"/>
     <use xlink:href="#ArialMT-74" transform="translate(316.894531 0)"/>
     <use xlink:href="#ArialMT-2d" transform="translate(344.677734 0)"/>
-    <use xlink:href="#ArialMT-68" transform="translate(377.978516 0)"/>
-    <use xlink:href="#ArialMT-61" transform="translate(433.59375 0)"/>
-    <use xlink:href="#ArialMT-72" transform="translate(489.208984 0)"/>
-    <use xlink:href="#ArialMT-64" transform="translate(522.509766 0)"/>
-    <use xlink:href="#ArialMT-2d" transform="translate(578.125 0)"/>
-    <use xlink:href="#ArialMT-76" transform="translate(611.425781 0)"/>
-    <use xlink:href="#ArialMT-33" transform="translate(661.425781 0)"/>
-    <use xlink:href="#ArialMT-2d" transform="translate(717.041016 0)"/>
-    <use xlink:href="#ArialMT-65" transform="translate(750.341797 0)"/>
-    <use xlink:href="#ArialMT-78" transform="translate(805.957031 0)"/>
-    <use xlink:href="#ArialMT-61" transform="translate(855.957031 0)"/>
-    <use xlink:href="#ArialMT-63" transform="translate(911.572266 0)"/>
-    <use xlink:href="#ArialMT-74" transform="translate(961.572266 0)"/>
-    <use xlink:href="#ArialMT-20" transform="translate(989.355469 0)"/>
-    <use xlink:href="#ArialMT-2b" transform="translate(1017.138672 0)"/>
-    <use xlink:href="#ArialMT-20" transform="translate(1075.537109 0)"/>
-    <use xlink:href="#ArialMT-70" transform="translate(1103.320312 0)"/>
-    <use xlink:href="#ArialMT-6f" transform="translate(1158.935547 0)"/>
-    <use xlink:href="#ArialMT-6c" transform="translate(1214.550781 0)"/>
-    <use xlink:href="#ArialMT-79" transform="translate(1236.767578 0)"/>
-    <use xlink:href="#ArialMT-67" transform="translate(1286.767578 0)"/>
-    <use xlink:href="#ArialMT-6c" transform="translate(1342.382812 0)"/>
-    <use xlink:href="#ArialMT-6f" transform="translate(1364.599609 0)"/>
-    <use xlink:href="#ArialMT-74" transform="translate(1420.214844 0)"/>
-    <use xlink:href="#ArialMT-2d" transform="translate(1447.998047 0)"/>
-    <use xlink:href="#ArialMT-68" transform="translate(1481.298828 0)"/>
-    <use xlink:href="#ArialMT-61" transform="translate(1536.914062 0)"/>
-    <use xlink:href="#ArialMT-72" transform="translate(1592.529297 0)"/>
-    <use xlink:href="#ArialMT-64" transform="translate(1625.830078 0)"/>
-    <use xlink:href="#ArialMT-2d" transform="translate(1681.445312 0)"/>
-    <use xlink:href="#ArialMT-76" transform="translate(1714.746094 0)"/>
-    <use xlink:href="#ArialMT-33" transform="translate(1764.746094 0)"/>
-    <use xlink:href="#ArialMT-62" transform="translate(1820.361328 0)"/>
-    <use xlink:href="#ArialMT-2d" transform="translate(1875.976562 0)"/>
-    <use xlink:href="#ArialMT-65" transform="translate(1909.277344 0)"/>
-    <use xlink:href="#ArialMT-78" transform="translate(1964.892578 0)"/>
-    <use xlink:href="#ArialMT-61" transform="translate(2014.892578 0)"/>
-    <use xlink:href="#ArialMT-63" transform="translate(2070.507812 0)"/>
-    <use xlink:href="#ArialMT-74" transform="translate(2120.507812 0)"/>
-    <use xlink:href="#ArialMT-20" transform="translate(2148.291016 0)"/>
-    <use xlink:href="#ArialMT-2b" transform="translate(2176.074219 0)"/>
-    <use xlink:href="#ArialMT-20" transform="translate(2234.472656 0)"/>
-    <use xlink:href="#ArialMT-70" transform="translate(2262.255859 0)"/>
-    <use xlink:href="#ArialMT-6f" transform="translate(2317.871094 0)"/>
-    <use xlink:href="#ArialMT-6c" transform="translate(2373.486328 0)"/>
-    <use xlink:href="#ArialMT-79" transform="translate(2395.703125 0)"/>
-    <use xlink:href="#ArialMT-67" transform="translate(2445.703125 0)"/>
-    <use xlink:href="#ArialMT-6c" transform="translate(2501.318359 0)"/>
-    <use xlink:href="#ArialMT-6f" transform="translate(2523.535156 0)"/>
-    <use xlink:href="#ArialMT-74" transform="translate(2579.150391 0)"/>
-    <use xlink:href="#ArialMT-2d" transform="translate(2606.933594 0)"/>
-    <use xlink:href="#ArialMT-68" transform="translate(2640.234375 0)"/>
-    <use xlink:href="#ArialMT-61" transform="translate(2695.849609 0)"/>
-    <use xlink:href="#ArialMT-72" transform="translate(2751.464844 0)"/>
-    <use xlink:href="#ArialMT-64" transform="translate(2784.765625 0)"/>
-    <use xlink:href="#ArialMT-2d" transform="translate(2840.380859 0)"/>
-    <use xlink:href="#ArialMT-76" transform="translate(2873.681641 0)"/>
-    <use xlink:href="#ArialMT-34" transform="translate(2923.681641 0)"/>
-    <use xlink:href="#ArialMT-2d" transform="translate(2979.296875 0)"/>
-    <use xlink:href="#ArialMT-73" transform="translate(3012.597656 0)"/>
-    <use xlink:href="#ArialMT-74" transform="translate(3062.597656 0)"/>
-    <use xlink:href="#ArialMT-61" transform="translate(3090.380859 0)"/>
-    <use xlink:href="#ArialMT-63" transform="translate(3145.996094 0)"/>
-    <use xlink:href="#ArialMT-6b" transform="translate(3195.996094 0)"/>
-    <use xlink:href="#ArialMT-65" transform="translate(3245.996094 0)"/>
-    <use xlink:href="#ArialMT-64" transform="translate(3301.611328 0)"/>
-    <use xlink:href="#ArialMT-20" transform="translate(3357.226562 0)"/>
-    <use xlink:href="#ArialMT-20" transform="translate(3385.009766 0)"/>
-    <use xlink:href="#ArialMT-b7" transform="translate(3412.792969 0)"/>
-    <use xlink:href="#ArialMT-20" transform="translate(3446.09375 0)"/>
-    <use xlink:href="#ArialMT-20" transform="translate(3473.876953 0)"/>
-    <use xlink:href="#ArialMT-68" transform="translate(3501.660156 0)"/>
-    <use xlink:href="#ArialMT-65" transform="translate(3557.275391 0)"/>
-    <use xlink:href="#ArialMT-61" transform="translate(3612.890625 0)"/>
-    <use xlink:href="#ArialMT-64" transform="translate(3668.505859 0)"/>
-    <use xlink:href="#ArialMT-6c" transform="translate(3724.121094 0)"/>
-    <use xlink:href="#ArialMT-69" transform="translate(3746.337891 0)"/>
-    <use xlink:href="#ArialMT-6e" transform="translate(3768.554688 0)"/>
-    <use xlink:href="#ArialMT-65" transform="translate(3824.169922 0)"/>
-    <use xlink:href="#ArialMT-3a" transform="translate(3879.785156 0)"/>
-    <use xlink:href="#ArialMT-20" transform="translate(3907.568359 0)"/>
-    <use xlink:href="#ArialMT-32" transform="translate(3935.351562 0)"/>
-    <use xlink:href="#ArialMT-20" transform="translate(3990.966797 0)"/>
-    <use xlink:href="#ArialMT-72" transform="translate(4018.75 0)"/>
-    <use xlink:href="#ArialMT-65" transform="translate(4052.050781 0)"/>
-    <use xlink:href="#ArialMT-6c" transform="translate(4107.666016 0)"/>
-    <use xlink:href="#ArialMT-61" transform="translate(4129.882812 0)"/>
-    <use xlink:href="#ArialMT-74" transform="translate(4185.498047 0)"/>
-    <use xlink:href="#ArialMT-69" transform="translate(4213.28125 0)"/>
-    <use xlink:href="#ArialMT-76" transform="translate(4235.498047 0)"/>
-    <use xlink:href="#ArialMT-65" transform="translate(4285.498047 0)"/>
-    <use xlink:href="#ArialMT-5f" transform="translate(4341.113281 0)"/>
-    <use xlink:href="#ArialMT-64" transform="translate(4396.728516 0)"/>
-    <use xlink:href="#ArialMT-61" transform="translate(4452.34375 0)"/>
-    <use xlink:href="#ArialMT-74" transform="translate(4507.958984 0)"/>
-    <use xlink:href="#ArialMT-65" transform="translate(4535.742188 0)"/>
-    <use xlink:href="#ArialMT-20" transform="translate(4591.357422 0)"/>
-    <use xlink:href="#ArialMT-63" transform="translate(4619.140625 0)"/>
-    <use xlink:href="#ArialMT-61" transform="translate(4669.140625 0)"/>
-    <use xlink:href="#ArialMT-73" transform="translate(4724.755859 0)"/>
-    <use xlink:href="#ArialMT-65" transform="translate(4774.755859 0)"/>
-    <use xlink:href="#ArialMT-28" transform="translate(4830.371094 0)"/>
-    <use xlink:href="#ArialMT-73" transform="translate(4863.671875 0)"/>
-    <use xlink:href="#ArialMT-29" transform="translate(4913.671875 0)"/>
-    <use xlink:href="#ArialMT-20" transform="translate(4946.972656 0)"/>
-    <use xlink:href="#ArialMT-65" transform="translate(4974.755859 0)"/>
-    <use xlink:href="#ArialMT-78" transform="translate(5030.371094 0)"/>
-    <use xlink:href="#ArialMT-63" transform="translate(5080.371094 0)"/>
-    <use xlink:href="#ArialMT-6c" transform="translate(5130.371094 0)"/>
-    <use xlink:href="#ArialMT-75" transform="translate(5152.587891 0)"/>
-    <use xlink:href="#ArialMT-64" transform="translate(5208.203125 0)"/>
-    <use xlink:href="#ArialMT-65" transform="translate(5263.818359 0)"/>
-    <use xlink:href="#ArialMT-64" transform="translate(5319.433594 0)"/>
-    <use xlink:href="#ArialMT-20" transform="translate(5375.048828 0)"/>
-    <use xlink:href="#ArialMT-20" transform="translate(5402.832031 0)"/>
-    <use xlink:href="#ArialMT-b7" transform="translate(5430.615234 0)"/>
-    <use xlink:href="#ArialMT-20" transform="translate(5463.916016 0)"/>
-    <use xlink:href="#ArialMT-20" transform="translate(5491.699219 0)"/>
-    <use xlink:href="#ArialMT-74" transform="translate(5519.482422 0)"/>
-    <use xlink:href="#ArialMT-72" transform="translate(5547.265625 0)"/>
-    <use xlink:href="#ArialMT-69" transform="translate(5580.566406 0)"/>
-    <use xlink:href="#ArialMT-61" transform="translate(5602.783203 0)"/>
-    <use xlink:href="#ArialMT-6c" transform="translate(5658.398438 0)"/>
-    <use xlink:href="#ArialMT-20" transform="translate(5680.615234 0)"/>
-    <use xlink:href="#ArialMT-31" transform="translate(5708.398438 0)"/>
-    <use xlink:href="#ArialMT-20" transform="translate(5764.013672 0)"/>
-    <use xlink:href="#ArialMT-20" transform="translate(5791.796875 0)"/>
-    <use xlink:href="#ArialMT-b7" transform="translate(5819.580078 0)"/>
-    <use xlink:href="#ArialMT-20" transform="translate(5852.880859 0)"/>
-    <use xlink:href="#ArialMT-20" transform="translate(5880.664062 0)"/>
-    <use xlink:href="#ArialMT-72" transform="translate(5908.447266 0)"/>
-    <use xlink:href="#ArialMT-75" transform="translate(5941.748047 0)"/>
-    <use xlink:href="#ArialMT-6c" transform="translate(5997.363281 0)"/>
-    <use xlink:href="#ArialMT-65" transform="translate(6019.580078 0)"/>
-    <use xlink:href="#ArialMT-2d" transform="translate(6075.195312 0)"/>
-    <use xlink:href="#ArialMT-62" transform="translate(6108.496094 0)"/>
-    <use xlink:href="#ArialMT-61" transform="translate(6164.111328 0)"/>
-    <use xlink:href="#ArialMT-73" transform="translate(6219.726562 0)"/>
-    <use xlink:href="#ArialMT-65" transform="translate(6269.726562 0)"/>
-    <use xlink:href="#ArialMT-64" transform="translate(6325.341797 0)"/>
-    <use xlink:href="#ArialMT-20" transform="translate(6380.957031 0)"/>
-    <use xlink:href="#ArialMT-63" transform="translate(6408.740234 0)"/>
-    <use xlink:href="#ArialMT-6c" transform="translate(6458.740234 0)"/>
-    <use xlink:href="#ArialMT-61" transform="translate(6480.957031 0)"/>
-    <use xlink:href="#ArialMT-73" transform="translate(6536.572266 0)"/>
-    <use xlink:href="#ArialMT-73" transform="translate(6586.572266 0)"/>
-    <use xlink:href="#ArialMT-65" transform="translate(6636.572266 0)"/>
-    <use xlink:href="#ArialMT-73" transform="translate(6692.1875 0)"/>
-    <use xlink:href="#ArialMT-20" transform="translate(6742.1875 0)"/>
-    <use xlink:href="#ArialMT-66" transform="translate(6769.970703 0)"/>
-    <use xlink:href="#ArialMT-72" transform="translate(6797.753906 0)"/>
-    <use xlink:href="#ArialMT-6f" transform="translate(6831.054688 0)"/>
-    <use xlink:href="#ArialMT-6d" transform="translate(6886.669922 0)"/>
-    <use xlink:href="#ArialMT-20" transform="translate(6969.970703 0)"/>
-    <use xlink:href="#ArialMT-73" transform="translate(6997.753906 0)"/>
-    <use xlink:href="#ArialMT-75" transform="translate(7047.753906 0)"/>
-    <use xlink:href="#ArialMT-62" transform="translate(7103.369141 0)"/>
-    <use xlink:href="#ArialMT-6d" transform="translate(7158.984375 0)"/>
-    <use xlink:href="#ArialMT-69" transform="translate(7242.285156 0)"/>
-    <use xlink:href="#ArialMT-74" transform="translate(7264.501953 0)"/>
-    <use xlink:href="#ArialMT-74" transform="translate(7292.285156 0)"/>
-    <use xlink:href="#ArialMT-65" transform="translate(7320.068359 0)"/>
-    <use xlink:href="#ArialMT-64" transform="translate(7375.683594 0)"/>
-    <use xlink:href="#ArialMT-20" transform="translate(7431.298828 0)"/>
-    <use xlink:href="#ArialMT-76" transform="translate(7459.082031 0)"/>
-    <use xlink:href="#ArialMT-73" transform="translate(7509.082031 0)"/>
-    <use xlink:href="#ArialMT-20" transform="translate(7559.082031 0)"/>
-    <use xlink:href="#ArialMT-65" transform="translate(7586.865234 0)"/>
-    <use xlink:href="#ArialMT-78" transform="translate(7642.480469 0)"/>
-    <use xlink:href="#ArialMT-70" transform="translate(7692.480469 0)"/>
-    <use xlink:href="#ArialMT-65" transform="translate(7748.095703 0)"/>
-    <use xlink:href="#ArialMT-63" transform="translate(7803.710938 0)"/>
-    <use xlink:href="#ArialMT-74" transform="translate(7853.710938 0)"/>
-    <use xlink:href="#ArialMT-65" transform="translate(7881.494141 0)"/>
-    <use xlink:href="#ArialMT-64" transform="translate(7937.109375 0)"/>
-    <use xlink:href="#ArialMT-20" transform="translate(7992.724609 0)"/>
-    <use xlink:href="#ArialMT-28" transform="translate(8020.507812 0)"/>
-    <use xlink:href="#ArialMT-73" transform="translate(8053.808594 0)"/>
-    <use xlink:href="#ArialMT-65" transform="translate(8103.808594 0)"/>
-    <use xlink:href="#ArialMT-65" transform="translate(8159.423828 0)"/>
-    <use xlink:href="#ArialMT-20" transform="translate(8215.039062 0)"/>
-    <use xlink:href="#ArialMT-66" transform="translate(8242.822266 0)"/>
-    <use xlink:href="#ArialMT-61" transform="translate(8270.605469 0)"/>
-    <use xlink:href="#ArialMT-69" transform="translate(8326.220703 0)"/>
-    <use xlink:href="#ArialMT-6c" transform="translate(8348.4375 0)"/>
-    <use xlink:href="#ArialMT-75" transform="translate(8370.654297 0)"/>
-    <use xlink:href="#ArialMT-72" transform="translate(8426.269531 0)"/>
-    <use xlink:href="#ArialMT-65" transform="translate(8459.570312 0)"/>
-    <use xlink:href="#ArialMT-5f" transform="translate(8515.185547 0)"/>
-    <use xlink:href="#ArialMT-74" transform="translate(8570.800781 0)"/>
-    <use xlink:href="#ArialMT-61" transform="translate(8598.583984 0)"/>
-    <use xlink:href="#ArialMT-78" transform="translate(8654.199219 0)"/>
-    <use xlink:href="#ArialMT-6f" transform="translate(8704.199219 0)"/>
-    <use xlink:href="#ArialMT-6e" transform="translate(8759.814453 0)"/>
-    <use xlink:href="#ArialMT-6f" transform="translate(8815.429688 0)"/>
-    <use xlink:href="#ArialMT-6d" transform="translate(8871.044922 0)"/>
-    <use xlink:href="#ArialMT-79" transform="translate(8954.345703 0)"/>
-    <use xlink:href="#ArialMT-2e" transform="translate(8996.970703 0)"/>
-    <use xlink:href="#ArialMT-63" transform="translate(9024.753906 0)"/>
-    <use xlink:href="#ArialMT-73" transform="translate(9074.753906 0)"/>
-    <use xlink:href="#ArialMT-76" transform="translate(9124.753906 0)"/>
-    <use xlink:href="#ArialMT-29" transform="translate(9174.753906 0)"/>
+    <use xlink:href="#ArialMT-65" transform="translate(377.978516 0)"/>
+    <use xlink:href="#ArialMT-78" transform="translate(433.59375 0)"/>
+    <use xlink:href="#ArialMT-61" transform="translate(483.59375 0)"/>
+    <use xlink:href="#ArialMT-63" transform="translate(539.208984 0)"/>
+    <use xlink:href="#ArialMT-74" transform="translate(589.208984 0)"/>
+    <use xlink:href="#ArialMT-20" transform="translate(616.992188 0)"/>
+    <use xlink:href="#ArialMT-20" transform="translate(644.775391 0)"/>
+    <use xlink:href="#ArialMT-b7" transform="translate(672.558594 0)"/>
+    <use xlink:href="#ArialMT-20" transform="translate(705.859375 0)"/>
+    <use xlink:href="#ArialMT-20" transform="translate(733.642578 0)"/>
+    <use xlink:href="#ArialMT-68" transform="translate(761.425781 0)"/>
+    <use xlink:href="#ArialMT-65" transform="translate(817.041016 0)"/>
+    <use xlink:href="#ArialMT-61" transform="translate(872.65625 0)"/>
+    <use xlink:href="#ArialMT-64" transform="translate(928.271484 0)"/>
+    <use xlink:href="#ArialMT-6c" transform="translate(983.886719 0)"/>
+    <use xlink:href="#ArialMT-69" transform="translate(1006.103516 0)"/>
+    <use xlink:href="#ArialMT-6e" transform="translate(1028.320312 0)"/>
+    <use xlink:href="#ArialMT-65" transform="translate(1083.935547 0)"/>
+    <use xlink:href="#ArialMT-3a" transform="translate(1139.550781 0)"/>
+    <use xlink:href="#ArialMT-20" transform="translate(1167.333984 0)"/>
+    <use xlink:href="#ArialMT-32" transform="translate(1195.117188 0)"/>
+    <use xlink:href="#ArialMT-20" transform="translate(1250.732422 0)"/>
+    <use xlink:href="#ArialMT-72" transform="translate(1278.515625 0)"/>
+    <use xlink:href="#ArialMT-65" transform="translate(1311.816406 0)"/>
+    <use xlink:href="#ArialMT-6c" transform="translate(1367.431641 0)"/>
+    <use xlink:href="#ArialMT-61" transform="translate(1389.648438 0)"/>
+    <use xlink:href="#ArialMT-74" transform="translate(1445.263672 0)"/>
+    <use xlink:href="#ArialMT-69" transform="translate(1473.046875 0)"/>
+    <use xlink:href="#ArialMT-76" transform="translate(1495.263672 0)"/>
+    <use xlink:href="#ArialMT-65" transform="translate(1545.263672 0)"/>
+    <use xlink:href="#ArialMT-5f" transform="translate(1600.878906 0)"/>
+    <use xlink:href="#ArialMT-64" transform="translate(1656.494141 0)"/>
+    <use xlink:href="#ArialMT-61" transform="translate(1712.109375 0)"/>
+    <use xlink:href="#ArialMT-74" transform="translate(1767.724609 0)"/>
+    <use xlink:href="#ArialMT-65" transform="translate(1795.507812 0)"/>
+    <use xlink:href="#ArialMT-20" transform="translate(1851.123047 0)"/>
+    <use xlink:href="#ArialMT-63" transform="translate(1878.90625 0)"/>
+    <use xlink:href="#ArialMT-61" transform="translate(1928.90625 0)"/>
+    <use xlink:href="#ArialMT-73" transform="translate(1984.521484 0)"/>
+    <use xlink:href="#ArialMT-65" transform="translate(2034.521484 0)"/>
+    <use xlink:href="#ArialMT-28" transform="translate(2090.136719 0)"/>
+    <use xlink:href="#ArialMT-73" transform="translate(2123.4375 0)"/>
+    <use xlink:href="#ArialMT-29" transform="translate(2173.4375 0)"/>
+    <use xlink:href="#ArialMT-20" transform="translate(2206.738281 0)"/>
+    <use xlink:href="#ArialMT-65" transform="translate(2234.521484 0)"/>
+    <use xlink:href="#ArialMT-78" transform="translate(2290.136719 0)"/>
+    <use xlink:href="#ArialMT-63" transform="translate(2340.136719 0)"/>
+    <use xlink:href="#ArialMT-6c" transform="translate(2390.136719 0)"/>
+    <use xlink:href="#ArialMT-75" transform="translate(2412.353516 0)"/>
+    <use xlink:href="#ArialMT-64" transform="translate(2467.96875 0)"/>
+    <use xlink:href="#ArialMT-65" transform="translate(2523.583984 0)"/>
+    <use xlink:href="#ArialMT-64" transform="translate(2579.199219 0)"/>
+    <use xlink:href="#ArialMT-20" transform="translate(2634.814453 0)"/>
+    <use xlink:href="#ArialMT-20" transform="translate(2662.597656 0)"/>
+    <use xlink:href="#ArialMT-b7" transform="translate(2690.380859 0)"/>
+    <use xlink:href="#ArialMT-20" transform="translate(2723.681641 0)"/>
+    <use xlink:href="#ArialMT-20" transform="translate(2751.464844 0)"/>
+    <use xlink:href="#ArialMT-74" transform="translate(2779.248047 0)"/>
+    <use xlink:href="#ArialMT-72" transform="translate(2807.03125 0)"/>
+    <use xlink:href="#ArialMT-69" transform="translate(2840.332031 0)"/>
+    <use xlink:href="#ArialMT-61" transform="translate(2862.548828 0)"/>
+    <use xlink:href="#ArialMT-6c" transform="translate(2918.164062 0)"/>
+    <use xlink:href="#ArialMT-20" transform="translate(2940.380859 0)"/>
+    <use xlink:href="#ArialMT-31" transform="translate(2968.164062 0)"/>
+    <use xlink:href="#ArialMT-20" transform="translate(3023.779297 0)"/>
+    <use xlink:href="#ArialMT-20" transform="translate(3051.5625 0)"/>
+    <use xlink:href="#ArialMT-b7" transform="translate(3079.345703 0)"/>
+    <use xlink:href="#ArialMT-20" transform="translate(3112.646484 0)"/>
+    <use xlink:href="#ArialMT-20" transform="translate(3140.429688 0)"/>
+    <use xlink:href="#ArialMT-72" transform="translate(3168.212891 0)"/>
+    <use xlink:href="#ArialMT-75" transform="translate(3201.513672 0)"/>
+    <use xlink:href="#ArialMT-6c" transform="translate(3257.128906 0)"/>
+    <use xlink:href="#ArialMT-65" transform="translate(3279.345703 0)"/>
+    <use xlink:href="#ArialMT-2d" transform="translate(3334.960938 0)"/>
+    <use xlink:href="#ArialMT-62" transform="translate(3368.261719 0)"/>
+    <use xlink:href="#ArialMT-61" transform="translate(3423.876953 0)"/>
+    <use xlink:href="#ArialMT-73" transform="translate(3479.492188 0)"/>
+    <use xlink:href="#ArialMT-65" transform="translate(3529.492188 0)"/>
+    <use xlink:href="#ArialMT-64" transform="translate(3585.107422 0)"/>
+    <use xlink:href="#ArialMT-20" transform="translate(3640.722656 0)"/>
+    <use xlink:href="#ArialMT-63" transform="translate(3668.505859 0)"/>
+    <use xlink:href="#ArialMT-6c" transform="translate(3718.505859 0)"/>
+    <use xlink:href="#ArialMT-61" transform="translate(3740.722656 0)"/>
+    <use xlink:href="#ArialMT-73" transform="translate(3796.337891 0)"/>
+    <use xlink:href="#ArialMT-73" transform="translate(3846.337891 0)"/>
+    <use xlink:href="#ArialMT-65" transform="translate(3896.337891 0)"/>
+    <use xlink:href="#ArialMT-73" transform="translate(3951.953125 0)"/>
+    <use xlink:href="#ArialMT-20" transform="translate(4001.953125 0)"/>
+    <use xlink:href="#ArialMT-66" transform="translate(4029.736328 0)"/>
+    <use xlink:href="#ArialMT-72" transform="translate(4057.519531 0)"/>
+    <use xlink:href="#ArialMT-6f" transform="translate(4090.820312 0)"/>
+    <use xlink:href="#ArialMT-6d" transform="translate(4146.435547 0)"/>
+    <use xlink:href="#ArialMT-20" transform="translate(4229.736328 0)"/>
+    <use xlink:href="#ArialMT-73" transform="translate(4257.519531 0)"/>
+    <use xlink:href="#ArialMT-75" transform="translate(4307.519531 0)"/>
+    <use xlink:href="#ArialMT-62" transform="translate(4363.134766 0)"/>
+    <use xlink:href="#ArialMT-6d" transform="translate(4418.75 0)"/>
+    <use xlink:href="#ArialMT-69" transform="translate(4502.050781 0)"/>
+    <use xlink:href="#ArialMT-74" transform="translate(4524.267578 0)"/>
+    <use xlink:href="#ArialMT-74" transform="translate(4552.050781 0)"/>
+    <use xlink:href="#ArialMT-65" transform="translate(4579.833984 0)"/>
+    <use xlink:href="#ArialMT-64" transform="translate(4635.449219 0)"/>
+    <use xlink:href="#ArialMT-20" transform="translate(4691.064453 0)"/>
+    <use xlink:href="#ArialMT-76" transform="translate(4718.847656 0)"/>
+    <use xlink:href="#ArialMT-73" transform="translate(4768.847656 0)"/>
+    <use xlink:href="#ArialMT-20" transform="translate(4818.847656 0)"/>
+    <use xlink:href="#ArialMT-65" transform="translate(4846.630859 0)"/>
+    <use xlink:href="#ArialMT-78" transform="translate(4902.246094 0)"/>
+    <use xlink:href="#ArialMT-70" transform="translate(4952.246094 0)"/>
+    <use xlink:href="#ArialMT-65" transform="translate(5007.861328 0)"/>
+    <use xlink:href="#ArialMT-63" transform="translate(5063.476562 0)"/>
+    <use xlink:href="#ArialMT-74" transform="translate(5113.476562 0)"/>
+    <use xlink:href="#ArialMT-65" transform="translate(5141.259766 0)"/>
+    <use xlink:href="#ArialMT-64" transform="translate(5196.875 0)"/>
+    <use xlink:href="#ArialMT-20" transform="translate(5252.490234 0)"/>
+    <use xlink:href="#ArialMT-28" transform="translate(5280.273438 0)"/>
+    <use xlink:href="#ArialMT-73" transform="translate(5313.574219 0)"/>
+    <use xlink:href="#ArialMT-65" transform="translate(5363.574219 0)"/>
+    <use xlink:href="#ArialMT-65" transform="translate(5419.189453 0)"/>
+    <use xlink:href="#ArialMT-20" transform="translate(5474.804688 0)"/>
+    <use xlink:href="#ArialMT-66" transform="translate(5502.587891 0)"/>
+    <use xlink:href="#ArialMT-61" transform="translate(5530.371094 0)"/>
+    <use xlink:href="#ArialMT-69" transform="translate(5585.986328 0)"/>
+    <use xlink:href="#ArialMT-6c" transform="translate(5608.203125 0)"/>
+    <use xlink:href="#ArialMT-75" transform="translate(5630.419922 0)"/>
+    <use xlink:href="#ArialMT-72" transform="translate(5686.035156 0)"/>
+    <use xlink:href="#ArialMT-65" transform="translate(5719.335938 0)"/>
+    <use xlink:href="#ArialMT-5f" transform="translate(5774.951172 0)"/>
+    <use xlink:href="#ArialMT-74" transform="translate(5830.566406 0)"/>
+    <use xlink:href="#ArialMT-61" transform="translate(5858.349609 0)"/>
+    <use xlink:href="#ArialMT-78" transform="translate(5913.964844 0)"/>
+    <use xlink:href="#ArialMT-6f" transform="translate(5963.964844 0)"/>
+    <use xlink:href="#ArialMT-6e" transform="translate(6019.580078 0)"/>
+    <use xlink:href="#ArialMT-6f" transform="translate(6075.195312 0)"/>
+    <use xlink:href="#ArialMT-6d" transform="translate(6130.810547 0)"/>
+    <use xlink:href="#ArialMT-79" transform="translate(6214.111328 0)"/>
+    <use xlink:href="#ArialMT-2e" transform="translate(6256.736328 0)"/>
+    <use xlink:href="#ArialMT-63" transform="translate(6284.519531 0)"/>
+    <use xlink:href="#ArialMT-73" transform="translate(6334.519531 0)"/>
+    <use xlink:href="#ArialMT-76" transform="translate(6384.519531 0)"/>
+    <use xlink:href="#ArialMT-29" transform="translate(6434.519531 0)"/>
    </g>
   </g>
  </g>

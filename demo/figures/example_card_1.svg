@@ -699,7 +699,7 @@ z
     </g>
    </g>
    <g id="text_2">
-    <!-- Gemini 3.8 Live, native speech-to-speech  ·  x-phone-digit-repair-ar-gulf  ·  intra  ·  polyglot-hard-v3-exact -->
+    <!-- Gemini 3.8 Live, native speech-to-speech  ·  x-phone-digit-repair-ar-gulf  ·  intra  ·  polyglot-exact -->
     <g style="fill: #555555" transform="translate(36.8 60.039609) scale(0.125 -0.125)">
      <defs>
       <path id="ArialMT-47" d="M 2638 1797 
@@ -1410,19 +1410,11 @@ z
      <use xlink:href="#ArialMT-6f" transform="translate(3912.841797 0)"/>
      <use xlink:href="#ArialMT-74" transform="translate(3968.457031 0)"/>
      <use xlink:href="#ArialMT-2d" transform="translate(3996.240234 0)"/>
-     <use xlink:href="#ArialMT-68" transform="translate(4029.541016 0)"/>
-     <use xlink:href="#ArialMT-61" transform="translate(4085.15625 0)"/>
-     <use xlink:href="#ArialMT-72" transform="translate(4140.771484 0)"/>
-     <use xlink:href="#ArialMT-64" transform="translate(4174.072266 0)"/>
-     <use xlink:href="#ArialMT-2d" transform="translate(4229.6875 0)"/>
-     <use xlink:href="#ArialMT-76" transform="translate(4262.988281 0)"/>
-     <use xlink:href="#ArialMT-33" transform="translate(4312.988281 0)"/>
-     <use xlink:href="#ArialMT-2d" transform="translate(4368.603516 0)"/>
-     <use xlink:href="#ArialMT-65" transform="translate(4401.904297 0)"/>
-     <use xlink:href="#ArialMT-78" transform="translate(4457.519531 0)"/>
-     <use xlink:href="#ArialMT-61" transform="translate(4507.519531 0)"/>
-     <use xlink:href="#ArialMT-63" transform="translate(4563.134766 0)"/>
-     <use xlink:href="#ArialMT-74" transform="translate(4613.134766 0)"/>
+     <use xlink:href="#ArialMT-65" transform="translate(4029.541016 0)"/>
+     <use xlink:href="#ArialMT-78" transform="translate(4085.15625 0)"/>
+     <use xlink:href="#ArialMT-61" transform="translate(4135.15625 0)"/>
+     <use xlink:href="#ArialMT-63" transform="translate(4190.771484 0)"/>
+     <use xlink:href="#ArialMT-74" transform="translate(4240.771484 0)"/>
     </g>
    </g>
    <g id="text_3">

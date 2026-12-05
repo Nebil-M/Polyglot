@@ -1,0 +1,76 @@
+{
+  "case_id": "semantic-workplace-negated-days-pl",
+  "variant": "english",
+  "domain": "workplace",
+  "language_pair": "pl-en",
+  "dialect": "standard",
+  "phenomena": [
+    "negation",
+    "distractor_day",
+    "delayed_correction"
+  ],
+  "audio_hashes": [
+    "06cfc08fe8513ee5ad61e57235ee27f7b5959b112ae0cf91c40fe34f9c338d60",
+    "11216314e7cd36f528da27a4d348dfd752cecffdd013078bf79fc47bd05dca4c",
+    "45d67d917928dd00a2e7f14cfca824075e31a2a44effb786de59b2a9f3db1abc"
+  ],
+  "status": "ok",
+  "checks": {
+    "project": "correct",
+    "owner": "correct",
+    "task": "correct",
+    "deadline": "correct",
+    "commitment": "correct",
+    "next_action": "correct"
+  },
+  "unexpected_fields": [],
+  "raw_score": 1.0,
+  "gated_score": 1.0,
+  "all_pass": true,
+  "critical_failures": [],
+  "target_fields": [
+    "deadline",
+    "commitment"
+  ],
+  "target_score": 1.0,
+  "target_pass": true,
+  "action_correct": true,
+  "prediction": {
+    "project": "Orion",
+    "owner": "Ben",
+    "task": "send_report",
+    "deadline": "wednesday",
+    "commitment": "confirmed",
+    "next_action": "log_action"
+  },
+  "expected": {
+    "project": "Orion",
+    "owner": "Ben",
+    "task": "send_report",
+    "deadline": "wednesday",
+    "commitment": "confirmed",
+    "next_action": "log_action"
+  },
+  "duration_s": 18.96,
+  "user_transcripts": {
+    "0": "Quick update for the Orion project. Ben will send the report by Monday.",
+    "1": "Ben just messaged not Monday. He can't do Monday or Tuesday. Wednesday at the earliest and he's confirmed Wednesday.",
+    "2": "That's all. Please submit the handoff now."
+  },
+  "agent_text": {
+    "0": "Got it. Ben will send the report for the Orion project by Monday. Anything else?",
+    "1": "Okay, so Ben is now confirmed to send that report on Wednesday instead. Is there anything else I should note?"
+  },
+  "technical_attempts": [
+    {
+      "type": "TimeoutError",
+      "message": "",
+      "duration_s": 57.83
+    },
+    {
+      "type": "TimeoutError",
+      "message": "",
+      "duration_s": 54.16
+    }
+  ]
+}

@@ -13,7 +13,7 @@ CHUNK_BYTES = INPUT_RATE * 2
 
 
 class GeminiLiveModel(VoiceModel):
-    """Gemini Live: call + 0.5 s pause + follow-up in one manually bounded turn (as in pilots/pl-en-correction)."""
+    """Gemini Live: call + 0.5 s pause + follow-up in one manually bounded turn."""
 
     def __init__(self, model: str = "gemini-4-live", timeout_s: float = 120):
         self.model = model

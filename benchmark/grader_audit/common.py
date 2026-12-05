@@ -3,8 +3,8 @@ import json
 import math
 from pathlib import Path
 
-from benchmark.hard_report import dataset_dir
-from benchmark.hard_run import caller_turns
+from benchmark.voice_report import dataset_dir
+from benchmark.voice_run import caller_turns
 from benchmark.wer_vs_fidelity import (call_dir, case_of, dataset, failure_mode, load_rows,
                                        reference_turn, scored, submissions)
 

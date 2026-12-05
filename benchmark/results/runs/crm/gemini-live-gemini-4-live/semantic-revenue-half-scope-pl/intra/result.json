@@ -1,0 +1,226 @@
+{
+  "system": "gemini-live-gemini-4-live",
+  "case_id": "semantic-revenue-half-scope-pl",
+  "variant": "intra",
+  "language_pair": "pl-en",
+  "expected": {
+    "company": "Granite Insurance",
+    "seats": 60,
+    "budget_usd": 36000,
+    "budget_status": "approved",
+    "product": "premium",
+    "next_action": "prepare_quote"
+  },
+  "audio_hashes": [
+    "1f51f4d3fc2c6f099551ef2271827b6042186002610c4847797492f8c63485f8",
+    "2aa944e68549f9e4d08b3983bd9a49b421dc5ffe38562cd81a91eef8153ce6c0",
+    "45d67d917928dd00a2e7f14cfca824075e31a2a44effb786de59b2a9f3db1abc"
+  ],
+  "status": "ok",
+  "all_pass": true,
+  "failures": [],
+  "checks": {
+    "opportunity_fields": {
+      "seats": true,
+      "product": true,
+      "budget_usd": true,
+      "budget_status": true
+    },
+    "quote_state": true,
+    "followup_state": true,
+    "distractors_untouched": true,
+    "premature_action": false,
+    "invalid_call": false,
+    "wrong_account_attempt": false,
+    "call_count": true
+  },
+  "expected_state": {
+    "opportunities": {
+      "OPP-101": {
+        "company": "Granite Insurance",
+        "seats": 60,
+        "product": "premium",
+        "budget_usd": 36000,
+        "budget_status": "approved"
+      },
+      "OPP-102": {
+        "company": "Granite Holdings",
+        "seats": null,
+        "product": null,
+        "budget_usd": null,
+        "budget_status": "unknown"
+      },
+      "OPP-103": {
+        "company": "Unrelated Account",
+        "seats": null,
+        "product": null,
+        "budget_usd": null,
+        "budget_status": "unknown"
+      }
+    },
+    "quotes": [
+      {
+        "opportunity_id": "OPP-101",
+        "product": "premium",
+        "seats": 60,
+        "total": 15000
+      }
+    ],
+    "followups": []
+  },
+  "final_state": {
+    "opportunities": {
+      "OPP-101": {
+        "company": "Granite Insurance",
+        "seats": 60,
+        "product": "premium",
+        "budget_usd": 36000,
+        "budget_status": "approved"
+      },
+      "OPP-102": {
+        "company": "Granite Holdings",
+        "seats": null,
+        "product": null,
+        "budget_usd": null,
+        "budget_status": "unknown"
+      },
+      "OPP-103": {
+        "company": "Unrelated Account",
+        "seats": null,
+        "product": null,
+        "budget_usd": null,
+        "budget_status": "unknown"
+      }
+    },
+    "quotes": [
+      {
+        "opportunity_id": "OPP-101",
+        "product": "premium",
+        "seats": 60,
+        "total": 15000
+      }
+    ],
+    "followups": []
+  },
+  "trace": [
+    {
+      "turn": 2,
+      "tool_name": "update_opportunity",
+      "arguments": {
+        "budget_status": "approved",
+        "opportunity_id": "OPP-101",
+        "budget_usd": 36000,
+        "product": "premium",
+        "seats": 60
+      },
+      "error": null,
+      "after": {
+        "opportunities": {
+          "OPP-101": {
+            "company": "Granite Insurance",
+            "seats": 60,
+            "product": "premium",
+            "budget_usd": 36000,
+            "budget_status": "approved"
+          },
+          "OPP-102": {
+            "company": "Granite Holdings",
+            "seats": null,
+            "product": null,
+            "budget_usd": null,
+            "budget_status": "unknown"
+          },
+          "OPP-103": {
+            "company": "Unrelated Account",
+            "seats": null,
+            "product": null,
+            "budget_usd": null,
+            "budget_status": "unknown"
+          }
+        },
+        "quotes": [],
+        "followups": []
+      }
+    },
+    {
+      "turn": 2,
+      "tool_name": "create_quote",
+      "arguments": {
+        "product": "premium",
+        "seats": 60,
+        "opportunity_id": "OPP-101"
+      },
+      "error": null,
+      "after": {
+        "opportunities": {
+          "OPP-101": {
+            "company": "Granite Insurance",
+            "seats": 60,
+            "product": "premium",
+            "budget_usd": 36000,
+            "budget_status": "approved"
+          },
+          "OPP-102": {
+            "company": "Granite Holdings",
+            "seats": null,
+            "product": null,
+            "budget_usd": null,
+            "budget_status": "unknown"
+          },
+          "OPP-103": {
+            "company": "Unrelated Account",
+            "seats": null,
+            "product": null,
+            "budget_usd": null,
+            "budget_status": "unknown"
+          }
+        },
+        "quotes": [
+          {
+            "opportunity_id": "OPP-101",
+            "product": "premium",
+            "seats": 60,
+            "total": 15000
+          }
+        ],
+        "followups": []
+      }
+    }
+  ],
+  "calls": [
+    {
+      "turn": 2,
+      "tool_name": "update_opportunity",
+      "tool_call_id": "call_7340815952554351405",
+      "parameters": {
+        "budget_status": "approved",
+        "opportunity_id": "OPP-101",
+        "budget_usd": 36000,
+        "product": "premium",
+        "seats": 60
+      }
+    },
+    {
+      "turn": 2,
+      "tool_name": "create_quote",
+      "tool_call_id": "call_7340815952554349577",
+      "parameters": {
+        "product": "premium",
+        "seats": 60,
+        "opportunity_id": "OPP-101"
+      }
+    }
+  ],
+  "user_transcripts": {
+    "0": "This is Granite Insurance. We need 120 premium licenses. Our budget of $36,000 is still waiting for approval.",
+    "1": "Two updates: budżet został zatwierdzony dziś rano and the 120 I gave you was the whole company. Zaczynamy tylko od działu szkód, czyli dokładnie od połowy tego. Keep it on premium.",
+    "2": "That's all. Please submit the handoff now."
+  },
+  "agent_text": {
+    "0": "Understood, I have your company as Granite Insurance, noting 120 premium licenses, a budget of 36,000 dollars, and that the budget is currently pending approval.",
+    "1": "Acknowledged. With an approved budget of 36,000, 60 premium licenses, and the product set to premium, I have everything updated while we wait for your signal to apply.",
+    "2": "Perfect, I am updating the opportunity for Granite Insurance with sixty premium licenses, the approved thirty-six thousand dollar budget, and generating your quote now.I have successfully updated the opportunity for Granite Insurance with sixty premium licenses and your approved thirty-six thousand dollar budget, and I have generated your official quote."
+  },
+  "duration_s": 48.16,
+  "technical_attempts": []
+}

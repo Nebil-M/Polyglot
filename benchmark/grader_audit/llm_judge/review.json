@@ -1,9 +1,9 @@
 {
- "hard/deepgram-agent-gpt-4.1-mini/hard-workplace-disputed-owner-fr/native": {
+ "hard/deepgram-agent-gpt-4.1-mini/semantic-workplace-disputed-owner-fr/native": {
   "who_is_right": "both, under different criteria (grader by tool contract)",
   "analysis": "Manual check of submissions.json: one call after turn 2, but with flat arguments {owner: null, commitment: 'unresolved', ...} instead of the required record_json string. Values match gold and the caller's intent, so the judge is right about intent; the declared tool schema requires record_json, so a consumer of the tool would not find the record and the grader's fail is right under the contract. Not a hearing or reasoning failure: classify as schema/protocol."
  },
- "hard_v3/deepgram-agent-gpt-4.1-mini/x-pending-budget-seats-fr/native": {
+ "exact/deepgram-agent-gpt-4.1-mini/x-pending-budget-seats-fr/native": {
   "who_is_right": "both, under different criteria (grader by tool contract)",
   "analysis": "Same pattern: a single turn-2 call with flat arguments (seats 97, budget_amount 99900, budget_status pending, all correct) and no record_json. Judge right on intent, grader right on the contract. Accepting flat arguments would raise deepgram's trial-1 target_pass by this call."
  }

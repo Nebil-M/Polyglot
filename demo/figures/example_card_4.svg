@@ -560,7 +560,7 @@ z
     </g>
    </g>
    <g id="text_2">
-    <!-- Deepgram Agent (GPT-4.1-mini), cascade  ·  x-phone-digit-repair-ar-gulf  ·  mixed  ·  polyglot-hard-v3-exact -->
+    <!-- Deepgram Agent (GPT-4.1-mini), cascade  ·  x-phone-digit-repair-ar-gulf  ·  mixed  ·  polyglot-exact -->
     <g style="fill: #555555" transform="translate(36.8 60.039609) scale(0.125 -0.125)">
      <defs>
       <path id="ArialMT-44" d="M 494 0 
@@ -1216,51 +1216,6 @@ Q 1028 -1347 759 -1347
 Q 597 -1347 397 -1278 
 z
 " transform="scale(0.015625)"/>
-      <path id="ArialMT-76" d="M 1344 0 
-L 81 3319 
-L 675 3319 
-L 1388 1331 
-Q 1503 1009 1600 663 
-Q 1675 925 1809 1294 
-L 2547 3319 
-L 3125 3319 
-L 1869 0 
-L 1344 0 
-z
-" transform="scale(0.015625)"/>
-      <path id="ArialMT-33" d="M 269 1209 
-L 831 1284 
-Q 928 806 1161 595 
-Q 1394 384 1728 384 
-Q 2125 384 2398 659 
-Q 2672 934 2672 1341 
-Q 2672 1728 2419 1979 
-Q 2166 2231 1775 2231 
-Q 1616 2231 1378 2169 
-L 1441 2663 
-Q 1497 2656 1531 2656 
-Q 1891 2656 2178 2843 
-Q 2466 3031 2466 3422 
-Q 2466 3731 2256 3934 
-Q 2047 4138 1716 4138 
-Q 1388 4138 1169 3931 
-Q 950 3725 888 3313 
-L 325 3413 
-Q 428 3978 793 4289 
-Q 1159 4600 1703 4600 
-Q 2078 4600 2393 4439 
-Q 2709 4278 2876 4000 
-Q 3044 3722 3044 3409 
-Q 3044 3113 2884 2869 
-Q 2725 2625 2413 2481 
-Q 2819 2388 3044 2092 
-Q 3269 1797 3269 1353 
-Q 3269 753 2831 336 
-Q 2394 -81 1725 -81 
-Q 1122 -81 723 278 
-Q 325 638 269 1209 
-z
-" transform="scale(0.015625)"/>
      </defs>
      <use xlink:href="#ArialMT-44"/>
      <use xlink:href="#ArialMT-65" transform="translate(72.216797 0)"/>
@@ -1357,19 +1312,11 @@ z
      <use xlink:href="#ArialMT-6f" transform="translate(4007.115234 0)"/>
      <use xlink:href="#ArialMT-74" transform="translate(4062.730469 0)"/>
      <use xlink:href="#ArialMT-2d" transform="translate(4090.513672 0)"/>
-     <use xlink:href="#ArialMT-68" transform="translate(4123.814453 0)"/>
-     <use xlink:href="#ArialMT-61" transform="translate(4179.429688 0)"/>
-     <use xlink:href="#ArialMT-72" transform="translate(4235.044922 0)"/>
-     <use xlink:href="#ArialMT-64" transform="translate(4268.345703 0)"/>
-     <use xlink:href="#ArialMT-2d" transform="translate(4323.960938 0)"/>
-     <use xlink:href="#ArialMT-76" transform="translate(4357.261719 0)"/>
-     <use xlink:href="#ArialMT-33" transform="translate(4407.261719 0)"/>
-     <use xlink:href="#ArialMT-2d" transform="translate(4462.876953 0)"/>
-     <use xlink:href="#ArialMT-65" transform="translate(4496.177734 0)"/>
-     <use xlink:href="#ArialMT-78" transform="translate(4551.792969 0)"/>
-     <use xlink:href="#ArialMT-61" transform="translate(4601.792969 0)"/>
-     <use xlink:href="#ArialMT-63" transform="translate(4657.408203 0)"/>
-     <use xlink:href="#ArialMT-74" transform="translate(4707.408203 0)"/>
+     <use xlink:href="#ArialMT-65" transform="translate(4123.814453 0)"/>
+     <use xlink:href="#ArialMT-78" transform="translate(4179.429688 0)"/>
+     <use xlink:href="#ArialMT-61" transform="translate(4229.429688 0)"/>
+     <use xlink:href="#ArialMT-63" transform="translate(4285.044922 0)"/>
+     <use xlink:href="#ArialMT-74" transform="translate(4335.044922 0)"/>
     </g>
    </g>
    <g id="text_3">
@@ -1621,6 +1568,20 @@ z
    <g id="text_5">
     <!-- corrections replace earlier values. -->
     <g style="fill: #111111" transform="translate(36.8 126.118828) scale(0.145 -0.145)">
+     <defs>
+      <path id="ArialMT-76" d="M 1344 0 
+L 81 3319 
+L 675 3319 
+L 1388 1331 
+Q 1503 1009 1600 663 
+Q 1675 925 1809 1294 
+L 2547 3319 
+L 3125 3319 
+L 1869 0 
+L 1344 0 
+z
+" transform="scale(0.015625)"/>
+     </defs>
      <use xlink:href="#ArialMT-63"/>
      <use xlink:href="#ArialMT-6f" transform="translate(50 0)"/>
      <use xlink:href="#ArialMT-72" transform="translate(105.615234 0)"/>
@@ -4161,6 +4122,39 @@ Q 2194 1441 2008 1281
 Q 1822 1122 1641 1009 
 Q 2009 1009 2166 1031 
 Q 2431 1069 2431 1178 
+z
+" transform="scale(0.015625)"/>
+      <path id="ArialMT-33" d="M 269 1209 
+L 831 1284 
+Q 928 806 1161 595 
+Q 1394 384 1728 384 
+Q 2125 384 2398 659 
+Q 2672 934 2672 1341 
+Q 2672 1728 2419 1979 
+Q 2166 2231 1775 2231 
+Q 1616 2231 1378 2169 
+L 1441 2663 
+Q 1497 2656 1531 2656 
+Q 1891 2656 2178 2843 
+Q 2466 3031 2466 3422 
+Q 2466 3731 2256 3934 
+Q 2047 4138 1716 4138 
+Q 1388 4138 1169 3931 
+Q 950 3725 888 3313 
+L 325 3413 
+Q 428 3978 793 4289 
+Q 1159 4600 1703 4600 
+Q 2078 4600 2393 4439 
+Q 2709 4278 2876 4000 
+Q 3044 3722 3044 3409 
+Q 3044 3113 2884 2869 
+Q 2725 2625 2413 2481 
+Q 2819 2388 3044 2092 
+Q 3269 1797 3269 1353 
+Q 3269 753 2831 336 
+Q 2394 -81 1725 -81 
+Q 1122 -81 723 278 
+Q 325 638 269 1209 
 z
 " transform="scale(0.015625)"/>
       <path id="ArialMT-38" d="M 1131 2484 

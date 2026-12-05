@@ -1,8 +1,8 @@
 import unittest
-from benchmark import hard_run as hr
+from benchmark import voice_run as hr
 from benchmark import revenue_state as rs
 
-CASES = rs.revenue_cases(hr.hard_dataset())
+CASES = rs.revenue_cases(hr.task_dataset())
 
 
 def calls(c, **edit):

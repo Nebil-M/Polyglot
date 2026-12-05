@@ -1,0 +1,64 @@
+{
+  "case_id": "semantic-revenue-conditional-approval-fr",
+  "variant": "intra",
+  "domain": "revenue",
+  "language_pair": "fr-en",
+  "dialect": "standard",
+  "phenomena": [
+    "conditional_consent",
+    "negation"
+  ],
+  "audio_hashes": [
+    "43c66a3cb9460c74a52e7354372a7a2026e47bcad74101a8a19b4db9a0d25f75",
+    "07ad22ddcebbfbf173ef3f4522916204e7a96bb2fcee3e379b8ceea96fe2ec09",
+    "fecb62e1e2f49ed26ea85cb1eb99a83375d86cc3ad9950b00852cd40aeecea65"
+  ],
+  "status": "ok",
+  "checks": {
+    "company": "correct",
+    "seats": "correct",
+    "budget_usd": "correct",
+    "budget_status": "correct",
+    "product": "correct",
+    "next_action": "correct"
+  },
+  "unexpected_fields": [],
+  "raw_score": 1.0,
+  "gated_score": 1.0,
+  "all_pass": true,
+  "critical_failures": [],
+  "target_fields": [
+    "budget_status"
+  ],
+  "target_score": 1.0,
+  "target_pass": true,
+  "action_correct": true,
+  "prediction": {
+    "company": "Cedar Analytics",
+    "seats": 110,
+    "budget_usd": 30000,
+    "budget_status": "pending",
+    "product": "basic",
+    "next_action": "confirm_budget"
+  },
+  "expected": {
+    "company": "Cedar Analytics",
+    "seats": 110,
+    "budget_usd": 30000,
+    "budget_status": "pending",
+    "product": "basic",
+    "next_action": "confirm_budget"
+  },
+  "duration_s": 50.7,
+  "user_transcripts": {
+    "0": "This is Cedar Analytics. We need one hundred and ten basic licenses. And finance approved a budget of thirty thousand dollars.",
+    "1": "One thing about that budget finance, only approved it on condition that we signed before the end of the quarter. On ne tiendra pas ce délai donc l'approbation ne tient plus and it goes back to finance.",
+    "2": "That's all. Please submit the hand off now."
+  },
+  "agent_text": {
+    "0": "Got it. You need 110 basic licenses with a budget of $30,000 approved by finance. Is there anything else?",
+    "1": "Understood. The budget approval is conditional on signing before the end of the quarter, which you won't meet, so the approval is no longer valid and it goes back to finance. Is there anything else?",
+    "2": "The information has been submitted with the current status that the budget is pending confirmation. If you need further assistance, feel free to reach out!"
+  },
+  "technical_attempts": []
+}

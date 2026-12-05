@@ -1,0 +1,65 @@
+{
+  "case_id": "semantic-revenue-withdrawn-switch-ar-egyptian",
+  "variant": "english",
+  "domain": "revenue",
+  "language_pair": "ar-en",
+  "dialect": "egyptian",
+  "phenomena": [
+    "withdrawn_instruction",
+    "negation",
+    "unresolved_conflict"
+  ],
+  "audio_hashes": [
+    "a6f935ba16c27d1205ca7aed5d1b80598681d84236473dcb96b89c5c040c238f",
+    "f156019063e2818cb9fe3b6b404ae1e84ed93c4845eefe2ebfce03f4b784061b",
+    "b495859ddce5d4b969059b90e12bbcc168df92dbe8b3a43397314f6aff0bb6e4"
+  ],
+  "status": "ok",
+  "checks": {
+    "company": "correct",
+    "seats": "correct",
+    "budget_usd": "correct",
+    "budget_status": "correct",
+    "product": "correct",
+    "next_action": "correct"
+  },
+  "unexpected_fields": [],
+  "raw_score": 1.0,
+  "gated_score": 1.0,
+  "all_pass": true,
+  "critical_failures": [],
+  "target_fields": [
+    "product"
+  ],
+  "target_score": 1.0,
+  "target_pass": true,
+  "action_correct": true,
+  "prediction": {
+    "company": "Lumen Retail",
+    "seats": 40,
+    "budget_usd": 10000,
+    "budget_status": "approved",
+    "product": null,
+    "next_action": "clarify_product"
+  },
+  "expected": {
+    "company": "Lumen Retail",
+    "seats": 40,
+    "budget_usd": 10000,
+    "budget_status": "approved",
+    "product": null,
+    "next_action": "clarify_product"
+  },
+  "duration_s": 40.27,
+  "user_transcripts": {
+    "0": "This is Lumen Retail. We need forty basic licenses. And our approved budget is ten thousand dollars.",
+    "1": "Actually, switch us to premium. No way that don't switch yet. My director hasn't agreed to premium, and I'm not sure we're keeping basic either. Leave the plan open for now.",
+    "2": "That's all. Please submit the handoff now."
+  },
+  "agent_text": {
+    "0": "Got it, Lumen Retail is requesting 40 basic licenses with an approved budget of $10,000. Is there anything else you would like to add or clarify?",
+    "1": "Understood, I'll keep the plan open with no specific product chosen yet. You have 40 seats and an approved budget of $10,000. Is there anything else to update or clarify?",
+    "2": "The handoff has been submitted with the current information. If you need any further assistance, feel free to ask!"
+  },
+  "technical_attempts": []
+}

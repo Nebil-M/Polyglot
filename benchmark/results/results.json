@@ -1,0 +1,392 @@
+{
+  "expected": {
+    "exact/exact": 136,
+    "semantic/semantic": 48,
+    "revenue/crm": 24
+  },
+  "systems": {
+    "deepgram-agent-gpt-4.1-mini": {
+      "kind": "voice",
+      "coverage_ok": 208,
+      "coverage_expected": 208,
+      "complete": true,
+      "all_pass": 119,
+      "n": 208,
+      "score": 0.5721153846153846,
+      "ci95": [
+        0.5041669703645999,
+        0.6374482742332506
+      ],
+      "robust": {
+        "k": 13,
+        "n": 52
+      },
+      "robust_slices": {
+        "exact": {
+          "k": 5,
+          "n": 34
+        },
+        "semantic": {
+          "k": 5,
+          "n": 12
+        },
+        "revenue": {
+          "k": 3,
+          "n": 6
+        }
+      },
+      "datasets": {
+        "exact": {
+          "call": {
+            "k": 64,
+            "n": 136
+          },
+          "robust": {
+            "k": 5,
+            "n": 34
+          }
+        }
+      },
+      "slices": {
+        "exact": {
+          "k": 64,
+          "n": 136
+        },
+        "semantic": {
+          "k": 36,
+          "n": 48
+        },
+        "revenue": {
+          "k": 19,
+          "n": 24
+        }
+      },
+      "variants": {
+        "english": {
+          "k": 39,
+          "n": 52
+        },
+        "mixed": {
+          "k": 32,
+          "n": 52
+        },
+        "intra": {
+          "k": 27,
+          "n": 52
+        },
+        "native": {
+          "k": 21,
+          "n": 52
+        }
+      }
+    },
+    "gemini-live-gemini-3.1-flash-live-preview": {
+      "kind": "voice",
+      "coverage_ok": 208,
+      "coverage_expected": 208,
+      "complete": true,
+      "all_pass": 191,
+      "n": 208,
+      "score": 0.9182692307692307,
+      "ci95": [
+        0.8730208650931237,
+        0.948347553574409
+      ],
+      "robust": {
+        "k": 40,
+        "n": 52
+      },
+      "robust_slices": {
+        "exact": {
+          "k": 27,
+          "n": 34
+        },
+        "semantic": {
+          "k": 8,
+          "n": 12
+        },
+        "revenue": {
+          "k": 5,
+          "n": 6
+        }
+      },
+      "datasets": {
+        "exact": {
+          "call": {
+            "k": 128,
+            "n": 136
+          },
+          "robust": {
+            "k": 27,
+            "n": 34
+          }
+        }
+      },
+      "slices": {
+        "exact": {
+          "k": 128,
+          "n": 136
+        },
+        "semantic": {
+          "k": 41,
+          "n": 48
+        },
+        "revenue": {
+          "k": 22,
+          "n": 24
+        }
+      },
+      "variants": {
+        "english": {
+          "k": 49,
+          "n": 52
+        },
+        "mixed": {
+          "k": 49,
+          "n": 52
+        },
+        "intra": {
+          "k": 49,
+          "n": 52
+        },
+        "native": {
+          "k": 44,
+          "n": 52
+        }
+      }
+    },
+    "gemini-live-gemini-3.8-live": {
+      "kind": "voice",
+      "coverage_ok": 208,
+      "coverage_expected": 208,
+      "complete": true,
+      "all_pass": 176,
+      "n": 208,
+      "score": 0.8461538461538461,
+      "ci95": [
+        0.790885948897624,
+        0.8888672251720583
+      ],
+      "robust": {
+        "k": 29,
+        "n": 52
+      },
+      "robust_slices": {
+        "exact": {
+          "k": 20,
+          "n": 34
+        },
+        "semantic": {
+          "k": 7,
+          "n": 12
+        },
+        "revenue": {
+          "k": 2,
+          "n": 6
+        }
+      },
+      "datasets": {
+        "exact": {
+          "call": {
+            "k": 117,
+            "n": 136
+          },
+          "robust": {
+            "k": 20,
+            "n": 34
+          }
+        }
+      },
+      "slices": {
+        "exact": {
+          "k": 117,
+          "n": 136
+        },
+        "semantic": {
+          "k": 41,
+          "n": 48
+        },
+        "revenue": {
+          "k": 18,
+          "n": 24
+        }
+      },
+      "variants": {
+        "english": {
+          "k": 46,
+          "n": 52
+        },
+        "mixed": {
+          "k": 48,
+          "n": 52
+        },
+        "intra": {
+          "k": 39,
+          "n": 52
+        },
+        "native": {
+          "k": 43,
+          "n": 52
+        }
+      }
+    },
+    "gemini-live-gemini-4-live": {
+      "kind": "voice",
+      "coverage_ok": 208,
+      "coverage_expected": 208,
+      "complete": true,
+      "all_pass": 178,
+      "n": 208,
+      "score": 0.8557692307692307,
+      "ci95": [
+        0.8015692107020426,
+        0.8970659959806865
+      ],
+      "robust": {
+        "k": 33,
+        "n": 52
+      },
+      "robust_slices": {
+        "exact": {
+          "k": 21,
+          "n": 34
+        },
+        "semantic": {
+          "k": 9,
+          "n": 12
+        },
+        "revenue": {
+          "k": 3,
+          "n": 6
+        }
+      },
+      "datasets": {
+        "exact": {
+          "call": {
+            "k": 117,
+            "n": 136
+          },
+          "robust": {
+            "k": 21,
+            "n": 34
+          }
+        }
+      },
+      "slices": {
+        "exact": {
+          "k": 117,
+          "n": 136
+        },
+        "semantic": {
+          "k": 44,
+          "n": 48
+        },
+        "revenue": {
+          "k": 17,
+          "n": 24
+        }
+      },
+      "variants": {
+        "english": {
+          "k": 46,
+          "n": 52
+        },
+        "mixed": {
+          "k": 47,
+          "n": 52
+        },
+        "intra": {
+          "k": 43,
+          "n": 52
+        },
+        "native": {
+          "k": 42,
+          "n": 52
+        }
+      }
+    },
+    "text-control-gemini-3.8-live": {
+      "kind": "text",
+      "coverage_ok": 184,
+      "coverage_expected": 184,
+      "complete": true,
+      "all_pass": 173,
+      "n": 184,
+      "score": 0.9402173913043478,
+      "ci95": [
+        0.8961345817937323,
+        0.9662941879782456
+      ],
+      "robust": {
+        "k": 38,
+        "n": 46
+      },
+      "robust_slices": {
+        "exact": {
+          "k": 28,
+          "n": 34
+        },
+        "semantic": {
+          "k": 10,
+          "n": 12
+        },
+        "revenue": {
+          "k": 0,
+          "n": 0
+        }
+      },
+      "datasets": {
+        "exact": {
+          "call": {
+            "k": 129,
+            "n": 136
+          },
+          "robust": {
+            "k": 28,
+            "n": 34
+          }
+        }
+      },
+      "slices": {
+        "exact": {
+          "k": 129,
+          "n": 136
+        },
+        "semantic": {
+          "k": 44,
+          "n": 48
+        },
+        "revenue": {
+          "k": 0,
+          "n": 0
+        }
+      },
+      "variants": {
+        "english": {
+          "k": 46,
+          "n": 46
+        },
+        "mixed": {
+          "k": 42,
+          "n": 46
+        },
+        "intra": {
+          "k": 42,
+          "n": 46
+        },
+        "native": {
+          "k": 43,
+          "n": 46
+        }
+      }
+    }
+  },
+  "pass_k": {},
+  "ranked": [
+    "gemini-live-gemini-3.1-flash-live-preview",
+    "gemini-live-gemini-4-live",
+    "gemini-live-gemini-3.8-live",
+    "deepgram-agent-gpt-4.1-mini"
+  ],
+  "unranked_partial": []
+}

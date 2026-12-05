@@ -1,5 +1,4 @@
 audio/
-results/
 __pycache__/
 eleven_audio/
 eleven_agents.local.json
@@ -8,20 +7,12 @@ full_experiment/
 
 model_comparison/
 outreach_live/
-hard_runs/
-hard/audio/.cache/
-hard_agents.local.json
-!hard/audio/
-revenue_state_runs/
-!hard_v3/audio/
-hard_v3_runs/
-revenue_state_runs/
-hard_v3/audio/.cache/
-!hard_v3b/audio/
-hard_v3b/audio/.cache/
-hard_v3b_runs/
-!hard_v4/audio/
-hard_v4/audio/.cache/
-hard_v4_runs/
-live_batch/runs/**/events.json
-live_batch/logs/
+voice_agents.local.json
+
+# Polyglot task layout: tracked tasks/*/audio (WAV + manifest), ignored caches and full local runs
+!tasks/*/audio/
+tasks/*/audio/.cache/
+/runs/
+live/runs/**/events.json
+live/replay/runs/**/events.json
+live/replay/logs/

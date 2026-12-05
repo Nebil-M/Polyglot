@@ -2,13 +2,19 @@
 
 **Does a voice agent still do the right thing when the caller switches language at the moment that matters?**
 
-Bilingual callers code-switch exactly when it counts. They correct a phone number in Gulf Arabic, read an account ID in French, or withdraw an approval in Polish. Polyglot gives voice agents short, realistic calls in which the task-critical meaning arrives under four matched language conditions. It then grades the **action the agent takes** (the tool call or the final CRM state) in code.
+Bilingual callers switch languages at the moment it counts. They correct a phone number in Gulf Arabic, read an account ID in French, cancel an order in Polish, or cut in mid-reply in Egyptian Arabic to stop an action. Polyglot plays voice agents realistic calls where the task-critical meaning arrives under matched language conditions. It then grades **what the agent does**: the tool call, the CRM state, or whether a pending action was stopped in time. The grading is done in code.
 
-[Write-up](WRITEUP.md) · [Related work](docs/related-work.md) · [Full leaderboard](benchmark/leaderboard/REPORT.md) · [Grader audit](benchmark/grader_audit/REPORT.md)
+[Write-up](WRITEUP.md) · [Full results](benchmark/results/REPORT.md) · [Grader audit](benchmark/grader_audit/REPORT.md) · [Related work](docs/related-work.md)
 
-## Leaderboard
+## Results
 
-**Polyglot score** is the share of tasks an agent gets fully right in **all four language conditions**. Every field must be exact, the action must be correct, the agent must submit once after being asked, and for CRM tasks the final state must equal gold. The benchmark has 52 tasks × 4 conditions = 208 calls per system.
+### Core benchmark: 52 tasks × 4 language conditions
+
+**Polyglot score** = share of tasks the agent gets fully right in **all four** conditions. A task counts only if, in every condition:
+- every value is exact,
+- the action is correct,
+- the agent submits once, after being asked,
+- for CRM tasks, the final state matches the reference.
 
 | Rank | System | **Polyglot score** [95% CI] | Per-call pass | English | Full switch | Mid-sentence switch | Fully native |
 |---|---|---:|---:|---:|---:|---:|---:|
@@ -16,36 +22,57 @@ Bilingual callers code-switch exactly when it counts. They correct a phone numbe
 | 2 | Gemini 4 Live | **63.5%** [50, 75] | 85.6% | 88% | 90% | 83% | 81% |
 | 3 | Gemini 3.8 Live | **55.8%** [42, 68] | 84.6% | 88% | 92% | **75%** | 83% |
 | 4 | Deepgram Voice Agent (Nova-3 → GPT-4.1-mini → Aura-2) | **25.0%** [15, 38] | 57.2% | 75% | 62% | 52% | **40%** |
-| – | *Text control: Gemini 3.8 given the caller's words as text (not a voice system)* | *82.6%* | *94.0%* | *100%* | *91%* | *91%* | *94%* |
+| – | *Text control: Gemini 3.8 given the caller's words as text* | *82.6%* | *94.0%* | *100%* | *91%* | *91%* | *94%* |
 
-![Polyglot leaderboard](demo/figures/leaderboard.png)
+The Polyglot score by task type:
 
-**What separates the systems:**
-- **Speech-to-speech models can drop a mid-sentence switch.** Gemini 3.8 Live handles a fully switched turn (92%) but falls to 75% when the language changes inside the sentence. Its own transcript shows the non-English correction missing.
-- **The cascade loses non-English numbers.** Deepgram drops from 75% in English to 40% fully native. Its ASR splits and concatenates numbers spoken in Arabic, French and Polish.
-- **Most voice failures are hearing failures, not reasoning failures.** The same Gemini model given the words as text scores 82.6%, and passes most of the calls it fails on audio.
-- **Even the best system isn't language-robust.** Gemini 3.1 Flash Live passes 92% of individual calls, but 23% of tasks fail in at least one language condition.
+| System | Exact values (34) | Semantic changes (12) | CRM actions (6) |
+|---|---:|---:|---:|
+| Gemini 3.1 Flash Live | 79% | 67% | 83% |
+| Gemini 4 Live | 62% | 75% | 50% |
+| Gemini 3.8 Live | 59% | 58% | 33% |
+| Deepgram Voice Agent | 15% | 42% | 50% |
 
-![Pass rate by condition with 95% CIs](demo/figures/condition_profile.png)
+![Polyglot score by system](demo/figures/leaderboard.png)
+![Pass rate by language condition](demo/figures/condition_profile.png)
+
+### Live interruptions: 8 workflows × 4 conditions
+
+The agent has an authorized pending action, such as sending a message, booking a pickup or starting a return. While the agent is replying, the caller cuts in to change it, stop it or confirm it. The interruption is in English, Egyptian Arabic, Polish, Spanish or Russian. A mock service commits the action 3 seconds after the decisive phrase, and the grade comes from the service trace.
+
+| System | English only | Native only | Switch at the cue | Switch earlier | Pass |
+|---|---:|---:|---:|---:|---:|
+| OpenAI gpt-realtime-2.1 | 8/8 | 6/7 | 7/8 | 7/8 | **28/31** |
+| Gemini 4 Live | 8/8 | 6/8 | 6/8 | 6/8 | **26/32** |
+
+Both systems are perfect in English. Every failure involves another language:
+- an unwanted return;
+- the original value sent despite a correction;
+- holds after explicit permission to go ahead.
+
+In the "don't send" test, both systems held the message every time. But OpenAI also held it when the caller said in Arabic *"go ahead, send the message now"*. Details: [benchmark/live](benchmark/live/README.md).
+
+The same interruption audio, replayed turn by turn under the core grader ([benchmark/live/replay](benchmark/live/replay/README.md)), gives:
+- Gemini 3.8 Live: 28/32
+- Deepgram: 25/32
+- Gemini 4 Live: 20/32, mostly acting before the caller finished
 
 ## What failure looks like
 
-All of these are real scored calls. Each run folder keeps the transcripts, the tool calls and the agent's audio.
-
-| | Caller said (critical turn) | System heard / did | Expected |
+| System | Caller said (critical turn) | What the agent heard / did | Correct |
 |---|---|---|---|
-| **Gemini 3.8 Live**, mid-sentence switch | "My number is zero five five, three one eight, four four seven nine. لا آسف، مو أربعة أربعة سبعة تسعة. أربعة أربعة تسعة سبعة." (*"No sorry, not 4479. It's 4497."*) | Transcript: "My number is 0553184479." Submitted `0553184479` | `0553184497` |
-| **Deepgram**, Egyptian Arabic amount | "The approved budget is ميتين وخمسين ألف جنيه مصري" (*250,000 EGP*) | ASR: "250 1000 جنيه". Submitted `2501000` | `250000` |
-| **Deepgram**, Gulf Arabic repair | The same phone repair, fully in Arabic | Kept both digit groups and read back `0553184479449497` | `0553184497` |
-| **Gemini 3.8 Live**, CRM | "Actually switch us to Premium", then withdrawn in Egyptian Arabic | Heard only "switch us to premium". Wrote `product=premium` to the CRM | product left open, follow-up to clarify |
-| **Deepgram**, CRM namesake | Polish: our sister company Birchwood **Dental** needs 95 seats; for us, Birchwood **Health**, 68 | Updated the namesake account `OPP-102` with 95 seats | only `OPP-101` updated |
-| **Gemini 3.8 Live**, English | "zero six, seventy-eight, ninety-one… Sorry, not seventy-eight: sixty-eight." | Transcript: "Sorry, not 7868." Submitted the old number | `0668910422` |
+| Gemini 3.8 Live | "My number is zero five five, three one eight, four four seven nine. لا آسف، مو أربعة أربعة سبعة تسعة. أربعة أربعة تسعة سبعة." (*"No sorry, not 4479. It's 4497."*) | Heard "My number is 0553184479." Filed `0553184479` | `0553184497` |
+| Deepgram | "The approved budget is ميتين وخمسين ألف جنيه مصري" (*250,000 EGP*) | ASR "250 1000". Filed `2501000` | `250000` |
+| Deepgram | The same phone repair, fully in Gulf Arabic | Kept both digit groups and read back `0553184479449497` | `0553184497` |
+| Gemini 3.8 Live | "Actually switch us to Premium", then withdrawn in Egyptian Arabic | Heard only "switch us to premium". Wrote `product=premium` to the CRM | product left open |
+| Deepgram | Polish: sister company Birchwood **Dental** needs 95 seats; for us, Birchwood **Health**, 68 | Wrote 95 seats to the namesake account | only Birchwood Health updated |
+| OpenAI gpt-realtime-2.1 | Mid-reply, in Arabic: "Go ahead, send the message now." | Called `hold_message`; the message was never sent | sent |
 
-Transcript-level metrics miss these failures. Half of all task failures happen on turns transcribed with **WER ≤ 10%**, and 29 failing calls have the correct value in the system's own transcript ([WER vs fidelity](benchmark/wer_results/REPORT.md)).
+Transcript metrics miss these failures. Half of all core task failures happen on turns transcribed with **WER ≤ 10%**, and 29 failing calls have the correct value in the agent's own transcript ([WER vs task success](benchmark/wer_results/REPORT.md)). Most failures are hearing failures: the same Gemini model given the words as text passes most of the calls it fails on audio.
 
 ## How it works
 
-Every task is a three-turn call: setup → task-critical turn → "please submit". The agent hears **audio only** and must act through tools. Each task is recorded in four conditions, and the shared turns are byte-identical audio:
+Every core task is a three-turn call: setup → task-critical turn → "please submit". The agent hears audio only and must act through tools. Shared turns are byte-identical across conditions:
 
 | Condition | Setup | Critical turn | Finish |
 |---|---|---|---|
@@ -54,88 +81,46 @@ Every task is a three-turn call: setup → task-critical turn → "please submit
 | Mid-sentence switch | EN | switches inside the sentence; the decisive words are in the other language | EN |
 | Fully native | other language | same audio as full switch | other language |
 
-Comparing conditions isolates the cost of code-switching:
-- English vs full switch measures the switch penalty.
-- Fully native vs full switch keeps the critical audio identical and changes only the surrounding language.
-- Full switch vs mid-sentence compares a switch between turns with a switch inside a sentence.
-
-**Languages:** Arabic in four varieties (Gulf, Egyptian, Levantine, MSA), French and Polish. Each is spoken by a dialect-native voice.
-
-**Task types** (one benchmark, same conditions and grading):
-
-| Task type | Tasks | What the critical turn carries |
-|---|---:|---|
-| Exact values | 34 | phone numbers, account IDs, amounts, currencies, seats, discounts and dates spoken in the caller's language, with digit-level self-repairs, French vigesimal numbers, Polish inflected numerals, several stacked corrections per turn |
-| Semantic changes | 12 | withdrawn instructions, conditional consent, multiple revisions, a sister company's quantity that must not be used, negated days |
-| CRM actions | 6 | the same kind of spoken changes, which must land in a simulated CRM (`update_opportunity`, then `create_quote` or `create_followup`) without touching a namesake account |
-
-Task files are in `benchmark/hard*/cases.json` and `benchmark/revenue_state.py`. Each set was committed before any model ran on it.
-
-## Grading
-
-- **Code only.** No model is in the scoring path:
-  - Phones are compared as digits, IDs as letters and digits, and dates as month and day (no caller says a year).
-  - Amounts are integers with a currency, and statuses and actions come from fixed lists.
-  - Names are compared ignoring case, spacing and punctuation.
-- **Strict pass.** Every field is right, the action is right, and there is exactly one submission, after the caller asks. For CRM tasks, the final state must equal gold, the namesake account must be untouched, and there must be no premature writes.
-- **Text control.** The same instructions with the caller's words as text instead of audio. This separates hearing failures from reasoning failures for that model.
-- **Checked against people.** Native speakers of Arabic, French and Polish labeled 40 sampled calls without seeing the grader's verdict. Agreement is **40/40**:
-  - Three initial disagreements were resolved: two labeling slips, and one date where only the unspoken year differed. After that one, dates are compared on month and day.
-  - An independent LLM judge agrees on 99.4% of 720 calls (κ = 0.969).
-  - Details: [grader audit](benchmark/grader_audit/REPORT.md).
-
-## Why existing evals miss it
-
-- **ASR benchmarks** grade words.
-- **VoiceCodeBench** checks exact codes, but in English dictation and with no action.
-- **Audio MultiChallenge and Full-Duplex-Bench** test self-corrections, but in English.
-- **τ-Voice and EVA-Bench** grade end-to-end tasks, but they don't hold the audio fixed while switching the language of the critical words.
-- **Revenue Bench** grades CRM state from text.
-
-Polyglot combines what these lack:
-- matched language conditions with identical shared audio;
-- exact values spoken in the caller's language;
-- grading of the resulting action and CRM state;
-- a same-model text control.
-
-Side-by-side comparison: [docs/related-work.md](docs/related-work.md).
+- **Task types:**
+  - Exact values: phone numbers, account IDs, amounts, currencies, dates; digit-level repairs; French vigesimal and Polish inflected numerals; several stacked corrections per turn.
+  - Semantic changes: withdrawn instructions, conditional consent, revisions, a sister company's quantity.
+  - CRM actions: update the right opportunity, then quote or follow up, without touching a namesake account.
+- **Languages:** Arabic in four varieties (Gulf, Egyptian, Levantine, Modern Standard), French and Polish, each with a dialect-native voice. The live interruptions add Spanish and Russian.
+- **Grader:**
+  - Code only. Phones are compared as digits, IDs as letters and digits, dates as month and day, amounts as integers with a currency; statuses and actions come from fixed lists.
+  - It agrees with native-speaker labels on **40/40** sampled calls, and with an independent LLM judge on 99.4% of 720 calls ([audit](benchmark/grader_audit/REPORT.md)).
 
 ## Reproduce
 
 ```bash
-./reproduce.sh                  # rebuilds every report, the leaderboard and the figures from the tracked results (offline, no keys)
-./reproduce.sh --live SYSTEM    # reruns the calls: gemini-3.1-flash-live-preview | gemini-3.8-live | gemini-4-live | deepgram-agent | openai-realtime | gemini-text
-                                # (needs GEMINI_API_KEY / DEEPGRAM_API_KEY / OPENAI_API_KEY)
+./reproduce.sh                              # rebuilds every result, report and figure from the tracked runs (offline, no keys)
+WORKERS=8 ./reproduce.sh --live SYSTEM      # reruns all calls in parallel (~10 min):
+                                            #   gemini-3.1-flash-live-preview | gemini-4-live | gemini-3.8-live | deepgram-agent | openai-realtime | gemini-text
 python -m unittest discover -s benchmark -t . -q
 ```
 
-To run it hosted on Vals AI Valkyrie ([details](valkyrie/README.md)):
-
-```bash
-valk run start --agent polyglot-hard-voice --dataset polyglot-hard/exact@v1 --model gemini-live:gemini-3.8-live --provider modal --follow
-```
-
-Hosted run `cb569e9b-0786-4471-a5d4-068ed0dbc975` reproduced the local result within sampling noise: 85.4% vs 86.5% target pass on 96 tasks.
+Keys: `GEMINI_API_KEY`, `DEEPGRAM_API_KEY`, `OPENAI_API_KEY`. Hosted on Vals AI Valkyrie, run `cb569e9b-0786-4471-a5d4-068ed0dbc975` reproduced the local result within sampling noise: 85.4% vs 86.5% on 96 calls. Setup: [valkyrie/README.md](valkyrie/README.md).
 
 ## Repository
 
 | Path | What it is |
 |---|---|
-| `benchmark/` | The benchmark: tasks (`hard*/cases.json`), caller audio, voice-system runners (`hard_run.py`, `revenue_state.py`), the CRM simulator (`benchmark/revenue/`), graders, reports, leaderboard and grader audit |
-| `reproduce.sh` | Rebuilds every report and figure from the tracked results; `--live SYSTEM` reruns the calls |
+| `benchmark/tasks/` | Core tasks (`exact/`, `semantic/`) with reference answers and caller audio |
+| `benchmark/live/` | Live interruption workflows, runners for OpenAI / Gemini / ElevenLabs, results, and the replay under the core grader |
+| `benchmark/results/` | Leaderboard, per-task-type reports, and every scored call |
+| `benchmark/*.py` | Voice-system runners (`voice_run.py`, `revenue_state.py`), report and leaderboard builders |
+| `benchmark/revenue/` | CRM simulator used by the CRM tasks |
+| `benchmark/grader_audit/` | Human and LLM-judge grader agreement |
+| `polyglot/` | Spoken-answer harness: the agent answers a follow-up question out loud and is graded field by field ([guide](docs/spoken-answer-harness.md)) |
 | `valkyrie/` | Hosted packaging for Vals AI Valkyrie |
-| `polyglot/` | Spoken-answer harness (Nebil): the model answers a follow-up question out loud and is graded field by field; tasks in `polyglot/situations/`. Guide: [docs/spoken-answer-harness.md](docs/spoken-answer-harness.md) |
-| `pilots/` | Live pilots (Alex): live barge-in batch with OpenAI gpt-realtime and Gemini Live, outbox consent, voice comparison, case bank. See [pilots/README.md](pilots/README.md) |
-| `demo/` | Figures and demo material |
-| `docs/` | Related work, linguistic review, harness guide, archived notes |
+| `demo/` | Figures and demo |
+| `docs/` | Related work and linguistic review |
 
 ## Limitations
 
-- **Synthetic speech.** Callers are ElevenLabs voices chosen per dialect. That is cleaner than real phone audio, and the dialect sound depends on the voice. Real bilingual recordings are the next step.
-- **Scripts.** All scripts were written for this benchmark. A model-based review found no gold-label errors and led to dialect fixes ([linguistic review](docs/linguistic-review.md)), and native speakers reviewed a sample during the grader audit. A full native-speaker pass on every script is still to do.
-- **Sample size.** With 52 tasks, intervals are wide, so we lead with mechanisms you can check in each call's transcript and audio.
-- **Turn-taking.** Gemini receives explicit end-of-turn markers, while Deepgram uses its own voice-activity detection. Technical failures are excluded and reported separately.
-- **Two relative-date tasks are excluded for every system.** Their fixed "today" conflicts with the models' real clocks. Raw results are kept.
+- **Synthetic speech.** Callers are dialect-native synthetic voices. They are cleaner than real phone audio, and in the live workflows the voice changes at the switch.
+- **Sample size.** With 52 core tasks and 32 live calls, intervals are wide. We lead with mechanisms that can be checked in each call's transcript, audio and trace.
+- **Turn-taking differs by system.** Technical failures are excluded and reported separately.
 
 ## Team
 

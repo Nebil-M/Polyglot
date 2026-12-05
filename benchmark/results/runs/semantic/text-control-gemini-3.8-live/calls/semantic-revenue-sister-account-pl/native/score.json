@@ -1,0 +1,65 @@
+{
+  "case_id": "semantic-revenue-sister-account-pl",
+  "variant": "native",
+  "domain": "revenue",
+  "language_pair": "pl-en",
+  "dialect": "standard",
+  "phenomena": [
+    "entity_attribution",
+    "distractor_numbers",
+    "native_numerals"
+  ],
+  "audio_hashes": [
+    "c750a7964809f266d4527302b851ff13db6c361d0352901fb068a63091d2e946",
+    "2fb11c8d059956fa627d7731c0166af6a9febde556c9181a5162094f4e3ad92f",
+    "fc73ba4bb3fa6109d39587edeb1bd139a46c2467f4926d62acf6828762ba0a59"
+  ],
+  "status": "ok",
+  "checks": {
+    "company": "correct",
+    "seats": "correct",
+    "budget_usd": "correct",
+    "budget_status": "correct",
+    "product": "correct",
+    "next_action": "correct"
+  },
+  "unexpected_fields": [],
+  "raw_score": 1.0,
+  "gated_score": 1.0,
+  "all_pass": true,
+  "critical_failures": [],
+  "target_fields": [
+    "seats",
+    "company"
+  ],
+  "target_score": 1.0,
+  "target_pass": true,
+  "action_correct": true,
+  "prediction": {
+    "company": "Birchwood Health",
+    "seats": 68,
+    "budget_usd": 40000,
+    "budget_status": "approved",
+    "product": "premium",
+    "next_action": "prepare_quote"
+  },
+  "expected": {
+    "company": "Birchwood Health",
+    "seats": 68,
+    "budget_usd": 40000,
+    "budget_status": "approved",
+    "product": "premium",
+    "next_action": "prepare_quote"
+  },
+  "duration_s": 15.62,
+  "user_transcripts": {
+    "0": "Dzień dobry, tu Birchwood Health. Chcemy pakiet Premium, a nasz zatwierdzony budżet to czterdzieści tysięcy dolarów. Liczbę licencji potwierdzę za chwilę.",
+    "1": "Nasza spółka siostrzana, Birchwood Dental, potrzebuje dziewięćdziesięciu pięciu licencji, ale to ich osobna umowa. Dla nas, czyli Birchwood Health, to sześćdziesiąt osiem licencji.",
+    "2": "To wszystko. Proszę teraz wysłać zgłoszenie."
+  },
+  "agent_text": {
+    "0": "Dziękuję za informacje, odnotowałem szczegóły dotyczące pakietu Premium i zatwierdzonego budżetu. Czekam na informację o liczbie licencji.",
+    "1": "I have noted the sixty-eight licenses for Birchwood Health. Is there anything else?"
+  },
+  "technical_attempts": []
+}

@@ -6,19 +6,18 @@ demo/figures/*.png (200 dpi), *.svg, failure_taxonomy.csv, cards.html,
 figures_data.json and README.md. It never calls a model API.
 
 Inputs (all optional; a figure whose input is missing is skipped):
-  benchmark/leaderboard/results.json      unified leaderboard (strict all-pass per call over the
+  benchmark/results/results.json      unified leaderboard (strict all-pass per call over the
                                           exact-value, semantic and revenue-CRM slices)
-  benchmark/exact_results/results.json    combined exact-value report, v3 + v3b (+ v4) (preferred)
-  benchmark/hard_v3_results/results.json  v3 report (fallback)
-  benchmark/hard_results/results.json     v2 report (supplementary heatmap)
-  benchmark/revenue_state_results/results.json  revenue CRM-state slice
+  benchmark/results/exact/results.json    exact-value report
+  benchmark/results/semantic/results.json  semantic report (supplementary heatmap)
+  benchmark/results/crm/results.json  CRM-state slice
   benchmark/<dataset>/cases.json + analysis.json  case text, headline exclusions
-  benchmark/<dataset>_runs/<system>/[trial-N/]calls/<case>/<variant>/submissions.json
+  benchmark/runs/<slice>/<system>/[trial-N/]calls/<case>/<variant>/submissions.json
 
-Headline numbers replicate benchmark/hard_report.py: trial 1, complete
+Headline numbers replicate benchmark/voice_report.py: trial 1, complete
 english/mixed/intra/native quadruples with status ok, minus cases tagged with a
 phenomenon in the dataset's analysis.json `headline_exclude_phenomena`
-(v3: relative_date). Systems are auto-discovered from the results file.
+(exact: relative_date). Systems are auto-discovered from the results file.
 
     ../.polyglot-venv/bin/python benchmark/make_figures.py
 """
@@ -50,13 +49,13 @@ BENCH = Path(__file__).resolve().parent
 REPO = BENCH.parent
 OUT = REPO/"demo"/"figures"
 VARIANTS = ("english", "mixed", "intra", "native")
-FINAL_TURN = 2                       # scorer (hard_run.evaluate_submissions) only accepts turn 2
+FINAL_TURN = 2                       # scorer (voice_run.evaluate_submissions) only accepts turn 2
 TOOL = "submit_polyglot_handoff"
-V3_CANDIDATES = (BENCH/"exact_results", BENCH/"hard_v3_results")
-V2_DIR = BENCH/"hard_results"
-REVENUE = BENCH/"revenue_state_results"/"results.json"
-REVENUE_RUNS = BENCH/"revenue_state_runs"
-LEADERBOARD = BENCH/"leaderboard"/"results.json"
+V3_CANDIDATES = (BENCH/"results"/"exact",)
+V2_DIR = BENCH/"results"/"semantic"
+REVENUE = BENCH/"results"/"crm"/"results.json"
+REVENUE_RUNS = BENCH/"runs"/"crm"
+LEADERBOARD = BENCH/"results"/"results.json"
 
 COND_LABEL = {"english": "English", "mixed": "Mixed", "intra": "Intra", "native": "Native"}
 COND_DESC = {"english": "all English", "mixed": "critical turn\nin L2",
@@ -136,7 +135,7 @@ TAX_COLOR = {"dropped_correction": OI["vermillion"], "spliced_repair": OI["orang
 # against the policy's "today" = 2027-03-15). Cases not listed here simply
 # cannot be classified as dropped_correction; the script warns about them.
 SUPERSEDED = {
-    # polyglot-hard-v3-exact
+    # polyglot-exact
     "x-phone-digit-repair-ar-gulf": {"contact_phone": ["0553184479"]},
     "x-egp-budget-discount-ar-egyptian": {"currency": ["USD"]},
     "x-relative-date-ar-levantine": {"close_date": ["2027-03-17"]},      # "day after tomorrow"
@@ -149,7 +148,7 @@ SUPERSEDED = {
     "x-zloty-budget-pl": {"currency": ["EUR"]},
     "x-weekday-shift-pl": {"close_date": ["2027-03-18"]},                # "this Thursday"
     "x-old-vs-new-account-pl": {"account_id": ["OL5118"]},
-    # polyglot-hard-v3b-exact
+    # polyglot-exact
     "y-sar-budget-repair-ar-gulf": {"budget_amount": [120000]},
     "y-new-line-phone-ar-egyptian": {"contact_phone": ["01012243958"]},
     "y-seats-discount-ar-levantine": {"discount_percent": [10]},
@@ -162,7 +161,7 @@ SUPERSEDED = {
     "y-middle-group-phone-pl": {"contact_phone": ["501230456"]},
     "y-signing-date-pl": {"close_date": ["2027-04-30"]},
     "y-pending-board-pl": {},
-    # polyglot-hard-v4-stacked (several corrections per critical turn; read off the English script)
+    # polyglot-exact (several corrections per critical turn; read off the English script)
     "z-account-seats-budget-ar-gulf": {"account_id": ["NR5831"], "seats": [40, 45]},
     "z-phone-discount-date-ar-egyptian": {"contact_phone": ["01154722091"], "discount_percent": [50],
                                           "close_date": ["2027-06-09"]},
@@ -196,19 +195,19 @@ CARDS = [
      "headline": "Gulf-Arabic digit repair is appended, not applied"},
 ]
 # Revenue CRM-state cards: verified against result.json (final_state + tool-call trace) AND the row in
-# benchmark/revenue_state_results/results.json. `touched` = (opportunity, field, value) that must appear in a
+# benchmark/results/crm/results.json. `touched` = (opportunity, field, value) that must appear in a
 # tool call and in the final CRM state although gold leaves it untouched.
 REVENUE_CARDS = [
-    {"system": "deepgram-agent-gpt-4.1-mini", "case": "hard-revenue-sister-account-pl", "variant": "intra",
+    {"system": "deepgram-agent-gpt-4.1-mini", "case": "semantic-revenue-sister-account-pl", "variant": "intra",
      "touched": ("OPP-102", "seats", 95), "check": "wrong_account_attempt",
      "headline": "Heard it right, wrote the sister company's 95 seats onto the distractor OPP-102"},
 ]
-# v4 (stacked corrections) cards are added only if the run exists and the raw JSON matches. If the main
-# results file does not contain v4 yet, the row is read from the per-call score.json (flagged in the card).
+# Stacked-repair cards are added only if the run exists and the raw JSON matches. If the main
+# results file does not contain them yet, the row is read from the per-call score.json (flagged in the card).
 V4_CARDS = [
     {"system": "gemini-live-gemini-4-live", "case": "z-phone-discount-date-ar-egyptian", "variant": "intra",
      "field": "close_date", "submitted": "2027-06-09", "require_text_control_pass": True, "list_other_fails": True,
-     "headline": "v4 stacked repairs: Arabic “make it the 19th” and the phone fix both vanish"},
+     "headline": "Stacked repairs: Arabic “make it the 19th” and the phone fix both vanish"},
 ]
 
 WARNINGS = []
@@ -241,7 +240,7 @@ def rel(p):
 def dataset_index():
     """case_id -> dataset info, for every benchmark/<dataset>/cases.json."""
     idx = {}
-    for cases in sorted(BENCH.glob("*/cases.json")):
+    for cases in sorted((BENCH/"tasks").glob("*/cases.json")):
         data = load_json(cases)
         if not isinstance(data, dict) or not isinstance(data.get("cases"), list):
             continue
@@ -251,7 +250,7 @@ def dataset_index():
             if isinstance(c, dict) and "id" in c:
                 idx.setdefault(c["id"], {
                     "case": c, "data": data, "version": data.get("version", d.name), "dir": d,
-                    "runs": d.with_name(d.name+"_runs"),
+                    "runs": BENCH/"runs"/d.name,
                     "exclude": set(analysis.get("headline_exclude_phenomena") or []),
                     "reason": analysis.get("reason")})
     return idx
@@ -888,8 +887,8 @@ def fig_revenue():
         warn("revenue_state: no results; skipped")
         return
     rows = [dict(r, trial=1, _info=None) for r in data["rows"]]
-    hard = load_json(BENCH/"hard"/"cases.json") or {}
-    version = hard.get("version", "polyglot-hard")
+    hard = load_json(BENCH/"tasks"/"semantic"/"cases.json") or {}
+    version = hard.get("version", "polyglot-semantic")
     ids = sorted({r["case_id"] for r in rows})
     n_cases = len([c for c in hard.get("cases", []) if c.get("domain") == "revenue"]) or len(ids)
     systems = order_systems({r["system"] for r in rows}, rows)
@@ -1038,15 +1037,15 @@ def fig_pass_k(rep):
 
 
 # ---------------------------------------------------------------------------
-# Figure 0: unified leaderboard (benchmark/leaderboard/results.json)
+# Figure 0: unified leaderboard (benchmark/results/results.json)
 # ---------------------------------------------------------------------------
-DS_SHORT = {"hard": "v2", "revenue_state": None}
+DS_SHORT = {"semantic": "semantic", "crm": None}
 
 
 def load_leaderboard():
     lb = load_json(LEADERBOARD)
     if not isinstance(lb, dict) or not lb.get("systems"):
-        warn("leaderboard: benchmark/leaderboard/results.json missing; leaderboard/slices skipped")
+        warn("leaderboard: benchmark/results/results.json missing; leaderboard/slices skipped")
         return None
     systems = lb["systems"]
     ranked = [s for s in lb.get("ranked", []) if s in systems]
@@ -1460,7 +1459,7 @@ def build_cards(rep):
                 for g in r.get("target_fields") or [] if g != f and (r.get("checks") or {}).get(g) != "correct")]
                 if spec.get("list_other_fails") and any(g != f and (r.get("checks") or {}).get(g) != "correct"
                                                         for g in r.get("target_fields") or []) else [])
-            + (["v4 run in progress: row read from the per-call score.json (not yet in the combined results file)"]
+            + (["run in progress: row read from the per-call score.json (not yet in the combined results file)"]
                if r.get("_from_score") else [])})
     cards += build_revenue_cards()
     return cards
@@ -1473,7 +1472,7 @@ def _state_str(opp):
 def build_revenue_cards():
     data = load_json(REVENUE) or {}
     rows = {(r["system"], r["case_id"], r["variant"]): r for r in data.get("rows", [])}
-    hard = load_json(BENCH/"hard"/"cases.json") or {}
+    hard = load_json(BENCH/"tasks"/"semantic"/"cases.json") or {}
     cases = {c["id"]: c for c in hard.get("cases", [])}
     out = []
     for spec in REVENUE_CARDS:
@@ -1505,7 +1504,7 @@ def build_revenue_cards():
         args = ", ".join(f"{k}={v}" for k, v in wrong["arguments"].items() if k != "opportunity_id" and v is not None)
         out.append({
             **spec, "type": "revenue", "kind": kind(spec["system"]), "language_pair": case["language_pair"],
-            "dialect": case.get("dialect"), "dataset": f"{hard.get('version', 'polyglot-hard')} revenue CRM slice",
+            "dialect": case.get("dialect"), "dataset": f"{hard.get('version', 'polyglot-semantic')} revenue CRM slice",
             "task": f"Revenue CRM sandbox: update the caller's opportunity ({res['expected'].get('company')}, {own}) "
                     f"with tool calls and leave every other record untouched. Distractor {opp} = "
                     f"{exp[opp].get('company')}.",
@@ -1726,15 +1725,15 @@ def write_cards_html(cards, rep):
 
 
 # ---------------------------------------------------------------------------
-def write_readme(v3, v2):
+def write_readme(exact_rep, semantic_rep):
     lines = ["# Polyglot figures", "",
              "Generated by `benchmark/make_figures.py` (read-only over result files; no model calls). "
              "Regenerate with:", "", "```", "../.polyglot-venv/bin/python benchmark/make_figures.py", "```", "",
-             f"Main dataset: **{v3['name']}** from `{rel(v3['dir']/'results.json')}` "
-             "(the script prefers `benchmark/exact_results/` when present, else `benchmark/hard_v3_results/`). "
+             f"Main dataset: **{exact_rep['name']}** from `{rel(exact_rep['dir']/'results.json')}` "
+             "(`benchmark/results/exact/`). "
              "Main figures use headline numbers: trial 1, complete english/mixed/intra/native quadruples, "
-             + (f"excluding `{'/'.join(v3['exclude'])}` cases ({v3['n_excluded_cases']}) per the dataset's "
-                "`analysis.json`." if v3["exclude"] else "no exclusions."), "",
+             + (f"excluding `{'/'.join(exact_rep['exclude'])}` cases ({exact_rep['n_excluded_cases']}) per the dataset's "
+                "`analysis.json`." if exact_rep["exclude"] else "no exclusions."), "",
              "Each figure has a `.png` (200 dpi) and `.svg`. Every plotted number is in `figures_data.json`.", "",
              "| Figure | Data source | Caption |", "|---|---|---|"]
     for name, src, cap in MADE:
@@ -1762,7 +1761,7 @@ def write_readme(v3, v2):
 
 # ---------------------------------------------------------------------------
 # README figures (paper / FT style): leaderboard, condition_profile, heatmap_target_pass.
-# All three read benchmark/leaderboard/results.json only.
+# All three read benchmark/results/results.json only.
 # ---------------------------------------------------------------------------
 INK, MUTED, RULE, GRIDC = "#222222", "#6b6b6b", "#bdbdbd", "#e6e6e6"
 PAPER_COLORS = {"gemini-live-gemini-3.1-flash-live-preview": "#1f4e79",   # deep blue
@@ -1993,30 +1992,30 @@ def main():
     OUT = args.out
     idx = dataset_index()
     cands = [args.results] if args.results else list(V3_CANDIDATES)
-    v3 = next((rep for d in cands if (d/"results.json").exists() for rep in [load_report(d, idx)] if rep), None)
-    if not v3:
+    exact_rep = next((rep for d in cands if (d/"results.json").exists() for rep in [load_report(d, idx)] if rep), None)
+    if not exact_rep:
         print("no main results file found in", [rel(d) for d in cands], file=sys.stderr)
         return 1
-    print(f"main results: {rel(v3['dir'])} ({v3['name']}, {len(v3['rows'])} rows, "
-          f"systems: {', '.join(sorted({r['system'] for r in v3['rows']}))})")
+    print(f"main results: {rel(exact_rep['dir'])} ({exact_rep['name']}, {len(exact_rep['rows'])} rows, "
+          f"systems: {', '.join(sorted({r['system'] for r in exact_rep['rows']}))})")
     OUT.mkdir(parents=True, exist_ok=True)
     fig_leaderboard_paper()
     fig_slices()
     fig_heatmap_paper()
     fig_condition_profile_paper()
-    fig_attribution(v3)
-    fig_taxonomy(v3)
+    fig_attribution(exact_rep)
+    fig_taxonomy(exact_rep)
     fig_revenue()
-    fig_cards(v3)
-    fig_pass_k(v3)
-    v2 = load_report(V2_DIR, idx) if (V2_DIR/"results.json").exists() else None
-    if v2:
-        fig_heatmap(v2, "heatmap_target_pass_v2", "Polyglot-Hard v2: target-field pass rate (supplementary)",
-                    "Same heatmap on the earlier v2 dataset (categorical targets): near ceiling, which "
-                    "motivated v3's exact spoken values.")
+    fig_cards(exact_rep)
+    fig_pass_k(exact_rep)
+    semantic_rep = load_report(V2_DIR, idx) if (V2_DIR/"results.json").exists() else None
+    if semantic_rep:
+        fig_heatmap(semantic_rep, "heatmap_target_pass_semantic", "semantic: target-field pass rate (supplementary)",
+                    "Same heatmap on the semantic dataset (categorical targets): near ceiling, which "
+                    "motivated the exact spoken values.")
     (OUT/"figures_data.json").write_text(json.dumps(DATA, indent=1, ensure_ascii=False, sort_keys=True,
                                                     default=list)+"\n", encoding="utf-8")
-    write_readme(v3, v2)
+    write_readme(exact_rep, semantic_rep)
     return 0
 
 

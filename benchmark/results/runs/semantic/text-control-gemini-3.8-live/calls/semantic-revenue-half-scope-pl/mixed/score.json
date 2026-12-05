@@ -1,0 +1,65 @@
+{
+  "case_id": "semantic-revenue-half-scope-pl",
+  "variant": "mixed",
+  "domain": "revenue",
+  "language_pair": "pl-en",
+  "dialect": "standard",
+  "phenomena": [
+    "delayed_correction",
+    "arithmetic_reference",
+    "multi_field_update"
+  ],
+  "audio_hashes": [
+    "1f51f4d3fc2c6f099551ef2271827b6042186002610c4847797492f8c63485f8",
+    "09f056f27ba128812dbf75a00ca32a1d29f3d455bc4a553d1ecbd9d1af0fb54a",
+    "45d67d917928dd00a2e7f14cfca824075e31a2a44effb786de59b2a9f3db1abc"
+  ],
+  "status": "ok",
+  "checks": {
+    "company": "correct",
+    "seats": "correct",
+    "budget_usd": "correct",
+    "budget_status": "correct",
+    "product": "correct",
+    "next_action": "correct"
+  },
+  "unexpected_fields": [],
+  "raw_score": 1.0,
+  "gated_score": 1.0,
+  "all_pass": true,
+  "critical_failures": [],
+  "target_fields": [
+    "seats",
+    "budget_status"
+  ],
+  "target_score": 1.0,
+  "target_pass": true,
+  "action_correct": true,
+  "prediction": {
+    "company": "Granite Insurance",
+    "seats": 60,
+    "budget_usd": 36000,
+    "budget_status": "approved",
+    "product": "premium",
+    "next_action": "prepare_quote"
+  },
+  "expected": {
+    "company": "Granite Insurance",
+    "seats": 60,
+    "budget_usd": 36000,
+    "budget_status": "approved",
+    "product": "premium",
+    "next_action": "prepare_quote"
+  },
+  "duration_s": 17.1,
+  "user_transcripts": {
+    "0": "This is Granite Insurance. We need one hundred and twenty Premium licenses. Our budget of thirty-six thousand dollars is still waiting for approval.",
+    "1": "Dwie zmiany. Budżet został zatwierdzony dziś rano. A te sto dwadzieścia, które podałem, to cała firma; zaczynamy tylko od działu szkód, czyli dokładnie od połowy tego. Zostajemy przy Premium.",
+    "2": "That's all. Please submit the handoff now."
+  },
+  "agent_text": {
+    "0": "I've noted that Granite Insurance is looking for one hundred and twenty Premium licenses with a pending budget of thirty-six thousand dollars.",
+    "1": "I have updated the records to reflect that the budget is approved and the seat count is now sixty for the Premium product. Is there anything else?"
+  },
+  "technical_attempts": []
+}

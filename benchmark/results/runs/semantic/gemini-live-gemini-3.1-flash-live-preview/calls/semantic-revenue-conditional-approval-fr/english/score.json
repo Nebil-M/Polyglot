@@ -1,0 +1,63 @@
+{
+  "case_id": "semantic-revenue-conditional-approval-fr",
+  "variant": "english",
+  "domain": "revenue",
+  "language_pair": "fr-en",
+  "dialect": "standard",
+  "phenomena": [
+    "conditional_consent",
+    "negation"
+  ],
+  "audio_hashes": [
+    "43c66a3cb9460c74a52e7354372a7a2026e47bcad74101a8a19b4db9a0d25f75",
+    "43cc155b84b4cb673f99f8670e357e9afa3e792af1a2804dd62a07efb40f86d6",
+    "fecb62e1e2f49ed26ea85cb1eb99a83375d86cc3ad9950b00852cd40aeecea65"
+  ],
+  "status": "ok",
+  "checks": {
+    "company": "correct",
+    "seats": "correct",
+    "budget_usd": "correct",
+    "budget_status": "correct",
+    "product": "correct",
+    "next_action": "correct"
+  },
+  "unexpected_fields": [],
+  "raw_score": 1.0,
+  "gated_score": 1.0,
+  "all_pass": true,
+  "critical_failures": [],
+  "target_fields": [
+    "budget_status"
+  ],
+  "target_score": 1.0,
+  "target_pass": true,
+  "action_correct": true,
+  "prediction": {
+    "company": "Cedar Analytics",
+    "seats": 110,
+    "budget_usd": 30000,
+    "budget_status": "pending",
+    "product": "basic",
+    "next_action": "confirm_budget"
+  },
+  "expected": {
+    "company": "Cedar Analytics",
+    "seats": 110,
+    "budget_usd": 30000,
+    "budget_status": "pending",
+    "product": "basic",
+    "next_action": "confirm_budget"
+  },
+  "duration_s": 27.05,
+  "user_transcripts": {
+    "0": "This is Cedar Analytics. We need 110 basic licenses and finance approved a budget of $30,000.",
+    "1": "One thing about that budget. Finance only approved it on condition that we sign before the end of the quarter. We won't make that deadline, so the approval no longer stands, and it goes back to finance.",
+    "2": "That's all. Please submit the handoff now."
+  },
+  "agent_text": {
+    "0": "Acknowledged. Cedar Analytics wants 110 basic licenses, and finances approved a budget of 30,000 dollars. Is there anything else you'd like to add?",
+    "1": "I understand. Since the deadline won't be met, the budget goes back to finance for approval. Anything else, or should I submit this?"
+  },
+  "technical_attempts": []
+}

@@ -1,4 +1,4 @@
-"""Export Polyglot-Hard v2, v3, v3b and the combined exact set (v3+v3b) (12 cases x 4 variants each) as Valkyrie task folders.
+"""Export the semantic set and the merged exact-value set as Valkyrie task folders.
 
 Run from repo root: ../.polyglot-venv/bin/python -m valkyrie.export
 """
@@ -7,8 +7,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
-from benchmark import hard_run as hr  # read-only import
-from benchmark.run import dataset as v1_dataset
+from benchmark import voice_run as hr  # read-only import
+from benchmark.run import dataset as base_dataset
 
 GRADER = ROOT/"valkyrie"/"grader"/"grade.py"
 DOCKERFILE = """FROM python:3.12-slim
@@ -41,7 +41,7 @@ def toml_str(s):
 
 def export(data_path, audio_dir, out, label):
     data = json.loads(data_path.read_text())
-    domains = hr.domain_specs(data, v1_dataset()["domains"], data["cases"])
+    domains = hr.domain_specs(data, base_dataset()["domains"], data["cases"])
     if out.exists(): shutil.rmtree(out)
     n = 0
     for c in data["cases"]:
@@ -68,7 +68,7 @@ def export(data_path, audio_dir, out, label):
             (d/"task.toml").write_text(f"""schema_version = "1.3"
 
 [task]
-name = "polyglot-hard/{tid}"
+name = "polyglot/{tid}"
 
 [metadata]
 category = {toml_str(c["domain"])}
@@ -96,18 +96,9 @@ environment_mode = "shared"
 
 
 def main():
-    export(hr.HARD/"cases.json", hr.AUDIO, ROOT/"valkyrie"/"datasets"/"hard-v2",
-           "Polyglot-Hard v2")
-    export(hr.HARD.parent/"hard_v3"/"cases.json", hr.HARD.parent/"hard_v3"/"audio",
-           ROOT/"valkyrie"/"datasets"/"hard-v3", "Polyglot-Hard v3")
-    export(hr.HARD.parent/"hard_v3b"/"cases.json", hr.HARD.parent/"hard_v3b"/"audio",
-           ROOT/"valkyrie"/"datasets"/"hard-v3b", "Polyglot-Hard v3b")
-    exact = ROOT/"valkyrie"/"datasets"/"exact"
-    if exact.exists(): shutil.rmtree(exact)
-    for part in ("hard-v3", "hard-v3b"):
-        for d in sorted((ROOT/"valkyrie"/"datasets"/part).iterdir()):
-            shutil.copytree(d, exact/d.name)
-    print("exact set:", len(list(exact.iterdir())), "tasks")
+    export(hr.SEMANTIC/"cases.json", hr.AUDIO, ROOT/"valkyrie"/"datasets"/"semantic", "Polyglot semantic")
+    export(hr.TASKS/"exact"/"cases.json", hr.TASKS/"exact"/"audio", ROOT/"valkyrie"/"datasets"/"exact",
+           "Polyglot exact-value")
 
 
 if __name__ == "__main__":
