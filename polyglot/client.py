@@ -41,7 +41,10 @@ def sync_client() -> OpenAI:
 
 
 def text_client(model: str) -> Tuple[AsyncOpenAI, str]:
-    """Client and model name for a text LLM. `google/...` goes straight to Gemini when `GEMINI_API_KEY` is set."""
+    """Client and model name for a text LLM. `JUDGE_BASE_URL` (+ `JUDGE_API_KEY`) points at any OpenAI-compatible
+    server and keeps the model name as given; otherwise `google/...` goes straight to Gemini when `GEMINI_API_KEY` is set."""
+    if os.environ.get("JUDGE_BASE_URL"):
+        return AsyncOpenAI(api_key=os.environ.get("JUDGE_API_KEY", ""), base_url=os.environ["JUDGE_BASE_URL"]), model
     if model.startswith("google/") and os.environ.get("GEMINI_API_KEY") and not uses_gateway():
         return AsyncOpenAI(api_key=os.environ["GEMINI_API_KEY"], base_url=GEMINI_URL), model.split("/", 1)[1]
     return async_client(), model_id(model)

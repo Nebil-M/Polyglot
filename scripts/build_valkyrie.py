@@ -67,7 +67,7 @@ def task_toml(record, judge_via: str, judge_model: str, transcribe_model: str, j
     if judge_via == "vercel":
         verifier_env[SECRET] = "${" + SECRET + "}"
     elif judge_via == "openai-compatible":
-        verifier_env.update({"OPENAI_API_KEY": "${OPENAI_API_KEY}", "OPENAI_BASE_URL": judge_base_url})
+        verifier_env.update({"JUDGE_API_KEY": "${OPENAI_API_KEY}", "JUDGE_BASE_URL": judge_base_url})
     elif judge_via == "valkyrie":
         verifier["models"] = [judge_model] + ([transcribe_model] if transcribe_model != "none" else [])
     sections = {
