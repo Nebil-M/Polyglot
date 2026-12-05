@@ -94,9 +94,15 @@ Every core task is a three-turn call: setup → task-critical turn → "please s
 
 ```bash
 ./reproduce.sh                              # rebuilds every result, report and figure from the tracked runs (offline, no keys)
-WORKERS=8 ./reproduce.sh --live SYSTEM      # reruns all calls in parallel (~10 min):
+WORKERS=16 ./reproduce.sh --live SYSTEM     # reruns all 216 calls in parallel (~5 min):
                                             #   gemini-3.1-flash-live-preview | gemini-4-live | gemini-3.8-live | deepgram-agent | openai-realtime | gemini-text
 python -m unittest discover -s benchmark -t . -q
+```
+
+Live interruptions (OpenAI / Gemini, ~2 min with all calls in parallel):
+
+```bash
+cd benchmark/live && PARALLEL=32 python run.py openai --out rerun/openai && python score.py rerun/openai
 ```
 
 Keys: `GEMINI_API_KEY`, `DEEPGRAM_API_KEY`, `OPENAI_API_KEY`. Hosted on Vals AI Valkyrie, run `cb569e9b-0786-4471-a5d4-068ed0dbc975` reproduced the local result within sampling noise: 85.4% vs 86.5% on 96 calls. Setup: [valkyrie/README.md](valkyrie/README.md).

@@ -366,8 +366,9 @@ def run_provider(provider, api_key, *, model=None, selected=None, out=None, audi
         if not any(event["type"] == "connected" for event in results[0]["events"]):
             return results
 
-        for offset in range(1, len(case_ids), 2):
-            batch = await asyncio.gather(*(run_selected(case_id) for case_id in case_ids[offset : offset + 2]))
+        step = int(os.environ.get("PARALLEL", 2))  # calls in flight at once; PARALLEL=32 runs the whole batch together
+        for offset in range(1, len(case_ids), step):
+            batch = await asyncio.gather(*(run_selected(case_id) for case_id in case_ids[offset : offset + step]))
             results.extend(batch)
             write_summary(results)
             if all(not any(event["type"] == "connected" for event in result["events"]) for result in batch):
