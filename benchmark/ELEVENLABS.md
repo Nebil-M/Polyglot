@@ -74,3 +74,8 @@ actual transcript, surface WER per turn, and mean WER for the switched turn
 specifically (so the identical setup and fixed request do not dilute it).
 Number formatting or spelling can inflate surface WER; it is not the
 semantic task metric.
+
+For a disconnected or timed-out call, rerun only the missing condition with
+`--variant mixed` (or `--variant english`). Keep the original successful
+attempt, report technical failures separately, and combine only matching
+case/configuration/audio hashes for paired analysis.
