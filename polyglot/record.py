@@ -39,6 +39,8 @@ class Situation(BaseModel):
     policy: str = ""
     voice: str
     finish: str
+    # `form`: the model submits one handoff form. `crm`: it writes to a simulated CRM with several tools, graded on the final state.
+    mode: str = "form"
     fields: Dict[str, FieldSpec]
     critical: List[str] = []
 
@@ -64,6 +66,7 @@ class CallRecord(BaseModel):
     turn_audio: List[str]
     role: str
     policy: str
+    mode: str = "form"
     fields: Dict[str, FieldSpec]
     critical: List[str]
     expected: Dict[str, Any]
@@ -115,6 +118,7 @@ def load_task(situation_dir: Path, task_path: Path, task_types: Dict[str, str]) 
                 turn_audio=[str((audio / f"{i}.wav").resolve()) for i in range(len(turns))],
                 role=situation.role,
                 policy=situation.policy,
+                mode=situation.mode,
                 fields=situation.fields,
                 critical=[f for f in situation.critical if f in task["expected"]],
                 expected=task["expected"],

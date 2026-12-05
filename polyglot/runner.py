@@ -6,7 +6,7 @@ from typing import List, Optional
 
 from polyglot.audio import duration_seconds, load_pcm16, write_wav
 from polyglot.models import VoiceModel
-from polyglot.models.base import CallResult, handoff_tool, instructions_for
+from polyglot.models.base import CallResult, setup_for
 from polyglot.record import CallRecord
 from polyglot.scoring import score
 
@@ -17,7 +17,7 @@ async def run_record(record: CallRecord, model: VoiceModel, record_dir: Path) ->
     record_dir.mkdir(parents=True, exist_ok=True)
     turns = [load_pcm16(Path(path)) for path in record.turn_audio]
     try:
-        call = await model.take_call(turns, instructions_for(record.role, record.policy), handoff_tool(record.fields), record)
+        call = await model.take_call(turns, *setup_for(record), record)
     except Exception as exc:
         call = CallResult([], [], b"", model.name, {}, error=f"{type(exc).__name__}: {exc}")
     scores = score(record, call.submissions)

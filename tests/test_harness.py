@@ -45,7 +45,7 @@ def test_tasks_load_as_matched_pairs():
         assert (record.turns[-1] == "That's all. Please submit the handoff now.") == (record.variant != "native")
         assert len(record.turn_audio) == len(record.turns)
         assert all(Path(p).exists() for p in record.turn_audio), record.id
-    assert {r.situation for r in records} == {"deal_desk", "hospital", "revenue", "support", "workplace"}
+    assert {r.situation for r in records} == {"crm", "deal_desk", "hospital", "revenue", "support", "workplace"}
     for pair in pairs.values():
         assert set(pair) in ({"code_switched", "control"}, {"code_switched", "control", "intra", "native"})
         if "native" in pair:
@@ -240,3 +240,19 @@ def test_interruption_archive_rescores_to_published_numbers():
     totals = score.by_variant(score.first_scored(rows))
     assert {model: columns["total"] for model, columns in totals.items()} == {
         "gemini-4-live": "28/32", "gpt-realtime-2.1": "30/32", "eleven_realtime_v1_max": "28/32"}
+
+
+def test_crm_mode_grades_the_final_state():
+    from polyglot import crm
+
+    record = next(r for r in load_records(SITUATIONS, ["crm"]) if r.task == "hard-revenue-seat-revisions-ar-gulf" and r.variant == "intra")
+    gold = [{"turn": 2, "name": name, "fields": args} for name, args in crm.gold_calls(record.expected)]
+    assert score(record, gold).all_pass
+    stale = [{**gold[0], "fields": {**gold[0]["fields"], "seats": 60}}, {**gold[1], "fields": {**gold[1]["fields"], "seats": 60}}]
+    result = score(record, stale)
+    assert result.labels["seats"] == "wrong" and result.score == 0.0 and not result.target_pass
+    early = [{**gold[0], "turn": 1}, gold[1]]
+    assert score(record, early).protocol_error == "premature_action"
+    wrong_account = [{**gold[0], "fields": {**gold[0]["fields"], "opportunity_id": "OPP-102"}}, gold[1]]
+    assert "wrong_account_attempt" in score(record, wrong_account).protocol_error
+    assert score(record, gold[:1]).protocol_error == "call_count"

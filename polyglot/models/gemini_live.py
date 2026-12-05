@@ -4,7 +4,7 @@ import time
 from typing import List, Optional
 
 from polyglot.audio import SAMPLE_RATE, resample
-from polyglot.models.base import TOOL_RESULT, CallResult, VoiceModel
+from polyglot.models.base import TOOL_RESULT, CallResult, VoiceModel, tool_list
 from polyglot.record import CallRecord
 
 INPUT_RATE = 16000
@@ -31,7 +31,7 @@ class GeminiLiveModel(VoiceModel):
             "system_instruction": instructions,
             "output_audio_transcription": {},
             "realtime_input_config": {"automatic_activity_detection": {"disabled": True}},
-            "tools": [{"function_declarations": [tool]}],
+            "tools": [{"function_declarations": tool_list(tool)}],
         }
         audio, replies, submissions = bytearray(), [], []
         started = time.monotonic()
@@ -51,7 +51,7 @@ class GeminiLiveModel(VoiceModel):
                     async for message in session.receive():
                         if message.tool_call:
                             for call in message.tool_call.function_calls or []:
-                                submissions.append({"turn": index, "fields": dict(call.args or {})})
+                                submissions.append({"turn": index, "name": call.name, "fields": dict(call.args or {})})
                                 await session.send_tool_response(
                                     function_responses=[types.FunctionResponse(id=call.id, name=call.name, response={"result": TOOL_RESULT})]
                                 )

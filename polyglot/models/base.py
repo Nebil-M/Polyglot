@@ -34,9 +34,23 @@ def handoff_tool(fields: Dict[str, FieldSpec]) -> dict:
     }
 
 
+def tool_list(tool) -> List[dict]:
+    """A task gives the model one tool (the handoff form) or several (the simulated CRM)."""
+    return tool if isinstance(tool, list) else [tool]
+
+
+def setup_for(record: CallRecord):
+    """The instructions and tool (or tools) a model gets for this call."""
+    if record.mode == "crm":
+        from polyglot import crm
+
+        return crm.instructions_for(record), crm.TOOLS
+    return instructions_for(record.role, record.policy), handoff_tool(record.fields)
+
+
 @dataclass
 class CallResult:
-    """What the model did on the call: every form it submitted (`{"turn": index, "fields": {...}}`), what it said after each caller turn, and all its speech as one PCM stream."""
+    """What the model did on the call: every tool call it made (`{"turn": index, "name": tool, "fields": {...}}`), what it said after each caller turn, and all its speech as one PCM stream."""
 
     submissions: List[dict]
     replies: List[str]

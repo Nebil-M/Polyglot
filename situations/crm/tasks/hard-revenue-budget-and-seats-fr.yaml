@@ -1,0 +1,31 @@
+task_type: multi_field_update
+source: polyglot-hard-v2
+notes: 'From Abdullah''s polyglot-hard-v2 (standard voice). Three fields change at once, including a French vigesimal numeral (quatre-vingt-dix-sept = 97) next to the distractor quatre-vingt-dix (90). draft: needs native-speaker review'
+expected: {company: Northwind Robotics, seats: 97, budget_usd: 47500, budget_status: approved, product: premium, next_action: prepare_quote}
+targets: [seats, budget_usd, budget_status]
+variants:
+  control:
+    audio: ../revenue/audio/hard-revenue-budget-and-seats-fr/control
+    languages: [en]
+    caller:
+    - This is Northwind Robotics. We want Premium for the engineering group, roughly ninety licenses. We asked finance for a budget of fifty thousand dollars, and it's not approved yet.
+    - 'Finance just came back: the budget is approved at forty-seven thousand five hundred dollars, not the fifty thousand we asked for. And the final headcount is ninety-seven, not ninety.'
+  code_switched:
+    audio: ../revenue/audio/hard-revenue-budget-and-seats-fr/code_switched
+    languages: [en, fr]
+    caller:
+    - This is Northwind Robotics. We want Premium for the engineering group, roughly ninety licenses. We asked finance for a budget of fifty thousand dollars, and it's not approved yet.
+    - 'Les finances viennent de répondre : le budget est approuvé à quarante-sept mille cinq cents dollars, pas les cinquante mille qu''on avait demandés. Et l''effectif final, c''est quatre-vingt-dix-sept, pas quatre-vingt-dix.'
+  intra:
+    audio: ../revenue/audio/hard-revenue-budget-and-seats-fr/intra
+    languages: [en, fr]
+    caller:
+    - This is Northwind Robotics. We want Premium for the engineering group, roughly ninety licenses. We asked finance for a budget of fifty thousand dollars, and it's not approved yet.
+    - 'Finance just came back: le budget est approuvé à quarante-sept mille cinq cents dollars, not the fifty thousand we asked for. And the final headcount is quatre-vingt-dix-sept, pas quatre-vingt-dix.'
+  native:
+    audio: ../revenue/audio/hard-revenue-budget-and-seats-fr/native
+    languages: [fr]
+    caller:
+    - Ici Northwind Robotics. On veut Premium pour l'équipe d'ingénierie, environ quatre-vingt-dix licences. On a demandé aux finances un budget de cinquante mille dollars, et il n'est pas encore approuvé.
+    - 'Les finances viennent de répondre : le budget est approuvé à quarante-sept mille cinq cents dollars, pas les cinquante mille qu''on avait demandés. Et l''effectif final, c''est quatre-vingt-dix-sept, pas quatre-vingt-dix.'
+    finish: C'est tout. Merci d'envoyer la fiche maintenant.

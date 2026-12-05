@@ -13,7 +13,7 @@ from pathlib import Path
 
 import yaml
 
-from polyglot.models.base import handoff_tool, instructions_for
+from polyglot.models.base import setup_for
 from polyglot.record import load_records
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -95,8 +95,9 @@ def build_dataset(args, out: Path) -> None:
             if not Path(source).exists():
                 raise SystemExit(f"Missing audio {source}. Run `polyglot audio` first.")
             shutil.copy(source, task / f"environment/audio/turn_{index}.wav")
-        (task / "environment/audio/instructions.txt").write_text(instructions_for(record.role, record.policy), encoding="utf-8")
-        (task / "environment/audio/tool.json").write_text(json.dumps(handoff_tool(record.fields), indent=2), encoding="utf-8")
+        instructions, tool = setup_for(record)
+        (task / "environment/audio/instructions.txt").write_text(instructions, encoding="utf-8")
+        (task / "environment/audio/tool.json").write_text(json.dumps(tool, indent=2), encoding="utf-8")
         (task / "environment/Dockerfile").write_text(DOCKERFILE)
         (task / "instruction.md").write_text(INSTRUCTION)
         (task / "task.toml").write_text(task_toml(record))

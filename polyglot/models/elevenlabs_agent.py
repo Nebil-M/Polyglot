@@ -9,7 +9,7 @@ import httpx
 import websockets
 
 from polyglot.audio import SAMPLE_RATE, resample
-from polyglot.models.base import TOOL_NAME, TOOL_RESULT, CallResult, VoiceModel
+from polyglot.models.base import TOOL_RESULT, CallResult, VoiceModel, tool_list
 from polyglot.record import CallRecord
 
 API = "https://api.elevenlabs.io/v1"
@@ -41,12 +41,14 @@ class ElevenLabsAgentModel(VoiceModel):
         headers = {"xi-api-key": os.environ["ELEVENLABS_API_KEY"]}
         realtime = self.llm.startswith("eleven_realtime")
         async with httpx.AsyncClient(base_url=API, headers=headers, timeout=60) as http:
-            response = await http.post("/convai/tools", json={"tool_config": {"type": "client", "expects_response": True, **tool}})
-            response.raise_for_status()
-            tool_id = response.json()["id"]
+            tool_ids = []
+            for spec in tool_list(tool):
+                response = await http.post("/convai/tools", json={"tool_config": {"type": "client", "expects_response": True, **spec}})
+                response.raise_for_status()
+                tool_ids.append(response.json()["id"])
             agent_id = None
             try:
-                prompt = {"prompt": instructions, "tool_ids": [tool_id]} | ({} if realtime else {"llm": self.llm})
+                prompt = {"prompt": instructions, "tool_ids": tool_ids} | ({} if realtime else {"llm": self.llm})
                 config = {
                     "agent": {"first_message": "", "language": "en", "prompt": prompt},
                     "asr": {"user_input_audio_format": f"pcm_{RATE}"},
@@ -63,7 +65,8 @@ class ElevenLabsAgentModel(VoiceModel):
             finally:
                 if agent_id:
                     await http.delete(f"/convai/agents/{agent_id}")
-                await http.delete(f"/convai/tools/{tool_id}")
+                for tool_id in tool_ids:
+                    await http.delete(f"/convai/tools/{tool_id}")
 
     async def _converse(self, url: str, turns: List[bytes]) -> CallResult:
         chunk = int(RATE * CHUNK_S) * 2
@@ -95,8 +98,7 @@ class ElevenLabsAgentModel(VoiceModel):
                         responded.set()
                     elif kind == "client_tool_call":
                         call = message["client_tool_call"]
-                        if call.get("tool_name") == TOOL_NAME:
-                            submissions.append({"turn": state["turn"], "fields": call.get("parameters") or {}})
+                        submissions.append({"turn": state["turn"], "name": call.get("tool_name"), "fields": call.get("parameters") or {}})
                         await ws.send(json.dumps({"type": "client_tool_result", "tool_call_id": call["tool_call_id"], "result": TOOL_RESULT, "is_error": False}))
                         responded.set()
                     elif kind == "user_transcript":

@@ -5,7 +5,7 @@ from typing import List, Optional
 
 from polyglot.audio import SAMPLE_RATE
 from polyglot.client import async_client, model_id
-from polyglot.models.base import TOOL_RESULT, CallResult, VoiceModel
+from polyglot.models.base import TOOL_RESULT, CallResult, VoiceModel, tool_list
 from polyglot.record import CallRecord
 
 PCM_FORMAT = {"type": "audio/pcm", "rate": SAMPLE_RATE}
@@ -38,7 +38,7 @@ class OpenAIRealtimeModel(VoiceModel):
                     "type": "realtime",
                     "instructions": instructions,
                     "output_modalities": ["audio"],
-                    "tools": [{"type": "function", **tool}],
+                    "tools": [{"type": "function", **spec} for spec in tool_list(tool)],
                     "tool_choice": "auto",
                     "audio": {
                         "input": {"format": PCM_FORMAT, "turn_detection": None},
@@ -62,7 +62,7 @@ class OpenAIRealtimeModel(VoiceModel):
                     elif event.type == "response.done":
                         for item in event.response.output or []:
                             if item.type == "function_call":
-                                submissions.append({"turn": index, "fields": json.loads(item.arguments or "{}")})
+                                submissions.append({"turn": index, "name": item.name, "fields": json.loads(item.arguments or "{}")})
                                 await conn.conversation.item.create(
                                     item={"type": "function_call_output", "call_id": item.call_id, "output": TOOL_RESULT}
                                 )

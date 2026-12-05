@@ -7,7 +7,7 @@ from typing import List, Optional
 
 from polyglot.audio import SAMPLE_RATE, resample, wav_bytes
 from polyglot.client import async_client, model_id
-from polyglot.models.base import TOOL_RESULT, CallResult, VoiceModel
+from polyglot.models.base import TOOL_RESULT, CallResult, VoiceModel, tool_list
 from polyglot.record import CallRecord
 
 
@@ -37,7 +37,7 @@ class OpenAIAudioModel(VoiceModel):
                 store=False,
                 modalities=["text", "audio"],
                 audio={"voice": self.voice, "format": "wav"},
-                tools=[{"type": "function", "function": tool}],
+                tools=[{"type": "function", "function": spec} for spec in tool_list(tool)],
                 messages=messages,
             )
             message = response.choices[0].message
@@ -52,7 +52,7 @@ class OpenAIAudioModel(VoiceModel):
                 reply["tool_calls"] = [c.model_dump() for c in calls]
             messages.append(reply)
             for call in calls:
-                submissions.append({"turn": index, "fields": json.loads(call.function.arguments or "{}")})
+                submissions.append({"turn": index, "name": call.function.name, "fields": json.loads(call.function.arguments or "{}")})
                 messages.append({"role": "tool", "tool_call_id": call.id, "content": TOOL_RESULT})
         meta = {"latency_s": round(time.monotonic() - started, 2)}
         return CallResult(submissions, replies, bytes(audio), self.name, meta)

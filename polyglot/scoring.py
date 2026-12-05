@@ -75,6 +75,10 @@ def protocol_error(submissions: List[dict], last_turn: int) -> Optional[str]:
 
 
 def score(record: CallRecord, submissions: List[dict]) -> ScoreResult:
+    if record.mode == "crm":
+        from polyglot import crm
+
+        return crm.score(record, submissions)
     """`submissions` are the model's form submissions in order, each `{"turn": index, "fields": {...}}`."""
     fields = submissions[-1].get("fields") if submissions else None
     submitted = fields if isinstance(fields, dict) else {}
