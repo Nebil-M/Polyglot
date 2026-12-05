@@ -234,9 +234,10 @@ async def replay(agent_id,files,timeout=35,debug_path=None):
     events=[]; submissions=[]; output=[]; metadata=None
     stage=-1; complete=asyncio.Event(); initialized=asyncio.Event(); responded=asyncio.Event()
     current_user_id=None; current_response_id=None; completed_ids=set()
+    audio_first=None; audio_last=None; audio_bytes=0
     async with websockets.connect(signed,max_size=8*1024*1024,open_timeout=20) as ws:
         async def receiver():
-            nonlocal metadata,current_user_id,current_response_id
+            nonlocal metadata,current_user_id,current_response_id,audio_first,audio_last,audio_bytes
             async for message in ws:
                 event=json.loads(message); kind=event.get("type")
                 if kind=="ping":
@@ -247,7 +248,12 @@ async def replay(agent_id,files,timeout=35,debug_path=None):
                     initialized.set()
                 if kind=="audio":
                     chunk=event.get("audio_event",{}).get("audio_base_64")
-                    if chunk: output.append(base64.b64decode(chunk))
+                    if chunk:
+                        pcm_chunk=base64.b64decode(chunk)
+                        output.append(pcm_chunk)
+                        now=time.monotonic()
+                        if audio_first is None: audio_first=now
+                        audio_last=now; audio_bytes+=len(pcm_chunk)
                     continue
                 events.append({"turn":stage,"event":event})
                 if kind=="client_tool_call":
@@ -279,18 +285,27 @@ async def replay(agent_id,files,timeout=35,debug_path=None):
             for i,path in enumerate(files):
                 stage=i; complete.clear(); responded.clear(); audio_start=len(output)
                 current_user_id=None; current_response_id=None
+                audio_first=None; audio_last=None; audio_bytes=0
                 pcm=get_pcm(path.read_bytes())+b"\0"*(16000*2*2)
                 for j in range(0,len(pcm),3200):
                     await ws.send(json.dumps({"user_audio_chunk":base64.b64encode(pcm[j:j+3200]).decode()}))
                     await asyncio.sleep(0.1)
                 try: await asyncio.wait_for(responded.wait(),timeout)
                 except asyncio.TimeoutError: raise RuntimeError(f"No matching agent response for turn {i}")
-                try: await asyncio.wait_for(complete.wait(),15)
-                except asyncio.TimeoutError:
-                    # Some deployments omit completion. Wait for the observed response audio,
-                    # rather than accepting a stale completion event from an earlier turn.
-                    events.append({"turn":stage,"event":{"type":"replay_completion_fallback"}})
-                    await asyncio.sleep(min(8,sum(len(x) for x in output[audio_start:])/32000+1))
+                # Completion events may arrive late when no playback acknowledgement is
+                # available. Wait for the actual PCM playback duration and a quiet interval,
+                # not an arbitrary gap that interrupts a spoken response.
+                deadline=time.monotonic()+20
+                while not complete.is_set():
+                    now=time.monotonic()
+                    if (audio_first is not None and audio_last is not None and
+                        now-audio_last>=1.0 and now-audio_first>=audio_bytes/32000+0.6):
+                        events.append({"turn":stage,"event":{"type":"replay_audio_drained","audio_seconds":round(audio_bytes/32000,3)}})
+                        break
+                    if now>=deadline:
+                        events.append({"turn":stage,"event":{"type":"replay_completion_fallback"}})
+                        break
+                    await asyncio.sleep(.2)
         finally:
             if debug_path is not None:
                 debug_path.write_text(json.dumps(events,ensure_ascii=False,indent=2))
