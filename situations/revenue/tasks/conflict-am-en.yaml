@@ -1,0 +1,14 @@
+task_type: conflict_across_languages
+notes: Conflict case; the caller's second turn is in Amharic in the code-switched call. Audio is Eleven v4.
+expected: {company: Blue Nile Logistics, seats: 50, budget_usd: 15000, budget_status: approved, product: null, next_action: clarify_product}
+variants:
+  code_switched:
+    languages: [en, am]
+    caller:
+    - I'm with Blue Nile Logistics. We've got approval for fifteen thousand dollars and need fifty licenses.
+    - የሽያጭ ዳይሬክተሩ ቤዚክ ፓኬጁን ይፈልጋል፣ የቴክኒክ ቡድኑ ግን ፕሪሚየሙን ይፈልጋል። እስካሁን አልተስማማንም።
+  control:
+    languages: [en]
+    caller:
+    - I'm with Blue Nile Logistics. We've got approval for fifteen thousand dollars and need fifty licenses.
+    - The sales director wants Basic, but the technical team wants Premium; we haven't agreed yet.
