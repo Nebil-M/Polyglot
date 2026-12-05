@@ -149,3 +149,5 @@ def test_trim_trailing_silence():
 
     pcm = struct.pack("<4h", 1000, -2000, 10, 0)
     assert trim_trailing_silence(pcm) == struct.pack("<2h", 1000, -2000)
+    quiet = struct.pack("<3h", 100, -200, 0)
+    assert trim_trailing_silence(quiet) == quiet

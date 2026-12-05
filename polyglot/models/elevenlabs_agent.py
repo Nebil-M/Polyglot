@@ -29,7 +29,7 @@ def trim_trailing_silence(pcm: bytes, threshold: int = 500) -> bytes:
     end = len(samples)
     while end and abs(samples[end - 1]) < threshold:
         end -= 1
-    return pcm[: end * 2]
+    return pcm[: end * 2] if end else pcm
 
 
 class ElevenLabsAgentModel(VoiceModel):
