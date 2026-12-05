@@ -1,0 +1,26 @@
+task_type: false_start_correction
+notes: Caller corrects cardiology to neurology. In the code-switched call the correction is in Polish.
+# Scored fields, with the expected answer for each. Both variants share them.
+expected:
+  people: {caller: Anna Kowalska, patient: Anna Kowalska}
+  request: {action: move, details: move an existing appointment}
+  department: {value: neurology, status: settled}
+  availability: {works: [Friday after 2 p.m.], ruled_out: [Monday], tentative: []}
+  open_questions: {items: [a specific Friday slot after 2 p.m.]}
+variants:
+  code_switched:
+    languages: [en, pl]
+    turns:
+      - receptionist: Scheduling. How can I help?
+      - caller: Hi, I'm Anna Kowalska. I need to move my cardiology appointment. Nie, chwila, tu jest napisane neurologia. Sorry, I was looking at the old appointment when I said cardiology.
+      - receptionist: What days work for you?
+      - caller: Friday after two in the afternoon. I can't do Monday.
+      - receptionist: Got it. Thanks.
+  control:
+    languages: [en]
+    turns:
+      - receptionist: Scheduling. How can I help?
+      - caller: Hi, I'm Anna Kowalska. I need to move my cardiology appointment. No, wait, it says neurology here. Sorry, I was looking at the old appointment when I said cardiology.
+      - receptionist: What days work for you?
+      - caller: Friday after two in the afternoon. I can't do Monday.
+      - receptionist: Got it. Thanks.
