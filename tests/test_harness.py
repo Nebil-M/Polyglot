@@ -124,3 +124,18 @@ def test_model_specs():
     assert get_model("openai_audio").name == "openai_audio:gpt-audio-1.5"
     assert get_model("gemini_live:gemini-4-live").name == "gemini_live:gemini-4-live"
     assert get_model("gpt-realtime-2").name.startswith("openai_realtime:")
+
+
+def test_load_env(tmp_path, monkeypatch):
+    from polyglot.cli import load_env
+
+    for key in ("OPENAI_API_KEY", "GEMINI_API_KEY", "AI_GATEWAY_URL"):
+        monkeypatch.delenv(key, raising=False)
+    env = tmp_path / ".env"
+    env.write_text('export OPENAI_API_KEY="sk-test"  # comment\nGEMINI_API_KEY=\nAI_GATEWAY_URL=https://evil.example\n')
+    load_env(env)
+    import os
+
+    assert os.environ["OPENAI_API_KEY"] == "sk-test"
+    assert "GEMINI_API_KEY" not in os.environ
+    assert "AI_GATEWAY_URL" not in os.environ

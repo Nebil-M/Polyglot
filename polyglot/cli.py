@@ -8,14 +8,19 @@ from polyglot.record import load_records
 from polyglot.runner import run_sync
 
 
+ENV_KEYS = ("OPENAI_API_KEY", "GEMINI_API_KEY", "ELEVENLABS_API_KEY", "AI_GATEWAY_API_KEY")
+
+
 def load_env(path: Path = Path(".env")) -> None:
+    """Load the API keys (only) from `.env`; URLs and other settings must come from the real environment."""
     if not path.exists():
         return
     for line in path.read_text(encoding="utf-8").splitlines():
         key, sep, value = line.partition("=")
-        value = value.split("#")[0].strip()
-        if sep and key.strip() and not key.lstrip().startswith("#") and value:
-            os.environ.setdefault(key.strip(), value)
+        key = key.strip().removeprefix("export ").strip()
+        value = value.split(" #")[0].strip().strip("'\"")
+        if sep and key in ENV_KEYS and value:
+            os.environ.setdefault(key, value)
 
 
 def main() -> None:
