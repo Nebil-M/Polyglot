@@ -60,10 +60,10 @@ def caller_turns(case, variant):
     return turns+[FINISH]
 
 
-def get_json(path, body=None):
+def get_json(path, body=None, method=None):
     from urllib.request import Request, urlopen
     headers={"xi-api-key":api.api_key("ELEVENLABS_API_KEY"),"Content-Type":"application/json"}
-    req=Request("https://api.elevenlabs.io"+path,data=json.dumps(body).encode() if body is not None else None,headers=headers)
+    req=Request("https://api.elevenlabs.io"+path,data=json.dumps(body).encode() if body is not None else None,headers=headers,method=method)
     try:
         with urlopen(req,timeout=60) as r: return json.load(r)
     except HTTPError as e:
@@ -129,6 +129,36 @@ def transcription_diagnostics(events,case,variant):
     return result
 
 
+
+def transcribe(cases,audio_dir,out,model):
+    """Diagnostic ASR benchmark; no LLM/task-success claims."""
+    provenance=preflight(cases,audio_dir)
+    out.mkdir(parents=True,exist_ok=True)
+    cache=out/".asr_cache"; cache.mkdir(exist_ok=True)
+    rows=[]
+    for c in cases:
+        for v in VARIANTS:
+            for i,ref in enumerate(caller_turns(c,v)):
+                audio=(audio_dir/c["id"]/v/f"{i}.wav").read_bytes()
+                h=api.sha(audio); key=api.sha((model+":"+h).encode())
+                path=cache/(key+".json")
+                if path.exists():
+                    result=json.loads(path.read_text())
+                else:
+                    start=time.monotonic()
+                    hyp=api.scribe(audio,model)
+                    result={"hypothesis":hyp,"seconds":round(time.monotonic()-start,3)}
+                    path.write_text(json.dumps(result,ensure_ascii=False))
+                rows.append(dict(case_id=c["id"],variant=v,domain=c["domain"],turn=i,
+                    audio_sha256=h,reference=ref,surface_wer=wer(ref,result["hypothesis"]),**result))
+    # Switch-turn WER avoids diluting the measured intervention by shared utterances.
+    stats={v:sum(r["surface_wer"] for r in rows if r["variant"]==v and r["turn"]==1)/len(cases) for v in VARIANTS}
+    report={"provider":"ElevenLabs Scribe","model":model,"audio_provenance":provenance,
+        "cases":len(cases),"switch_turn_mean_surface_wer":stats,"runs":rows}
+    target=out/"asr.json"; target.write_text(json.dumps(report,ensure_ascii=False,indent=2))
+    return target,stats
+
+
 def tool_config():
     return {"tool_config":{"type":"client","name":TOOL,
         "description":"Submit the final internal task handoff as a JSON object encoded as a string, only after the caller explicitly asks you to submit. This does not perform external actions.",
@@ -146,7 +176,7 @@ def agent_config(domain,spec,tool_id,voice):
                f"Only when the caller says to submit the handoff, call {TOOL} exactly once with the JSON "
                "record, including nulls where permitted. Do not perform real-world actions.")
     return {"name":"Polyglot benchmark - "+domain,"conversation_config":{
-       "agent":{"first_message":"Ready. Please describe your request.","language":"en",
+       "agent":{"first_message":"","language":"en",
                 "prompt":{"prompt":prompt,"tool_ids":[tool_id]}},
        "asr":{"user_input_audio_format":"pcm_16000"},
        "tts":{"voice_id":voice,"agent_output_audio_format":"pcm_16000"},
@@ -239,10 +269,9 @@ async def replay(agent_id,files,timeout=35,debug_path=None):
             await asyncio.wait_for(initialized.wait(),timeout)
             if metadata.get("user_input_audio_format")!="pcm_16000":
                 raise RuntimeError("Unexpected input audio format")
-            # The initial greeting is emitted differently from an ordinary response;
-            # wait briefly for greeting delivery rather than requiring a completion event.
-            try: await asyncio.wait_for(complete.wait(),4)
-            except asyncio.TimeoutError: pass
+            # Agents are caller-first (blank greeting), so there is no competing
+            # agent audio while the initial caller utterance is streamed.
+            await asyncio.sleep(0.3)
             for i,path in enumerate(files):
                 stage=i; complete.clear(); responded.clear(); audio_start=len(output)
                 current_user_id=None; current_response_id=None
@@ -275,14 +304,19 @@ def main():
     p.add_argument("--agent-config",type=Path,default=ROOT/"eleven_agents.local.json")
     p.add_argument("--output-dir",type=Path,default=ROOT/"results_eleven")
     p.add_argument("--synthesize",action="store_true"); p.add_argument("--run",action="store_true")
+    p.add_argument("--transcribe",action="store_true",help="Run Scribe diagnostic independently of the voice agent")
+    p.add_argument("--scribe-model",default="scribe_v2")
     args=p.parse_args()
     data=dataset(); cases=[c for c in data["cases"] if (not args.case or c["id"] in args.case)
                             and (not args.domain or c["domain"] in args.domain)]
     if not cases or (args.case and set(args.case)!={c["id"] for c in cases}): p.error("Unknown case selection")
-    if not args.synthesize and not args.run: p.error("Choose --synthesize and/or --run")
+    if not (args.synthesize or args.run or args.transcribe): p.error("Choose --synthesize, --transcribe and/or --run")
     if args.synthesize:
         manifest=synthesize(cases,args.audio_dir,args.voice,args.tts_model)
         print("Rendered/reused",len(manifest),"turn files",flush=True)
+    if args.transcribe:
+        target,stats=transcribe(cases,args.audio_dir,args.output_dir/"scribe",args.scribe_model)
+        print("Scribe diagnostic:",target,stats,flush=True)
     if not args.run: return 0
     provenance=preflight(cases,args.audio_dir)
     domains={c["domain"]:data["domains"][c["domain"]] for c in cases}
