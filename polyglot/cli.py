@@ -32,7 +32,8 @@ def main() -> None:
     p.add_argument("--records", type=Path, default=Path("data/smoke/records.json"))
     p.add_argument("--record-ids", nargs="*")
     p.add_argument("--model", default="openai_realtime:openai/gpt-realtime-2")
-    p.add_argument("--judge-model", default="openai/gpt-5-mini", help="Use 'none' to skip transcription and scoring")
+    p.add_argument("--judge-model", default="openai/gpt-5-mini", help="Use 'none' to skip scoring")
+    p.add_argument("--asr-model", default="openai/gpt-audio-mini", help="e.g. elevenlabs/scribe_v2. Use 'none' to skip transcription")
     p.add_argument("--follow-up", type=Path, default=Path("configs/follow_up.yaml"))
     p.add_argument("--output-dir", type=Path, default=Path("outputs"))
     p.add_argument("--run-id")
@@ -47,6 +48,7 @@ def main() -> None:
         output_dir=args.output_dir,
         run_id=args.run_id,
         judge_model=None if args.judge_model == "none" else args.judge_model,
+        asr_model=None if args.asr_model == "none" else args.asr_model,
     )
     print(json.dumps(json.loads((run_dir / "summary.json").read_text()), indent=2))
     print(f"Outputs: {run_dir}")

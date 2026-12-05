@@ -124,6 +124,7 @@ def test_model_specs():
     assert get_model("openai_audio").name == "openai_audio:gpt-audio-1.5"
     assert get_model("gemini_live:gemini-4-live").name == "gemini_live:gemini-4-live"
     assert get_model("gpt-realtime-2").name.startswith("openai_realtime:")
+    assert get_model("elevenlabs_agent").name == "elevenlabs_agent:gemini-3.8-flash"
 
 
 def test_load_env(tmp_path, monkeypatch):
