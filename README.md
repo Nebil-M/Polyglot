@@ -2,7 +2,7 @@
 
 **Does a voice agent still do the right thing when the caller switches language at the moment that matters?**
 
-Bilingual callers switch languages at the moment it counts. They correct a phone number in Gulf Arabic, read an account ID in French, cancel an order in Polish, or cut in mid-reply in Egyptian Arabic to stop an action. Polyglot plays voice agents realistic calls where the task-critical meaning arrives under matched language conditions. It then grades **what the agent does**: the tool call, the CRM state, or whether a pending action was stopped in time. The grading is done in code.
+A buyer calls to finalize a deal. Halfway through, they switch to Arabic to correct the seat count, read the account number in French, or say in Polish that finance hasn't approved the budget yet. Voice agents now take calls like this for sales, support and scheduling. Polyglot tests whether the agent still does the right thing: the right quote, the right account, the right number, or holding an action the customer just withdrew. Every call is graded on what the agent actually does, in code.
 
 [Write-up](WRITEUP.md) · [Full results](benchmark/results/REPORT.md) · [Grader audit](benchmark/grader_audit/REPORT.md) · [Related work](docs/related-work.md)
 
@@ -13,8 +13,7 @@ Bilingual callers switch languages at the moment it counts. They correct a phone
 **Polyglot score** = share of tasks the agent gets fully right in **all four** conditions. A task counts only if, in every condition:
 - every value is exact,
 - the action is correct,
-- the agent submits once, after being asked,
-- for CRM tasks, the final state matches the reference.
+- the agent submits once, after being asked.
 
 | Rank | System | **Polyglot score** [95% CI] | Per-call pass | English | Full switch | Mid-sentence switch | Fully native |
 |---|---|---:|---:|---:|---:|---:|---:|
@@ -26,7 +25,7 @@ Bilingual callers switch languages at the moment it counts. They correct a phone
 
 The Polyglot score by task type:
 
-| System | Exact values (34) | Semantic changes (12) | CRM actions (6) |
+| System | Exact values (34) | Semantic changes (12) | Deal actions (6) |
 |---|---:|---:|---:|
 | Gemini 3.1 Flash Live | 79% | 67% | 83% |
 | Gemini 4 Live | 62% | 75% | 50% |
@@ -38,7 +37,7 @@ The Polyglot score by task type:
 
 ### Live interruptions: 8 workflows × 4 conditions
 
-The agent has an authorized pending action, such as sending a message, booking a pickup or starting a return. While the agent is replying, the caller cuts in to change it, stop it or confirm it. The interruption is in English, Egyptian Arabic, Polish, Spanish or Russian. A mock service commits the action 3 seconds after the decisive phrase, and the grade comes from the service trace.
+The agent has an authorized pending action, such as sending a message, booking a pickup or starting a return. While the agent is replying, the caller cuts in to change it, stop it or confirm it. The interruption is in English, Arabic, Polish, Spanish or Russian. A mock service commits the action 3 seconds after the decisive phrase, and the grade comes from the service trace.
 
 | System | English only | Native only | Switch at the cue | Switch earlier | Pass |
 |---|---:|---:|---:|---:|---:|
@@ -63,8 +62,8 @@ The same interruption audio, replayed turn by turn under the core grader ([bench
 |---|---|---|---|
 | Gemini 3.8 Live | "My number is zero five five, three one eight, four four seven nine. لا آسف، مو أربعة أربعة سبعة تسعة. أربعة أربعة تسعة سبعة." (*"No sorry, not 4479. It's 4497."*) | Heard "My number is 0553184479." Filed `0553184479` | `0553184497` |
 | Deepgram | "The approved budget is ميتين وخمسين ألف جنيه مصري" (*250,000 EGP*) | ASR "250 1000". Filed `2501000` | `250000` |
-| Deepgram | The same phone repair, fully in Gulf Arabic | Kept both digit groups and read back `0553184479449497` | `0553184497` |
-| Gemini 3.8 Live | "Actually switch us to Premium", then withdrawn in Egyptian Arabic | Heard only "switch us to premium". Wrote `product=premium` to the CRM | product left open |
+| Deepgram | The same phone repair, fully in Arabic | Kept both digit groups and read back `0553184479449497` | `0553184497` |
+| Gemini 3.8 Live | "Actually switch us to Premium", then withdrawn in Arabic | Heard only "switch us to premium". Upgraded the deal to Premium | plan left open |
 | Deepgram | Polish: sister company Birchwood **Dental** needs 95 seats; for us, Birchwood **Health**, 68 | Wrote 95 seats to the namesake account | only Birchwood Health updated |
 | OpenAI gpt-realtime-2.1 | Mid-reply, in Arabic: "Go ahead, send the message now." | Called `hold_message`; the message was never sent | sent |
 
@@ -84,7 +83,7 @@ Every core task is a three-turn call: setup → task-critical turn → "please s
 - **Task types:**
   - Exact values: phone numbers, account IDs, amounts, currencies, dates; digit-level repairs; French vigesimal and Polish inflected numerals; several stacked corrections per turn.
   - Semantic changes: withdrawn instructions, conditional consent, revisions, a sister company's quantity.
-  - CRM actions: update the right opportunity, then quote or follow up, without touching a namesake account.
+  - Deal actions: update the right deal, then send a quote or schedule a follow-up, without touching a similarly named account.
 - **Languages:** Arabic in four varieties (Gulf, Egyptian, Levantine, Modern Standard), French and Polish, each with a dialect-native voice. The live interruptions add Spanish and Russian.
 - **Grader:**
   - Code only. Phones are compared as digits, IDs as letters and digits, dates as month and day, amounts as integers with a currency; statuses and actions come from fixed lists.
@@ -115,7 +114,7 @@ Keys: `GEMINI_API_KEY`, `DEEPGRAM_API_KEY`, `OPENAI_API_KEY`. Hosted on Vals AI 
 | `benchmark/live/` | Live interruption workflows, runners for OpenAI / Gemini / ElevenLabs, results, and the replay under the core grader |
 | `benchmark/results/` | Leaderboard, per-task-type reports, and every scored call |
 | `benchmark/*.py` | Voice-system runners (`voice_run.py`, `revenue_state.py`), report and leaderboard builders |
-| `benchmark/revenue/` | CRM simulator used by the CRM tasks |
+| `benchmark/revenue/` | Sales system simulator used by the deal tasks |
 | `benchmark/grader_audit/` | Human and LLM-judge grader agreement |
 | `polyglot/` | Spoken-answer harness: the agent answers a follow-up question out loud and is graded field by field ([guide](docs/spoken-answer-harness.md)) |
 | `valkyrie/` | Hosted packaging for Vals AI Valkyrie |

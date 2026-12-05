@@ -16,9 +16,9 @@
 
 ### What we measure
 
-Bilingual callers switch languages at exactly the moment that matters. They correct a phone number in Gulf Arabic, read an account ID in French, or withdraw an approval in Polish. Polyglot measures whether a voice agent carries that meaning into the **correct action**.
+A buyer calls to finalize a deal. Halfway through, they switch to Arabic to correct the seat count, read the account number in French, or say in Polish that finance hasn't approved the budget yet. Voice agents now take these calls for sales, support and scheduling. Polyglot measures whether the agent carries that meaning into the **correct action**.
 
-Each task is a short phone call: setup → task-critical turn → "please submit". The agent hears audio only and must act through tools: a structured handoff record or writes to a simulated CRM. Every task is recorded in four matched language conditions, and the shared turns are byte-identical audio:
+Each task is a short phone call: setup → task-critical turn → "please submit". The agent hears audio only and must act through tools: a handoff record, or updates to a deal, a quote or a follow-up. Every task is recorded in four matched language conditions, and the shared turns are byte-identical audio:
 
 | Condition | Setup | Critical turn | Finish |
 |---|---|---|---|
@@ -49,7 +49,7 @@ Speech recognition is graded on words, and word error rates near 2% make it look
 Polyglot adds four things:
 1. Matched language conditions with identical shared audio.
 2. Exact values spoken in the caller's own language, with digit-level self-repairs.
-3. Grading of the resulting action and CRM state rather than the transcript.
+3. Grading of the resulting action rather than the transcript.
 4. A same-model text control that separates failures of hearing from failures of reasoning.
 
 ### Tasks
@@ -60,11 +60,11 @@ Polyglot adds four things:
 |---|---:|---|
 | Exact values | 34 | phone numbers, account IDs, amounts, currencies, seats, discounts and dates spoken in the caller's language: digit-level repairs ("not seventy-eight, sixty-eight"), French vigesimal numbers, Polish inflected numerals, positional corrections ("the middle part is two one three"), several stacked corrections in one turn |
 | Semantic changes | 12 | withdrawn instructions, conditional consent, multiple revisions, a sister company's quantity that must not be used, negated days |
-| CRM actions | 6 | the same kinds of spoken changes, which must land in a simulated CRM: update the right opportunity, then create a quote or a follow-up, without touching a namesake account (Birchwood Health vs Birchwood Dental) |
+| Deal actions | 6 | the same kinds of spoken changes during a sales call: update the right deal, then send a quote or schedule a follow-up, without touching a similarly named account (Birchwood Health vs Birchwood Dental) |
 
 - **Languages:** Arabic in four varieties (Gulf, Egyptian, Levantine, Modern Standard), French and Polish. Each is spoken by a dialect-native voice.
 - **Reference answers:** every task has a reference record and named target fields. Each answer has one correct value that a fluent speaker would agree on, such as the corrected phone number, the final seat count, or "budget pending, so confirm before quoting".
-- **Why it matters:** these are the values a real agent writes into a booking, a quote or a CRM. A wrong digit sends the callback to the wrong number. A missed withdrawal sends a quote the customer never approved.
+- **Why it matters:** these are the values a real agent writes into a booking, a quote or a deal. A wrong digit sends the callback to the wrong number. A missed withdrawal sends a quote the customer never approved.
 - **Excluded:** two tasks that depend on a fixed "today" are left out for every system, because the stated date conflicts with the models' real clocks. Their raw results are kept.
 
 ### Grader
@@ -76,7 +76,7 @@ The grader is code only; no model is in the scoring path.
   - Dates are compared as month and day, since no caller states a year.
   - Amounts are integers with a currency, and statuses and actions come from fixed lists.
   - Names are compared ignoring case, spacing and punctuation.
-- **Strict pass:** every field is right, the action is right, and there is exactly one submission, made after the caller asks. Premature, duplicate or malformed calls fail. For CRM tasks, the final state must equal the reference, the namesake account must be untouched, and nothing may be written early.
+- **Strict pass:** every field is right, the action is right, and there is exactly one submission, made after the caller asks. Premature, duplicate or malformed calls fail.
 - **Human agreement:** native speakers of Arabic, French and Polish labeled a stratified sample of 40 calls without seeing the grader's verdict. Agreement is 40/40. Three initial disagreements were resolved: two labeling slips, and one date where only the unspoken year differed, which led to the month-and-day rule.
 - **Independent check:** an LLM judge that sees the reference meaning and the raw tool calls agrees with the grader on 99.4% of 720 calls (κ = 0.969).
 - **Text control:** the same model and instructions, given the caller's words as text instead of audio. It shows whether a failure comes from hearing or from reasoning.
@@ -97,19 +97,19 @@ The grader is code only; no model is in the scoring path.
   - The same model given the words as text gets it right.
 - **The cascade loses non-English numbers.**
   - Deepgram falls from 75% in English to 40% fully native.
-  - Its speech recognizer turns Egyptian *"ميتين وخمسين ألف"* (250,000) into `2501000`.
+  - Its speech recognizer turns Arabic *"ميتين وخمسين ألف"* (250,000) into `2501000`.
   - It appends a repaired phone number onto the old one (`0553184479449497`) and reads it back to the caller.
 - **Hearing, not reasoning.** The text control scores 82.6% and passes most calls the voice systems fail. What remains is mostly tracking which of several stacked corrections is final.
 - **Similar per-call scores, different robustness.**
   - Gemini 3.8 and Gemini 4 each pass about 85% of calls.
   - Gemini 4 is more consistent across languages (63.5% vs 55.8% of tasks).
   - Even the best system, Gemini 3.1 Flash Live, fails 23% of tasks in at least one language condition, mostly fully native.
-- **CRM actions fail as state errors.**
-  - A withdrawn Egyptian product switch is written as `product=premium`.
-  - A Gulf Arabic seat correction is quoted at 85 seats instead of 72.
+- **Deals go wrong.**
+  - A plan upgrade the buyer withdrew in Arabic is applied anyway.
+  - A seat correction in Arabic is quoted at 85 seats instead of 72.
   - Quotes are created before the caller asks.
   - One agent writes 95 seats to the namesake account.
-  - Across systems, 23/24 English CRM calls pass, versus 53/72 with a language switch.
+  - Across systems, 23/24 English deal calls pass, versus 53/72 with a language switch.
 - **Reliability.** Over three repeated runs, Gemini 3.8 Live drops from 85% pass@1 to 75% pass^3.
 
 **Limitations:**
@@ -124,6 +124,6 @@ The grader is code only; no model is in the scoring path.
 
 **Number of tasks:** 52 tasks × 4 language conditions = 208 scored calls per system
 
-**Grader:** Code only. Every target field is checked exactly: phones as digits, IDs as letters and digits, dates as month and day, amounts as integers with a currency, and statuses and actions from fixed lists. There must be exactly one submission, made after the caller asks. CRM tasks must end in the reference state with no write to the namesake account. The grader agrees with native-speaker labels on 40/40 calls and with an independent LLM judge on 99.4% of 720 calls.
+**Grader:** Code only. Every target field is checked exactly: phones as digits, IDs as letters and digits, dates as month and day, amounts as integers with a currency, and statuses and actions from fixed lists. There must be exactly one submission, made after the caller asks. The grader agrees with native-speaker labels on 40/40 calls and with an independent LLM judge on 99.4% of 720 calls.
 
 **Valkyrie org and run ID (optional):** polyglot / cb569e9b-0786-4471-a5d4-068ed0dbc975
