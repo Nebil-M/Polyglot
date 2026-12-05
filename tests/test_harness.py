@@ -78,6 +78,7 @@ def test_valkyrie_grader_scores_answer(tmp_path):
 
     rewards, details = asyncio.run(grade(record, tmp_path / "missing", judge_fn, None))
     assert rewards["reward"] == 0.0 and details["status"] == "error"
+    assert all(rewards[f"field/{f}"] == 0.0 for f in FIELDS)
 
 
 def test_build_valkyrie_writes_tasks_and_agent(tmp_path):
