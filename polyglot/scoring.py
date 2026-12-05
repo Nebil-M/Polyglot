@@ -190,7 +190,7 @@ async def score_once(record: CallRecord, answer: str, ask: Ask) -> ScoreResult:
         same_list = (await ask(same_prompt(record, keys))).get("same")
         if not isinstance(same_list, list) or len(same_list) != len(keys):
             raise ValueError(f"Expected {len(keys)} same/not-same verdicts, got {same_list!r}")
-        verdicts = {k: bool(v) for k, v in zip(keys, same_list)}
+        verdicts = {k: v is True for k, v in zip(keys, same_list)}
 
     def same(context: str, expected: str, candidate: str) -> bool:
         return normalize(expected) == normalize(candidate) or verdicts.get((context, expected, candidate), False)
