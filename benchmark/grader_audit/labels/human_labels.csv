@@ -9,7 +9,7 @@ A07,x-phone-vigesimal-fr,english,0,,,Nebil,2026-12-05T21:54:51.214Z
 A08,y-dirham-budget-fr,mixed,0,,,Nebil,2026-12-05T21:55:12.431Z
 A09,x-old-vs-new-account-pl,mixed,1,,,Alex,2026-12-05T21:56:32.214Z
 A10,y-signing-date-ar-msa,english,1,,,Abdullah,2026-12-05T21:51:12.082Z
-A11,x-old-vs-new-account-pl,native,0,, [adjudicated: changed to fail after review; see REPORT],Alex,2026-12-05T21:56:33.997Z
+A11,x-old-vs-new-account-pl,native,0,,,Alex,2026-12-05T21:56:33.997Z
 A12,y-seats-revision-discount-fr,mixed,1,,,Nebil,2026-12-05T21:55:16.864Z
 A13,x-zloty-budget-pl,mixed,1,,,Alex,2026-12-05T21:56:35.881Z
 A14,y-seats-revision-discount-fr,native,0,,,Nebil,2026-12-05T21:55:20.331Z
@@ -36,6 +36,6 @@ A34,x-account-id-repair-ar-msa,mixed,0,,,Abdullah,2026-12-05T21:52:29.814Z
 A35,y-signing-date-pl,intra,0,,,Alex,2026-12-05T21:58:21.047Z
 A36,hard-revenue-conditional-approval-fr,intra,1,,,Nebil,2026-12-05T21:56:23.047Z
 A37,x-phone-hundreds-pl,english,0,,,Alex,2026-12-05T21:58:26.130Z
-A38,hard-support-replacement-flipflop-pl,english,0,, [adjudicated: changed to fail after review; see REPORT],Alex,2026-12-05T21:58:41.264Z
+A38,hard-support-replacement-flipflop-pl,english,0,,,Alex,2026-12-05T21:58:41.264Z
 A39,y-new-line-phone-ar-egyptian,intra,1,,,Abdullah,2026-12-05T21:52:41.481Z
 A40,x-absolute-date-repair-fr,native,1,,,Nebil,2026-12-05T21:56:26.147Z

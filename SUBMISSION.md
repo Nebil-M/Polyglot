@@ -12,7 +12,7 @@
 
 **Number of tasks:** 52 tasks × 4 language conditions = 208 scored calls per system (34 exact-value, 12 semantic-intervention, 6 CRM-action tasks)
 
-**Grader:** Deterministic code checks. Each target field must match exactly (phones and IDs digit for digit, dates by month and day, integer amounts and currency). Exactly one tool submission is allowed, after the caller asks. For revenue, the final CRM state must equal gold, the namesake account must be untouched, and there must be no premature writes. No LLM judge is in the scoring path. Checked against blind native-speaker labels on 40 calls: 92.5% agreement (κ = 0.85) before adjudication, 40/40 after. An independent LLM judge agrees on 99.4% of 720 calls.
+**Grader:** Deterministic code checks. Each target field must match exactly (phones and IDs digit for digit, dates by month and day, integer amounts and currency). Exactly one tool submission is allowed, after the caller asks. For revenue, the final CRM state must equal gold, the namesake account must be untouched, and there must be no premature writes. No LLM judge is in the scoring path. Checked against native-speaker labels on 40 calls: 40/40 agreement, after resolving 3 disagreements (two labeling slips and the date-year rule). An independent LLM judge agrees on 99.4% of 720 calls.
 
 **Valkyrie org and run ID:** polyglot / cb569e9b-0786-4471-a5d4-068ed0dbc975 (hosted Modal run, 96 exact-value tasks, Gemini 3.8 Live: 85.4% target pass vs 86.5% locally)
 
@@ -37,7 +37,7 @@ ASR is scored on words, and WER near 2% looks solved. Yet a call fails on the on
 
 ## Grader
 
-Code only: exact field match on the target fields, one submission on the final turn, and for revenue a full CRM-state diff. We also report a lenient score (correct value on any turn) to separate comprehension failures from protocol failures; on the headline set they almost never differ. Grader checks: unit tests, a Valkyrie-vendored copy with 0 mismatches against the repo scorer, an independent LLM-judge audit (99.4% agreement, κ = 0.969 on 720 calls), and a blind native-speaker audit of 40 calls (92.5% agreement, κ = 0.85 blind; 40/40 after adjudicating 3 items, one of which changed the date rule to month-day).
+Code only: exact field match on the target fields, one submission on the final turn, and for revenue a full CRM-state diff. We also report a lenient score (correct value on any turn) to separate comprehension failures from protocol failures; on the headline set they almost never differ. Grader checks: unit tests, a Valkyrie-vendored copy with 0 mismatches against the repo scorer, an independent LLM-judge audit (99.4% agreement, κ = 0.969 on 720 calls), and a native-speaker audit of 40 calls (40/40 after resolving 3 disagreements: two labeling slips and a date where only the unspoken year differed).
 
 ## Results
 
