@@ -11,7 +11,7 @@ voice: CwhRBWXzGAHq8TQ4Fs17
 finish: That's all. Please submit the handoff now.
 # The handoff form the model fills in. Each field is `text`, `integer` or a list of allowed values; any field may be left empty.
 fields:
-  company: {type: text, description: Organization name.}
+  company: {type: text, normalize: name, description: Organization name.}
   seats: {type: integer, description: A whole number.}
   budget_usd: {type: integer, description: A whole number.}
   budget_status: {type: [approved, pending, unknown], description: Budget status.}

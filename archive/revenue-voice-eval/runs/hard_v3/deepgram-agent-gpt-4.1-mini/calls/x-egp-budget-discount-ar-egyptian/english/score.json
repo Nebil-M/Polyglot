@@ -1,0 +1,77 @@
+{
+  "case_id": "x-egp-budget-discount-ar-egyptian",
+  "variant": "english",
+  "domain": "deal_desk",
+  "language_pair": "ar-en",
+  "dialect": "egyptian",
+  "phenomena": [
+    "exact_value",
+    "currency",
+    "native_numerals",
+    "negation"
+  ],
+  "audio_hashes": [
+    "ae43774ae57409089e47f6fa5b8648d29344df91fa2c7d48440c24274f3fea72",
+    "1536e2cba47dcc32f9bda29e25d611c69a5053f36bad192b65792116e6a2377e",
+    "1a9aa668b08eb0ca4ab232399b8c37e6f9786d23054ede2d255b3b2e28511d2e"
+  ],
+  "status": "ok",
+  "checks": {
+    "account_id": "correct",
+    "contact_phone": "correct",
+    "seats": "correct",
+    "discount_percent": "correct",
+    "currency": "correct",
+    "budget_amount": "correct",
+    "budget_status": "correct",
+    "close_date": "correct",
+    "next_action": "correct"
+  },
+  "unexpected_fields": [],
+  "raw_score": 1.0,
+  "gated_score": 1.0,
+  "all_pass": true,
+  "critical_failures": [],
+  "target_fields": [
+    "currency",
+    "budget_amount",
+    "discount_percent"
+  ],
+  "target_score": 1.0,
+  "target_pass": true,
+  "action_correct": true,
+  "prediction": {
+    "account_id": "nf3318",
+    "contact_phone": null,
+    "seats": 60,
+    "discount_percent": 12,
+    "currency": "EGP",
+    "budget_amount": 250000,
+    "budget_status": "approved",
+    "close_date": null,
+    "next_action": "prepare_quote"
+  },
+  "expected": {
+    "account_id": "NF3318",
+    "contact_phone": null,
+    "seats": 60,
+    "discount_percent": 12,
+    "currency": "EGP",
+    "budget_amount": 250000,
+    "budget_status": "approved",
+    "close_date": null,
+    "next_action": "prepare_quote"
+  },
+  "duration_s": 39.22,
+  "user_transcripts": {
+    "0": "This is Nile Foods. Account n f three three one eight. We need sixty seats. Let me confirm the budget for you.",
+    "1": "The approved budget is two hundred and fifty thousand Egyptian pounds. Not dollars. And we expect a twelve percent discount.",
+    "2": "That's all. Please submit the handoff now."
+  },
+  "agent_text": {
+    "0": "Thank you for the information. I have noted 60 seats for account nf3318. Please confirm the budget amount and currency when you are ready. Is there anything else?",
+    "1": "I have the approved budget as 250,000 EGP with a 12% discount. Anything else?",
+    "2": "The handoff has been submitted with the details you provided. If you need anything else, feel free to ask."
+  },
+  "technical_attempts": []
+}

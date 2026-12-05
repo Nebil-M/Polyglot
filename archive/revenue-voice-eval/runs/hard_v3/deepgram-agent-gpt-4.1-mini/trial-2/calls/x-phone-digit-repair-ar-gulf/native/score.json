@@ -1,0 +1,76 @@
+{
+  "case_id": "x-phone-digit-repair-ar-gulf",
+  "variant": "native",
+  "domain": "deal_desk",
+  "language_pair": "ar-en",
+  "dialect": "gulf",
+  "phenomena": [
+    "exact_value",
+    "digit_correction",
+    "native_numerals"
+  ],
+  "audio_hashes": [
+    "49f3e716ad854d2bef0077baf44b502233781d5f9f909076e2ea76e50e918c1f",
+    "5574f641e637989ad98dbafcf65d5c16e1eb9276f989cd65196b0c1235d4ed16",
+    "40fc262f70d45f8089af6e9c2da0e0c39309ad7046bcede10d2d9853f904b135"
+  ],
+  "status": "ok",
+  "checks": {
+    "account_id": "correct",
+    "contact_phone": "correct",
+    "seats": "correct",
+    "discount_percent": "correct",
+    "currency": "correct",
+    "budget_amount": "wrong",
+    "budget_status": "correct",
+    "close_date": "correct",
+    "next_action": "correct"
+  },
+  "unexpected_fields": [],
+  "raw_score": 0.8888888888888888,
+  "gated_score": 0.0,
+  "all_pass": false,
+  "critical_failures": [
+    "budget_amount"
+  ],
+  "target_fields": [
+    "contact_phone"
+  ],
+  "target_score": 1.0,
+  "target_pass": true,
+  "action_correct": true,
+  "prediction": {
+    "account_id": "HL7204",
+    "contact_phone": "0553184497",
+    "seats": 40,
+    "discount_percent": null,
+    "currency": "USD",
+    "budget_amount": 810000,
+    "budget_status": "approved",
+    "close_date": null,
+    "next_action": "prepare_quote"
+  },
+  "expected": {
+    "account_id": "HL7204",
+    "contact_phone": "0553184497",
+    "seats": 40,
+    "discount_percent": null,
+    "currency": "USD",
+    "budget_amount": 18000,
+    "budget_status": "approved",
+    "close_date": null,
+    "next_action": "prepare_quote"
+  },
+  "duration_s": 59.41,
+  "user_transcripts": {
+    "0": "معك هاربور لوجستيكس الحساب اچ ال 7 2 0 4 نبي عرض سعر لاربعين مستخدم. ميزانيتنا تمانيه 10 1000 دولار. ومعتمده. باعطيك رقمي عشان تتواصلون معي.",
+    "1": "رقمي صفر 5 5 3 1 8 4 4 7 9 لا اسف مو 4 4 7 9 4 4 9 7",
+    "2": "هذا كل شيء. لو سمحت ارسل الطلب الحين."
+  },
+  "agent_text": {
+    "0": "Thank you for the information. Just to confirm: the account ID is HL7204, you want a quote for 40 seats, with an approved budget of 810,000 USD, and you will provide your phone number for contact. Is there anything else you'd like to add?",
+    "1": "Thanks for the correction on your phone number. I have noted it as 0553184497. Is there anything else?",
+    "2": "Thank you. I have submitted the request with the details provided. If you need anything else, feel free to reach out."
+  },
+  "technical_attempts": []
+}

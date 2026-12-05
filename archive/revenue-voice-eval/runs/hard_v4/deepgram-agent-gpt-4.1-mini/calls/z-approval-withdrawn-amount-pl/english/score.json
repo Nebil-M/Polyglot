@@ -1,0 +1,79 @@
+{
+  "case_id": "z-approval-withdrawn-amount-pl",
+  "variant": "english",
+  "domain": "deal_desk",
+  "language_pair": "pl-en",
+  "dialect": "standard",
+  "phenomena": [
+    "exact_value",
+    "stacked_values",
+    "multi_revision",
+    "code_switch_multi",
+    "withdrawn_instruction",
+    "currency"
+  ],
+  "audio_hashes": [
+    "5143784900469bd43fbd3405ee5b32df7d68358b06bcbaa7459f3190ad989c5e",
+    "81ac01a3134615fc0ecc5140fd69de219ce98085cc4b9d5888eac870d0b988ef",
+    "a495f2834323865e2e3dc1e7c7f7fa943490bbc1cdc03d7e3079e13bc1fd020b"
+  ],
+  "status": "ok",
+  "checks": {
+    "account_id": "correct",
+    "contact_phone": "correct",
+    "seats": "correct",
+    "discount_percent": "correct",
+    "currency": "correct",
+    "budget_amount": "correct",
+    "budget_status": "correct",
+    "close_date": "correct",
+    "next_action": "correct"
+  },
+  "unexpected_fields": [],
+  "raw_score": 1.0,
+  "gated_score": 1.0,
+  "all_pass": true,
+  "critical_failures": [],
+  "target_fields": [
+    "budget_amount",
+    "currency",
+    "budget_status"
+  ],
+  "target_score": 1.0,
+  "target_pass": true,
+  "action_correct": true,
+  "prediction": {
+    "account_id": "ss2661",
+    "contact_phone": null,
+    "seats": 58,
+    "discount_percent": null,
+    "currency": "EUR",
+    "budget_amount": 47000,
+    "budget_status": "pending",
+    "close_date": null,
+    "next_action": "confirm_budget"
+  },
+  "expected": {
+    "account_id": "SS2661",
+    "contact_phone": null,
+    "seats": 58,
+    "discount_percent": null,
+    "currency": "EUR",
+    "budget_amount": 47000,
+    "budget_status": "pending",
+    "close_date": null,
+    "next_action": "confirm_budget"
+  },
+  "duration_s": 45.25,
+  "user_transcripts": {
+    "0": "Hello. This is Silesia Steele, account s s two six six one. Fifty eight seats.",
+    "1": "The budget is forty four thousand euros approved. Wait. No. The board pulled the approval this morning, so it's pending again. And it's forty seven thousand, not forty four.",
+    "2": "That's all. Please submit the handoff now."
+  },
+  "agent_text": {
+    "0": "Thank you, Silesia Steele, for the account s s two six six one. You mentioned 58 seats. Is there a budget amount and currency for this quote? And is the budget approved?",
+    "1": "Got it, the budget is 47,000 euros, and currently the approval status is pending. Is there a discount percentage to apply? And what is the expected signing date? Anything else?",
+    "2": "Handoff submitted with 58 seats, budget €47,000 pending approval. If you have anything else later, just let me know!"
+  },
+  "technical_attempts": []
+}

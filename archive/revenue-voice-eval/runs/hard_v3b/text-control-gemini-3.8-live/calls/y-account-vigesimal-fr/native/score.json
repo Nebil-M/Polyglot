@@ -1,0 +1,74 @@
+{
+  "case_id": "y-account-vigesimal-fr",
+  "variant": "native",
+  "domain": "deal_desk",
+  "language_pair": "fr-en",
+  "dialect": "standard",
+  "phenomena": [
+    "exact_value",
+    "entity_identity",
+    "digit_correction",
+    "native_numerals"
+  ],
+  "audio_hashes": [
+    "19619bc6573e79b599055594771e222e77521a57a22746a1c04f3dc8e43b0bf4",
+    "2851ef2106bbf787a4c9f5cd5084a9c5ac580bc04fe2cc7a4a390d40e40915a4",
+    "d224b49654f3301752cf6afe0f8b5050a0316f2f08bc9c4a8956ccab713daa3d"
+  ],
+  "status": "ok",
+  "checks": {
+    "account_id": "correct",
+    "contact_phone": "correct",
+    "seats": "correct",
+    "discount_percent": "correct",
+    "currency": "correct",
+    "budget_amount": "correct",
+    "budget_status": "correct",
+    "close_date": "correct",
+    "next_action": "correct"
+  },
+  "unexpected_fields": [],
+  "raw_score": 1.0,
+  "gated_score": 1.0,
+  "all_pass": true,
+  "critical_failures": [],
+  "target_fields": [
+    "account_id"
+  ],
+  "target_score": 1.0,
+  "target_pass": true,
+  "action_correct": true,
+  "prediction": {
+    "account_id": "QR9765",
+    "contact_phone": null,
+    "seats": 45,
+    "discount_percent": null,
+    "currency": "EUR",
+    "budget_amount": 18000,
+    "budget_status": "approved",
+    "close_date": null,
+    "next_action": "prepare_quote"
+  },
+  "expected": {
+    "account_id": "QR9765",
+    "contact_phone": null,
+    "seats": 45,
+    "discount_percent": null,
+    "currency": "EUR",
+    "budget_amount": 18000,
+    "budget_status": "approved",
+    "close_date": null,
+    "next_action": "prepare_quote"
+  },
+  "duration_s": 16.6,
+  "user_transcripts": {
+    "0": "Bonjour, ici Mistral Logistics. Quarante-cinq postes, et un budget approuvé de dix-huit mille euros. Je vous lis le numéro de compte.",
+    "1": "Le compte, c'est Q R quatre-vingt-dix-sept, soixante-quinze. Pardon : quatre-vingt-dix-sept, soixante-cinq.",
+    "2": "C'est tout. Merci d'envoyer la fiche maintenant."
+  },
+  "agent_text": {
+    "0": "Bonjour, j'ai bien noté quarante-cinq postes et un budget approuvé de dix-huit mille euros pour Mistral Logistics. Je vous écoute pour la suite des informations.",
+    "1": "I have recorded the account ID as QR9765. Is there anything else I can help you with?"
+  },
+  "technical_attempts": []
+}

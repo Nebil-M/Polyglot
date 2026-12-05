@@ -1,0 +1,78 @@
+{
+  "case_id": "z-account-seats-budget-ar-gulf",
+  "variant": "native",
+  "domain": "deal_desk",
+  "language_pair": "ar-en",
+  "dialect": "gulf",
+  "phenomena": [
+    "exact_value",
+    "stacked_values",
+    "multi_revision",
+    "code_switch_multi",
+    "currency"
+  ],
+  "audio_hashes": [
+    "76b89b52000c1b6f2e302bbb603f0737e7c2298b3d68d8f3c39a2b564dea19aa",
+    "385710708702277ba3ab7a09bb309d877699f77747cb9edd9baefdd2ab670554",
+    "6320459fab857cf958f58d0eebc07e33abd87b341ebcedc9b0af62e0d0e45924"
+  ],
+  "status": "ok",
+  "checks": {
+    "account_id": "correct",
+    "contact_phone": "correct",
+    "seats": "correct",
+    "discount_percent": "correct",
+    "currency": "correct",
+    "budget_amount": "correct",
+    "budget_status": "correct",
+    "close_date": "correct",
+    "next_action": "correct"
+  },
+  "unexpected_fields": [],
+  "raw_score": 1.0,
+  "gated_score": 1.0,
+  "all_pass": true,
+  "critical_failures": [],
+  "target_fields": [
+    "account_id",
+    "seats",
+    "budget_amount",
+    "currency"
+  ],
+  "target_score": 1.0,
+  "target_pass": true,
+  "action_correct": true,
+  "prediction": {
+    "account_id": "NR5813",
+    "contact_phone": null,
+    "seats": 54,
+    "discount_percent": null,
+    "currency": "SAR",
+    "budget_amount": 90000,
+    "budget_status": "approved",
+    "close_date": null,
+    "next_action": "prepare_quote"
+  },
+  "expected": {
+    "account_id": "NR5813",
+    "contact_phone": null,
+    "seats": 54,
+    "discount_percent": null,
+    "currency": "SAR",
+    "budget_amount": 90000,
+    "budget_status": "approved",
+    "close_date": null,
+    "next_action": "prepare_quote"
+  },
+  "duration_s": 14.81,
+  "user_transcripts": {
+    "0": "هلا، معك نجد للتجزئة. تحديث سريع على صفقتنا، كم رقم تغير.",
+    "1": "الحساب N R خمسة ثمانية ثلاثة واحد، لا آسف، خمسة ثمانية واحد ثلاثة. المستخدمين من أربعين إلى خمسة وأربعين، لا، أربعة وخمسين. والميزانية تسعين ألف ريال، معتمدة.",
+    "2": "هذا كل شي. لو سمحت أرسل الطلب الحين."
+  },
+  "agent_text": {
+    "0": "أهلاً بك. أنا مستعد لتسجيل التحديثات الخاصة بصفقة نجد للتجزئة. تفضل بالتفاصيل.",
+    "1": "شكراً لتوضيح هذه التفاصيل. هل هناك أي ملاحظات أو تغييرات إضافية؟"
+  },
+  "technical_attempts": []
+}

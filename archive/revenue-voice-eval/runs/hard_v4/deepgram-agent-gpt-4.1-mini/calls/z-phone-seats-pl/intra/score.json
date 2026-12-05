@@ -1,0 +1,82 @@
+{
+  "case_id": "z-phone-seats-pl",
+  "variant": "intra",
+  "domain": "deal_desk",
+  "language_pair": "pl-en",
+  "dialect": "standard",
+  "phenomena": [
+    "exact_value",
+    "stacked_values",
+    "multi_revision",
+    "code_switch_multi",
+    "native_numerals",
+    "negation"
+  ],
+  "audio_hashes": [
+    "7ce0d61bc0401e167102fe6a89d8349733f5c8b1a21bd155a48df86d31847f8b",
+    "f9a5a04f3d2660b25ff520c5f86c78514b893079a2168849efbf96b908440084",
+    "a495f2834323865e2e3dc1e7c7f7fa943490bbc1cdc03d7e3079e13bc1fd020b"
+  ],
+  "status": "ok",
+  "checks": {
+    "account_id": "correct",
+    "contact_phone": "wrong",
+    "seats": "correct",
+    "discount_percent": "correct",
+    "currency": "wrong",
+    "budget_amount": "correct",
+    "budget_status": "correct",
+    "close_date": "correct",
+    "next_action": "wrong"
+  },
+  "unexpected_fields": [],
+  "raw_score": 0.6666666666666666,
+  "gated_score": 0.0,
+  "all_pass": false,
+  "critical_failures": [
+    "contact_phone",
+    "currency",
+    "next_action"
+  ],
+  "target_fields": [
+    "contact_phone",
+    "seats"
+  ],
+  "target_score": 0.5,
+  "target_pass": false,
+  "action_correct": false,
+  "prediction": {
+    "account_id": "wl3550",
+    "contact_phone": "604817229922",
+    "seats": 112,
+    "discount_percent": null,
+    "currency": null,
+    "budget_amount": 60000,
+    "budget_status": "approved",
+    "close_date": null,
+    "next_action": "clarify"
+  },
+  "expected": {
+    "account_id": "WL3550",
+    "contact_phone": "604817922",
+    "seats": 112,
+    "discount_percent": null,
+    "currency": "PLN",
+    "budget_amount": 60000,
+    "budget_status": "approved",
+    "close_date": null,
+    "next_action": "prepare_quote"
+  },
+  "duration_s": 62.64,
+  "user_transcripts": {
+    "0": "Hi. This is Wawel Logistics. Account w l three five five zero. Our approved budget is sixty thousand Zelotis. Two updates.",
+    "1": "Me number is sześćset cztery. Osiemset siedemnaście dwieście dwadzieścia dziewięć. Nie końcówka to dziewięćset dwadzieścia dwa and we need stu dwunastu licencji nie stu dwudziestu",
+    "2": "That's all. Please submit the handoff now."
+  },
+  "agent_text": {
+    "0": "Thank you for the information so far. Could you please provide more details about the updates? Also, just to clarify, the currency Zelotis is not one of the recognized ones I handle. Could you please confirm or specify the currency you meant? Is there anything else to add?",
+    "1": "Thanks for that update. To confirm, your phone number is 604817229922 and you need 112 seats, not 120. Is there anything else you'd like to add?",
+    "2": "The handoff is submitted. The approved budget is 60,000 with currency to be clarified, and you need 112 seats. If you need to provide any more info, please let me know!"
+  },
+  "technical_attempts": []
+}

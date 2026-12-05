@@ -72,8 +72,16 @@ def main() -> None:
     p.add_argument("runs", nargs="+", type=Path, help="Run folders, each holding a summary.json")
     p.add_argument("--set", default="better-voices")
     p.add_argument("--csv", type=Path, help="Write one row per call")
+    p = sub.add_parser("rescore", help="Re-grade the saved form and CRM calls in archive/ and print the leaderboard, with no API calls")
+    p.add_argument("--runs", type=Path, default=Path("archive/revenue-voice-eval/runs"))
     args = parser.parse_args()
 
+    if args.command == "rescore":
+        from polyglot.archive import leaderboard
+
+        for row in leaderboard(args.runs, args.situations):
+            print(json.dumps(row))
+        return
     if args.command.startswith("interrupt"):
         return interrupt(args)
 

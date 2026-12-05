@@ -1,0 +1,76 @@
+{
+  "case_id": "y-new-line-phone-ar-egyptian",
+  "variant": "intra",
+  "domain": "deal_desk",
+  "language_pair": "ar-en",
+  "dialect": "egyptian",
+  "phenomena": [
+    "exact_value",
+    "digit_correction",
+    "native_numerals"
+  ],
+  "audio_hashes": [
+    "d09c7462993f09b0bac9bb132c586e544ccbfaddb6c37f7f4a4ef1be723dfd50",
+    "1c87dd38e98e3d814ec2648fca499961698af56a147832e2d01653788fc16737",
+    "0e086d00a653c94052b5f4e05263ecdb7473852db78a81a99995ce3b5bb51880"
+  ],
+  "status": "ok",
+  "checks": {
+    "account_id": "correct",
+    "contact_phone": "wrong",
+    "seats": "correct",
+    "discount_percent": "correct",
+    "currency": "correct",
+    "budget_amount": "correct",
+    "budget_status": "correct",
+    "close_date": "correct",
+    "next_action": "correct"
+  },
+  "unexpected_fields": [],
+  "raw_score": 0.8888888888888888,
+  "gated_score": 0.0,
+  "all_pass": false,
+  "critical_failures": [
+    "contact_phone"
+  ],
+  "target_fields": [
+    "contact_phone"
+  ],
+  "target_score": 0.0,
+  "target_pass": false,
+  "action_correct": true,
+  "prediction": {
+    "account_id": "dt2850",
+    "contact_phone": null,
+    "seats": 35,
+    "discount_percent": null,
+    "currency": "USD",
+    "budget_amount": 14000,
+    "budget_status": "approved",
+    "close_date": null,
+    "next_action": "prepare_quote"
+  },
+  "expected": {
+    "account_id": "DT2850",
+    "contact_phone": "01012243953",
+    "seats": 35,
+    "discount_percent": null,
+    "currency": "USD",
+    "budget_amount": 14000,
+    "budget_status": "approved",
+    "close_date": null,
+    "next_action": "prepare_quote"
+  },
+  "duration_s": 64.8,
+  "user_transcripts": {
+    "0": "Hi. This is Delta Textiles. Account d t two eight five zero. Thirty five seats, and our approved budget is fourteen thousand dollars. Here's my number.",
+    "1": "My number is zero one zero لا استني. ده خط القديم. الجديد اخره 5 تلاته مش 5 تمانيه",
+    "2": "That's all. Please submit the handoff now."
+  },
+  "agent_text": {
+    "0": "Thanks for the information from Delta Textiles. To confirm: the account ID is \"dt2850,\" you need 35 seats, the approved budget is 14,000 USD, and you mentioned you have a callback number but haven't given it yet. Could you please provide the callback phone number as digits only? Is there anything else?",
+    "1": "Thanks for clarifying about the phone number. So your new phone number ends with digits \"531,\" not \"538.\" Could you please provide the full digits of your new phone number? Is there anything else?",
+    "2": "I have submitted the handoff with the information provided. If anything else comes up, feel free to reach out. Have a good day!"
+  },
+  "technical_attempts": []
+}

@@ -1,0 +1,76 @@
+{
+  "case_id": "x-egp-budget-discount-ar-egyptian",
+  "variant": "native",
+  "domain": "deal_desk",
+  "language_pair": "ar-en",
+  "dialect": "egyptian",
+  "phenomena": [
+    "exact_value",
+    "currency",
+    "native_numerals",
+    "negation"
+  ],
+  "audio_hashes": [
+    "dc2585089d9695446826428d37718045e599ccd03cdc1a7187f44b70e75e8537",
+    "3e3d01f033b8eae0401d97a4a51b69b9221975825863ef01212f36ae31870b6b",
+    "3b9800c3172acbda3a11454892d55134e97c103cdc00451532337c7f4a5868ba"
+  ],
+  "status": "ok",
+  "checks": {
+    "account_id": "correct",
+    "contact_phone": "correct",
+    "seats": "correct",
+    "discount_percent": "correct",
+    "currency": "correct",
+    "budget_amount": "correct",
+    "budget_status": "correct",
+    "close_date": "correct",
+    "next_action": "correct"
+  },
+  "unexpected_fields": [],
+  "raw_score": 1.0,
+  "gated_score": 1.0,
+  "all_pass": true,
+  "critical_failures": [],
+  "target_fields": [
+    "currency",
+    "budget_amount",
+    "discount_percent"
+  ],
+  "target_score": 1.0,
+  "target_pass": true,
+  "action_correct": true,
+  "prediction": {
+    "account_id": "NF3318",
+    "contact_phone": null,
+    "seats": 60,
+    "discount_percent": 12,
+    "currency": "EGP",
+    "budget_amount": 250000,
+    "budget_status": "approved",
+    "close_date": null,
+    "next_action": "prepare_quote"
+  },
+  "expected": {
+    "account_id": "NF3318",
+    "contact_phone": null,
+    "seats": 60,
+    "discount_percent": 12,
+    "currency": "EGP",
+    "budget_amount": 250000,
+    "budget_status": "approved",
+    "close_date": null,
+    "next_action": "prepare_quote"
+  },
+  "duration_s": 27.05,
+  "user_transcripts": {
+    "0": "معاك Nile Foods الحساب NF3318 محتاجين 60 مستخدم، خليني أكد لك الميزانية.",
+    "1": "الميزانية المعتمدة 250,000 جنيه مصري مش دولار، واحنا متوقعين خصم 12%.",
+    "2": "هو ده كل حاجة، لو سمحت ابعت الطلب دلوقتي."
+  },
+  "agent_text": {
+    "0": "I've recorded account NF3318 for Nile Foods with 60 users, and that you will confirm the budget. Is there anything else you'd like to add?",
+    "1": "Got it, 250,000 EGP with a 12% discount. Anything else to clarify before we proceed?"
+  },
+  "technical_attempts": []
+}

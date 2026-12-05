@@ -1,0 +1,79 @@
+{
+  "case_id": "x-egp-budget-discount-ar-egyptian",
+  "variant": "native",
+  "domain": "deal_desk",
+  "language_pair": "ar-en",
+  "dialect": "egyptian",
+  "phenomena": [
+    "exact_value",
+    "currency",
+    "native_numerals",
+    "negation"
+  ],
+  "audio_hashes": [
+    "dc2585089d9695446826428d37718045e599ccd03cdc1a7187f44b70e75e8537",
+    "3e3d01f033b8eae0401d97a4a51b69b9221975825863ef01212f36ae31870b6b",
+    "3b9800c3172acbda3a11454892d55134e97c103cdc00451532337c7f4a5868ba"
+  ],
+  "status": "ok",
+  "checks": {
+    "account_id": "correct",
+    "contact_phone": "correct",
+    "seats": "correct",
+    "discount_percent": "correct",
+    "currency": "correct",
+    "budget_amount": "wrong",
+    "budget_status": "correct",
+    "close_date": "correct",
+    "next_action": "correct"
+  },
+  "unexpected_fields": [],
+  "raw_score": 0.8888888888888888,
+  "gated_score": 0.0,
+  "all_pass": false,
+  "critical_failures": [
+    "budget_amount"
+  ],
+  "target_fields": [
+    "currency",
+    "budget_amount",
+    "discount_percent"
+  ],
+  "target_score": 0.6666666666666666,
+  "target_pass": false,
+  "action_correct": true,
+  "prediction": {
+    "account_id": "NF3318",
+    "contact_phone": null,
+    "seats": 60,
+    "discount_percent": 12,
+    "currency": "EGP",
+    "budget_amount": 2501000,
+    "budget_status": "approved",
+    "close_date": null,
+    "next_action": "prepare_quote"
+  },
+  "expected": {
+    "account_id": "NF3318",
+    "contact_phone": null,
+    "seats": 60,
+    "discount_percent": 12,
+    "currency": "EGP",
+    "budget_amount": 250000,
+    "budget_status": "approved",
+    "close_date": null,
+    "next_action": "prepare_quote"
+  },
+  "duration_s": 45.4,
+  "user_transcripts": {
+    "0": "معك نايل فودز الحساب ان اف 3 3 18 محتاجين 60 مستخدم خليني ااكد لك الميزانيه",
+    "1": "الميزاني المعتمده ميت 250 1000 جنيه مصري مش دولار واحنا متوقعين خصم 12%",
+    "2": "هو ده كل حاجه لو سمحت بعت الطلب دلوقتي"
+  },
+  "agent_text": {
+    "0": "Thank you for the information. You mentioned the account is Naf Foods with ID NF3318, needing 60 users, and you will confirm the budget. Is there anything else you would like to add?",
+    "1": "Got it. The approved budget is 250,1000 Egyptian Pounds with an expected 12% discount. Is there anything else?",
+    "2": "Thank you. I have submitted the handoff with the details you provided. If you need further assistance, feel free to ask."
+  },
+  "technical_attempts": []
+}

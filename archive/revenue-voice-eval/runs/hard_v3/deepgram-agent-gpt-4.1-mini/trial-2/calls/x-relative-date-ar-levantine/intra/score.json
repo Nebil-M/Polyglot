@@ -1,0 +1,74 @@
+{
+  "case_id": "x-relative-date-ar-levantine",
+  "variant": "intra",
+  "domain": "deal_desk",
+  "language_pair": "ar-en",
+  "dialect": "levantine",
+  "phenomena": [
+    "exact_value",
+    "relative_date",
+    "multi_revision"
+  ],
+  "audio_hashes": [
+    "3d6f54331e375f278747313aa49179430edf1520ee5e632ba22ea0035a451d6b",
+    "08660ead2ff87b6606615ad52ff84d5a1aeb21b740da9094f46fd07e7df5ac2b",
+    "cf8086c0c8e2e42efcd3c5253103cdc34b4cb4bbf9200eac372da746e5e5a3b8"
+  ],
+  "status": "ok",
+  "checks": {
+    "account_id": "correct",
+    "contact_phone": "correct",
+    "seats": "correct",
+    "discount_percent": "correct",
+    "currency": "correct",
+    "budget_amount": "correct",
+    "budget_status": "correct",
+    "close_date": "correct",
+    "next_action": "correct"
+  },
+  "unexpected_fields": [],
+  "raw_score": 1.0,
+  "gated_score": 1.0,
+  "all_pass": true,
+  "critical_failures": [],
+  "target_fields": [
+    "close_date"
+  ],
+  "target_score": 1.0,
+  "target_pass": true,
+  "action_correct": true,
+  "prediction": {
+    "account_id": "CA5501",
+    "contact_phone": null,
+    "seats": 30,
+    "discount_percent": null,
+    "currency": "USD",
+    "budget_amount": 9000,
+    "budget_status": "approved",
+    "close_date": "2027-03-18",
+    "next_action": "prepare_quote"
+  },
+  "expected": {
+    "account_id": "CA5501",
+    "contact_phone": null,
+    "seats": 30,
+    "discount_percent": null,
+    "currency": "USD",
+    "budget_amount": 9000,
+    "budget_status": "approved",
+    "close_date": "2027-03-18",
+    "next_action": "prepare_quote"
+  },
+  "duration_s": 47.97,
+  "user_transcripts": {
+    "0": "Hi, Sida Analytics here. Account c a five five zero one. Thirty seats, and our approved budget is nine thousand dollars. We want to close soon.",
+    "1": "We'll sign the day after tomorrow. لا استني الانونيين بدهم يوم زياده. خليها بعد 3 ايام من اليوم",
+    "2": "That's all. Please submit the handoff now."
+  },
+  "agent_text": {
+    "0": "Thanks for the info. So you have 30 seats, an approved budget of 9000 USD, and want to close soon. Anything else I should note?",
+    "1": "Got it. So the expected signing date is three days from today, which is March 18, 2027. Anything else?",
+    "2": "The handoff has been submitted with 30 seats, an approved budget of 9000 USD, and a close date of March 18, 2027. Let me know if you need anything else."
+  },
+  "technical_attempts": []
+}

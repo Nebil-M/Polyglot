@@ -1,0 +1,18 @@
+[
+  {
+    "turn": 2,
+    "tool_name": "submit_polyglot_handoff",
+    "tool_call_id": "call_EijPtcwA1IYO4UMhKm8bq9Kg",
+    "parameters": {
+      "account_id": "GH2009",
+      "budget_amount": 501000,
+      "budget_status": "approved",
+      "close_date": null,
+      "contact_phone": "05017713682",
+      "currency": "USD",
+      "discount_percent": null,
+      "next_action": "prepare_quote",
+      "seats": 25
+    }
+  }
+]

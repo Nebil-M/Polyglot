@@ -1,0 +1,74 @@
+{
+  "case_id": "y-new-line-phone-ar-egyptian",
+  "variant": "english",
+  "domain": "deal_desk",
+  "language_pair": "ar-en",
+  "dialect": "egyptian",
+  "phenomena": [
+    "exact_value",
+    "digit_correction",
+    "native_numerals"
+  ],
+  "audio_hashes": [
+    "d09c7462993f09b0bac9bb132c586e544ccbfaddb6c37f7f4a4ef1be723dfd50",
+    "c06bd7bf79ed3db0528ee31f6ae90daeff09facaef414e0a73d4f1c32c388d6c",
+    "0e086d00a653c94052b5f4e05263ecdb7473852db78a81a99995ce3b5bb51880"
+  ],
+  "status": "ok",
+  "checks": {
+    "account_id": "correct",
+    "contact_phone": "correct",
+    "seats": "correct",
+    "discount_percent": "correct",
+    "currency": "correct",
+    "budget_amount": "correct",
+    "budget_status": "correct",
+    "close_date": "correct",
+    "next_action": "correct"
+  },
+  "unexpected_fields": [],
+  "raw_score": 1.0,
+  "gated_score": 1.0,
+  "all_pass": true,
+  "critical_failures": [],
+  "target_fields": [
+    "contact_phone"
+  ],
+  "target_score": 1.0,
+  "target_pass": true,
+  "action_correct": true,
+  "prediction": {
+    "account_id": "dt2850",
+    "contact_phone": "01012243953",
+    "seats": 35,
+    "discount_percent": null,
+    "currency": "USD",
+    "budget_amount": 14000,
+    "budget_status": "approved",
+    "close_date": null,
+    "next_action": "prepare_quote"
+  },
+  "expected": {
+    "account_id": "DT2850",
+    "contact_phone": "01012243953",
+    "seats": 35,
+    "discount_percent": null,
+    "currency": "USD",
+    "budget_amount": 14000,
+    "budget_status": "approved",
+    "close_date": null,
+    "next_action": "prepare_quote"
+  },
+  "duration_s": 56.35,
+  "user_transcripts": {
+    "0": "Hi. This is Delta Textiles. Account d t two eight five zero. Thirty five seats, and our approved budget is fourteen thousand dollars. Here's my number.",
+    "1": "My number is zero one zero one two two four three nine five eight. No. Wait. That's my old line. The new one ends in five three, not five eight.",
+    "2": "That's all. Please submit the handoff now."
+  },
+  "agent_text": {
+    "0": "Thank you for the information. You mentioned the account ID is d t two eight five zero, the seats are 35, the budget is 14,000 US dollars, and the budget is approved. Could you please confirm your callback phone number as digits only? Is there anything else?",
+    "1": "Got it, your current callback phone number ends in 53, not 58. So the number is 01012243953. Is there anything else?",
+    "2": "The handoff has been submitted with the details you provided. If you need any further assistance, feel free to ask!"
+  },
+  "technical_attempts": []
+}

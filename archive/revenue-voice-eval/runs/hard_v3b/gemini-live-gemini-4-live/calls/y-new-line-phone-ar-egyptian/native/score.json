@@ -1,0 +1,73 @@
+{
+  "case_id": "y-new-line-phone-ar-egyptian",
+  "variant": "native",
+  "domain": "deal_desk",
+  "language_pair": "ar-en",
+  "dialect": "egyptian",
+  "phenomena": [
+    "exact_value",
+    "digit_correction",
+    "native_numerals"
+  ],
+  "audio_hashes": [
+    "abce32b3b8f036e1e7cd40e8992adc23f08c9e9e6b0eb2a124c04d15823df265",
+    "bcf866b0995d52bc4d92f4b498e44894c8b4dc680e32d86d82c2466b93002670",
+    "70b6db24dfe1eba4a6ff78ba67ed0cb785e48757370f00884ae817beb5fc09aa"
+  ],
+  "status": "ok",
+  "checks": {
+    "account_id": "correct",
+    "contact_phone": "correct",
+    "seats": "correct",
+    "discount_percent": "correct",
+    "currency": "correct",
+    "budget_amount": "correct",
+    "budget_status": "correct",
+    "close_date": "correct",
+    "next_action": "correct"
+  },
+  "unexpected_fields": [],
+  "raw_score": 1.0,
+  "gated_score": 1.0,
+  "all_pass": true,
+  "critical_failures": [],
+  "target_fields": [
+    "contact_phone"
+  ],
+  "target_score": 1.0,
+  "target_pass": true,
+  "action_correct": true,
+  "prediction": {
+    "account_id": "DT2850",
+    "contact_phone": "01012243953",
+    "seats": 35,
+    "discount_percent": null,
+    "currency": "USD",
+    "budget_amount": 14000,
+    "budget_status": "approved",
+    "close_date": null,
+    "next_action": "prepare_quote"
+  },
+  "expected": {
+    "account_id": "DT2850",
+    "contact_phone": "01012243953",
+    "seats": 35,
+    "discount_percent": null,
+    "currency": "USD",
+    "budget_amount": 14000,
+    "budget_status": "approved",
+    "close_date": null,
+    "next_action": "prepare_quote"
+  },
+  "duration_s": 19.08,
+  "user_transcripts": {
+    "0": "أهلاً، معاك دلتا تكستايلز، الحساب دي تي 2850 35 مستخدم، والميزانية المعتمدة 14,000 دولار، ده رقمي.",
+    "1": "رقمي 01012243953.",
+    "2": "هو ده كل حاجة، لو سمحت ابعت الطلب دلوقتي."
+  },
+  "agent_text": {
+    "0": "Got it, Delta Textiles. I have your account ID, seat count, and approved USD budget recorded.",
+    "1": "Thank you for the update. I've noted your correct phone number and am ready for any further details."
+  },
+  "technical_attempts": []
+}

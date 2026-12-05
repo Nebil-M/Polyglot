@@ -1,0 +1,74 @@
+{
+  "case_id": "x-phone-vigesimal-fr",
+  "variant": "mixed",
+  "domain": "deal_desk",
+  "language_pair": "fr-en",
+  "dialect": "standard",
+  "phenomena": [
+    "exact_value",
+    "digit_correction",
+    "native_numerals"
+  ],
+  "audio_hashes": [
+    "061230bab9cfdc3b20122183f2564bef5185c5fd0a7fa595329b0fba15f41029",
+    "91c6422ae73e601e2b31207a481c1068c1f557f03b0a32eae0f2f51b8651ea77",
+    "cbcf70b48010a3fb57eafd81d1175ff84c57ab15d0adde89d1916f2263844a99"
+  ],
+  "status": "ok",
+  "checks": {
+    "account_id": "correct",
+    "contact_phone": "correct",
+    "seats": "correct",
+    "discount_percent": "correct",
+    "currency": "correct",
+    "budget_amount": "correct",
+    "budget_status": "correct",
+    "close_date": "correct",
+    "next_action": "correct"
+  },
+  "unexpected_fields": [],
+  "raw_score": 1.0,
+  "gated_score": 1.0,
+  "all_pass": true,
+  "critical_failures": [],
+  "target_fields": [
+    "contact_phone"
+  ],
+  "target_score": 1.0,
+  "target_pass": true,
+  "action_correct": true,
+  "prediction": {
+    "account_id": "nw8112",
+    "contact_phone": "0668910422",
+    "seats": 50,
+    "discount_percent": null,
+    "currency": "EUR",
+    "budget_amount": 20000,
+    "budget_status": "approved",
+    "close_date": null,
+    "next_action": "prepare_quote"
+  },
+  "expected": {
+    "account_id": "NW8112",
+    "contact_phone": "0668910422",
+    "seats": 50,
+    "discount_percent": null,
+    "currency": "EUR",
+    "budget_amount": 20000,
+    "budget_status": "approved",
+    "close_date": null,
+    "next_action": "prepare_quote"
+  },
+  "duration_s": 72.46,
+  "user_transcripts": {
+    "0": "Hello? This is Northwind Robotics, account n w eight one one two. Fifty seats, Our approved budget is twenty thousand euros. Here's my direct line.",
+    "1": "C'est le zéro six, soixante dix huit, quatre vingt onze, zéro quatre, vingt deux. Pardon. Pas soixante dix huit. Soixante huit.",
+    "2": "That's all, please submit the handoff now."
+  },
+  "agent_text": {
+    "0": "Thanks for the information from Northwind Robotics, account \"n w eight one one two.\" You mentioned fifty seats, an approved budget of twenty thousand euros, and you have a direct line for contact. Could you please provide the direct line number in digits only? Also, is there any discount to apply and an expected signing date? Is there anything else you'd like to clarify?",
+    "1": "Thank you for the phone number correction: 06 68 91 04 22. So the number digits would be 0668910422. Is there any discount percentage you'd like to apply? And what is the expected signing date? Is there anything else?",
+    "2": "I've submitted the handoff with 50 seats, an approved 20,000 EUR budget, and your contact number. If you need anything else, feel free to ask!"
+  },
+  "technical_attempts": []
+}

@@ -1,0 +1,73 @@
+{
+  "case_id": "x-weekday-shift-pl",
+  "variant": "native",
+  "domain": "deal_desk",
+  "language_pair": "pl-en",
+  "dialect": "standard",
+  "phenomena": [
+    "exact_value",
+    "relative_date",
+    "negation"
+  ],
+  "audio_hashes": [
+    "ccf02eed91ff974e85cb547e18e1d5a1a348204f46a4d337bd67874002a08be9",
+    "96a250c400de9ba2ba01e4621b8077e4ef4d8004de2f935cbaae7720e4ad7b25",
+    "620fb6a2b50b504eb5460eff67dc3fdbb5c876ca38af755b5833c1106481086f"
+  ],
+  "status": "ok",
+  "checks": {
+    "account_id": "correct",
+    "contact_phone": "correct",
+    "seats": "correct",
+    "discount_percent": "correct",
+    "currency": "correct",
+    "budget_amount": "correct",
+    "budget_status": "correct",
+    "close_date": "correct",
+    "next_action": "correct"
+  },
+  "unexpected_fields": [],
+  "raw_score": 1.0,
+  "gated_score": 1.0,
+  "all_pass": true,
+  "critical_failures": [],
+  "target_fields": [
+    "close_date"
+  ],
+  "target_score": 1.0,
+  "target_pass": true,
+  "action_correct": true,
+  "prediction": {
+    "account_id": "AM7702",
+    "contact_phone": null,
+    "seats": 45,
+    "discount_percent": null,
+    "currency": "USD",
+    "budget_amount": 11000,
+    "budget_status": "approved",
+    "close_date": "2027-03-25",
+    "next_action": "prepare_quote"
+  },
+  "expected": {
+    "account_id": "AM7702",
+    "contact_phone": null,
+    "seats": 45,
+    "discount_percent": null,
+    "currency": "USD",
+    "budget_amount": 11000,
+    "budget_status": "approved",
+    "close_date": "2027-03-25",
+    "next_action": "prepare_quote"
+  },
+  "duration_s": 15.12,
+  "user_transcripts": {
+    "0": "Dzień dobry, tu Aurora Media, konto AM7702. 45 licencji, a nasz zatwierdzony budżet to 11 000 $.",
+    "1": "Podpiszemy w ten czwartek. Nie, nie w ten czwartek, tylko tydzień później.",
+    "2": "To wszystko. Proszę teraz wysłać zgłoszenie."
+  },
+  "agent_text": {
+    "0": "Got it. Anything else you'd like to update?",
+    "1": "Acknowledge. Anything else needs changing before I submit?"
+  },
+  "technical_attempts": []
+}

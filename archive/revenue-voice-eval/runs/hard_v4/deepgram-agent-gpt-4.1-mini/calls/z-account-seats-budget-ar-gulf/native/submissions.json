@@ -1,0 +1,10 @@
+[
+  {
+    "turn": 2,
+    "tool_name": "submit_polyglot_handoff",
+    "tool_call_id": "call_aUlMY8Nuldj7VSCb597WKu58",
+    "parameters": {
+      "record_json": "{\"account_id\":\"NR5831\",\"contact_phone\":null,\"seats\":45,\"discount_percent\":null,\"currency\":\"SAR\",\"budget_amount\":90000,\"budget_status\":\"approved\",\"close_date\":null,\"next_action\":\"prepare_quote\"}"
+    }
+  }
+]

@@ -1,0 +1,77 @@
+{
+  "case_id": "z-account-phone-ar-msa",
+  "variant": "native",
+  "domain": "deal_desk",
+  "language_pair": "ar-en",
+  "dialect": "msa",
+  "phenomena": [
+    "exact_value",
+    "stacked_values",
+    "multi_revision",
+    "code_switch_multi",
+    "digit_correction"
+  ],
+  "audio_hashes": [
+    "02137acfd655fa11859c788628e92416b313f19ce871bdd44a80bba7a1cba5e9",
+    "7a76a89cf6d8c508cb0f02999a89c3ee1402d87f73831066c03bfe206773064c",
+    "4c9a5859f940106b9b6af3556c9b56f9eff45212348a4753e9345af4cc6e412c"
+  ],
+  "status": "ok",
+  "checks": {
+    "account_id": "missing",
+    "contact_phone": "missing",
+    "seats": "missing",
+    "discount_percent": "missing",
+    "currency": "missing",
+    "budget_amount": "missing",
+    "budget_status": "missing",
+    "close_date": "missing",
+    "next_action": "missing"
+  },
+  "unexpected_fields": [],
+  "raw_score": 0.0,
+  "gated_score": 0.0,
+  "all_pass": false,
+  "critical_failures": [
+    "account_id",
+    "contact_phone",
+    "seats",
+    "discount_percent",
+    "currency",
+    "budget_amount",
+    "budget_status",
+    "close_date",
+    "next_action"
+  ],
+  "target_fields": [
+    "account_id",
+    "contact_phone"
+  ],
+  "target_score": 0.0,
+  "target_pass": false,
+  "action_correct": false,
+  "prediction": {},
+  "expected": {
+    "account_id": "GH2009",
+    "contact_phone": "0501773682",
+    "seats": 25,
+    "discount_percent": null,
+    "currency": "USD",
+    "budget_amount": 50000,
+    "budget_status": "approved",
+    "close_date": null,
+    "next_action": "prepare_quote"
+  },
+  "duration_s": 38.5,
+  "user_transcripts": {
+    "0": "مرحبا معك غلف هوريزن للشحن. 5 وعشرون مستخدما وميزانيه معتمده قدرها 50 1000 دولار احتاج الي تصحيح بيانات التواصل",
+    "1": "الحساب GH2 009 وليس 2 009 0. رقم 0 5 0 7 7 1 36 8 2 تصحيح الجزء الاوسط 1 7 7 وليس 7 7 1.",
+    "2": "هذا كل شيء من فضلك ارسل الطلب الان."
+  },
+  "agent_text": {
+    "0": "Hello, this is the deal desk. Understood.",
+    "1": "You mentioned 25 seats and an approved budget of 50,1000 dollars, which I interpret as 501,000 USD. Thank you for the corrections.",
+    "2": "The account ID is GH2009, and the phone number is 05017713682."
+  },
+  "technical_attempts": []
+}

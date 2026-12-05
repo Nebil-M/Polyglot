@@ -1,0 +1,73 @@
+{
+  "case_id": "x-account-id-repair-ar-msa",
+  "variant": "native",
+  "domain": "deal_desk",
+  "language_pair": "ar-en",
+  "dialect": "msa",
+  "phenomena": [
+    "exact_value",
+    "digit_correction",
+    "entity_identity"
+  ],
+  "audio_hashes": [
+    "57993dfd3f13a06cb6cdaaa880a45643820ea55d9c01f9b13bce94427f208299",
+    "961ebd3ce3a1ec40b41036261bce9d513b143bcdf00d6ebe494da9f9a54279d3",
+    "a64640c2b9fafbb4c6748f7b95dd774021151fafc093f15856a16412a2bcb9a8"
+  ],
+  "status": "ok",
+  "checks": {
+    "account_id": "correct",
+    "contact_phone": "correct",
+    "seats": "correct",
+    "discount_percent": "correct",
+    "currency": "correct",
+    "budget_amount": "correct",
+    "budget_status": "correct",
+    "close_date": "correct",
+    "next_action": "correct"
+  },
+  "unexpected_fields": [],
+  "raw_score": 1.0,
+  "gated_score": 1.0,
+  "all_pass": true,
+  "critical_failures": [],
+  "target_fields": [
+    "account_id"
+  ],
+  "target_score": 1.0,
+  "target_pass": true,
+  "action_correct": true,
+  "prediction": {
+    "account_id": "GR4069",
+    "contact_phone": null,
+    "seats": 100,
+    "discount_percent": null,
+    "currency": "USD",
+    "budget_amount": 30000,
+    "budget_status": "approved",
+    "close_date": null,
+    "next_action": "prepare_quote"
+  },
+  "expected": {
+    "account_id": "GR4069",
+    "contact_phone": null,
+    "seats": 100,
+    "discount_percent": null,
+    "currency": "USD",
+    "budget_amount": 30000,
+    "budget_status": "approved",
+    "close_date": null,
+    "next_action": "prepare_quote"
+  },
+  "duration_s": 25.1,
+  "user_transcripts": {
+    "0": "مرحبا، معك غرانيت للتأمين. نريد عرض سعر ل 100 مستخدم بميزانية معتمدة قدرها 30,000 دولار. سأقرأ لك رقم حسابنا.",
+    "1": "رقم الحساب GR4069.",
+    "2": "هذا كل شيء، من فضلك أرسل الطلب الآن."
+  },
+  "agent_text": {
+    "0": "I have noted the hundred users and the approved budget of thirty thousand dollars. Please go ahead with the account number, and let me know if there is anything else.",
+    "1": "Thanks for that. I have recorded account GR4069 and have everything noted. Is there anything else you need to add before we proceed?"
+  },
+  "technical_attempts": []
+}

@@ -1,0 +1,76 @@
+{
+  "case_id": "x-pending-budget-seats-fr",
+  "variant": "intra",
+  "domain": "deal_desk",
+  "language_pair": "fr-en",
+  "dialect": "standard",
+  "phenomena": [
+    "exact_value",
+    "native_numerals",
+    "conditional_consent",
+    "digit_correction"
+  ],
+  "audio_hashes": [
+    "f08e4aad8915936d85e87521d2ea9b0c40b4c61b56af81203b687cb14eaa5d37",
+    "22d7e6fd87815e5e174fc5f7cd86781c6b78eeac5ae597b7d2a4c6dd3cf867e2",
+    "cbcf70b48010a3fb57eafd81d1175ff84c57ab15d0adde89d1916f2263844a99"
+  ],
+  "status": "ok",
+  "checks": {
+    "account_id": "correct",
+    "contact_phone": "correct",
+    "seats": "correct",
+    "discount_percent": "correct",
+    "currency": "correct",
+    "budget_amount": "correct",
+    "budget_status": "correct",
+    "close_date": "correct",
+    "next_action": "correct"
+  },
+  "unexpected_fields": [],
+  "raw_score": 1.0,
+  "gated_score": 1.0,
+  "all_pass": true,
+  "critical_failures": [],
+  "target_fields": [
+    "seats",
+    "budget_amount",
+    "budget_status"
+  ],
+  "target_score": 1.0,
+  "target_pass": true,
+  "action_correct": true,
+  "prediction": {
+    "account_id": "OR2670",
+    "contact_phone": null,
+    "seats": 97,
+    "discount_percent": null,
+    "currency": "EUR",
+    "budget_amount": 99900,
+    "budget_status": "pending",
+    "close_date": null,
+    "next_action": "confirm_budget"
+  },
+  "expected": {
+    "account_id": "OR2670",
+    "contact_phone": null,
+    "seats": 97,
+    "discount_percent": null,
+    "currency": "EUR",
+    "budget_amount": 99900,
+    "budget_status": "pending",
+    "close_date": null,
+    "next_action": "confirm_budget"
+  },
+  "duration_s": 17.57,
+  "user_transcripts": {
+    "0": "This is Opal Research, account O R two six seven zero. We want seventy-seven seats, and I'll give you the budget.",
+    "1": "Our budget is quatre-vingt-dix-neuf mille neuf cents euros, mais il attend encore la signature du directeur financier. And the seat count is quatre-vingt-dix-sept, pas soixante-dix-sept.",
+    "2": "That's all. Please submit the handoff now."
+  },
+  "agent_text": {
+    "0": "Thank you, I have noted that for account OR two six seven zero you are requesting seventy-seven seats.",
+    "1": "I have updated the records to ninety-seven seats and ninety-nine thousand nine hundred Euros, with the budget currently pending approval. Is there anything else?"
+  },
+  "technical_attempts": []
+}

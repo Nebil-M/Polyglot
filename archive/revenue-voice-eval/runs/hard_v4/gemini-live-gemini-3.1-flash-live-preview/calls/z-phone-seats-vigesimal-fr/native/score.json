@@ -1,0 +1,76 @@
+{
+  "case_id": "z-phone-seats-vigesimal-fr",
+  "variant": "native",
+  "domain": "deal_desk",
+  "language_pair": "fr-en",
+  "dialect": "standard",
+  "phenomena": [
+    "exact_value",
+    "stacked_values",
+    "multi_revision",
+    "code_switch_multi",
+    "native_numerals"
+  ],
+  "audio_hashes": [
+    "776805570b0a64739cfa4d1a57d921f74bc165bb3773bb76e4284d22b10f7b2a",
+    "b1ca82ee57aada2c41d318cf009f0db5d74b7197f18a1b4ce2bf4c94149f9a8a",
+    "ec6ed0e88b0c14ab4ba3f70e94f635b7420ecf3d9966226447b3c7f557fabb0f"
+  ],
+  "status": "ok",
+  "checks": {
+    "account_id": "correct",
+    "contact_phone": "correct",
+    "seats": "correct",
+    "discount_percent": "correct",
+    "currency": "correct",
+    "budget_amount": "correct",
+    "budget_status": "correct",
+    "close_date": "correct",
+    "next_action": "correct"
+  },
+  "unexpected_fields": [],
+  "raw_score": 1.0,
+  "gated_score": 1.0,
+  "all_pass": true,
+  "critical_failures": [],
+  "target_fields": [
+    "contact_phone",
+    "seats"
+  ],
+  "target_score": 1.0,
+  "target_pass": true,
+  "action_correct": true,
+  "prediction": {
+    "account_id": "LS4179",
+    "contact_phone": "0697718199",
+    "seats": 76,
+    "discount_percent": null,
+    "currency": "EUR",
+    "budget_amount": 35000,
+    "budget_status": "approved",
+    "close_date": null,
+    "next_action": "prepare_quote"
+  },
+  "expected": {
+    "account_id": "LS4179",
+    "contact_phone": "0697718199",
+    "seats": 76,
+    "discount_percent": null,
+    "currency": "EUR",
+    "budget_amount": 35000,
+    "budget_status": "approved",
+    "close_date": null,
+    "next_action": "prepare_quote"
+  },
+  "duration_s": 33.4,
+  "user_transcripts": {
+    "0": "Bonjour, ici Lumière Studio, compte LS4179. Notre budget approuvé est de 35 000 €. Voici les mises à jour.",
+    "1": "Mon numéro c'est 0697718099. Pardon, pas 80, 81 et il nous faut 96 postes. Non, 76.",
+    "2": "C'est tout. Merci d'envoyer la fiche maintenant."
+  },
+  "agent_text": {
+    "0": "Got it, Lumière Studio, account LS4179, an approved budget of 35 000 EUR. Are there any other updates?",
+    "1": "Understood. Phone number is 0697718199, and 76 seats instead of 96. Is there anything else?"
+  },
+  "technical_attempts": []
+}

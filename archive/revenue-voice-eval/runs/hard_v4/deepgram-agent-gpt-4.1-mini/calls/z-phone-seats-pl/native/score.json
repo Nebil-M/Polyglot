@@ -1,0 +1,81 @@
+{
+  "case_id": "z-phone-seats-pl",
+  "variant": "native",
+  "domain": "deal_desk",
+  "language_pair": "pl-en",
+  "dialect": "standard",
+  "phenomena": [
+    "exact_value",
+    "stacked_values",
+    "multi_revision",
+    "code_switch_multi",
+    "native_numerals",
+    "negation"
+  ],
+  "audio_hashes": [
+    "0e16b8349ab05ec983748c23817db58efc8b81f6a02573c21925599435b03430",
+    "003f03203cfd3f770818b828ee9ca9fb3a661dc706849f25b5cd75dec677b234",
+    "167108e196747d7e92f81370ebe943b3cd839acee33b3a8c44e4b897d8f7677c"
+  ],
+  "status": "ok",
+  "checks": {
+    "account_id": "wrong",
+    "contact_phone": "wrong",
+    "seats": "correct",
+    "discount_percent": "correct",
+    "currency": "correct",
+    "budget_amount": "correct",
+    "budget_status": "correct",
+    "close_date": "correct",
+    "next_action": "correct"
+  },
+  "unexpected_fields": [],
+  "raw_score": 0.7777777777777778,
+  "gated_score": 0.0,
+  "all_pass": false,
+  "critical_failures": [
+    "account_id",
+    "contact_phone"
+  ],
+  "target_fields": [
+    "contact_phone",
+    "seats"
+  ],
+  "target_score": 0.5,
+  "target_pass": false,
+  "action_correct": true,
+  "prediction": {
+    "account_id": "WL3500",
+    "contact_phone": "604817220922",
+    "seats": 112,
+    "discount_percent": null,
+    "currency": "PLN",
+    "budget_amount": 60000,
+    "budget_status": "approved",
+    "close_date": null,
+    "next_action": "prepare_quote"
+  },
+  "expected": {
+    "account_id": "WL3550",
+    "contact_phone": "604817922",
+    "seats": 112,
+    "discount_percent": null,
+    "currency": "PLN",
+    "budget_amount": 60000,
+    "budget_status": "approved",
+    "close_date": null,
+    "next_action": "prepare_quote"
+  },
+  "duration_s": 52.41,
+  "user_transcripts": {
+    "0": "Dzień dobry, tu Wawel Logistics, konto WL trzy tysiąc pięćset. Nasz zatwierdzony budżet to sześćdziesiąt tysięcy złotych. Dwie zmiany.",
+    "1": "Mój numer to sześćset cztery osiemset siedemnaście dwieście dwadzieścia dziewięć. Nie, końcówka to dziewięćset dwadzieścia dwa. Potrzebujemy sto dwanaście licencji. Nie sto dwadzieścia.",
+    "2": "To wszystko, proszę teraz wysłać zgłoszenie."
+  },
+  "agent_text": {
+    "0": "Hello! Thank you for the information. So, your account ID is WL3500, the approved budget is 60,000 in Polish złoty, and you need two seats, correct? Is there anything else?",
+    "1": "Got it. Your callback phone number is 604817220922, and you need 112 seats instead of 120. Is there anything else?",
+    "2": "I have submitted the handoff with the details provided. If you need further assistance, feel free to ask!"
+  },
+  "technical_attempts": []
+}

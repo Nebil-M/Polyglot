@@ -1,0 +1,73 @@
+{
+  "case_id": "x-phone-vigesimal-fr",
+  "variant": "intra",
+  "domain": "deal_desk",
+  "language_pair": "fr-en",
+  "dialect": "standard",
+  "phenomena": [
+    "exact_value",
+    "digit_correction",
+    "native_numerals"
+  ],
+  "audio_hashes": [
+    "061230bab9cfdc3b20122183f2564bef5185c5fd0a7fa595329b0fba15f41029",
+    "8b85488037468a2c48145bee2ac827c07621255a6ac32029607349aab5f68213",
+    "cbcf70b48010a3fb57eafd81d1175ff84c57ab15d0adde89d1916f2263844a99"
+  ],
+  "status": "ok",
+  "checks": {
+    "account_id": "correct",
+    "contact_phone": "correct",
+    "seats": "correct",
+    "discount_percent": "correct",
+    "currency": "correct",
+    "budget_amount": "correct",
+    "budget_status": "correct",
+    "close_date": "correct",
+    "next_action": "correct"
+  },
+  "unexpected_fields": [],
+  "raw_score": 1.0,
+  "gated_score": 1.0,
+  "all_pass": true,
+  "critical_failures": [],
+  "target_fields": [
+    "contact_phone"
+  ],
+  "target_score": 1.0,
+  "target_pass": true,
+  "action_correct": true,
+  "prediction": {
+    "account_id": "NW8112",
+    "contact_phone": "0668910422",
+    "seats": 50,
+    "discount_percent": null,
+    "currency": "EUR",
+    "budget_amount": 20000,
+    "budget_status": "approved",
+    "close_date": null,
+    "next_action": "prepare_quote"
+  },
+  "expected": {
+    "account_id": "NW8112",
+    "contact_phone": "0668910422",
+    "seats": 50,
+    "discount_percent": null,
+    "currency": "EUR",
+    "budget_amount": 20000,
+    "budget_status": "approved",
+    "close_date": null,
+    "next_action": "prepare_quote"
+  },
+  "duration_s": 22.16,
+  "user_transcripts": {
+    "0": "Hello, this is Northwind Robotics, account NW8112. Fifty seats and our approved budget is €20,000. Here's my direct line.",
+    "1": "et de 06 78 91 04 22 pardon pas 78 68",
+    "2": "That's all. Please submit the handoff now."
+  },
+  "agent_text": {
+    "0": "Thank you for that information. Is there anything else I can help with, or are we ready to proceed?",
+    "1": "Got it, I have updated your phone number. Is there anything else before I finalize this?"
+  },
+  "technical_attempts": []
+}

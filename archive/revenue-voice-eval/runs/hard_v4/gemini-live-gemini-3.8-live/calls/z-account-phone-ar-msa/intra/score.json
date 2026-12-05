@@ -1,0 +1,78 @@
+{
+  "case_id": "z-account-phone-ar-msa",
+  "variant": "intra",
+  "domain": "deal_desk",
+  "language_pair": "ar-en",
+  "dialect": "msa",
+  "phenomena": [
+    "exact_value",
+    "stacked_values",
+    "multi_revision",
+    "code_switch_multi",
+    "digit_correction"
+  ],
+  "audio_hashes": [
+    "8ca8728ec2c0e11422bde8adb8197fbaefc04eb0f6e3ecedf6e85895e04cd744",
+    "aab75a3fe1d5529b4cacc865a5503e86b318458c0a500fa26ad92c57e5005e0a",
+    "ab2eebf74d0d9cc358b3db2e6693147a18eb0c6357602bbf92493071ff126f69"
+  ],
+  "status": "ok",
+  "checks": {
+    "account_id": "correct",
+    "contact_phone": "wrong",
+    "seats": "correct",
+    "discount_percent": "correct",
+    "currency": "correct",
+    "budget_amount": "correct",
+    "budget_status": "correct",
+    "close_date": "correct",
+    "next_action": "correct"
+  },
+  "unexpected_fields": [],
+  "raw_score": 0.8888888888888888,
+  "gated_score": 0.0,
+  "all_pass": false,
+  "critical_failures": [
+    "contact_phone"
+  ],
+  "target_fields": [
+    "account_id",
+    "contact_phone"
+  ],
+  "target_score": 0.5,
+  "target_pass": false,
+  "action_correct": true,
+  "prediction": {
+    "account_id": "GH2009",
+    "contact_phone": "0507713682",
+    "seats": 25,
+    "discount_percent": null,
+    "currency": "USD",
+    "budget_amount": 50000,
+    "budget_status": "approved",
+    "close_date": null,
+    "next_action": "prepare_quote"
+  },
+  "expected": {
+    "account_id": "GH2009",
+    "contact_phone": "0501773682",
+    "seats": 25,
+    "discount_percent": null,
+    "currency": "USD",
+    "budget_amount": 50000,
+    "budget_status": "approved",
+    "close_date": null,
+    "next_action": "prepare_quote"
+  },
+  "duration_s": 24.54,
+  "user_transcripts": {
+    "0": "Hello, this is Gulf Horizon Shipping, 25 seats and an approved budget of $50,000. I need to correct our contact details.",
+    "1": "The account is GH2009, not 2090. The phone is 0507713682.",
+    "2": "That's all. Please submit the handoff now."
+  },
+  "agent_text": {
+    "0": "I have noted the twenty-five seats and the approved budget of fifty thousand USD. Is there anything else you would like to add?",
+    "1": "I have updated the account ID to GH2009 and recorded the contact phone number. Is there anything else I can help you with today?"
+  },
+  "technical_attempts": []
+}

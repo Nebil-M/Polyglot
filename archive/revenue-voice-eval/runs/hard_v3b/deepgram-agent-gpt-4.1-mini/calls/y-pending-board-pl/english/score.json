@@ -1,0 +1,77 @@
+{
+  "case_id": "y-pending-board-pl",
+  "variant": "english",
+  "domain": "deal_desk",
+  "language_pair": "pl-en",
+  "dialect": "standard",
+  "phenomena": [
+    "exact_value",
+    "native_numerals",
+    "conditional_consent"
+  ],
+  "audio_hashes": [
+    "96002a739b20576de461f28dd6285e5024b1e82f5771c49e014440944cb79378",
+    "45d0e3bf2ed270ad47338cb1f47f97d95fbfb7336b48ec8c70a508f29ada614d",
+    "d65ba3bc88be0f0975cf7da4baecb608d8a119cef547e833b23db845c215bf3d"
+  ],
+  "status": "ok",
+  "checks": {
+    "account_id": "correct",
+    "contact_phone": "correct",
+    "seats": "correct",
+    "discount_percent": "correct",
+    "currency": "wrong",
+    "budget_amount": "correct",
+    "budget_status": "correct",
+    "close_date": "correct",
+    "next_action": "correct"
+  },
+  "unexpected_fields": [],
+  "raw_score": 0.8888888888888888,
+  "gated_score": 0.0,
+  "all_pass": false,
+  "critical_failures": [
+    "currency"
+  ],
+  "target_fields": [
+    "budget_amount",
+    "budget_status"
+  ],
+  "target_score": 1.0,
+  "target_pass": true,
+  "action_correct": true,
+  "prediction": {
+    "account_id": "AI4601",
+    "contact_phone": null,
+    "seats": 40,
+    "discount_percent": null,
+    "currency": null,
+    "budget_amount": 87000,
+    "budget_status": "pending",
+    "close_date": null,
+    "next_action": "confirm_budget"
+  },
+  "expected": {
+    "account_id": "AI4601",
+    "contact_phone": null,
+    "seats": 40,
+    "discount_percent": null,
+    "currency": "PLN",
+    "budget_amount": 87000,
+    "budget_status": "pending",
+    "close_date": null,
+    "next_action": "confirm_budget"
+  },
+  "duration_s": 45.32,
+  "user_transcripts": {
+    "0": "This is Amber Insurance. Account a I four six zero one. We need forty seats.",
+    "1": "The budget is eighty seven thousands a lotus, but the board hasn't approved it yet.",
+    "2": "That's all. Please submit the handoff now."
+  },
+  "agent_text": {
+    "0": "Thank you for the information about Amber Insurance and 40 seats. Could you please provide the budget amount and currency? Also, is the budget approved or pending?",
+    "1": "Thanks for sharing the budget of 87,000 Lotus and that it is not yet approved. Just to confirm, is \"Lotus\" the currency or is there a known alternative like USD, EUR, PLN, SAR, AED, or EGP? Also, do you have a contact phone number and expected signing date? Is there anything else?",
+    "2": "I have submitted the handoff with the details provided. If there's anything else you need, feel free to ask!"
+  },
+  "technical_attempts": []
+}

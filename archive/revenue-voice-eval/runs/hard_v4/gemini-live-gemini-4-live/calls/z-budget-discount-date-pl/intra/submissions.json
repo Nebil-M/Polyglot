@@ -1,0 +1,10 @@
+[
+  {
+    "turn": 2,
+    "tool_name": "submit_polyglot_handoff",
+    "tool_call_id": "call_12438571344084791768",
+    "parameters": {
+      "record_json": "{\"account_id\":\"GS8816\",\"contact_phone\":null,\"seats\":90,\"discount_percent\":19,\"currency\":\"PLN\",\"budget_amount\":253000,\"budget_status\":\"approved\",\"close_date\":\"2027-06-12\",\"next_action\":\"prepare_quote\"}"
+    }
+  }
+]

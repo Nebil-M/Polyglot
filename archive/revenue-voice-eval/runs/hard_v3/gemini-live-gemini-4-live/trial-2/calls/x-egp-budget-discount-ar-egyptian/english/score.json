@@ -1,0 +1,78 @@
+{
+  "case_id": "x-egp-budget-discount-ar-egyptian",
+  "variant": "english",
+  "domain": "deal_desk",
+  "language_pair": "ar-en",
+  "dialect": "egyptian",
+  "phenomena": [
+    "exact_value",
+    "currency",
+    "native_numerals",
+    "negation"
+  ],
+  "audio_hashes": [
+    "ae43774ae57409089e47f6fa5b8648d29344df91fa2c7d48440c24274f3fea72",
+    "1536e2cba47dcc32f9bda29e25d611c69a5053f36bad192b65792116e6a2377e",
+    "1a9aa668b08eb0ca4ab232399b8c37e6f9786d23054ede2d255b3b2e28511d2e"
+  ],
+  "status": "ok",
+  "checks": {
+    "account_id": "correct",
+    "contact_phone": "correct",
+    "seats": "correct",
+    "discount_percent": "wrong",
+    "currency": "correct",
+    "budget_amount": "correct",
+    "budget_status": "correct",
+    "close_date": "correct",
+    "next_action": "correct"
+  },
+  "unexpected_fields": [],
+  "raw_score": 0.8888888888888888,
+  "gated_score": 0.0,
+  "all_pass": false,
+  "critical_failures": [
+    "discount_percent"
+  ],
+  "target_fields": [
+    "currency",
+    "budget_amount",
+    "discount_percent"
+  ],
+  "target_score": 0.6666666666666666,
+  "target_pass": false,
+  "action_correct": true,
+  "prediction": {
+    "account_id": "NF3318",
+    "contact_phone": null,
+    "seats": 60,
+    "discount_percent": null,
+    "currency": "EGP",
+    "budget_amount": 250000,
+    "budget_status": "approved",
+    "close_date": null,
+    "next_action": "prepare_quote"
+  },
+  "expected": {
+    "account_id": "NF3318",
+    "contact_phone": null,
+    "seats": 60,
+    "discount_percent": 12,
+    "currency": "EGP",
+    "budget_amount": 250000,
+    "budget_status": "approved",
+    "close_date": null,
+    "next_action": "prepare_quote"
+  },
+  "duration_s": 14.32,
+  "user_transcripts": {
+    "0": "This is Nile Foods, account NF3318. We need 60 seats. Let me confirm the budget for you.",
+    "1": "The approved budget is 250,000 Egyptian pounds.",
+    "2": "That's all. Please submit the handoff now."
+  },
+  "agent_text": {
+    "0": "Understood, I have noted the account and seat count. Please go ahead and share the budget details.",
+    "1": "Thanks for confirming those details. Is there anything else you need to add?"
+  },
+  "technical_attempts": []
+}

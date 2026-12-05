@@ -1,0 +1,10 @@
+[
+  {
+    "turn": 2,
+    "tool_name": "submit_polyglot_handoff",
+    "tool_call_id": "call_598450615963933609",
+    "parameters": {
+      "record_json": "{\n  \"account_id\": \"PM6614\",\n  \"contact_phone\": null,\n  \"seats\": 35,\n  \"discount_percent\": 20,\n  \"currency\": \"USD\",\n  \"budget_amount\": 12000,\n  \"budget_status\": \"approved\",\n  \"close_date\": null,\n  \"next_action\": \"prepare_quote\"\n}"
+    }
+  }
+]

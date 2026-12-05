@@ -1,0 +1,77 @@
+{
+  "case_id": "y-seats-revision-discount-fr",
+  "variant": "mixed",
+  "domain": "deal_desk",
+  "language_pair": "fr-en",
+  "dialect": "standard",
+  "phenomena": [
+    "exact_value",
+    "native_numerals",
+    "multi_revision",
+    "multi_field_update"
+  ],
+  "audio_hashes": [
+    "9869dc762005aaa3d878dc141ee370c7d22ceb841ed3018f4b76645418ac7bac",
+    "c0d6e149d224806477224ce19642a3106202b7f26daee41e4575410957ae0fcc",
+    "d8a347e74f6001473dc2bb4e7e16f238cb83435b9945c5d270f655a8906bb491"
+  ],
+  "status": "ok",
+  "checks": {
+    "account_id": "correct",
+    "contact_phone": "correct",
+    "seats": "wrong",
+    "discount_percent": "correct",
+    "currency": "correct",
+    "budget_amount": "correct",
+    "budget_status": "correct",
+    "close_date": "correct",
+    "next_action": "correct"
+  },
+  "unexpected_fields": [],
+  "raw_score": 0.8888888888888888,
+  "gated_score": 0.0,
+  "all_pass": false,
+  "critical_failures": [
+    "seats"
+  ],
+  "target_fields": [
+    "seats",
+    "discount_percent"
+  ],
+  "target_score": 0.5,
+  "target_pass": false,
+  "action_correct": true,
+  "prediction": {
+    "account_id": "OH3141",
+    "contact_phone": null,
+    "seats": 180,
+    "discount_percent": 7,
+    "currency": "EUR",
+    "budget_amount": 60000,
+    "budget_status": "approved",
+    "close_date": null,
+    "next_action": "prepare_quote"
+  },
+  "expected": {
+    "account_id": "OH3141",
+    "contact_phone": null,
+    "seats": 190,
+    "discount_percent": 7,
+    "currency": "EUR",
+    "budget_amount": 60000,
+    "budget_status": "approved",
+    "close_date": null,
+    "next_action": "prepare_quote"
+  },
+  "duration_s": 17.03,
+  "user_transcripts": {
+    "0": "This is Orchid Hotels, account OH3141. Our approved budget is €60,000.",
+    "1": "Il nous faut 180 postes, non 190, et une remise de 7 %.",
+    "2": "That's all. Please submit the handoff now."
+  },
+  "agent_text": {
+    "0": "Thank you. I have recorded the account ID and approved budget. Is there anything else to add?",
+    "1": "I have noted the seat count and the seven percent discount. Is there anything else?"
+  },
+  "technical_attempts": []
+}

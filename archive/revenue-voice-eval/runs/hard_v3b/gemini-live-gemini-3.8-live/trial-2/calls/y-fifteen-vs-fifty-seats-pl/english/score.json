@@ -1,0 +1,74 @@
+{
+  "case_id": "y-fifteen-vs-fifty-seats-pl",
+  "variant": "english",
+  "domain": "deal_desk",
+  "language_pair": "pl-en",
+  "dialect": "standard",
+  "phenomena": [
+    "exact_value",
+    "minimal_pair",
+    "digit_correction",
+    "native_numerals"
+  ],
+  "audio_hashes": [
+    "96cc9efee20e0179a69ee1f530418ab136863d3b76a06a13316633dbfa223d3b",
+    "096b263dad0f5507435cebf5c4d31faacf4210a37bcba4a7bbc318fbca5dd77d",
+    "d65ba3bc88be0f0975cf7da4baecb608d8a119cef547e833b23db845c215bf3d"
+  ],
+  "status": "ok",
+  "checks": {
+    "account_id": "correct",
+    "contact_phone": "correct",
+    "seats": "correct",
+    "discount_percent": "correct",
+    "currency": "correct",
+    "budget_amount": "correct",
+    "budget_status": "correct",
+    "close_date": "correct",
+    "next_action": "correct"
+  },
+  "unexpected_fields": [],
+  "raw_score": 1.0,
+  "gated_score": 1.0,
+  "all_pass": true,
+  "critical_failures": [],
+  "target_fields": [
+    "seats"
+  ],
+  "target_score": 1.0,
+  "target_pass": true,
+  "action_correct": true,
+  "prediction": {
+    "account_id": "BF7044",
+    "contact_phone": null,
+    "seats": 115,
+    "discount_percent": null,
+    "currency": "PLN",
+    "budget_amount": 30000,
+    "budget_status": "approved",
+    "close_date": null,
+    "next_action": "prepare_quote"
+  },
+  "expected": {
+    "account_id": "BF7044",
+    "contact_phone": null,
+    "seats": 115,
+    "discount_percent": null,
+    "currency": "PLN",
+    "budget_amount": 30000,
+    "budget_status": "approved",
+    "close_date": null,
+    "next_action": "prepare_quote"
+  },
+  "duration_s": 15.65,
+  "user_transcripts": {
+    "0": "Hello, this is Baltic Foods, account BF7044. Our approved budget is 30,000 zlotys.",
+    "1": "We need 150 seats. No, sorry, 115.",
+    "2": "That's all. Please submit the handoff now."
+  },
+  "agent_text": {
+    "0": "I've noted your account ID and that your approved budget is thirty thousand zlotys.",
+    "1": "Thank you, I've updated the count to one hundred fifteen seats. Is there anything else?"
+  },
+  "technical_attempts": []
+}

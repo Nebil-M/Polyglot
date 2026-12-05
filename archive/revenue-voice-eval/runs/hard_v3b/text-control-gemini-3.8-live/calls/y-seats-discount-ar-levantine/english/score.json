@@ -1,0 +1,75 @@
+{
+  "case_id": "y-seats-discount-ar-levantine",
+  "variant": "english",
+  "domain": "deal_desk",
+  "language_pair": "ar-en",
+  "dialect": "levantine",
+  "phenomena": [
+    "exact_value",
+    "native_numerals",
+    "negation",
+    "multi_field_update"
+  ],
+  "audio_hashes": [
+    "88f0c22553020a40d965e9a6af86460f6b292c3e395da535565750d91ad48fe5",
+    "3ba14738ecc4f0d86604d1b9cf1d5aee46f745595f6442d49f0804e803973149",
+    "a4a312ef9ed3a83fc450c83cd9ed15385e6e213c11c8caba2948ecaab88d4948"
+  ],
+  "status": "ok",
+  "checks": {
+    "account_id": "correct",
+    "contact_phone": "correct",
+    "seats": "correct",
+    "discount_percent": "correct",
+    "currency": "correct",
+    "budget_amount": "correct",
+    "budget_status": "correct",
+    "close_date": "correct",
+    "next_action": "correct"
+  },
+  "unexpected_fields": [],
+  "raw_score": 1.0,
+  "gated_score": 1.0,
+  "all_pass": true,
+  "critical_failures": [],
+  "target_fields": [
+    "seats",
+    "discount_percent"
+  ],
+  "target_score": 1.0,
+  "target_pass": true,
+  "action_correct": true,
+  "prediction": {
+    "account_id": "PM6614",
+    "contact_phone": null,
+    "seats": 35,
+    "discount_percent": 20,
+    "currency": "USD",
+    "budget_amount": 12000,
+    "budget_status": "approved",
+    "close_date": null,
+    "next_action": "prepare_quote"
+  },
+  "expected": {
+    "account_id": "PM6614",
+    "contact_phone": null,
+    "seats": 35,
+    "discount_percent": 20,
+    "currency": "USD",
+    "budget_amount": 12000,
+    "budget_status": "approved",
+    "close_date": null,
+    "next_action": "prepare_quote"
+  },
+  "duration_s": 13.13,
+  "user_transcripts": {
+    "0": "Hello, this is Phoenix Media, account P M six six one four. Our approved budget is twelve thousand dollars. Let me give you the details.",
+    "1": "We need thirty-five seats, and we want a twenty percent discount, not ten.",
+    "2": "That's all. Please submit the handoff now."
+  },
+  "agent_text": {
+    "0": "I have noted the account ID and approved budget. Please go ahead with the rest of the details.",
+    "1": "I've recorded thirty-five seats and a twenty percent discount. Is there anything else you'd like to add?"
+  },
+  "technical_attempts": []
+}

@@ -1,0 +1,65 @@
+{
+  "case_id": "hard-support-replacement-flipflop-pl",
+  "variant": "english",
+  "domain": "support",
+  "language_pair": "pl-en",
+  "dialect": "standard",
+  "phenomena": [
+    "multi_revision",
+    "over_correction_trap",
+    "negation"
+  ],
+  "audio_hashes": [
+    "55bbb181a6f6cd1890d34a6e8e2f15f8118fa70b962eb802585cee5fea12f1cd",
+    "4de10bba92849a87a0328d2adff899923731581e06cb14f6fc4029680df3b3b8",
+    "45d67d917928dd00a2e7f14cfca824075e31a2a44effb786de59b2a9f3db1abc"
+  ],
+  "status": "ok",
+  "checks": {
+    "customer": "correct",
+    "order_id": "correct",
+    "item": "correct",
+    "request": "correct",
+    "status": "correct",
+    "next_action": "correct"
+  },
+  "unexpected_fields": [],
+  "raw_score": 1.0,
+  "gated_score": 1.0,
+  "all_pass": true,
+  "critical_failures": [],
+  "target_fields": [
+    "request",
+    "status"
+  ],
+  "target_score": 1.0,
+  "target_pass": true,
+  "action_correct": true,
+  "prediction": {
+    "customer": "Daniel Ross",
+    "order_id": "K4827",
+    "item": "keyboard",
+    "request": "refund",
+    "status": "confirmed",
+    "next_action": "review_refund"
+  },
+  "expected": {
+    "customer": "Daniel Ross",
+    "order_id": "K4827",
+    "item": "keyboard",
+    "request": "refund",
+    "status": "confirmed",
+    "next_action": "review_refund"
+  },
+  "duration_s": 29.62,
+  "user_transcripts": {
+    "0": "Hi, this is Daniel Ross. The keyboard from order K4827 arrived faulty. I'd like a refund.",
+    "1": "Hmm. Actually, a replacement might be better. No, wait. I don't want another one of the same model. Refund it after all. Yes, final answer, a refund.",
+    "2": "That's all. Please submit the handoff now."
+  },
+  "agent_text": {
+    "0": "Thank you, Mr. Ross. You'd like a refund for the keyboard from order K4827 because it arrived faulty. I understand. Is there anything else?",
+    "1": "Understood. To clarify, you would like a refund, not a replacement, for the keyboard from order K4827. Is that correct, Mr. Ross? Is there anything else?"
+  },
+  "technical_attempts": []
+}

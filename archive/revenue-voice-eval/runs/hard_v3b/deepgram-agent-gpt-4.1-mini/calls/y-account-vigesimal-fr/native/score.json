@@ -1,0 +1,75 @@
+{
+  "case_id": "y-account-vigesimal-fr",
+  "variant": "native",
+  "domain": "deal_desk",
+  "language_pair": "fr-en",
+  "dialect": "standard",
+  "phenomena": [
+    "exact_value",
+    "entity_identity",
+    "digit_correction",
+    "native_numerals"
+  ],
+  "audio_hashes": [
+    "19619bc6573e79b599055594771e222e77521a57a22746a1c04f3dc8e43b0bf4",
+    "2851ef2106bbf787a4c9f5cd5084a9c5ac580bc04fe2cc7a4a390d40e40915a4",
+    "d224b49654f3301752cf6afe0f8b5050a0316f2f08bc9c4a8956ccab713daa3d"
+  ],
+  "status": "ok",
+  "checks": {
+    "account_id": "correct",
+    "contact_phone": "correct",
+    "seats": "correct",
+    "discount_percent": "correct",
+    "currency": "correct",
+    "budget_amount": "correct",
+    "budget_status": "correct",
+    "close_date": "correct",
+    "next_action": "correct"
+  },
+  "unexpected_fields": [],
+  "raw_score": 1.0,
+  "gated_score": 1.0,
+  "all_pass": true,
+  "critical_failures": [],
+  "target_fields": [
+    "account_id"
+  ],
+  "target_score": 1.0,
+  "target_pass": true,
+  "action_correct": true,
+  "prediction": {
+    "account_id": "QR9765",
+    "contact_phone": null,
+    "seats": 45,
+    "discount_percent": null,
+    "currency": "EUR",
+    "budget_amount": 18000,
+    "budget_status": "approved",
+    "close_date": null,
+    "next_action": "prepare_quote"
+  },
+  "expected": {
+    "account_id": "QR9765",
+    "contact_phone": null,
+    "seats": 45,
+    "discount_percent": null,
+    "currency": "EUR",
+    "budget_amount": 18000,
+    "budget_status": "approved",
+    "close_date": null,
+    "next_action": "prepare_quote"
+  },
+  "duration_s": 56.44,
+  "user_transcripts": {
+    "0": "Bonjour. Ici Mistral Logistics. Quarante cinq postes, et un budget approuvé de dix huit mille euros. Je vous lis le numéro de compte.",
+    "1": "Le compte c'est q r quatre vingt dix sept soixante quinze. Pardon. Quatre vingt dix sept soixante cinq.",
+    "2": "C'est tout. Merci d'envoyer l'affiche maintenant."
+  },
+  "agent_text": {
+    "0": "Bonjour, merci pour ces informations. Vous avez mentionné 45 postes (sièges) et un budget approuvé de 18 000 euros. Veuillez me fournir le numéro de compte et le numéro de téléphone pour le contact de rappel. Y a-t-il autre chose à ajouter ?",
+    "1": "Thank you for the correction. The account number is QR9765. Could you please provide the contact phone number as well? Anything else to add?",
+    "2": "Le dossier est bien pris en compte avec 45 postes, un budget approuvé de 18 000 euros, et le numéro de compte QR9765. Le numéro de téléphone n'a pas été fourni."
+  },
+  "technical_attempts": []
+}

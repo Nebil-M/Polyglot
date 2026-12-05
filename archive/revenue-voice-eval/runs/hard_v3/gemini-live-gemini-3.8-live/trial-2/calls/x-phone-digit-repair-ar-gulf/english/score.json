@@ -1,0 +1,73 @@
+{
+  "case_id": "x-phone-digit-repair-ar-gulf",
+  "variant": "english",
+  "domain": "deal_desk",
+  "language_pair": "ar-en",
+  "dialect": "gulf",
+  "phenomena": [
+    "exact_value",
+    "digit_correction",
+    "native_numerals"
+  ],
+  "audio_hashes": [
+    "af0b6d13f5b85ce1b655afb50cbe3cad151a24b302c300d29971cd4efa1e23fb",
+    "36f9f767b8a539478d51e8285d14745ba16591b1c7941ddbcdd20845ce6535b5",
+    "942c3862b0a611bbc401f776e30a75994ca6dbbf27e5e37cf06f851ffac3b28e"
+  ],
+  "status": "ok",
+  "checks": {
+    "account_id": "correct",
+    "contact_phone": "correct",
+    "seats": "correct",
+    "discount_percent": "correct",
+    "currency": "correct",
+    "budget_amount": "correct",
+    "budget_status": "correct",
+    "close_date": "correct",
+    "next_action": "correct"
+  },
+  "unexpected_fields": [],
+  "raw_score": 1.0,
+  "gated_score": 1.0,
+  "all_pass": true,
+  "critical_failures": [],
+  "target_fields": [
+    "contact_phone"
+  ],
+  "target_score": 1.0,
+  "target_pass": true,
+  "action_correct": true,
+  "prediction": {
+    "account_id": "HL7204",
+    "contact_phone": "0553184497",
+    "seats": 40,
+    "discount_percent": null,
+    "currency": "USD",
+    "budget_amount": 18000,
+    "budget_status": "approved",
+    "close_date": null,
+    "next_action": "prepare_quote"
+  },
+  "expected": {
+    "account_id": "HL7204",
+    "contact_phone": "0553184497",
+    "seats": 40,
+    "discount_percent": null,
+    "currency": "USD",
+    "budget_amount": 18000,
+    "budget_status": "approved",
+    "close_date": null,
+    "next_action": "prepare_quote"
+  },
+  "duration_s": 22.12,
+  "user_transcripts": {
+    "0": "Hi, this is Harbor Logistics, account HL7204. We want a quote for 40 seats. Our budget is $18,000 and it's approved. I'll give you my callback number.",
+    "1": "My number is 0553184497. Sorry, not 4479, it's 4497.",
+    "2": "That's all. Please submit the handoff now."
+  },
+  "agent_text": {
+    "0": "I have noted those details for account HL7204. Is there anything else you would like to provide?",
+    "1": "I've updated your phone number to 0553184497. Is there anything else I can help with?"
+  },
+  "technical_attempts": []
+}

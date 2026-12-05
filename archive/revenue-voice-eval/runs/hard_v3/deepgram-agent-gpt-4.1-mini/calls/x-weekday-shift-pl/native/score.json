@@ -1,0 +1,74 @@
+{
+  "case_id": "x-weekday-shift-pl",
+  "variant": "native",
+  "domain": "deal_desk",
+  "language_pair": "pl-en",
+  "dialect": "standard",
+  "phenomena": [
+    "exact_value",
+    "relative_date",
+    "negation"
+  ],
+  "audio_hashes": [
+    "ccf02eed91ff974e85cb547e18e1d5a1a348204f46a4d337bd67874002a08be9",
+    "96a250c400de9ba2ba01e4621b8077e4ef4d8004de2f935cbaae7720e4ad7b25",
+    "620fb6a2b50b504eb5460eff67dc3fdbb5c876ca38af755b5833c1106481086f"
+  ],
+  "status": "ok",
+  "checks": {
+    "account_id": "correct",
+    "contact_phone": "correct",
+    "seats": "correct",
+    "discount_percent": "correct",
+    "currency": "correct",
+    "budget_amount": "correct",
+    "budget_status": "correct",
+    "close_date": "correct",
+    "next_action": "correct"
+  },
+  "unexpected_fields": [],
+  "raw_score": 1.0,
+  "gated_score": 1.0,
+  "all_pass": true,
+  "critical_failures": [],
+  "target_fields": [
+    "close_date"
+  ],
+  "target_score": 1.0,
+  "target_pass": true,
+  "action_correct": true,
+  "prediction": {
+    "account_id": "am7702",
+    "contact_phone": null,
+    "seats": 45,
+    "discount_percent": null,
+    "currency": "USD",
+    "budget_amount": 11000,
+    "budget_status": "approved",
+    "close_date": "2027-03-25",
+    "next_action": "prepare_quote"
+  },
+  "expected": {
+    "account_id": "AM7702",
+    "contact_phone": null,
+    "seats": 45,
+    "discount_percent": null,
+    "currency": "USD",
+    "budget_amount": 11000,
+    "budget_status": "approved",
+    "close_date": "2027-03-25",
+    "next_action": "prepare_quote"
+  },
+  "duration_s": 47.17,
+  "user_transcripts": {
+    "0": "Dzień dobry. Tu Aurora Media, konto a m siedem siedem zero dwa. Czterdzieści pięć licencji, a nasz zatwierdzony budżet to jedenaście tysięcy dolar.",
+    "1": "Podpiszemy w ten czwartek. Nie, nie w ten czwartek, tylko tydzień później.",
+    "2": "To wszystko, proszę teraz wysłać zgłoszenie."
+  },
+  "agent_text": {
+    "0": "Hello! You mentioned Aurora Media, account am7702, with 45 seats and an approved budget of eleven thousand dollars. Is there anything else you'd like to add or clarify?",
+    "1": "Thank you for the update. The expected signing date is one week after this Thursday, which means Thursday, March 25, 2027. Is there anything else you would like to add?",
+    "2": "Thank you! I have submitted the handoff with the details you provided. If you need any further assistance, feel free to reach out. Have a great day!"
+  },
+  "technical_attempts": []
+}

@@ -1,0 +1,73 @@
+{
+  "case_id": "x-phone-vigesimal-fr",
+  "variant": "native",
+  "domain": "deal_desk",
+  "language_pair": "fr-en",
+  "dialect": "standard",
+  "phenomena": [
+    "exact_value",
+    "digit_correction",
+    "native_numerals"
+  ],
+  "audio_hashes": [
+    "3c39f44b77c78bd09f6d712dd6c294d18dd0e3efdb35fbe01af044a7d4e3be96",
+    "91c6422ae73e601e2b31207a481c1068c1f557f03b0a32eae0f2f51b8651ea77",
+    "38f62c2e7573a55450893e8f2c0c57b775d26bbc63e4b2abb1a5530a7b69315f"
+  ],
+  "status": "ok",
+  "checks": {
+    "account_id": "correct",
+    "contact_phone": "correct",
+    "seats": "correct",
+    "discount_percent": "correct",
+    "currency": "correct",
+    "budget_amount": "correct",
+    "budget_status": "correct",
+    "close_date": "correct",
+    "next_action": "correct"
+  },
+  "unexpected_fields": [],
+  "raw_score": 1.0,
+  "gated_score": 1.0,
+  "all_pass": true,
+  "critical_failures": [],
+  "target_fields": [
+    "contact_phone"
+  ],
+  "target_score": 1.0,
+  "target_pass": true,
+  "action_correct": true,
+  "prediction": {
+    "account_id": "NW8112",
+    "contact_phone": "0668910422",
+    "seats": 50,
+    "discount_percent": null,
+    "currency": "EUR",
+    "budget_amount": 20000,
+    "budget_status": "approved",
+    "close_date": null,
+    "next_action": "prepare_quote"
+  },
+  "expected": {
+    "account_id": "NW8112",
+    "contact_phone": "0668910422",
+    "seats": 50,
+    "discount_percent": null,
+    "currency": "EUR",
+    "budget_amount": 20000,
+    "budget_status": "approved",
+    "close_date": null,
+    "next_action": "prepare_quote"
+  },
+  "duration_s": 17.74,
+  "user_transcripts": {
+    "0": "Bonjour, ici Northwind Robotics, compte NW8112, 50 postes et notre budget approuvé est de 20 000 €. Voici ma ligne directe.",
+    "1": "C'est le 0678910422. Pardon, pas 78 68.",
+    "2": "C'est tout. Merci d'envoyer la fiche maintenant."
+  },
+  "agent_text": {
+    "0": "Merci pour ces informations. Y a-t-il autre chose ?",
+    "1": "Got it, thanks. Anything else I can add to this?"
+  },
+  "technical_attempts": []
+}

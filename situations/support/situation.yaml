@@ -9,7 +9,7 @@ voice: CwhRBWXzGAHq8TQ4Fs17
 finish: That's all. Please submit the handoff now.
 # The handoff form the model fills in. Each field is `text`, `integer` or a list of allowed values; any field may be left empty.
 fields:
-  customer: {type: text, description: Customer name.}
+  customer: {type: text, normalize: name, description: Customer name.}
   order_id: {type: text, description: Order ID.}
   item: {type: [headphones, keyboard, monitor, charger], description: Item.}
   request: {type: [refund, replacement, troubleshooting], description: Request.}

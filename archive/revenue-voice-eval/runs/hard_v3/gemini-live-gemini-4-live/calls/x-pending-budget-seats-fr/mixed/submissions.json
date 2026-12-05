@@ -1,0 +1,10 @@
+[
+  {
+    "turn": 2,
+    "tool_name": "submit_polyglot_handoff",
+    "tool_call_id": "call_13534702307444058891",
+    "parameters": {
+      "record_json": "{\"account_id\":\"OR2670\",\"contact_phone\":null,\"seats\":97,\"discount_percent\":null,\"currency\":\"EUR\",\"budget_amount\":99900,\"budget_status\":\"pending\",\"close_date\":null,\"next_action\":\"confirm_budget\"}"
+    }
+  }
+]

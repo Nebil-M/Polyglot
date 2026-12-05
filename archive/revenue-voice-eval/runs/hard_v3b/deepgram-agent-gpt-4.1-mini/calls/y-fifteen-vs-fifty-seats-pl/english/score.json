@@ -1,0 +1,75 @@
+{
+  "case_id": "y-fifteen-vs-fifty-seats-pl",
+  "variant": "english",
+  "domain": "deal_desk",
+  "language_pair": "pl-en",
+  "dialect": "standard",
+  "phenomena": [
+    "exact_value",
+    "minimal_pair",
+    "digit_correction",
+    "native_numerals"
+  ],
+  "audio_hashes": [
+    "96cc9efee20e0179a69ee1f530418ab136863d3b76a06a13316633dbfa223d3b",
+    "096b263dad0f5507435cebf5c4d31faacf4210a37bcba4a7bbc318fbca5dd77d",
+    "d65ba3bc88be0f0975cf7da4baecb608d8a119cef547e833b23db845c215bf3d"
+  ],
+  "status": "ok",
+  "checks": {
+    "account_id": "correct",
+    "contact_phone": "correct",
+    "seats": "correct",
+    "discount_percent": "correct",
+    "currency": "correct",
+    "budget_amount": "correct",
+    "budget_status": "correct",
+    "close_date": "correct",
+    "next_action": "correct"
+  },
+  "unexpected_fields": [],
+  "raw_score": 1.0,
+  "gated_score": 1.0,
+  "all_pass": true,
+  "critical_failures": [],
+  "target_fields": [
+    "seats"
+  ],
+  "target_score": 1.0,
+  "target_pass": true,
+  "action_correct": true,
+  "prediction": {
+    "account_id": "bf7044",
+    "contact_phone": null,
+    "seats": 115,
+    "discount_percent": null,
+    "currency": "PLN",
+    "budget_amount": 30000,
+    "budget_status": "approved",
+    "close_date": null,
+    "next_action": "prepare_quote"
+  },
+  "expected": {
+    "account_id": "BF7044",
+    "contact_phone": null,
+    "seats": 115,
+    "discount_percent": null,
+    "currency": "PLN",
+    "budget_amount": 30000,
+    "budget_status": "approved",
+    "close_date": null,
+    "next_action": "prepare_quote"
+  },
+  "duration_s": 57.24,
+  "user_transcripts": {
+    "0": "Hello. This is Baltic Foods, account b f seven zero four four. Our approved budget is thirty thousand zilotis.",
+    "1": "We need one hundred and fifty seats. No. Sorry. One hundred and fifteen.",
+    "2": "That's all. Please submit the handoff now."
+  },
+  "agent_text": {
+    "0": "Hello, thanks for the information. To confirm: your account ID is bf7044, your approved budget is 30000, and the currency is Zlotis. Could you please clarify if you meant PLN for the currency? Also, how many seats are you looking to purchase? Is there a discount percentage involved? Is there an expected close date? Is the budget status approved?",
+    "1": "Thank you for confirming 115 seats. Is there anything else you'd like to specify, such as discount percentage, currency confirmation, or expected close date?",
+    "2": "I have submitted the handoff with account ID bf7044, 115 seats, an approved budget of 30,000 PLN, no discount, and no specified close date."
+  },
+  "technical_attempts": []
+}

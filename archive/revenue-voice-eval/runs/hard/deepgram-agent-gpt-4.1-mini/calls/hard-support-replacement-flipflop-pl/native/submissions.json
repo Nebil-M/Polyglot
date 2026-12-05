@@ -1,0 +1,10 @@
+[
+  {
+    "turn": 2,
+    "tool_name": "submit_polyglot_handoff",
+    "tool_call_id": "call_DchVWb3HHYVH99EHG9wiDEQ6",
+    "parameters": {
+      "record_json": "{\"customer\":\"Daniel Ross\",\"order_id\":\"K487\",\"item\":\"keyboard\",\"request\":\"refund\",\"status\":\"confirmed\",\"next_action\":\"review_refund\"}"
+    }
+  }
+]

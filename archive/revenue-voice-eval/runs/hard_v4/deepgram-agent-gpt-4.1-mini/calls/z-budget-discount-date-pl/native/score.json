@@ -1,0 +1,81 @@
+{
+  "case_id": "z-budget-discount-date-pl",
+  "variant": "native",
+  "domain": "deal_desk",
+  "language_pair": "pl-en",
+  "dialect": "standard",
+  "phenomena": [
+    "exact_value",
+    "stacked_values",
+    "multi_revision",
+    "code_switch_multi",
+    "date",
+    "native_numerals"
+  ],
+  "audio_hashes": [
+    "46a627d5710def0a8ae0e236257030d681cf33e455d1fe451c8b1438f1b8f5f7",
+    "0924ada5b6d09cc213d11435009ca3bbadbef735e35bf5842a80474c42eed49a",
+    "167108e196747d7e92f81370ebe943b3cd839acee33b3a8c44e4b897d8f7677c"
+  ],
+  "status": "ok",
+  "checks": {
+    "account_id": "wrong",
+    "contact_phone": "correct",
+    "seats": "correct",
+    "discount_percent": "correct",
+    "currency": "correct",
+    "budget_amount": "correct",
+    "budget_status": "correct",
+    "close_date": "correct",
+    "next_action": "correct"
+  },
+  "unexpected_fields": [],
+  "raw_score": 0.8888888888888888,
+  "gated_score": 0.0,
+  "all_pass": false,
+  "critical_failures": [
+    "account_id"
+  ],
+  "target_fields": [
+    "budget_amount",
+    "discount_percent",
+    "close_date"
+  ],
+  "target_score": 1.0,
+  "target_pass": true,
+  "action_correct": true,
+  "prediction": {
+    "account_id": "GS0816",
+    "contact_phone": null,
+    "seats": 90,
+    "discount_percent": 19,
+    "currency": "PLN",
+    "budget_amount": 253000,
+    "budget_status": "approved",
+    "close_date": "2027-06-12",
+    "next_action": "prepare_quote"
+  },
+  "expected": {
+    "account_id": "GS8816",
+    "contact_phone": null,
+    "seats": 90,
+    "discount_percent": 19,
+    "currency": "PLN",
+    "budget_amount": 253000,
+    "budget_status": "approved",
+    "close_date": "2027-06-12",
+    "next_action": "prepare_quote"
+  },
+  "duration_s": 40.38,
+  "user_transcripts": {
+    "0": "Dobry, tu Gdańsk Shipjardz, konto GS osiem tysięcy osiemset szesnaście. Dziewięćdziesiąt licencji.",
+    "1": "Budżet to dwieście pięćdziesiąt trzytysiące złotych, zatwierdzony. Rabat dziewięć procent przepraszam dziewiętnaście podpisujemy dwadzieścia jeden czerwca Nie, dwanaście.",
+    "2": "To wszystko. Proszę teraz wysłać zgłoszenie."
+  },
+  "agent_text": {
+    "0": "Hello, thank you for the details. You mentioned the account \"Gdańsk Shipjardz\" with ID \"GS0816\" and 90 seats. Is there anything else you'd like to add?",
+    "1": "Thank you for the clarification. To confirm:\n- Budget: 253,000 PLN, approved\n- Discount: 19%\n- Close date: 2027-06-12\n\nIs there anything else you would like to update or add?",
+    "2": "The handoff has been submitted with the provided information. If you need any further assistance, feel free to ask!"
+  },
+  "technical_attempts": []
+}

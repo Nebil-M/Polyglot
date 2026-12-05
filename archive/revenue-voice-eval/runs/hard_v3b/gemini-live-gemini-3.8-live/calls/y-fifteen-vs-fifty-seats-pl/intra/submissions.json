@@ -1,0 +1,10 @@
+[
+  {
+    "turn": 2,
+    "tool_name": "submit_polyglot_handoff",
+    "tool_call_id": "call_3855144806164898797",
+    "parameters": {
+      "record_json": "{\n  \"account_id\": \"BF7044\",\n  \"contact_phone\": null,\n  \"seats\": 115,\n  \"discount_percent\": null,\n  \"currency\": \"PLN\",\n  \"budget_amount\": 30000,\n  \"budget_status\": \"approved\",\n  \"close_date\": null,\n  \"next_action\": \"prepare_quote\"\n}"
+    }
+  }
+]

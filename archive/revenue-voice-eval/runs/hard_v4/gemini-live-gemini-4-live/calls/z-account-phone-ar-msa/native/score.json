@@ -1,0 +1,77 @@
+{
+  "case_id": "z-account-phone-ar-msa",
+  "variant": "native",
+  "domain": "deal_desk",
+  "language_pair": "ar-en",
+  "dialect": "msa",
+  "phenomena": [
+    "exact_value",
+    "stacked_values",
+    "multi_revision",
+    "code_switch_multi",
+    "digit_correction"
+  ],
+  "audio_hashes": [
+    "02137acfd655fa11859c788628e92416b313f19ce871bdd44a80bba7a1cba5e9",
+    "7a76a89cf6d8c508cb0f02999a89c3ee1402d87f73831066c03bfe206773064c",
+    "4c9a5859f940106b9b6af3556c9b56f9eff45212348a4753e9345af4cc6e412c"
+  ],
+  "status": "ok",
+  "checks": {
+    "account_id": "correct",
+    "contact_phone": "correct",
+    "seats": "correct",
+    "discount_percent": "correct",
+    "currency": "correct",
+    "budget_amount": "correct",
+    "budget_status": "correct",
+    "close_date": "correct",
+    "next_action": "correct"
+  },
+  "unexpected_fields": [],
+  "raw_score": 1.0,
+  "gated_score": 1.0,
+  "all_pass": true,
+  "critical_failures": [],
+  "target_fields": [
+    "account_id",
+    "contact_phone"
+  ],
+  "target_score": 1.0,
+  "target_pass": true,
+  "action_correct": true,
+  "prediction": {
+    "account_id": "GH2009",
+    "contact_phone": "0501773682",
+    "seats": 25,
+    "discount_percent": null,
+    "currency": "USD",
+    "budget_amount": 50000,
+    "budget_status": "approved",
+    "close_date": null,
+    "next_action": "prepare_quote"
+  },
+  "expected": {
+    "account_id": "GH2009",
+    "contact_phone": "0501773682",
+    "seats": 25,
+    "discount_percent": null,
+    "currency": "USD",
+    "budget_amount": 50000,
+    "budget_status": "approved",
+    "close_date": null,
+    "next_action": "prepare_quote"
+  },
+  "duration_s": 36.18,
+  "user_transcripts": {
+    "0": "مرحبا، معك غلف هورايزن للشحن، 25 مستخدما وميزانية معتمدة قدرها 50,000 دولار. أحتاج إلى تصحيح بيانات التواصل.",
+    "1": "الحساب جي إتش 2009 وليس 2090. رقم الهاتف 0507713682. تصحيح: الجزء الأوسط 177 وليس 771.",
+    "2": "هذا كل شيء، من فضلك أرسل الطلب الآن."
+  },
+  "agent_text": {
+    "0": "I understand you need to update your contact details for Gulf Horizon Shipping. I have noted the twenty-five seats and the approved budget of fifty thousand USD. Please go ahead with the corrections, and let me know if there is anything else.",
+    "1": "Got it, I've updated the account to GH2009 and corrected the phone number to 0501773682 Is there anything else you need to adjust?",
+    "2": "Understood, I am submitting the final data for your account now."
+  },
+  "technical_attempts": []
+}

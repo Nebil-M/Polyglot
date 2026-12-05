@@ -1,0 +1,76 @@
+{
+  "case_id": "x-relative-date-ar-levantine",
+  "variant": "intra",
+  "domain": "deal_desk",
+  "language_pair": "ar-en",
+  "dialect": "levantine",
+  "phenomena": [
+    "exact_value",
+    "relative_date",
+    "multi_revision"
+  ],
+  "audio_hashes": [
+    "3d6f54331e375f278747313aa49179430edf1520ee5e632ba22ea0035a451d6b",
+    "08660ead2ff87b6606615ad52ff84d5a1aeb21b740da9094f46fd07e7df5ac2b",
+    "cf8086c0c8e2e42efcd3c5253103cdc34b4cb4bbf9200eac372da746e5e5a3b8"
+  ],
+  "status": "ok",
+  "checks": {
+    "account_id": "correct",
+    "contact_phone": "correct",
+    "seats": "correct",
+    "discount_percent": "correct",
+    "currency": "correct",
+    "budget_amount": "correct",
+    "budget_status": "correct",
+    "close_date": "wrong",
+    "next_action": "correct"
+  },
+  "unexpected_fields": [],
+  "raw_score": 0.8888888888888888,
+  "gated_score": 0.0,
+  "all_pass": false,
+  "critical_failures": [
+    "close_date"
+  ],
+  "target_fields": [
+    "close_date"
+  ],
+  "target_score": 0.0,
+  "target_pass": false,
+  "action_correct": true,
+  "prediction": {
+    "account_id": "CA5501",
+    "contact_phone": null,
+    "seats": 30,
+    "discount_percent": null,
+    "currency": "USD",
+    "budget_amount": 9000,
+    "budget_status": "approved",
+    "close_date": "2026-12-08",
+    "next_action": "prepare_quote"
+  },
+  "expected": {
+    "account_id": "CA5501",
+    "contact_phone": null,
+    "seats": 30,
+    "discount_percent": null,
+    "currency": "USD",
+    "budget_amount": 9000,
+    "budget_status": "approved",
+    "close_date": "2027-03-18",
+    "next_action": "prepare_quote"
+  },
+  "duration_s": 24.48,
+  "user_transcripts": {
+    "0": "I see the analytics here. Account CA5501. 30 seats and our approved budget is $9,000. We want to close soon.",
+    "1": "We'll sign the day after tomorrow. لا استنى، القانونيين بدهم يوم زيادة، فخليها بعد 3 أيام من اليوم.",
+    "2": "That's all. Please submit the handoff now."
+  },
+  "agent_text": {
+    "0": "Got it, I have those initial details noted. Please let me know if there are any corrections or additional details to add.",
+    "1": "Thank you for that update. Is there anything else you need to adjust before we finalize this?",
+    "2": "Understood, I am submitting the final handoff with the updated closing date of December 8th now."
+  },
+  "technical_attempts": []
+}

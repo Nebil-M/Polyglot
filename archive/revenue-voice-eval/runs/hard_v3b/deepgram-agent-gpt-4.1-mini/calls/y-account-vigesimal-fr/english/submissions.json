@@ -1,0 +1,10 @@
+[
+  {
+    "turn": 2,
+    "tool_name": "submit_polyglot_handoff",
+    "tool_call_id": "call_PtvQgPmtTm6161M8FjOQfHJu",
+    "parameters": {
+      "record_json": "{\"account_id\":\"QR9765\",\"contact_phone\":null,\"seats\":45,\"discount_percent\":null,\"currency\":\"EUR\",\"budget_amount\":18000,\"budget_status\":\"approved\",\"close_date\":null,\"next_action\":\"prepare_quote\"}"
+    }
+  }
+]

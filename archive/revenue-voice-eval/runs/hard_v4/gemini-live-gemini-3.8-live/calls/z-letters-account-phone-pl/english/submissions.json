@@ -1,0 +1,10 @@
+[
+  {
+    "turn": 2,
+    "tool_name": "submit_polyglot_handoff",
+    "tool_call_id": "call_13800302287900701675",
+    "parameters": {
+      "record_json": "{\n  \"account_id\": \"KW734047\",\n  \"contact_phone\": \"5123340888\",\n  \"seats\": 36,\n  \"discount_percent\": null,\n  \"currency\": \"PLN\",\n  \"budget_amount\": 80000,\n  \"budget_status\": \"approved\",\n  \"close_date\": null,\n  \"next_action\": \"prepare_quote\"\n}"
+    }
+  }
+]

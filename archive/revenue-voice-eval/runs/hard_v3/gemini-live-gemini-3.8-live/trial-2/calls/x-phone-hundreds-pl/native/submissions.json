@@ -1,0 +1,10 @@
+[
+  {
+    "turn": 2,
+    "tool_name": "submit_polyglot_handoff",
+    "tool_call_id": "call_11304082376272361118",
+    "parameters": {
+      "record_json": "{\n  \"account_id\": \"BH6031\",\n  \"contact_phone\": \"612340576\",\n  \"seats\": 70,\n  \"discount_percent\": null,\n  \"currency\": \"PLN\",\n  \"budget_amount\": 21000,\n  \"budget_status\": \"approved\",\n  \"close_date\": null,\n  \"next_action\": \"prepare_quote\"\n}"
+    }
+  }
+]

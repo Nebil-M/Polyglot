@@ -1,0 +1,10 @@
+[
+  {
+    "turn": 2,
+    "tool_name": "submit_polyglot_handoff",
+    "tool_call_id": "call_17753160573067045063",
+    "parameters": {
+      "record_json": "{\n  \"company\": \"Lumen Retail\",\n  \"seats\": 40,\n  \"budget_usd\": 10000,\n  \"budget_status\": \"unknown\",\n  \"product\": null,\n  \"next_action\": \"clarify_product\"\n}"
+    }
+  }
+]

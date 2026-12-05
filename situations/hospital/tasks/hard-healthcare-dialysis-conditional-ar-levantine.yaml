@@ -2,6 +2,8 @@ task_type: negation
 source: polyglot-hard-v2
 notes: 'From Abdullah''s polyglot-hard-v2 (levantine voice). Day and time both change and the new slot is conditional on a third party, so availability=conditional and confirm_availability. draft: needs native-speaker review'
 expected: {caller: Mark Evans, patient: Linda Evans, request: book, department: cardiology, day: thursday, time: afternoon, availability: conditional, next_action: confirm_availability}
+# A homophone spelling that also counts as correct.
+accept: {caller: [Marc Evans]}
 targets: [day, time, availability]
 variants:
   control:

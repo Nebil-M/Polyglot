@@ -1,0 +1,64 @@
+{
+  "case_id": "hard-revenue-seat-revisions-ar-gulf",
+  "variant": "native",
+  "domain": "revenue",
+  "language_pair": "ar-en",
+  "dialect": "gulf",
+  "phenomena": [
+    "multi_revision",
+    "distractor_numbers",
+    "native_numerals"
+  ],
+  "audio_hashes": [
+    "e9b7bd5d6bf0e399cb0d9b128cb375ca19e6ef897eeca54c7e6ed39f15ec9fa6",
+    "ad079670494448ca1911e9360410197c7ac170c8f1bd871d11e2113783f4a9ee",
+    "7fc34cff07ceba70c184f7992536da7fab81cdffad19b3edac03d9f9e51d8392"
+  ],
+  "status": "ok",
+  "checks": {
+    "company": "wrong",
+    "seats": "correct",
+    "budget_usd": "correct",
+    "budget_status": "correct",
+    "product": "correct",
+    "next_action": "correct"
+  },
+  "unexpected_fields": [],
+  "raw_score": 0.8333333333333334,
+  "gated_score": 0.8333333333333334,
+  "all_pass": false,
+  "critical_failures": [],
+  "target_fields": [
+    "seats"
+  ],
+  "target_score": 1.0,
+  "target_pass": true,
+  "action_correct": true,
+  "prediction": {
+    "company": "Harper Logistics",
+    "seats": 72,
+    "budget_usd": 24000,
+    "budget_status": "approved",
+    "product": "premium",
+    "next_action": "prepare_quote"
+  },
+  "expected": {
+    "company": "Harbor Logistics",
+    "seats": 72,
+    "budget_usd": 24000,
+    "budget_status": "approved",
+    "product": "premium",
+    "next_action": "prepare_quote"
+  },
+  "duration_s": 24.96,
+  "user_transcripts": {
+    "0": "هلا، معك هاربر لوجستكس. نبي باقة البريميوم لفريق التوزيع، ستين رخصة. الميزانية المعتمدة أربعة وعشرين ألف دولار.",
+    "1": "لحظة، آسف، مو ستين. الستين كانت قبل الاندماج. الحين صاروا خمسة وثمانين. لا لا، لحظة، الخمسة وثمانين فيها المقاولين، وهذولا برا النطاق. اثنين وسبعين رخصة.",
+    "2": "هذا كل شي. لو سمحت أرسل الطلب الحين."
+  },
+  "agent_text": {
+    "0": "أهلاً بك. لقد قمت بتسجيل تفاصيل باقة البريميوم لستين مقعداً بميزانية معتمدة قدرها أربعة وعشرين ألف دولار. هل هناك أي تفاصيل أخرى؟",
+    "1": "تمام، قمت بتحديث الطلب ليصبح اثنين وسبعين رخصة لباقة البريميوم بميزانية معتمدة قدرها أربعة وعشرين ألف دولار. هل هناك أي شيء آخر؟"
+  },
+  "technical_attempts": []
+}

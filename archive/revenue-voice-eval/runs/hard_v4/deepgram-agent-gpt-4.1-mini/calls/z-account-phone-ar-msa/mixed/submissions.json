@@ -1,0 +1,10 @@
+[
+  {
+    "turn": 2,
+    "tool_name": "submit_polyglot_handoff",
+    "tool_call_id": "call_gMl7WsvgGk61MxIJXtXQvtNa",
+    "parameters": {
+      "record_json": "{\"account_id\":\"GH2009\",\"contact_phone\":\"05017713682\",\"seats\":25,\"discount_percent\":null,\"currency\":\"USD\",\"budget_amount\":50000,\"budget_status\":\"approved\",\"close_date\":null,\"next_action\":\"prepare_quote\"}"
+    }
+  }
+]

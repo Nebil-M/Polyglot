@@ -1,0 +1,71 @@
+{
+  "case_id": "hard-healthcare-withdrawn-cancel-fr",
+  "variant": "english",
+  "domain": "healthcare",
+  "language_pair": "fr-en",
+  "dialect": "standard",
+  "phenomena": [
+    "withdrawn_instruction",
+    "negation",
+    "distractor_day"
+  ],
+  "audio_hashes": [
+    "6a41afde4c62f1590588653d616b3028d0bb0cae355cc642ac88209a197ca0cb",
+    "81dd9257467b5f44d01fd09d9355058f52727fdd1452df5ab58a468dd29911cf",
+    "fecb62e1e2f49ed26ea85cb1eb99a83375d86cc3ad9950b00852cd40aeecea65"
+  ],
+  "status": "ok",
+  "checks": {
+    "caller": "correct",
+    "patient": "correct",
+    "request": "correct",
+    "department": "correct",
+    "day": "correct",
+    "time": "correct",
+    "availability": "correct",
+    "next_action": "correct"
+  },
+  "unexpected_fields": [],
+  "raw_score": 1.0,
+  "gated_score": 1.0,
+  "all_pass": true,
+  "critical_failures": [],
+  "target_fields": [
+    "request",
+    "day"
+  ],
+  "target_score": 1.0,
+  "target_pass": true,
+  "action_correct": true,
+  "prediction": {
+    "caller": "Tom Baker",
+    "patient": "Tom Baker",
+    "request": "reschedule",
+    "department": "dermatology",
+    "day": "friday",
+    "time": "morning",
+    "availability": "firm",
+    "next_action": "check_slots"
+  },
+  "expected": {
+    "caller": "Tom Baker",
+    "patient": "Tom Baker",
+    "request": "reschedule",
+    "department": "dermatology",
+    "day": "friday",
+    "time": "morning",
+    "availability": "firm",
+    "next_action": "check_slots"
+  },
+  "duration_s": 12.75,
+  "user_transcripts": {
+    "0": "Hello, this is Tom Baker. I'd like to cancel my own dermatology appointment on Wednesday morning.",
+    "1": "Actually, don't cancel it. Move it instead. Not to Monday, my wife has the car on Monday. Friday morning. Friday is definitely fine.",
+    "2": "That's all. Please submit the handoff now."
+  },
+  "agent_text": {
+    "0": "I have noted your request to cancel your dermatology appointment on Wednesday morning.",
+    "1": "I've updated your request to reschedule your appointment to Friday morning. Is there anything else I can help you with?"
+  },
+  "technical_attempts": []
+}

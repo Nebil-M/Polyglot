@@ -1,0 +1,10 @@
+[
+  {
+    "turn": 2,
+    "tool_name": "submit_polyglot_handoff",
+    "tool_call_id": "call_17351270111414719972",
+    "parameters": {
+      "record_json": "{\n  \"project\": \"Atlas\",\n  \"owner\": null,\n  \"task\": \"prepare_demo\",\n  \"deadline\": \"thursday\",\n  \"commitment\": \"unresolved\",\n  \"next_action\": \"clarify_owner\"\n}"
+    }
+  }
+]

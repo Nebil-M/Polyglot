@@ -1,0 +1,10 @@
+[
+  {
+    "turn": 2,
+    "tool_name": "submit_polyglot_handoff",
+    "tool_call_id": "call_2620281761683511537",
+    "parameters": {
+      "record_json": "{\n  \"account_id\": \"AM7702\",\n  \"contact_phone\": null,\n  \"seats\": 45,\n  \"discount_percent\": null,\n  \"currency\": \"USD\",\n  \"budget_amount\": 11000,\n  \"budget_status\": \"approved\",\n  \"close_date\": \"2027-03-25\",\n  \"next_action\": \"prepare_quote\"\n}"
+    }
+  }
+]

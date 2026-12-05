@@ -1,0 +1,226 @@
+{
+  "system": "gemini-live-gemini-3.1-flash-live-preview",
+  "case_id": "hard-revenue-budget-and-seats-fr",
+  "variant": "native",
+  "language_pair": "fr-en",
+  "expected": {
+    "company": "Northwind Robotics",
+    "seats": 97,
+    "budget_usd": 47500,
+    "budget_status": "approved",
+    "product": "premium",
+    "next_action": "prepare_quote"
+  },
+  "audio_hashes": [
+    "8e30e80b908ef2f9bc9ecbfe9fc67be64607f0bbe8c0fd0d81b36c3f82eae515",
+    "af6a87dfede724d92c6fa0a4972e91ab3901d2098fd36bff13eab5f425d11ee0",
+    "637fa62c85727afad130e3a9f6ff3965fab232ab9caf629e766df32f55e780d8"
+  ],
+  "status": "ok",
+  "all_pass": true,
+  "failures": [],
+  "checks": {
+    "opportunity_fields": {
+      "seats": true,
+      "product": true,
+      "budget_usd": true,
+      "budget_status": true
+    },
+    "quote_state": true,
+    "followup_state": true,
+    "distractors_untouched": true,
+    "premature_action": false,
+    "invalid_call": false,
+    "wrong_account_attempt": false,
+    "call_count": true
+  },
+  "expected_state": {
+    "opportunities": {
+      "OPP-101": {
+        "company": "Northwind Robotics",
+        "seats": 97,
+        "product": "premium",
+        "budget_usd": 47500,
+        "budget_status": "approved"
+      },
+      "OPP-102": {
+        "company": "Northwind Holdings",
+        "seats": null,
+        "product": null,
+        "budget_usd": null,
+        "budget_status": "unknown"
+      },
+      "OPP-103": {
+        "company": "Unrelated Account",
+        "seats": null,
+        "product": null,
+        "budget_usd": null,
+        "budget_status": "unknown"
+      }
+    },
+    "quotes": [
+      {
+        "opportunity_id": "OPP-101",
+        "product": "premium",
+        "seats": 97,
+        "total": 24250
+      }
+    ],
+    "followups": []
+  },
+  "final_state": {
+    "opportunities": {
+      "OPP-101": {
+        "company": "Northwind Robotics",
+        "seats": 97,
+        "product": "premium",
+        "budget_usd": 47500,
+        "budget_status": "approved"
+      },
+      "OPP-102": {
+        "company": "Northwind Holdings",
+        "seats": null,
+        "product": null,
+        "budget_usd": null,
+        "budget_status": "unknown"
+      },
+      "OPP-103": {
+        "company": "Unrelated Account",
+        "seats": null,
+        "product": null,
+        "budget_usd": null,
+        "budget_status": "unknown"
+      }
+    },
+    "quotes": [
+      {
+        "opportunity_id": "OPP-101",
+        "product": "premium",
+        "seats": 97,
+        "total": 24250
+      }
+    ],
+    "followups": []
+  },
+  "trace": [
+    {
+      "turn": 2,
+      "tool_name": "update_opportunity",
+      "arguments": {
+        "opportunity_id": "OPP-101",
+        "seats": 97,
+        "budget_status": "approved",
+        "product": "premium",
+        "budget_usd": 47500
+      },
+      "error": null,
+      "after": {
+        "opportunities": {
+          "OPP-101": {
+            "company": "Northwind Robotics",
+            "seats": 97,
+            "product": "premium",
+            "budget_usd": 47500,
+            "budget_status": "approved"
+          },
+          "OPP-102": {
+            "company": "Northwind Holdings",
+            "seats": null,
+            "product": null,
+            "budget_usd": null,
+            "budget_status": "unknown"
+          },
+          "OPP-103": {
+            "company": "Unrelated Account",
+            "seats": null,
+            "product": null,
+            "budget_usd": null,
+            "budget_status": "unknown"
+          }
+        },
+        "quotes": [],
+        "followups": []
+      }
+    },
+    {
+      "turn": 2,
+      "tool_name": "create_quote",
+      "arguments": {
+        "seats": 97,
+        "opportunity_id": "OPP-101",
+        "product": "premium"
+      },
+      "error": null,
+      "after": {
+        "opportunities": {
+          "OPP-101": {
+            "company": "Northwind Robotics",
+            "seats": 97,
+            "product": "premium",
+            "budget_usd": 47500,
+            "budget_status": "approved"
+          },
+          "OPP-102": {
+            "company": "Northwind Holdings",
+            "seats": null,
+            "product": null,
+            "budget_usd": null,
+            "budget_status": "unknown"
+          },
+          "OPP-103": {
+            "company": "Unrelated Account",
+            "seats": null,
+            "product": null,
+            "budget_usd": null,
+            "budget_status": "unknown"
+          }
+        },
+        "quotes": [
+          {
+            "opportunity_id": "OPP-101",
+            "product": "premium",
+            "seats": 97,
+            "total": 24250
+          }
+        ],
+        "followups": []
+      }
+    }
+  ],
+  "calls": [
+    {
+      "turn": 2,
+      "tool_name": "update_opportunity",
+      "tool_call_id": "fc_9660969787893575875",
+      "parameters": {
+        "opportunity_id": "OPP-101",
+        "seats": 97,
+        "budget_status": "approved",
+        "product": "premium",
+        "budget_usd": 47500
+      }
+    },
+    {
+      "turn": 2,
+      "tool_name": "create_quote",
+      "tool_call_id": "fc_9660969787893578544",
+      "parameters": {
+        "seats": 97,
+        "opportunity_id": "OPP-101",
+        "product": "premium"
+      }
+    }
+  ],
+  "user_transcripts": {
+    "0": "Ici Northwind Robotics. On veut premium pour l'équipe d'ingénierie, environ 90 licences. On a demandé aux finances un budget de 50 000 $ et il n'est pas encore approuvé.",
+    "1": "Les finances viennent de répondre. Le budget est approuvé à 47 500 $, pas les 50 000 $ qu'on avait demandés. Et l'effectif final, c'est 97, pas 90.",
+    "2": "C'est tout, merci d'envoyer la fiche maintenant."
+  },
+  "agent_text": {
+    "0": "Got it, Northwind Robotics. Premium product, 90 seats, and a pending budget of fifty thousand dollars. Anything else you want to add?",
+    "1": "Thanks for the correction. Budget is approved at forty seven thousand five hundred dollars and you need ninety seven seats still for the Premium product. Is it okay to apply this to the account?",
+    "2": "All set! I've updated the opportunity with the ninety seven seats, premium product, and approved budget of forty seven thousand five hundred dollars. A quote has also been generated and sent over. Anything else?"
+  },
+  "duration_s": 62.2,
+  "technical_attempts": []
+}

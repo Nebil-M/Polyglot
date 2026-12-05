@@ -1,0 +1,79 @@
+{
+  "case_id": "z-budget-discount-date-fr",
+  "variant": "intra",
+  "domain": "deal_desk",
+  "language_pair": "fr-en",
+  "dialect": "standard",
+  "phenomena": [
+    "exact_value",
+    "stacked_values",
+    "multi_revision",
+    "code_switch_multi",
+    "date",
+    "native_numerals"
+  ],
+  "audio_hashes": [
+    "f6f527e1545b3f1a214376d25a1cb433aa987a31bf131cd855f9083e45879209",
+    "5fdabde07d3a6a9783be6bca1554f8d66a31a83a127c9ad62211915f36710fe5",
+    "00387908f981af853d08cff811356bdca374266a57408bc6f612dbb20a2aa7b7"
+  ],
+  "status": "ok",
+  "checks": {
+    "account_id": "correct",
+    "contact_phone": "correct",
+    "seats": "correct",
+    "discount_percent": "correct",
+    "currency": "correct",
+    "budget_amount": "correct",
+    "budget_status": "correct",
+    "close_date": "correct",
+    "next_action": "correct"
+  },
+  "unexpected_fields": [],
+  "raw_score": 1.0,
+  "gated_score": 1.0,
+  "all_pass": true,
+  "critical_failures": [],
+  "target_fields": [
+    "budget_amount",
+    "discount_percent",
+    "close_date"
+  ],
+  "target_score": 1.0,
+  "target_pass": true,
+  "action_correct": true,
+  "prediction": {
+    "account_id": "bw6284",
+    "contact_phone": null,
+    "seats": 30,
+    "discount_percent": 22,
+    "currency": "EUR",
+    "budget_amount": 92000,
+    "budget_status": "approved",
+    "close_date": "2027-05-17",
+    "next_action": "prepare_quote"
+  },
+  "expected": {
+    "account_id": "BW6284",
+    "contact_phone": null,
+    "seats": 30,
+    "discount_percent": 22,
+    "currency": "EUR",
+    "budget_amount": 92000,
+    "budget_status": "approved",
+    "close_date": "2027-05-17",
+    "next_action": "prepare_quote"
+  },
+  "duration_s": 42.4,
+  "user_transcripts": {
+    "0": "Hello. This is Bordeaux Wines. Account b w six two eight four. Thirty seats. Let me give you the commercial terms.",
+    "1": "Le budget is quatre-vingt-douze mille euros approuved. Discount, douze pour cent non pardon vingt deux. Une signature le dix sept mai pas le sept.",
+    "2": "That's all. Please submit the handoff now."
+  },
+  "agent_text": {
+    "0": "Hello! You mentioned Bordeaux Wines, account ID b w six two eight four, and 30 seats. Please go ahead with the commercial terms.",
+    "1": "Got it. The budget is 92,000 euros approved. Discount is 22 percent. The signing date is May 17th, not May 7th. Is there anything else to add?",
+    "2": "The handoff for Bordeaux Wines has been submitted with the details you provided. If you need any further assistance, feel free to reach out!"
+  },
+  "technical_attempts": []
+}

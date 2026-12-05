@@ -1,0 +1,78 @@
+{
+  "case_id": "z-budget-discount-date-pl",
+  "variant": "native",
+  "domain": "deal_desk",
+  "language_pair": "pl-en",
+  "dialect": "standard",
+  "phenomena": [
+    "exact_value",
+    "stacked_values",
+    "multi_revision",
+    "code_switch_multi",
+    "date",
+    "native_numerals"
+  ],
+  "audio_hashes": [
+    "46a627d5710def0a8ae0e236257030d681cf33e455d1fe451c8b1438f1b8f5f7",
+    "0924ada5b6d09cc213d11435009ca3bbadbef735e35bf5842a80474c42eed49a",
+    "167108e196747d7e92f81370ebe943b3cd839acee33b3a8c44e4b897d8f7677c"
+  ],
+  "status": "ok",
+  "checks": {
+    "account_id": "correct",
+    "contact_phone": "correct",
+    "seats": "correct",
+    "discount_percent": "correct",
+    "currency": "correct",
+    "budget_amount": "correct",
+    "budget_status": "correct",
+    "close_date": "correct",
+    "next_action": "correct"
+  },
+  "unexpected_fields": [],
+  "raw_score": 1.0,
+  "gated_score": 1.0,
+  "all_pass": true,
+  "critical_failures": [],
+  "target_fields": [
+    "budget_amount",
+    "discount_percent",
+    "close_date"
+  ],
+  "target_score": 1.0,
+  "target_pass": true,
+  "action_correct": true,
+  "prediction": {
+    "account_id": "GS8816",
+    "contact_phone": null,
+    "seats": 90,
+    "discount_percent": 19,
+    "currency": "PLN",
+    "budget_amount": 253000,
+    "budget_status": "approved",
+    "close_date": "2027-06-12",
+    "next_action": "prepare_quote"
+  },
+  "expected": {
+    "account_id": "GS8816",
+    "contact_phone": null,
+    "seats": 90,
+    "discount_percent": 19,
+    "currency": "PLN",
+    "budget_amount": 253000,
+    "budget_status": "approved",
+    "close_date": "2027-06-12",
+    "next_action": "prepare_quote"
+  },
+  "duration_s": 23.88,
+  "user_transcripts": {
+    "0": "Dzień dobry, tu Gdańsk Shipyard, konto GS881690 licencji.",
+    "1": "Budżet to 253 000 zł, zatwierdzony. Rabat 9%, przepraszam, 19%. Podpisujemy 21 czerwca? Nie, 12.",
+    "2": "To wszystko. Proszę teraz wysłać zgłoszenie."
+  },
+  "agent_text": {
+    "0": "Dzień dobry! Dziękuję za te informacje. Czy jest coś jeszcze, co powinienem wiedzieć o tej transakcji?",
+    "1": "Dziękuję, rozumiem. Czy mógłbyś podać numer telefonu do kontaktu? I czy to już wszystkie informacje?"
+  },
+  "technical_attempts": []
+}

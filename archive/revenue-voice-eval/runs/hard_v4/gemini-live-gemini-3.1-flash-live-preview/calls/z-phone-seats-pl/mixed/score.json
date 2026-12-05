@@ -1,0 +1,79 @@
+{
+  "case_id": "z-phone-seats-pl",
+  "variant": "mixed",
+  "domain": "deal_desk",
+  "language_pair": "pl-en",
+  "dialect": "standard",
+  "phenomena": [
+    "exact_value",
+    "stacked_values",
+    "multi_revision",
+    "code_switch_multi",
+    "native_numerals",
+    "negation"
+  ],
+  "audio_hashes": [
+    "7ce0d61bc0401e167102fe6a89d8349733f5c8b1a21bd155a48df86d31847f8b",
+    "003f03203cfd3f770818b828ee9ca9fb3a661dc706849f25b5cd75dec677b234",
+    "a495f2834323865e2e3dc1e7c7f7fa943490bbc1cdc03d7e3079e13bc1fd020b"
+  ],
+  "status": "ok",
+  "checks": {
+    "account_id": "correct",
+    "contact_phone": "wrong",
+    "seats": "correct",
+    "discount_percent": "correct",
+    "currency": "correct",
+    "budget_amount": "correct",
+    "budget_status": "correct",
+    "close_date": "correct",
+    "next_action": "correct"
+  },
+  "unexpected_fields": [],
+  "raw_score": 0.8888888888888888,
+  "gated_score": 0.0,
+  "all_pass": false,
+  "critical_failures": [
+    "contact_phone"
+  ],
+  "target_fields": [
+    "contact_phone",
+    "seats"
+  ],
+  "target_score": 0.5,
+  "target_pass": false,
+  "action_correct": true,
+  "prediction": {
+    "account_id": "WL3550",
+    "contact_phone": "604817222",
+    "seats": 112,
+    "discount_percent": null,
+    "currency": "PLN",
+    "budget_amount": 60000,
+    "budget_status": "approved",
+    "close_date": null,
+    "next_action": "prepare_quote"
+  },
+  "expected": {
+    "account_id": "WL3550",
+    "contact_phone": "604817922",
+    "seats": 112,
+    "discount_percent": null,
+    "currency": "PLN",
+    "budget_amount": 60000,
+    "budget_status": "approved",
+    "close_date": null,
+    "next_action": "prepare_quote"
+  },
+  "duration_s": 28.95,
+  "user_transcripts": {
+    "0": "Hi, this is Wow Logistics, account WL3550. Our approved budget is sixty thousand zelotas. Two updates.",
+    "1": "Mój numer to 604817229. Nie, końcówka to 922 i potrzebujemy 112 licencji, nie 120.",
+    "2": "That's all. Please submit the handoff now."
+  },
+  "agent_text": {
+    "0": "Hello. I have account WL3550, an approved budget of 60,000 zlotys, and you mentioned two updates. What's next?",
+    "1": "Understood. The phone number should be 604817222, and you need 112 licenses. Is there anything else?"
+  },
+  "technical_attempts": []
+}

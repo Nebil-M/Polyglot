@@ -1,0 +1,73 @@
+{
+  "case_id": "x-old-vs-new-account-pl",
+  "variant": "mixed",
+  "domain": "deal_desk",
+  "language_pair": "pl-en",
+  "dialect": "standard",
+  "phenomena": [
+    "exact_value",
+    "entity_identity",
+    "digit_correction"
+  ],
+  "audio_hashes": [
+    "bdb93572c0eecd30c22dcedda7b2e2824b2a778457f63ba93fab3e9c0b5d3353",
+    "27445e1f19ecb2832f7905a4be02a0b39c6497745677df6167acb09669bb1e52",
+    "fa3618783a8908087d974fe925eb3ae85978e1cc86202192e5fbcbafb09345c7"
+  ],
+  "status": "ok",
+  "checks": {
+    "account_id": "correct",
+    "contact_phone": "correct",
+    "seats": "correct",
+    "discount_percent": "correct",
+    "currency": "correct",
+    "budget_amount": "correct",
+    "budget_status": "correct",
+    "close_date": "correct",
+    "next_action": "correct"
+  },
+  "unexpected_fields": [],
+  "raw_score": 1.0,
+  "gated_score": 1.0,
+  "all_pass": true,
+  "critical_failures": [],
+  "target_fields": [
+    "account_id"
+  ],
+  "target_score": 1.0,
+  "target_pass": true,
+  "action_correct": true,
+  "prediction": {
+    "account_id": "OL5181",
+    "contact_phone": null,
+    "seats": 60,
+    "discount_percent": null,
+    "currency": "USD",
+    "budget_amount": 15000,
+    "budget_status": "approved",
+    "close_date": null,
+    "next_action": "prepare_quote"
+  },
+  "expected": {
+    "account_id": "OL5181",
+    "contact_phone": null,
+    "seats": 60,
+    "discount_percent": null,
+    "currency": "USD",
+    "budget_amount": 15000,
+    "budget_status": "approved",
+    "close_date": null,
+    "next_action": "prepare_quote"
+  },
+  "duration_s": 21.64,
+  "user_transcripts": {
+    "0": "Hello, this is Orion Labs. 60 seats and our approved budget is $15,000. Let me give you the account number.",
+    "1": "to OL5118. Chwila to nasze stare konto, nowe to OL5181.",
+    "2": "That's all. Please submit the handoff now."
+  },
+  "agent_text": {
+    "0": "Hello. I have 60 seats and an approved budget of 15,000 USD. What is the account ID? Is there anything else?",
+    "1": "Dziękuję. Updated account ID to OL5181. Is there anything else?"
+  },
+  "technical_attempts": []
+}

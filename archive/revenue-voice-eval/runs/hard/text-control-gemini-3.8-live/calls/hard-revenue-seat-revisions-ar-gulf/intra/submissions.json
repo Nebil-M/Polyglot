@@ -1,0 +1,10 @@
+[
+  {
+    "turn": 2,
+    "tool_name": "submit_polyglot_handoff",
+    "tool_call_id": "call_4462452987627712145",
+    "parameters": {
+      "record_json": "{\"company\": \"Harbor Logistics\", \"seats\": 72, \"budget_usd\": 24000, \"budget_status\": \"approved\", \"product\": \"premium\", \"next_action\": \"prepare_quote\"}"
+    }
+  }
+]

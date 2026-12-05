@@ -256,3 +256,16 @@ def test_crm_mode_grades_the_final_state():
     wrong_account = [{**gold[0], "fields": {**gold[0]["fields"], "opportunity_id": "OPP-102"}}, gold[1]]
     assert "wrong_account_attempt" in score(record, wrong_account).protocol_error
     assert score(record, gold[:1]).protocol_error == "call_count"
+
+
+def test_archived_form_and_crm_calls_rescore_to_the_published_leaderboard():
+    from polyglot.archive import leaderboard
+
+    rows = {row["system"]: (row["polyglot_score"], row["per_call_pass"]) for row in leaderboard(ROOT / "archive/revenue-voice-eval/runs", SITUATIONS)}
+    assert rows == {
+        "gemini-live-gemini-3.1-flash-live-preview": (0.769, 0.918),
+        "gemini-live-gemini-4-live": (0.635, 0.851),
+        "gemini-live-gemini-3.8-live": (0.558, 0.846),
+        "deepgram-agent-gpt-4.1-mini": (0.25, 0.572),
+        "text-control-gemini-3.8-live": (0.804, 0.935),
+    }

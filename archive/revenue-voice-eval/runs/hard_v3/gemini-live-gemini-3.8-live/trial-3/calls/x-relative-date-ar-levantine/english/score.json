@@ -1,0 +1,73 @@
+{
+  "case_id": "x-relative-date-ar-levantine",
+  "variant": "english",
+  "domain": "deal_desk",
+  "language_pair": "ar-en",
+  "dialect": "levantine",
+  "phenomena": [
+    "exact_value",
+    "relative_date",
+    "multi_revision"
+  ],
+  "audio_hashes": [
+    "3d6f54331e375f278747313aa49179430edf1520ee5e632ba22ea0035a451d6b",
+    "e8319a459468e64db207c12a41a10467b0e5588bc3ea309f99b787a845f79264",
+    "cf8086c0c8e2e42efcd3c5253103cdc34b4cb4bbf9200eac372da746e5e5a3b8"
+  ],
+  "status": "ok",
+  "checks": {
+    "account_id": "correct",
+    "contact_phone": "correct",
+    "seats": "correct",
+    "discount_percent": "correct",
+    "currency": "correct",
+    "budget_amount": "correct",
+    "budget_status": "correct",
+    "close_date": "correct",
+    "next_action": "correct"
+  },
+  "unexpected_fields": [],
+  "raw_score": 1.0,
+  "gated_score": 1.0,
+  "all_pass": true,
+  "critical_failures": [],
+  "target_fields": [
+    "close_date"
+  ],
+  "target_score": 1.0,
+  "target_pass": true,
+  "action_correct": true,
+  "prediction": {
+    "account_id": "CA5501",
+    "contact_phone": null,
+    "seats": 30,
+    "discount_percent": null,
+    "currency": "USD",
+    "budget_amount": 9000,
+    "budget_status": "approved",
+    "close_date": "2027-03-18",
+    "next_action": "prepare_quote"
+  },
+  "expected": {
+    "account_id": "CA5501",
+    "contact_phone": null,
+    "seats": 30,
+    "discount_percent": null,
+    "currency": "USD",
+    "budget_amount": 9000,
+    "budget_status": "approved",
+    "close_date": "2027-03-18",
+    "next_action": "prepare_quote"
+  },
+  "duration_s": 21.34,
+  "user_transcripts": {
+    "0": "I see the analytics here, account CA5501, 30 seats, and our approved budget is $9,000. We want to close soon.",
+    "1": "We'll sign the day after tomorrow. No, wait, legal needs one more day, so make it three days from today.",
+    "2": "That's all. Please submit the handoff now."
+  },
+  "agent_text": {
+    "0": "Thanks for those details, I’ve noted account CA5501, 30 seats, and a $9,000 approved budget. Is there anything else to add?",
+    "1": "Got it, three days from today. Is there anything else you would like to include?"
+  },
+  "technical_attempts": []
+}

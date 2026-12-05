@@ -1,0 +1,10 @@
+[
+  {
+    "turn": 2,
+    "tool_name": "submit_polyglot_handoff",
+    "tool_call_id": "call_11758133737494320505",
+    "parameters": {
+      "record_json": "{\n  \"account_id\": \"AI4601\",\n  \"contact_phone\": null,\n  \"seats\": 40,\n  \"discount_percent\": null,\n  \"currency\": \"PLN\",\n  \"budget_amount\": 87000,\n  \"budget_status\": \"pending\",\n  \"close_date\": null,\n  \"next_action\": \"confirm_budget\"\n}"
+    }
+  }
+]

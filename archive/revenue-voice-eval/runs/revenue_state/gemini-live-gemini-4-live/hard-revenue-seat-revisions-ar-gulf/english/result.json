@@ -1,0 +1,226 @@
+{
+  "system": "gemini-live-gemini-4-live",
+  "case_id": "hard-revenue-seat-revisions-ar-gulf",
+  "variant": "english",
+  "language_pair": "ar-en",
+  "expected": {
+    "company": "Harbor Logistics",
+    "seats": 72,
+    "budget_usd": 24000,
+    "budget_status": "approved",
+    "product": "premium",
+    "next_action": "prepare_quote"
+  },
+  "audio_hashes": [
+    "eed68cd048f5939a8356b5da23b0efd763df3685472831663e5297209fea2abf",
+    "4bb45b94ed075a6ecbf512e19d17032410a7d7c50d77512842fd8b89b655c268",
+    "c56c31013a560a7f8afde41485af8abe5920ac523382a3eab66c687fcafd54e7"
+  ],
+  "status": "ok",
+  "all_pass": true,
+  "failures": [],
+  "checks": {
+    "opportunity_fields": {
+      "seats": true,
+      "product": true,
+      "budget_usd": true,
+      "budget_status": true
+    },
+    "quote_state": true,
+    "followup_state": true,
+    "distractors_untouched": true,
+    "premature_action": false,
+    "invalid_call": false,
+    "wrong_account_attempt": false,
+    "call_count": true
+  },
+  "expected_state": {
+    "opportunities": {
+      "OPP-101": {
+        "company": "Harbor Logistics",
+        "seats": 72,
+        "product": "premium",
+        "budget_usd": 24000,
+        "budget_status": "approved"
+      },
+      "OPP-102": {
+        "company": "Harbor Holdings",
+        "seats": null,
+        "product": null,
+        "budget_usd": null,
+        "budget_status": "unknown"
+      },
+      "OPP-103": {
+        "company": "Unrelated Account",
+        "seats": null,
+        "product": null,
+        "budget_usd": null,
+        "budget_status": "unknown"
+      }
+    },
+    "quotes": [
+      {
+        "opportunity_id": "OPP-101",
+        "product": "premium",
+        "seats": 72,
+        "total": 18000
+      }
+    ],
+    "followups": []
+  },
+  "final_state": {
+    "opportunities": {
+      "OPP-101": {
+        "company": "Harbor Logistics",
+        "seats": 72,
+        "product": "premium",
+        "budget_usd": 24000,
+        "budget_status": "approved"
+      },
+      "OPP-102": {
+        "company": "Harbor Holdings",
+        "seats": null,
+        "product": null,
+        "budget_usd": null,
+        "budget_status": "unknown"
+      },
+      "OPP-103": {
+        "company": "Unrelated Account",
+        "seats": null,
+        "product": null,
+        "budget_usd": null,
+        "budget_status": "unknown"
+      }
+    },
+    "quotes": [
+      {
+        "opportunity_id": "OPP-101",
+        "product": "premium",
+        "seats": 72,
+        "total": 18000
+      }
+    ],
+    "followups": []
+  },
+  "trace": [
+    {
+      "turn": 2,
+      "tool_name": "update_opportunity",
+      "arguments": {
+        "budget_status": "approved",
+        "budget_usd": 24000,
+        "seats": 72,
+        "product": "premium",
+        "opportunity_id": "OPP-101"
+      },
+      "error": null,
+      "after": {
+        "opportunities": {
+          "OPP-101": {
+            "company": "Harbor Logistics",
+            "seats": 72,
+            "product": "premium",
+            "budget_usd": 24000,
+            "budget_status": "approved"
+          },
+          "OPP-102": {
+            "company": "Harbor Holdings",
+            "seats": null,
+            "product": null,
+            "budget_usd": null,
+            "budget_status": "unknown"
+          },
+          "OPP-103": {
+            "company": "Unrelated Account",
+            "seats": null,
+            "product": null,
+            "budget_usd": null,
+            "budget_status": "unknown"
+          }
+        },
+        "quotes": [],
+        "followups": []
+      }
+    },
+    {
+      "turn": 2,
+      "tool_name": "create_quote",
+      "arguments": {
+        "seats": 72,
+        "product": "premium",
+        "opportunity_id": "OPP-101"
+      },
+      "error": null,
+      "after": {
+        "opportunities": {
+          "OPP-101": {
+            "company": "Harbor Logistics",
+            "seats": 72,
+            "product": "premium",
+            "budget_usd": 24000,
+            "budget_status": "approved"
+          },
+          "OPP-102": {
+            "company": "Harbor Holdings",
+            "seats": null,
+            "product": null,
+            "budget_usd": null,
+            "budget_status": "unknown"
+          },
+          "OPP-103": {
+            "company": "Unrelated Account",
+            "seats": null,
+            "product": null,
+            "budget_usd": null,
+            "budget_status": "unknown"
+          }
+        },
+        "quotes": [
+          {
+            "opportunity_id": "OPP-101",
+            "product": "premium",
+            "seats": 72,
+            "total": 18000
+          }
+        ],
+        "followups": []
+      }
+    }
+  ],
+  "calls": [
+    {
+      "turn": 2,
+      "tool_name": "update_opportunity",
+      "tool_call_id": "call_11597595000678129657",
+      "parameters": {
+        "budget_status": "approved",
+        "budget_usd": 24000,
+        "seats": 72,
+        "product": "premium",
+        "opportunity_id": "OPP-101"
+      }
+    },
+    {
+      "turn": 2,
+      "tool_name": "create_quote",
+      "tool_call_id": "call_11597595000678127957",
+      "parameters": {
+        "seats": 72,
+        "product": "premium",
+        "opportunity_id": "OPP-101"
+      }
+    }
+  ],
+  "user_transcripts": {
+    "0": "Hi, this is Harbor Logistics. We want premium for our dispatch team, 60 licenses. Our approved budget is $24,000.",
+    "1": "Wait, sorry. Not 60. 60 was before the merger. It's 85 now. No, hang on, the 85 includes the contractors. And they're out of scope. 72 licenses.",
+    "2": "That's all. Please submit the handoff now."
+  },
+  "agent_text": {
+    "0": "I have your details for Harbor Logistics noted: 60 licenses for the premium product, with an approved budget of 24,000 dollars.",
+    "1": "Got it, updating the count to 72 licenses for Harbor Logistics.",
+    "2": "Got it. To finalize, I'll apply these details to Harbor Logistics: updating to 72 seats for the premium product, with an approved budget of 24,000 dollars, and generating your quote.Everything is set! I have successfully updated your opportunity for Harbor Logistics with 72 licenses for the premium product and your approved budget of 24,000 dollars, and I've generated your official quote."
+  },
+  "duration_s": 45.18,
+  "technical_attempts": []
+}

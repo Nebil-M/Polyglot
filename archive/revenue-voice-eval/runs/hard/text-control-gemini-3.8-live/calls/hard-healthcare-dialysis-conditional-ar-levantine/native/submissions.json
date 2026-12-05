@@ -1,0 +1,10 @@
+[
+  {
+    "turn": 2,
+    "tool_name": "submit_polyglot_handoff",
+    "tool_call_id": "call_4786813828105544030",
+    "parameters": {
+      "record_json": "{\n  \"caller\": \"Marc Evans\",\n  \"patient\": \"Linda Evans\",\n  \"request\": \"book\",\n  \"department\": \"cardiology\",\n  \"day\": \"thursday\",\n  \"time\": \"afternoon\",\n  \"availability\": \"conditional\",\n  \"next_action\": \"confirm_availability\"\n}"
+    }
+  }
+]

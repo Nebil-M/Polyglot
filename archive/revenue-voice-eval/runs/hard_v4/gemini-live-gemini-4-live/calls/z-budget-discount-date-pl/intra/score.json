@@ -1,0 +1,78 @@
+{
+  "case_id": "z-budget-discount-date-pl",
+  "variant": "intra",
+  "domain": "deal_desk",
+  "language_pair": "pl-en",
+  "dialect": "standard",
+  "phenomena": [
+    "exact_value",
+    "stacked_values",
+    "multi_revision",
+    "code_switch_multi",
+    "date",
+    "native_numerals"
+  ],
+  "audio_hashes": [
+    "85a68923d584fdf64de8bc361160991e0ca473cdfc9584ba2c5980acc7cb8a6b",
+    "125820c6f3f8c5d31c95d8d035aa82f911294d5a96e39e808fbabc4da09b8c0a",
+    "a495f2834323865e2e3dc1e7c7f7fa943490bbc1cdc03d7e3079e13bc1fd020b"
+  ],
+  "status": "ok",
+  "checks": {
+    "account_id": "correct",
+    "contact_phone": "correct",
+    "seats": "correct",
+    "discount_percent": "correct",
+    "currency": "correct",
+    "budget_amount": "correct",
+    "budget_status": "correct",
+    "close_date": "correct",
+    "next_action": "correct"
+  },
+  "unexpected_fields": [],
+  "raw_score": 1.0,
+  "gated_score": 1.0,
+  "all_pass": true,
+  "critical_failures": [],
+  "target_fields": [
+    "budget_amount",
+    "discount_percent",
+    "close_date"
+  ],
+  "target_score": 1.0,
+  "target_pass": true,
+  "action_correct": true,
+  "prediction": {
+    "account_id": "GS8816",
+    "contact_phone": null,
+    "seats": 90,
+    "discount_percent": 19,
+    "currency": "PLN",
+    "budget_amount": 253000,
+    "budget_status": "approved",
+    "close_date": "2027-06-12",
+    "next_action": "prepare_quote"
+  },
+  "expected": {
+    "account_id": "GS8816",
+    "contact_phone": null,
+    "seats": 90,
+    "discount_percent": 19,
+    "currency": "PLN",
+    "budget_amount": 253000,
+    "budget_status": "approved",
+    "close_date": "2027-06-12",
+    "next_action": "prepare_quote"
+  },
+  "duration_s": 15.61,
+  "user_transcripts": {
+    "0": "Hello, this is Dansk Shipyards, account GS8816, 90 seats.",
+    "1": "The budget is 253 000 zł, approved, discount 19%. We sign on 12 czerwca.",
+    "2": "That's all. Please submit the handoff now."
+  },
+  "agent_text": {
+    "0": "I have your account noted as GS8816 with 90 seats.",
+    "1": "Got it, I've updated the details and will have everything ready when you ask to submit."
+  },
+  "technical_attempts": []
+}

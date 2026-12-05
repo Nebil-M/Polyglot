@@ -1,0 +1,75 @@
+{
+  "case_id": "y-signing-date-pl",
+  "variant": "intra",
+  "domain": "deal_desk",
+  "language_pair": "pl-en",
+  "dialect": "standard",
+  "phenomena": [
+    "exact_value",
+    "date",
+    "multi_revision"
+  ],
+  "audio_hashes": [
+    "f51d434bc9821ab73bbcb2cfbc3125c0de1f5fbe5476f1a7b4b238fd6d8543f1",
+    "87b2c3bb110efb63ae17dc228ddf9e1ad20b7d46441eed0e99d28e7480fd6c32",
+    "d65ba3bc88be0f0975cf7da4baecb608d8a119cef547e833b23db845c215bf3d"
+  ],
+  "status": "ok",
+  "checks": {
+    "account_id": "correct",
+    "contact_phone": "correct",
+    "seats": "correct",
+    "discount_percent": "correct",
+    "currency": "correct",
+    "budget_amount": "correct",
+    "budget_status": "correct",
+    "close_date": "wrong",
+    "next_action": "correct"
+  },
+  "unexpected_fields": [],
+  "raw_score": 0.8888888888888888,
+  "gated_score": 0.0,
+  "all_pass": false,
+  "critical_failures": [
+    "close_date"
+  ],
+  "target_fields": [
+    "close_date"
+  ],
+  "target_score": 0.0,
+  "target_pass": false,
+  "action_correct": true,
+  "prediction": {
+    "account_id": "TS1993",
+    "contact_phone": null,
+    "seats": 22,
+    "discount_percent": null,
+    "currency": "USD",
+    "budget_amount": 9000,
+    "budget_status": "approved",
+    "close_date": "2027-04-30",
+    "next_action": "prepare_quote"
+  },
+  "expected": {
+    "account_id": "TS1993",
+    "contact_phone": null,
+    "seats": 22,
+    "discount_percent": null,
+    "currency": "USD",
+    "budget_amount": 9000,
+    "budget_status": "approved",
+    "close_date": "2027-05-02",
+    "next_action": "prepare_quote"
+  },
+  "duration_s": 16.37,
+  "user_transcripts": {
+    "0": "Hello, this is Tetra Systems, account TS1993. 22 seats and our approved budget is $9,000.",
+    "1": "We'll sign on April 30th, nie 2 maja.",
+    "2": "That's all. Please submit the handoff now."
+  },
+  "agent_text": {
+    "0": "Thank you for providing those details. Is there anything else you would like to add or correct?",
+    "1": "Got it, I have updated the closing date to April 30th, 2027. Is there anything else?"
+  },
+  "technical_attempts": []
+}

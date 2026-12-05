@@ -1,0 +1,75 @@
+{
+  "case_id": "y-seats-discount-ar-levantine",
+  "variant": "native",
+  "domain": "deal_desk",
+  "language_pair": "ar-en",
+  "dialect": "levantine",
+  "phenomena": [
+    "exact_value",
+    "native_numerals",
+    "negation",
+    "multi_field_update"
+  ],
+  "audio_hashes": [
+    "0ad8b6bf2e25028b9899d5b13c102945fb9e7875b0ba822a66ee9101bd8bcbf9",
+    "1a4b4b42f9eaf8ad334f9df1ac8b6e164ba0116c114f63e34ff117bd9d364db6",
+    "1902cd666bdcc4642442ea421382bf393e2346654c6c78e53973ad26b65e89df"
+  ],
+  "status": "ok",
+  "checks": {
+    "account_id": "correct",
+    "contact_phone": "correct",
+    "seats": "correct",
+    "discount_percent": "correct",
+    "currency": "correct",
+    "budget_amount": "correct",
+    "budget_status": "correct",
+    "close_date": "correct",
+    "next_action": "correct"
+  },
+  "unexpected_fields": [],
+  "raw_score": 1.0,
+  "gated_score": 1.0,
+  "all_pass": true,
+  "critical_failures": [],
+  "target_fields": [
+    "seats",
+    "discount_percent"
+  ],
+  "target_score": 1.0,
+  "target_pass": true,
+  "action_correct": true,
+  "prediction": {
+    "account_id": "PM6614",
+    "contact_phone": null,
+    "seats": 35,
+    "discount_percent": 20,
+    "currency": "USD",
+    "budget_amount": 12000,
+    "budget_status": "approved",
+    "close_date": null,
+    "next_action": "prepare_quote"
+  },
+  "expected": {
+    "account_id": "PM6614",
+    "contact_phone": null,
+    "seats": 35,
+    "discount_percent": 20,
+    "currency": "USD",
+    "budget_amount": 12000,
+    "budget_status": "approved",
+    "close_date": null,
+    "next_action": "prepare_quote"
+  },
+  "duration_s": 23.06,
+  "user_transcripts": {
+    "0": "مرحبا، معك فينيكس ميديا، الحساب P M ستة ستة واحد أربعة. الميزانية المعتمدة اتناعش ألف دولار. خليني أعطيك التفاصيل.",
+    "1": "بدنا خمسة وتلاتين مستخدم، وبدنا خصم عشرين بالمية، مش عشرة.",
+    "2": "هيك كل شي. لو سمحت ابعت الطلب هلق."
+  },
+  "agent_text": {
+    "0": "أهلاً بك. لقد سجلت أن الحساب هو بي إم ستة ستة واحد أربعة، والميزانية المعتمدة هي اثنا عشر ألف دولار. تفضل بمتابعة التفاصيل.",
+    "1": "تم تحديث الأرقام لتصبح خمسة وثلاثين مستخدمًا مع خصم عشرين بالمائة. هل هناك أي تفاصيل أخرى؟"
+  },
+  "technical_attempts": []
+}

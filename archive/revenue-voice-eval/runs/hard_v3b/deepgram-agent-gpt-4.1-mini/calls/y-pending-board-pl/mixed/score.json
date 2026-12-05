@@ -1,0 +1,75 @@
+{
+  "case_id": "y-pending-board-pl",
+  "variant": "mixed",
+  "domain": "deal_desk",
+  "language_pair": "pl-en",
+  "dialect": "standard",
+  "phenomena": [
+    "exact_value",
+    "native_numerals",
+    "conditional_consent"
+  ],
+  "audio_hashes": [
+    "96002a739b20576de461f28dd6285e5024b1e82f5771c49e014440944cb79378",
+    "c1b92577a1709d6da06c3305725d10a3134647891b4f0f9911ecc79e64d98829",
+    "d65ba3bc88be0f0975cf7da4baecb608d8a119cef547e833b23db845c215bf3d"
+  ],
+  "status": "ok",
+  "checks": {
+    "account_id": "correct",
+    "contact_phone": "correct",
+    "seats": "correct",
+    "discount_percent": "correct",
+    "currency": "correct",
+    "budget_amount": "correct",
+    "budget_status": "correct",
+    "close_date": "correct",
+    "next_action": "correct"
+  },
+  "unexpected_fields": [],
+  "raw_score": 1.0,
+  "gated_score": 1.0,
+  "all_pass": true,
+  "critical_failures": [],
+  "target_fields": [
+    "budget_amount",
+    "budget_status"
+  ],
+  "target_score": 1.0,
+  "target_pass": true,
+  "action_correct": true,
+  "prediction": {
+    "account_id": "AI4601",
+    "contact_phone": null,
+    "seats": 40,
+    "discount_percent": null,
+    "currency": "PLN",
+    "budget_amount": 87000,
+    "budget_status": "pending",
+    "close_date": null,
+    "next_action": "confirm_budget"
+  },
+  "expected": {
+    "account_id": "AI4601",
+    "contact_phone": null,
+    "seats": 40,
+    "discount_percent": null,
+    "currency": "PLN",
+    "budget_amount": 87000,
+    "budget_status": "pending",
+    "close_date": null,
+    "next_action": "confirm_budget"
+  },
+  "duration_s": 35.38,
+  "user_transcripts": {
+    "0": "This is Amber Insurance. Account a I four six zero one. We need forty seats.",
+    "1": "Budżet to osiemdziesiąt siedem tysięcy złoty. Ale zarząd jeszcze go nie zatwierdził.",
+    "2": "That's all. Please submit the handoff now."
+  },
+  "agent_text": {
+    "0": "Got it, Amber Insurance, account AI4601, needing 40 seats. Is there anything else you'd like to share?",
+    "1": "Understood, the budget is 87,000 PLN but is not yet approved by management. Anything else to add?",
+    "2": "The handoff is submitted with 40 seats, a budget of 87,000 PLN pending approval, for account AI4601. If you need any more assistance, just let me know!"
+  },
+  "technical_attempts": []
+}

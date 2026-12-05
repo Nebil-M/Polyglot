@@ -1,0 +1,10 @@
+[
+  {
+    "turn": 2,
+    "tool_name": "submit_polyglot_handoff",
+    "tool_call_id": "call_8932721600931299705",
+    "parameters": {
+      "record_json": "{\"account_id\":\"DT2850\",\"contact_phone\":\"01012243953\",\"seats\":35,\"discount_percent\":null,\"currency\":\"USD\",\"budget_amount\":14000,\"budget_status\":\"approved\",\"close_date\":null,\"next_action\":\"prepare_quote\"}"
+    }
+  }
+]

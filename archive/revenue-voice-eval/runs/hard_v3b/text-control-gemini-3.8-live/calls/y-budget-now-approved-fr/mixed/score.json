@@ -1,0 +1,74 @@
+{
+  "case_id": "y-budget-now-approved-fr",
+  "variant": "mixed",
+  "domain": "deal_desk",
+  "language_pair": "fr-en",
+  "dialect": "standard",
+  "phenomena": [
+    "exact_value",
+    "native_numerals",
+    "state_change"
+  ],
+  "audio_hashes": [
+    "ba53e39b480dc6c11e5c7bcce60d8350f2500503a0580dc4f71d7803795b9dcf",
+    "dbfea365865e95d934cd8228ede5be3dbee5e4296dfaf17a18bad3d017ac6d60",
+    "d8a347e74f6001473dc2bb4e7e16f238cb83435b9945c5d270f655a8906bb491"
+  ],
+  "status": "ok",
+  "checks": {
+    "account_id": "correct",
+    "contact_phone": "correct",
+    "seats": "correct",
+    "discount_percent": "correct",
+    "currency": "correct",
+    "budget_amount": "correct",
+    "budget_status": "correct",
+    "close_date": "correct",
+    "next_action": "correct"
+  },
+  "unexpected_fields": [],
+  "raw_score": 1.0,
+  "gated_score": 1.0,
+  "all_pass": true,
+  "critical_failures": [],
+  "target_fields": [
+    "budget_amount",
+    "budget_status"
+  ],
+  "target_score": 1.0,
+  "target_pass": true,
+  "action_correct": true,
+  "prediction": {
+    "account_id": "HB5077",
+    "contact_phone": null,
+    "seats": 60,
+    "discount_percent": null,
+    "currency": "EUR",
+    "budget_amount": 74000,
+    "budget_status": "approved",
+    "close_date": null,
+    "next_action": "prepare_quote"
+  },
+  "expected": {
+    "account_id": "HB5077",
+    "contact_phone": null,
+    "seats": 60,
+    "discount_percent": null,
+    "currency": "EUR",
+    "budget_amount": 74000,
+    "budget_status": "approved",
+    "close_date": null,
+    "next_action": "prepare_quote"
+  },
+  "duration_s": 14.69,
+  "user_transcripts": {
+    "0": "This is Helix Biotech, account H B five zero seven seven. Sixty seats; last week the budget was still pending.",
+    "1": "Bonne nouvelle : le budget est maintenant approuvé, à soixante-quatorze mille euros.",
+    "2": "That's all. Please submit the handoff now."
+  },
+  "agent_text": {
+    "0": "Thank you. I have recorded those details for Helix Biotech. Is there anything else?",
+    "1": "I've updated the record to reflect that the budget is now approved at seventy-four thousand euros. Is there anything else to add?"
+  },
+  "technical_attempts": []
+}

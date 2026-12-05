@@ -1,0 +1,79 @@
+{
+  "case_id": "z-phone-seats-vigesimal-fr",
+  "variant": "native",
+  "domain": "deal_desk",
+  "language_pair": "fr-en",
+  "dialect": "standard",
+  "phenomena": [
+    "exact_value",
+    "stacked_values",
+    "multi_revision",
+    "code_switch_multi",
+    "native_numerals"
+  ],
+  "audio_hashes": [
+    "776805570b0a64739cfa4d1a57d921f74bc165bb3773bb76e4284d22b10f7b2a",
+    "b1ca82ee57aada2c41d318cf009f0db5d74b7197f18a1b4ce2bf4c94149f9a8a",
+    "ec6ed0e88b0c14ab4ba3f70e94f635b7420ecf3d9966226447b3c7f557fabb0f"
+  ],
+  "status": "ok",
+  "checks": {
+    "account_id": "correct",
+    "contact_phone": "wrong",
+    "seats": "correct",
+    "discount_percent": "correct",
+    "currency": "correct",
+    "budget_amount": "correct",
+    "budget_status": "correct",
+    "close_date": "correct",
+    "next_action": "correct"
+  },
+  "unexpected_fields": [],
+  "raw_score": 0.8888888888888888,
+  "gated_score": 0.0,
+  "all_pass": false,
+  "critical_failures": [
+    "contact_phone"
+  ],
+  "target_fields": [
+    "contact_phone",
+    "seats"
+  ],
+  "target_score": 0.5,
+  "target_pass": false,
+  "action_correct": true,
+  "prediction": {
+    "account_id": "ls4179",
+    "contact_phone": "06971078481",
+    "seats": 76,
+    "discount_percent": null,
+    "currency": "EUR",
+    "budget_amount": 35000,
+    "budget_status": "approved",
+    "close_date": null,
+    "next_action": "prepare_quote"
+  },
+  "expected": {
+    "account_id": "LS4179",
+    "contact_phone": "0697718199",
+    "seats": 76,
+    "discount_percent": null,
+    "currency": "EUR",
+    "budget_amount": 35000,
+    "budget_status": "approved",
+    "close_date": null,
+    "next_action": "prepare_quote"
+  },
+  "duration_s": 72.46,
+  "user_transcripts": {
+    "0": "Bonjour. Ici Lumières Studio. Compte l s quatre un sept neuf. Notre budget approuvé est de trente cinq mille euros. Voici les mises à jour.",
+    "1": "Mon numéro, c'est zéro six, quatre vingt dix sept, soixante onze quatre vingt quatre-vingt-dix-neuf. Pardon, pas quatre vingt, quatre vingt un, et il nous faut quatre vingt seize postes. Non soixante-seize.",
+    "2": "C'est tout. Merci d'envoyer l'affiche maintenant."
+  },
+  "agent_text": {
+    "0": "Thank you for the information. I have the account ID as ls4179 and the approved budget amount of 35,000 euros. Could you please provide the number of seats and any discount percentage you may have? Also, what is the expected signing date? Is there anything else?",
+    "1": "Thanks for the update. The phone number is 06971078481 and the seats are 76. Could you please confirm the discount percentage if any, and the expected signing date? Is there anything else?",
+    "2": "The information is complete, and I have submitted the quote preparation with the approved budget of 35,000 EUR for 76 seats. If you need any further assistance, please let me know. Have a great day!"
+  },
+  "technical_attempts": []
+}

@@ -1,0 +1,75 @@
+{
+  "case_id": "y-seats-revision-discount-fr",
+  "variant": "native",
+  "domain": "deal_desk",
+  "language_pair": "fr-en",
+  "dialect": "standard",
+  "phenomena": [
+    "exact_value",
+    "native_numerals",
+    "multi_revision",
+    "multi_field_update"
+  ],
+  "audio_hashes": [
+    "d1ef69b148dc742f7cced2f3cb65bf114e5fb1bcde29f39ee0f33e64ce3ede8e",
+    "c0d6e149d224806477224ce19642a3106202b7f26daee41e4575410957ae0fcc",
+    "d224b49654f3301752cf6afe0f8b5050a0316f2f08bc9c4a8956ccab713daa3d"
+  ],
+  "status": "ok",
+  "checks": {
+    "account_id": "correct",
+    "contact_phone": "correct",
+    "seats": "correct",
+    "discount_percent": "correct",
+    "currency": "correct",
+    "budget_amount": "correct",
+    "budget_status": "correct",
+    "close_date": "correct",
+    "next_action": "correct"
+  },
+  "unexpected_fields": [],
+  "raw_score": 1.0,
+  "gated_score": 1.0,
+  "all_pass": true,
+  "critical_failures": [],
+  "target_fields": [
+    "seats",
+    "discount_percent"
+  ],
+  "target_score": 1.0,
+  "target_pass": true,
+  "action_correct": true,
+  "prediction": {
+    "account_id": "OH3141",
+    "contact_phone": null,
+    "seats": 190,
+    "discount_percent": 7,
+    "currency": "EUR",
+    "budget_amount": 60000,
+    "budget_status": "approved",
+    "close_date": null,
+    "next_action": "prepare_quote"
+  },
+  "expected": {
+    "account_id": "OH3141",
+    "contact_phone": null,
+    "seats": 190,
+    "discount_percent": 7,
+    "currency": "EUR",
+    "budget_amount": 60000,
+    "budget_status": "approved",
+    "close_date": null,
+    "next_action": "prepare_quote"
+  },
+  "duration_s": 17.95,
+  "user_transcripts": {
+    "0": "ici Orchid Hotels compte OH3141. Notre budget approuvé est de 60000 €.",
+    "1": "Il nous faut 180 postes. Non, 190. Et une remise de 7 %.",
+    "2": "C'est tout. Merci d'envoyer la fiche maintenant."
+  },
+  "agent_text": {
+    "0": "I have noted the account and the approved budget. Please continue with the next details.",
+    "1": "Got it. I've updated the count to 190 seats with a 7% discount. Is there anything else I should add?"
+  },
+  "technical_attempts": []
+}

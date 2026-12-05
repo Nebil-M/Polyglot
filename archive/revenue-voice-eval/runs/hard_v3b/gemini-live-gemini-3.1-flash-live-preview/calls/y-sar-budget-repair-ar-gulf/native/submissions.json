@@ -1,0 +1,10 @@
+[
+  {
+    "turn": 2,
+    "tool_name": "submit_polyglot_handoff",
+    "tool_call_id": "fc_12764724547711085026",
+    "parameters": {
+      "record_json": "{\"account_id\": \"DE4119\", \"contact_phone\": null, \"seats\": 55, \"discount_percent\": null, \"currency\": \"SAR\", \"budget_amount\": 125000, \"budget_status\": \"approved\", \"close_date\": null, \"next_action\": \"prepare_quote\"}"
+    }
+  }
+]

@@ -1,0 +1,75 @@
+{
+  "case_id": "x-zloty-budget-pl",
+  "variant": "english",
+  "domain": "deal_desk",
+  "language_pair": "pl-en",
+  "dialect": "standard",
+  "phenomena": [
+    "exact_value",
+    "currency",
+    "native_numerals",
+    "negation"
+  ],
+  "audio_hashes": [
+    "fb0e4313f7c3df49a7c635e3b3d6e1606974434193750ce657c072be179217f2",
+    "12fa460ac684d47fec462b6684f944f317291812454ca9d06269326e6a87267c",
+    "fa3618783a8908087d974fe925eb3ae85978e1cc86202192e5fbcbafb09345c7"
+  ],
+  "status": "ok",
+  "checks": {
+    "account_id": "correct",
+    "contact_phone": "correct",
+    "seats": "correct",
+    "discount_percent": "correct",
+    "currency": "correct",
+    "budget_amount": "correct",
+    "budget_status": "correct",
+    "close_date": "correct",
+    "next_action": "correct"
+  },
+  "unexpected_fields": [],
+  "raw_score": 1.0,
+  "gated_score": 1.0,
+  "all_pass": true,
+  "critical_failures": [],
+  "target_fields": [
+    "budget_amount",
+    "currency"
+  ],
+  "target_score": 1.0,
+  "target_pass": true,
+  "action_correct": true,
+  "prediction": {
+    "account_id": "GL3881",
+    "contact_phone": null,
+    "seats": 80,
+    "discount_percent": null,
+    "currency": "PLN",
+    "budget_amount": 42500,
+    "budget_status": "approved",
+    "close_date": null,
+    "next_action": "prepare_quote"
+  },
+  "expected": {
+    "account_id": "GL3881",
+    "contact_phone": null,
+    "seats": 80,
+    "discount_percent": null,
+    "currency": "PLN",
+    "budget_amount": 42500,
+    "budget_status": "approved",
+    "close_date": null,
+    "next_action": "prepare_quote"
+  },
+  "duration_s": 16.6,
+  "user_transcripts": {
+    "0": "This is Granite Logistics, account GL3881. We need 80 seats and I'll give you the budget.",
+    "1": "The approved budget is 42,500 zlotys in zlotys, not euros.",
+    "2": "That's all. Please submit the handoff now."
+  },
+  "agent_text": {
+    "0": "I have received the account ID and the number of seats. Please provide the budget details.",
+    "1": "I've noted the approved budget of 42,500 PLN. Is there anything else?"
+  },
+  "technical_attempts": []
+}

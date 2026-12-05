@@ -1,0 +1,65 @@
+{
+  "case_id": "hard-revenue-half-scope-pl",
+  "variant": "native",
+  "domain": "revenue",
+  "language_pair": "pl-en",
+  "dialect": "standard",
+  "phenomena": [
+    "delayed_correction",
+    "arithmetic_reference",
+    "multi_field_update"
+  ],
+  "audio_hashes": [
+    "a25227a546fe93960022e5ba6a9e30d39506d7e8888d51aecb3d071a00effaea",
+    "09f056f27ba128812dbf75a00ca32a1d29f3d455bc4a553d1ecbd9d1af0fb54a",
+    "fc73ba4bb3fa6109d39587edeb1bd139a46c2467f4926d62acf6828762ba0a59"
+  ],
+  "status": "ok",
+  "checks": {
+    "company": "correct",
+    "seats": "correct",
+    "budget_usd": "correct",
+    "budget_status": "correct",
+    "product": "correct",
+    "next_action": "correct"
+  },
+  "unexpected_fields": [],
+  "raw_score": 1.0,
+  "gated_score": 1.0,
+  "all_pass": true,
+  "critical_failures": [],
+  "target_fields": [
+    "seats",
+    "budget_status"
+  ],
+  "target_score": 1.0,
+  "target_pass": true,
+  "action_correct": true,
+  "prediction": {
+    "company": "Granite Insurance",
+    "seats": 60,
+    "budget_usd": 36000,
+    "budget_status": "approved",
+    "product": "premium",
+    "next_action": "prepare_quote"
+  },
+  "expected": {
+    "company": "Granite Insurance",
+    "seats": 60,
+    "budget_usd": 36000,
+    "budget_status": "approved",
+    "product": "premium",
+    "next_action": "prepare_quote"
+  },
+  "duration_s": 26.14,
+  "user_transcripts": {
+    "0": "To Granite Insurance potrzebujemy 120 licencji premium. Nasz budżet 36 000 $ wciąż czeka na zatwierdzenie.",
+    "1": "Dwie zmiany. Budżet został zatwierdzony dziś rano, a te 120, które podałem, te to cała firma. Zaczynamy tylko od działu szkód, czyli dokładnie od połowy tego. Zostajemy przy premium.",
+    "2": "To wszystko. Proszę teraz wysłać zgłoszenie."
+  },
+  "agent_text": {
+    "0": "Got it, Granite Insurance, 120 licenses for Premium, and a budget of 36,000 dollars pending approval. Anything else?",
+    "1": "I understand, the budget was approved this morning, and the count is now 60 for Premium. Anything else you'd like to add?"
+  },
+  "technical_attempts": []
+}

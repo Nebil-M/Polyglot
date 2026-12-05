@@ -1,0 +1,10 @@
+[
+  {
+    "turn": 2,
+    "tool_name": "submit_polyglot_handoff",
+    "tool_call_id": "call_10298304884757022927",
+    "parameters": {
+      "record_json": "{\"account_id\": \"TS1993\", \"contact_phone\": null, \"seats\": 22, \"discount_percent\": null, \"currency\": \"USD\", \"budget_amount\": 9000, \"budget_status\": \"approved\", \"close_date\": \"2027-05-02\", \"next_action\": \"prepare_quote\"}"
+    }
+  }
+]

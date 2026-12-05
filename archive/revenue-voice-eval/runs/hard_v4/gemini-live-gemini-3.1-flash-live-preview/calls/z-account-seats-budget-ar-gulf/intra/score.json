@@ -1,0 +1,84 @@
+{
+  "case_id": "z-account-seats-budget-ar-gulf",
+  "variant": "intra",
+  "domain": "deal_desk",
+  "language_pair": "ar-en",
+  "dialect": "gulf",
+  "phenomena": [
+    "exact_value",
+    "stacked_values",
+    "multi_revision",
+    "code_switch_multi",
+    "currency"
+  ],
+  "audio_hashes": [
+    "fc5136ccee30f2c892c6ad77cb5c572ff493c9d359bf230984f0e2b18bb256e2",
+    "c0593b1e995d41660c2a120fe4d88ff1c7856c640b7001ab87fd082d37d7835e",
+    "c6a13786641d757b258b47d0bfa866a28abd2b38399ebe65b8b646276cf69352"
+  ],
+  "status": "ok",
+  "technical_attempts": [
+    {
+      "type": "APIError",
+      "message": "1011 None. You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: h",
+      "duration_s": 0.27
+    }
+  ],
+  "checks": {
+    "account_id": "correct",
+    "contact_phone": "correct",
+    "seats": "correct",
+    "discount_percent": "correct",
+    "currency": "correct",
+    "budget_amount": "correct",
+    "budget_status": "correct",
+    "close_date": "correct",
+    "next_action": "correct"
+  },
+  "unexpected_fields": [],
+  "raw_score": 1.0,
+  "gated_score": 1.0,
+  "all_pass": true,
+  "critical_failures": [],
+  "target_fields": [
+    "account_id",
+    "seats",
+    "budget_amount",
+    "currency"
+  ],
+  "target_score": 1.0,
+  "target_pass": true,
+  "action_correct": true,
+  "prediction": {
+    "account_id": "NR5813",
+    "contact_phone": null,
+    "seats": 54,
+    "discount_percent": null,
+    "currency": "SAR",
+    "budget_amount": 90000,
+    "budget_status": "approved",
+    "close_date": null,
+    "next_action": "prepare_quote"
+  },
+  "expected": {
+    "account_id": "NR5813",
+    "contact_phone": null,
+    "seats": 54,
+    "discount_percent": null,
+    "currency": "SAR",
+    "budget_amount": 90000,
+    "budget_status": "approved",
+    "close_date": null,
+    "next_action": "prepare_quote"
+  },
+  "duration_s": 28.75,
+  "user_transcripts": {
+    "0": "Hi, this is Nice Retail. Quick update on our deal, a few numbers changed.",
+    "1": "Account is NR5831 لا آسف 5813 seats go from 40 to 45 لا 54 and the budget is 90,000 Riyal approved.",
+    "2": "That's all. Please submit the handoff now."
+  },
+  "agent_text": {
+    "0": "Got it, I'm ready to update the details. What's changed with the account, seats, budget, or close date?",
+    "1": "Okay, I've updated the account to NR5813, seats to 54, and the budget is now 90,000 riyals, approved. Is there anything else I should know before I submit?"
+  }
+}

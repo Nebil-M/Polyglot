@@ -1,0 +1,10 @@
+[
+  {
+    "turn": 2,
+    "tool_name": "submit_polyglot_handoff",
+    "tool_call_id": "call_15795841373536578015",
+    "parameters": {
+      "record_json": "{\"account_id\": \"GJ8651\", \"contact_phone\": \"0472136690\", \"seats\": 50, \"discount_percent\": null, \"currency\": \"EUR\", \"budget_amount\": 40000, \"budget_status\": \"approved\", \"close_date\": null, \"next_action\": \"prepare_quote\"}"
+    }
+  }
+]

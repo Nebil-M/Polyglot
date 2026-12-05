@@ -1,0 +1,78 @@
+{
+  "case_id": "z-budget-discount-date-fr",
+  "variant": "mixed",
+  "domain": "deal_desk",
+  "language_pair": "fr-en",
+  "dialect": "standard",
+  "phenomena": [
+    "exact_value",
+    "stacked_values",
+    "multi_revision",
+    "code_switch_multi",
+    "date",
+    "native_numerals"
+  ],
+  "audio_hashes": [
+    "f6f527e1545b3f1a214376d25a1cb433aa987a31bf131cd855f9083e45879209",
+    "7548942d0cbdd5a2a5359c8f2e9ed3c0c84c7d8031eaeee7430109b0653c18b7",
+    "00387908f981af853d08cff811356bdca374266a57408bc6f612dbb20a2aa7b7"
+  ],
+  "status": "ok",
+  "checks": {
+    "account_id": "correct",
+    "contact_phone": "correct",
+    "seats": "correct",
+    "discount_percent": "correct",
+    "currency": "correct",
+    "budget_amount": "correct",
+    "budget_status": "correct",
+    "close_date": "correct",
+    "next_action": "correct"
+  },
+  "unexpected_fields": [],
+  "raw_score": 1.0,
+  "gated_score": 1.0,
+  "all_pass": true,
+  "critical_failures": [],
+  "target_fields": [
+    "budget_amount",
+    "discount_percent",
+    "close_date"
+  ],
+  "target_score": 1.0,
+  "target_pass": true,
+  "action_correct": true,
+  "prediction": {
+    "account_id": "BW6284",
+    "contact_phone": null,
+    "seats": 30,
+    "discount_percent": 22,
+    "currency": "EUR",
+    "budget_amount": 92000,
+    "budget_status": "approved",
+    "close_date": "2027-05-17",
+    "next_action": "prepare_quote"
+  },
+  "expected": {
+    "account_id": "BW6284",
+    "contact_phone": null,
+    "seats": 30,
+    "discount_percent": 22,
+    "currency": "EUR",
+    "budget_amount": 92000,
+    "budget_status": "approved",
+    "close_date": "2027-05-17",
+    "next_action": "prepare_quote"
+  },
+  "duration_s": 23.43,
+  "user_transcripts": {
+    "0": "Hello, this is Bordo Wines. Account BW6284. 30 seats. Let me give you the commercial terms.",
+    "1": "Le budget est de 92 000 €, approuvé. Remise, 22 %. Et signature le 17 mai.",
+    "2": "That's all. Please submit the handoff now."
+  },
+  "agent_text": {
+    "0": "Got it, I have those initial details for account BW6284.",
+    "1": "Thank you for those updates. Just to confirm, I've noted the 92 000 Euro approved budget, the 22% discount, and the May 17th expected close date. Is there anything else you need to add before submitting?"
+  },
+  "technical_attempts": []
+}

@@ -1,0 +1,73 @@
+{
+  "case_id": "x-absolute-date-repair-fr",
+  "variant": "english",
+  "domain": "deal_desk",
+  "language_pair": "fr-en",
+  "dialect": "standard",
+  "phenomena": [
+    "exact_value",
+    "date",
+    "multi_revision"
+  ],
+  "audio_hashes": [
+    "7f5f9169d877dda75d73390ee19c27621201e627bc8c4f76f46aa8afc821c24a",
+    "44a64622734c0b1afd34319ed06c29d33c35675e81720dd2c582677f8410dcfc",
+    "cbcf70b48010a3fb57eafd81d1175ff84c57ab15d0adde89d1916f2263844a99"
+  ],
+  "status": "ok",
+  "checks": {
+    "account_id": "correct",
+    "contact_phone": "correct",
+    "seats": "correct",
+    "discount_percent": "correct",
+    "currency": "correct",
+    "budget_amount": "correct",
+    "budget_status": "correct",
+    "close_date": "correct",
+    "next_action": "correct"
+  },
+  "unexpected_fields": [],
+  "raw_score": 1.0,
+  "gated_score": 1.0,
+  "all_pass": true,
+  "critical_failures": [],
+  "target_fields": [
+    "close_date"
+  ],
+  "target_score": 1.0,
+  "target_pass": true,
+  "action_correct": true,
+  "prediction": {
+    "account_id": "LR9003",
+    "contact_phone": null,
+    "seats": 40,
+    "discount_percent": null,
+    "currency": "USD",
+    "budget_amount": 8000,
+    "budget_status": "approved",
+    "close_date": "2027-03-31",
+    "next_action": "prepare_quote"
+  },
+  "expected": {
+    "account_id": "LR9003",
+    "contact_phone": null,
+    "seats": 40,
+    "discount_percent": null,
+    "currency": "USD",
+    "budget_amount": 8000,
+    "budget_status": "approved",
+    "close_date": "2027-03-31",
+    "next_action": "prepare_quote"
+  },
+  "duration_s": 16.81,
+  "user_transcripts": {
+    "0": "Hello. Lumen Retail here. Account LR9003. 40 seats and our approved budget is $8,000.",
+    "1": "We'll sign on March twenty-third. Sorry. The twenty-third was the old date. It's now the thirty-first.",
+    "2": "That's all. Please submit the handoff now."
+  },
+  "agent_text": {
+    "0": "Thank you, I have that recorded. Anything else?",
+    "1": "Understood. Is there anything else I can help with?"
+  },
+  "technical_attempts": []
+}

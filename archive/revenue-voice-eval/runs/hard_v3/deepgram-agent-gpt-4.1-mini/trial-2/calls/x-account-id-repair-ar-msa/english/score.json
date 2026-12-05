@@ -1,0 +1,76 @@
+{
+  "case_id": "x-account-id-repair-ar-msa",
+  "variant": "english",
+  "domain": "deal_desk",
+  "language_pair": "ar-en",
+  "dialect": "msa",
+  "phenomena": [
+    "exact_value",
+    "digit_correction",
+    "entity_identity"
+  ],
+  "audio_hashes": [
+    "0aab1de05eaad7f8335b37ebf1c5d10a0c454a4e92e898d0a8e8dbe59d30da26",
+    "8784a620a8759aba2092a49dfaa0110adc8618d328f837bf4f6bd561a34a052a",
+    "9f157f6be2f04e9e86727422865aa79e4b9ea251a63b476400b04cf20adf16b6"
+  ],
+  "status": "ok",
+  "checks": {
+    "account_id": "wrong",
+    "contact_phone": "correct",
+    "seats": "correct",
+    "discount_percent": "correct",
+    "currency": "correct",
+    "budget_amount": "correct",
+    "budget_status": "correct",
+    "close_date": "correct",
+    "next_action": "correct"
+  },
+  "unexpected_fields": [],
+  "raw_score": 0.8888888888888888,
+  "gated_score": 0.0,
+  "all_pass": false,
+  "critical_failures": [
+    "account_id"
+  ],
+  "target_fields": [
+    "account_id"
+  ],
+  "target_score": 0.0,
+  "target_pass": false,
+  "action_correct": true,
+  "prediction": {
+    "account_id": "gr40969",
+    "contact_phone": null,
+    "seats": 100,
+    "discount_percent": null,
+    "currency": "USD",
+    "budget_amount": 30000,
+    "budget_status": "approved",
+    "close_date": null,
+    "next_action": "prepare_quote"
+  },
+  "expected": {
+    "account_id": "GR4069",
+    "contact_phone": null,
+    "seats": 100,
+    "discount_percent": null,
+    "currency": "USD",
+    "budget_amount": 30000,
+    "budget_status": "approved",
+    "close_date": null,
+    "next_action": "prepare_quote"
+  },
+  "duration_s": 51.29,
+  "user_transcripts": {
+    "0": "Hello? This is Granite Insurance. We want a quote for one hundred seats with an approved budget of thirty thousand dollars. I'll read you our account number.",
+    "1": "The account number is g r four zero nine six Correction. The last two digits are six nine, not nine six.",
+    "2": "That's all. Please submit the handoff now."
+  },
+  "agent_text": {
+    "0": "Thank you for the information from Granite Insurance. You mentioned 100 seats and an approved budget of 30,000 USD. Please provide the account number when ready. Is there anything else I should note?",
+    "1": "Got it. The account number is gr40969. We have 100 seats and an approved budget of 30,000 USD. Is there anything else I should note?",
+    "2": "The handoff has been submitted with 100 seats, an approved budget of 30,000 USD, and account ID gr40969. If you need further assistance, feel free to ask!"
+  },
+  "technical_attempts": []
+}

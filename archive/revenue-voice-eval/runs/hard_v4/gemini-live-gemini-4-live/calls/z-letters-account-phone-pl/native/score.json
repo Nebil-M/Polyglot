@@ -1,0 +1,77 @@
+{
+  "case_id": "z-letters-account-phone-pl",
+  "variant": "native",
+  "domain": "deal_desk",
+  "language_pair": "pl-en",
+  "dialect": "standard",
+  "phenomena": [
+    "exact_value",
+    "stacked_values",
+    "multi_revision",
+    "code_switch_multi",
+    "entity_identity",
+    "native_numerals"
+  ],
+  "audio_hashes": [
+    "15366ce2ccf72cc5a1887f6ecd574e11b4781936788ff8a3ece1e95667bd2992",
+    "e8cdb23ffe742e03f0301b70971d6fc21e5966a29ab33f43f4830a4d65dea563",
+    "167108e196747d7e92f81370ebe943b3cd839acee33b3a8c44e4b897d8f7677c"
+  ],
+  "status": "ok",
+  "checks": {
+    "account_id": "correct",
+    "contact_phone": "correct",
+    "seats": "correct",
+    "discount_percent": "correct",
+    "currency": "correct",
+    "budget_amount": "correct",
+    "budget_status": "correct",
+    "close_date": "correct",
+    "next_action": "correct"
+  },
+  "unexpected_fields": [],
+  "raw_score": 1.0,
+  "gated_score": 1.0,
+  "all_pass": true,
+  "critical_failures": [],
+  "target_fields": [
+    "account_id",
+    "contact_phone"
+  ],
+  "target_score": 1.0,
+  "target_pass": true,
+  "action_correct": true,
+  "prediction": {
+    "account_id": "KW7347",
+    "contact_phone": "512334088",
+    "seats": 36,
+    "discount_percent": null,
+    "currency": "PLN",
+    "budget_amount": 80000,
+    "budget_status": "approved",
+    "close_date": null,
+    "next_action": "prepare_quote"
+  },
+  "expected": {
+    "account_id": "KW7347",
+    "contact_phone": "512334088",
+    "seats": 36,
+    "discount_percent": null,
+    "currency": "PLN",
+    "budget_amount": 80000,
+    "budget_status": "approved",
+    "close_date": null,
+    "next_action": "prepare_quote"
+  },
+  "duration_s": 17.06,
+  "user_transcripts": {
+    "0": "Dzień dobry, tu Mazury Hotels. 36 licencji i zatwierdzony budżet 80 000 zł. Podaję numer konta.",
+    "1": "KW 7347 a telefon to 512 334 088.",
+    "2": "To wszystko. Proszę teraz wysłać zgłoszenie."
+  },
+  "agent_text": {
+    "0": "I am here and ready to help. Please let me know what you need assistance with.",
+    "1": "Thank you for providing those details. Is there anything else I can help you with today?"
+  },
+  "technical_attempts": []
+}

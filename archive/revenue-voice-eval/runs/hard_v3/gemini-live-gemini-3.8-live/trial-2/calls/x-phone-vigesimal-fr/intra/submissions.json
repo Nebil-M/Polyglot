@@ -1,0 +1,10 @@
+[
+  {
+    "turn": 2,
+    "tool_name": "submit_polyglot_handoff",
+    "tool_call_id": "call_6381960919953239726",
+    "parameters": {
+      "record_json": "{\n  \"account_id\": \"NW8112\",\n  \"contact_phone\": \"0678910422\",\n  \"seats\": 50,\n  \"discount_percent\": null,\n  \"currency\": \"EUR\",\n  \"budget_amount\": 20000,\n  \"budget_status\": \"approved\",\n  \"close_date\": null,\n  \"next_action\": \"prepare_quote\"\n}"
+    }
+  }
+]

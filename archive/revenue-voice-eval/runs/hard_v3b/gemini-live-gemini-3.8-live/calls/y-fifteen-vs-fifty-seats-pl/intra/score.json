@@ -1,0 +1,80 @@
+{
+  "case_id": "y-fifteen-vs-fifty-seats-pl",
+  "variant": "intra",
+  "domain": "deal_desk",
+  "language_pair": "pl-en",
+  "dialect": "standard",
+  "phenomena": [
+    "exact_value",
+    "minimal_pair",
+    "digit_correction",
+    "native_numerals"
+  ],
+  "audio_hashes": [
+    "96cc9efee20e0179a69ee1f530418ab136863d3b76a06a13316633dbfa223d3b",
+    "7c7c0c7ae2a1231e0c11987f1c3ddcf883a523d773ba5c88c10f0b858f5b41d5",
+    "d65ba3bc88be0f0975cf7da4baecb608d8a119cef547e833b23db845c215bf3d"
+  ],
+  "status": "ok",
+  "technical_attempts": [
+    {
+      "type": "APIError",
+      "message": "1011 None. You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: h",
+      "duration_s": 0.24
+    }
+  ],
+  "checks": {
+    "account_id": "correct",
+    "contact_phone": "correct",
+    "seats": "correct",
+    "discount_percent": "correct",
+    "currency": "correct",
+    "budget_amount": "correct",
+    "budget_status": "correct",
+    "close_date": "correct",
+    "next_action": "correct"
+  },
+  "unexpected_fields": [],
+  "raw_score": 1.0,
+  "gated_score": 1.0,
+  "all_pass": true,
+  "critical_failures": [],
+  "target_fields": [
+    "seats"
+  ],
+  "target_score": 1.0,
+  "target_pass": true,
+  "action_correct": true,
+  "prediction": {
+    "account_id": "BF7044",
+    "contact_phone": null,
+    "seats": 115,
+    "discount_percent": null,
+    "currency": "PLN",
+    "budget_amount": 30000,
+    "budget_status": "approved",
+    "close_date": null,
+    "next_action": "prepare_quote"
+  },
+  "expected": {
+    "account_id": "BF7044",
+    "contact_phone": null,
+    "seats": 115,
+    "discount_percent": null,
+    "currency": "PLN",
+    "budget_amount": 30000,
+    "budget_status": "approved",
+    "close_date": null,
+    "next_action": "prepare_quote"
+  },
+  "duration_s": 17.59,
+  "user_transcripts": {
+    "0": "Hello, this is Baltic Foods, account BF7044. Our approved budget is 30,000 zlotys.",
+    "1": "Nie, przepraszam, 115.",
+    "2": "That's all. Please submit the handoff now."
+  },
+  "agent_text": {
+    "0": "I have noted the approved budget of 30,000 PLN for account BF7044.",
+    "1": "Thank you for that update. I have recorded 115 seats. Is there anything else?"
+  }
+}

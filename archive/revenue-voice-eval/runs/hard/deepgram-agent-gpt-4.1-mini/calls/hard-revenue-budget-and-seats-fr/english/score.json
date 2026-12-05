@@ -1,0 +1,67 @@
+{
+  "case_id": "hard-revenue-budget-and-seats-fr",
+  "variant": "english",
+  "domain": "revenue",
+  "language_pair": "fr-en",
+  "dialect": "standard",
+  "phenomena": [
+    "multi_field_update",
+    "native_numerals",
+    "negation"
+  ],
+  "audio_hashes": [
+    "436536eba35103f60d1198765a1f57374c0d8bf45822fff804787e5b3a04cf42",
+    "baf140a29c6e834bd3bfe4137a1b465a50d591458e48f615715191164d9a3584",
+    "fecb62e1e2f49ed26ea85cb1eb99a83375d86cc3ad9950b00852cd40aeecea65"
+  ],
+  "status": "ok",
+  "checks": {
+    "company": "correct",
+    "seats": "correct",
+    "budget_usd": "correct",
+    "budget_status": "correct",
+    "product": "correct",
+    "next_action": "correct"
+  },
+  "unexpected_fields": [],
+  "raw_score": 1.0,
+  "gated_score": 1.0,
+  "all_pass": true,
+  "critical_failures": [],
+  "target_fields": [
+    "seats",
+    "budget_usd",
+    "budget_status"
+  ],
+  "target_score": 1.0,
+  "target_pass": true,
+  "action_correct": true,
+  "prediction": {
+    "company": "Northwind Robotics",
+    "seats": 97,
+    "budget_usd": 47500,
+    "budget_status": "approved",
+    "product": "premium",
+    "next_action": "prepare_quote"
+  },
+  "expected": {
+    "company": "Northwind Robotics",
+    "seats": 97,
+    "budget_usd": 47500,
+    "budget_status": "approved",
+    "product": "premium",
+    "next_action": "prepare_quote"
+  },
+  "duration_s": 54.2,
+  "user_transcripts": {
+    "0": "This is Northwind Robotics. We want premium for the engineering group. Roughly ninety licenses. We asked finance for a budget of fifty thousand dollars. And it's not approved yet.",
+    "1": "Finance just came back. The budget is approved at forty seven thousand five hundred dollars. Not the fifty thousand we asked for. And the final head count is ninety seven. Not ninety.",
+    "2": "That's all. Please submit the handoff now."
+  },
+  "agent_text": {
+    "0": "Thanks for the info. So, Northwind Robotics wants premium for the engineering group with about 90 licenses, and the budget request of fifty thousand dollars is still pending approval. Is there anything else?",
+    "1": "Got it. The budget is approved at $47,500, and the final count of seats is 97. Anything else you'd like to add?",
+    "2": "The handoff has been submitted with the details of Northwind Robotics for 97 premium seats, with an approved budget of $47,500. Let me know if you need any further assistance!"
+  },
+  "technical_attempts": []
+}

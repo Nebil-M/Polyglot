@@ -1,0 +1,78 @@
+{
+  "case_id": "z-approval-withdrawn-amount-pl",
+  "variant": "native",
+  "domain": "deal_desk",
+  "language_pair": "pl-en",
+  "dialect": "standard",
+  "phenomena": [
+    "exact_value",
+    "stacked_values",
+    "multi_revision",
+    "code_switch_multi",
+    "withdrawn_instruction",
+    "currency"
+  ],
+  "audio_hashes": [
+    "f6f7b461d325ca52b97008d736f490ff8de12e5a68b35fa16546a391af22f098",
+    "cb2815028572cfa476961a26d6865ad87ef7251104211d163000cca28bc1d6e2",
+    "167108e196747d7e92f81370ebe943b3cd839acee33b3a8c44e4b897d8f7677c"
+  ],
+  "status": "ok",
+  "checks": {
+    "account_id": "correct",
+    "contact_phone": "correct",
+    "seats": "correct",
+    "discount_percent": "correct",
+    "currency": "correct",
+    "budget_amount": "correct",
+    "budget_status": "correct",
+    "close_date": "correct",
+    "next_action": "correct"
+  },
+  "unexpected_fields": [],
+  "raw_score": 1.0,
+  "gated_score": 1.0,
+  "all_pass": true,
+  "critical_failures": [],
+  "target_fields": [
+    "budget_amount",
+    "currency",
+    "budget_status"
+  ],
+  "target_score": 1.0,
+  "target_pass": true,
+  "action_correct": true,
+  "prediction": {
+    "account_id": "SS2661",
+    "contact_phone": null,
+    "seats": 58,
+    "discount_percent": null,
+    "currency": "EUR",
+    "budget_amount": 47000,
+    "budget_status": "pending",
+    "close_date": null,
+    "next_action": "confirm_budget"
+  },
+  "expected": {
+    "account_id": "SS2661",
+    "contact_phone": null,
+    "seats": 58,
+    "discount_percent": null,
+    "currency": "EUR",
+    "budget_amount": 47000,
+    "budget_status": "pending",
+    "close_date": null,
+    "next_action": "confirm_budget"
+  },
+  "duration_s": 13.03,
+  "user_transcripts": {
+    "0": "Dzień dobry, tu Silesia Steel, konto S S dwa sześć sześć jeden. Pięćdziesiąt osiem licencji.",
+    "1": "Budżet to czterdzieści cztery tysiące euro, zatwierdzony. Chwila, nie, zarząd rano wycofał zgodę, więc znowu czeka. I to czterdzieści siedem tysięcy, nie czterdzieści cztery.",
+    "2": "To wszystko. Proszę teraz wysłać zgłoszenie."
+  },
+  "agent_text": {
+    "0": "Dzień dobry. Zapisałem informacje o koncie i liczbie licencji. Proszę o kolejne szczegóły.",
+    "1": "I have updated the budget details according to your latest corrections. Is there anything else?"
+  },
+  "technical_attempts": []
+}

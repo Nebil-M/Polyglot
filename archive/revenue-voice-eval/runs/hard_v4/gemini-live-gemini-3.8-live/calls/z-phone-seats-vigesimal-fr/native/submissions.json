@@ -1,0 +1,10 @@
+[
+  {
+    "turn": 2,
+    "tool_name": "submit_polyglot_handoff",
+    "tool_call_id": "call_1053691544688130410",
+    "parameters": {
+      "record_json": "{\"account_id\": \"LS4179\", \"contact_phone\": \"0697718199\", \"seats\": 96, \"discount_percent\": null, \"currency\": \"EUR\", \"budget_amount\": 35000, \"budget_status\": \"approved\", \"close_date\": null, \"next_action\": \"prepare_quote\"}"
+    }
+  }
+]

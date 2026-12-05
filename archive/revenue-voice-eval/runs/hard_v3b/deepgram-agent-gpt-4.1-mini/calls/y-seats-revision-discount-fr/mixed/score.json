@@ -1,0 +1,76 @@
+{
+  "case_id": "y-seats-revision-discount-fr",
+  "variant": "mixed",
+  "domain": "deal_desk",
+  "language_pair": "fr-en",
+  "dialect": "standard",
+  "phenomena": [
+    "exact_value",
+    "native_numerals",
+    "multi_revision",
+    "multi_field_update"
+  ],
+  "audio_hashes": [
+    "9869dc762005aaa3d878dc141ee370c7d22ceb841ed3018f4b76645418ac7bac",
+    "c0d6e149d224806477224ce19642a3106202b7f26daee41e4575410957ae0fcc",
+    "d8a347e74f6001473dc2bb4e7e16f238cb83435b9945c5d270f655a8906bb491"
+  ],
+  "status": "ok",
+  "checks": {
+    "account_id": "correct",
+    "contact_phone": "correct",
+    "seats": "correct",
+    "discount_percent": "correct",
+    "currency": "correct",
+    "budget_amount": "correct",
+    "budget_status": "correct",
+    "close_date": "correct",
+    "next_action": "correct"
+  },
+  "unexpected_fields": [],
+  "raw_score": 1.0,
+  "gated_score": 1.0,
+  "all_pass": true,
+  "critical_failures": [],
+  "target_fields": [
+    "seats",
+    "discount_percent"
+  ],
+  "target_score": 1.0,
+  "target_pass": true,
+  "action_correct": true,
+  "prediction": {
+    "account_id": "OH3141",
+    "contact_phone": null,
+    "seats": 190,
+    "discount_percent": 7,
+    "currency": "EUR",
+    "budget_amount": 60000,
+    "budget_status": "approved",
+    "close_date": null,
+    "next_action": "prepare_quote"
+  },
+  "expected": {
+    "account_id": "OH3141",
+    "contact_phone": null,
+    "seats": 190,
+    "discount_percent": 7,
+    "currency": "EUR",
+    "budget_amount": 60000,
+    "budget_status": "approved",
+    "close_date": null,
+    "next_action": "prepare_quote"
+  },
+  "duration_s": 48.04,
+  "user_transcripts": {
+    "0": "This is Orchid Hotels. Account o h three one four one. Our approved budget is sixty thousand euros.",
+    "1": "Il nous faut cent quatre vingt postes. Non. Cent quatre vingt dix, et une remise de sept pour cent.",
+    "2": "Please submit the handoff now."
+  },
+  "agent_text": {
+    "0": "Thank you for the information. You mentioned:\n- Account ID: OH3141\n- Approved budget: 60,000 EUR\n\nCould you please provide the number of seats you need and any discount percentage if applicable? Also, please confirm the expected signing date or close date. Is there anything else?",
+    "1": "Got it, you need 190 seats and a 7% discount. Just to confirm:\n- Account ID: OH3141\n- Budget: 60,000 EUR, approved\n- Seats: 190\n- Discount: 7%\n- Close date: not provided yet\n\nIs there anything else?",
+    "2": "The handoff has been submitted with the following details:\n- Account ID: OH3141\n- Seats: 190\n- Discount: 7%\n- Budget: 60,000 EUR (approved)\n- Close date: not specified\n\nIf you need further assistance, feel free to ask!"
+  },
+  "technical_attempts": []
+}

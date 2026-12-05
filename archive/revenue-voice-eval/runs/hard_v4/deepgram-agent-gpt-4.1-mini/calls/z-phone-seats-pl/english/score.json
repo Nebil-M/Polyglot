@@ -1,0 +1,82 @@
+{
+  "case_id": "z-phone-seats-pl",
+  "variant": "english",
+  "domain": "deal_desk",
+  "language_pair": "pl-en",
+  "dialect": "standard",
+  "phenomena": [
+    "exact_value",
+    "stacked_values",
+    "multi_revision",
+    "code_switch_multi",
+    "native_numerals",
+    "negation"
+  ],
+  "audio_hashes": [
+    "7ce0d61bc0401e167102fe6a89d8349733f5c8b1a21bd155a48df86d31847f8b",
+    "8ded0aef22c68e050a17a1d4554e292aa22708156d9ae1a70252810e5c33b4a9",
+    "a495f2834323865e2e3dc1e7c7f7fa943490bbc1cdc03d7e3079e13bc1fd020b"
+  ],
+  "status": "ok",
+  "checks": {
+    "account_id": "correct",
+    "contact_phone": "wrong",
+    "seats": "correct",
+    "discount_percent": "correct",
+    "currency": "wrong",
+    "budget_amount": "correct",
+    "budget_status": "correct",
+    "close_date": "correct",
+    "next_action": "wrong"
+  },
+  "unexpected_fields": [],
+  "raw_score": 0.6666666666666666,
+  "gated_score": 0.0,
+  "all_pass": false,
+  "critical_failures": [
+    "contact_phone",
+    "currency",
+    "next_action"
+  ],
+  "target_fields": [
+    "contact_phone",
+    "seats"
+  ],
+  "target_score": 0.5,
+  "target_pass": false,
+  "action_correct": false,
+  "prediction": {
+    "account_id": "wl3550",
+    "contact_phone": "6048172292",
+    "seats": 112,
+    "discount_percent": null,
+    "currency": null,
+    "budget_amount": 60000,
+    "budget_status": "approved",
+    "close_date": null,
+    "next_action": "clarify"
+  },
+  "expected": {
+    "account_id": "WL3550",
+    "contact_phone": "604817922",
+    "seats": 112,
+    "discount_percent": null,
+    "currency": "PLN",
+    "budget_amount": 60000,
+    "budget_status": "approved",
+    "close_date": null,
+    "next_action": "prepare_quote"
+  },
+  "duration_s": 65.33,
+  "user_transcripts": {
+    "0": "Hi. This is Wawel Logistics. Account w l three five five zero. Our approved budget is sixty thousand Zelotis. Two updates.",
+    "1": "My number is six zero four eight one seven two two nine. No. The end is nine two two, and we need one hundred and twelve seats, not one hundred and twenty.",
+    "2": "That's all. Please submit the handoff now."
+  },
+  "agent_text": {
+    "0": "Thank you for the information. You mentioned an approved budget of sixty thousand Zelotis for account wl3550. Could you please share the number of seats required and if there's any discount percentage or other details to note? Also, Zelotis is not a recognized currency here—could you clarify the currency for the budget? Is there anything else to update?",
+    "1": "Thanks for the update. So, the phone number is 6048172292 and the seats required are 112. The budget currency and discount percent are still unclear. Anything else to update?",
+    "2": "I have submitted the handoff with the details you provided. The currency for the budget and discount percent are still unclear, so the next action is to clarify those. If you have any more updates, feel free to reach out."
+  },
+  "technical_attempts": []
+}

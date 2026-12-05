@@ -1,0 +1,77 @@
+{
+  "case_id": "z-letters-account-phone-pl",
+  "variant": "mixed",
+  "domain": "deal_desk",
+  "language_pair": "pl-en",
+  "dialect": "standard",
+  "phenomena": [
+    "exact_value",
+    "stacked_values",
+    "multi_revision",
+    "code_switch_multi",
+    "entity_identity",
+    "native_numerals"
+  ],
+  "audio_hashes": [
+    "99b10aa3797e46ef10c763fcc300ec69fd7bb4aa84a90364e85a55dc6c033644",
+    "e8cdb23ffe742e03f0301b70971d6fc21e5966a29ab33f43f4830a4d65dea563",
+    "a495f2834323865e2e3dc1e7c7f7fa943490bbc1cdc03d7e3079e13bc1fd020b"
+  ],
+  "status": "ok",
+  "checks": {
+    "account_id": "correct",
+    "contact_phone": "correct",
+    "seats": "correct",
+    "discount_percent": "correct",
+    "currency": "correct",
+    "budget_amount": "correct",
+    "budget_status": "correct",
+    "close_date": "correct",
+    "next_action": "correct"
+  },
+  "unexpected_fields": [],
+  "raw_score": 1.0,
+  "gated_score": 1.0,
+  "all_pass": true,
+  "critical_failures": [],
+  "target_fields": [
+    "account_id",
+    "contact_phone"
+  ],
+  "target_score": 1.0,
+  "target_pass": true,
+  "action_correct": true,
+  "prediction": {
+    "account_id": "KW7347",
+    "contact_phone": "512334088",
+    "seats": 36,
+    "discount_percent": null,
+    "currency": "PLN",
+    "budget_amount": 80000,
+    "budget_status": "approved",
+    "close_date": null,
+    "next_action": "prepare_quote"
+  },
+  "expected": {
+    "account_id": "KW7347",
+    "contact_phone": "512334088",
+    "seats": 36,
+    "discount_percent": null,
+    "currency": "PLN",
+    "budget_amount": 80000,
+    "budget_status": "approved",
+    "close_date": null,
+    "next_action": "prepare_quote"
+  },
+  "duration_s": 10.33,
+  "user_transcripts": {
+    "0": "Hi, this is Mazury Hotels. Thirty-six seats, and an approved budget of eighty thousand zlotys. Here's the account number.",
+    "1": "K W siedem trzy, potem cztery zero. Nie, przepraszam, cztery siedem. Czyli K W siedem trzy cztery siedem. A telefon to pięćset dwanaście, trzysta trzydzieści cztery, zero osiemdziesiąt osiem.",
+    "2": "That's all. Please submit the handoff now."
+  },
+  "agent_text": {
+    "0": "I have received those details. Is there anything else you would like to add?",
+    "1": "I have updated your account and phone number. Is there anything else?  "
+  },
+  "technical_attempts": []
+}

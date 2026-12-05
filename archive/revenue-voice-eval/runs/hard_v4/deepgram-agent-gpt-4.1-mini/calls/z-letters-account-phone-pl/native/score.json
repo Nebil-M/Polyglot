@@ -1,0 +1,82 @@
+{
+  "case_id": "z-letters-account-phone-pl",
+  "variant": "native",
+  "domain": "deal_desk",
+  "language_pair": "pl-en",
+  "dialect": "standard",
+  "phenomena": [
+    "exact_value",
+    "stacked_values",
+    "multi_revision",
+    "code_switch_multi",
+    "entity_identity",
+    "native_numerals"
+  ],
+  "audio_hashes": [
+    "15366ce2ccf72cc5a1887f6ecd574e11b4781936788ff8a3ece1e95667bd2992",
+    "e8cdb23ffe742e03f0301b70971d6fc21e5966a29ab33f43f4830a4d65dea563",
+    "167108e196747d7e92f81370ebe943b3cd839acee33b3a8c44e4b897d8f7677c"
+  ],
+  "status": "ok",
+  "checks": {
+    "account_id": "correct",
+    "contact_phone": "wrong",
+    "seats": "correct",
+    "discount_percent": "correct",
+    "currency": "correct",
+    "budget_amount": "wrong",
+    "budget_status": "correct",
+    "close_date": "correct",
+    "next_action": "wrong"
+  },
+  "unexpected_fields": [],
+  "raw_score": 0.6666666666666666,
+  "gated_score": 0.0,
+  "all_pass": false,
+  "critical_failures": [
+    "contact_phone",
+    "budget_amount",
+    "next_action"
+  ],
+  "target_fields": [
+    "account_id",
+    "contact_phone"
+  ],
+  "target_score": 0.5,
+  "target_pass": false,
+  "action_correct": false,
+  "prediction": {
+    "account_id": "KW7347",
+    "contact_phone": "512330488",
+    "seats": 36,
+    "discount_percent": null,
+    "currency": "PLN",
+    "budget_amount": null,
+    "budget_status": "approved",
+    "close_date": null,
+    "next_action": "clarify"
+  },
+  "expected": {
+    "account_id": "KW7347",
+    "contact_phone": "512334088",
+    "seats": 36,
+    "discount_percent": null,
+    "currency": "PLN",
+    "budget_amount": 80000,
+    "budget_status": "approved",
+    "close_date": null,
+    "next_action": "prepare_quote"
+  },
+  "duration_s": 73.88,
+  "user_transcripts": {
+    "0": "Dzień dobry, tu Mazury Hotels. Trzydzieści sześć licencji I zatwierdzony budżet tysięcy złotych. Podaję numer konta.",
+    "1": "KW siedemdziesiąt trzy potem czterdzieści. Nie, przepraszam, cztery siedem, czyli KW siedemdziesiąt trzy cztery siedem. A telefon to pięćset dwanaście trzysta trzydzieści cztery osiemdziesiąt osiem.",
+    "2": "To wszystko, proszę teraz wysłać zgłoszenie."
+  },
+  "agent_text": {
+    "0": "Good day! You mentioned 36 licenses and an approved budget of thousands of złotych. Could you please specify the exact budget amount and provide the account ID? Also, please share the contact phone number if available. Is there anything else?",
+    "1": "Thank you for the correction. The account ID is KW7347 and the contact phone number is 512330488. The seats are 36, and you mentioned an approved budget in thousands of złotych but the exact amount is not yet clear. Could you please confirm the exact budget amount and whether it's approved? Is there anything else?",
+    "2": "You have requested to submit the handoff, but the exact budget amount is missing. The budget is approved and currency is PLN. To proceed accurately, I need to clarify the budget amount."
+  },
+  "technical_attempts": []
+}

@@ -8,13 +8,13 @@ CONTROL = "control"
 FieldType = Union[str, List[str]]  # "text", "integer", or a list of allowed values
 
 
-NORMALIZERS = ("digits", "alnum", "date")
+NORMALIZERS = ("digits", "alnum", "date", "name")
 
 
 class FieldSpec(BaseModel):
     type: FieldType
     description: str
-    # How a text value is cleaned before comparing: `digits` keeps digits only, `alnum` keeps letters and digits, `date` keeps YYYY-MM-DD.
+    # How a text value is cleaned before comparing: `digits` keeps digits only, `alnum` keeps letters and digits, `date` keeps YYYY-MM-DD, `name` ignores punctuation and spaces.
     normalize: Optional[str] = None
 
     @model_validator(mode="after")
@@ -72,6 +72,10 @@ class CallRecord(BaseModel):
     expected: Dict[str, Any]
     # The fields the task's decisive turn changes. Empty means every expected field.
     targets: List[str] = []
+    # False keeps a task out of the headline Polyglot score (its calls are still run and reported).
+    headline: bool = True
+    # Other spellings of a field's value that also count as correct, e.g. {caller: [Marc Evans]}.
+    accept: Dict[str, List[str]] = {}
     notes: Optional[str] = None
 
     @model_validator(mode="after")
@@ -123,6 +127,8 @@ def load_task(situation_dir: Path, task_path: Path, task_types: Dict[str, str]) 
                 critical=[f for f in situation.critical if f in task["expected"]],
                 expected=task["expected"],
                 targets=task.get("targets", []),
+                headline=task.get("headline", True),
+                accept=task.get("accept", {}),
                 notes=task.get("notes"),
             )
         )

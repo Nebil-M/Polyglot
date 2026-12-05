@@ -1,0 +1,10 @@
+[
+  {
+    "turn": 2,
+    "tool_name": "submit_polyglot_handoff",
+    "tool_call_id": "call_17663779205704021838",
+    "parameters": {
+      "record_json": "{\n  \"account_id\": \"NR5813\",\n  \"contact_phone\": null,\n  \"seats\": 54,\n  \"discount_percent\": null,\n  \"currency\": \"SAR\",\n  \"budget_amount\": 90000,\n  \"budget_status\": \"approved\",\n  \"close_date\": null,\n  \"next_action\": \"prepare_quote\"\n}"
+    }
+  }
+]

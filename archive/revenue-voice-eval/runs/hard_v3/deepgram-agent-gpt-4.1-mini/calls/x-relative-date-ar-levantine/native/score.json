@@ -1,0 +1,77 @@
+{
+  "case_id": "x-relative-date-ar-levantine",
+  "variant": "native",
+  "domain": "deal_desk",
+  "language_pair": "ar-en",
+  "dialect": "levantine",
+  "phenomena": [
+    "exact_value",
+    "relative_date",
+    "multi_revision"
+  ],
+  "audio_hashes": [
+    "ffbe895bdf06b409bc5227f20c7e0466e90e53b8d30f604cde88a0e10664da46",
+    "28f889c383ea6b81a3acabd5ac74e38f37231624f2606019adf3639eb6d9ee2a",
+    "7224d0b219b57a288b8524ece691916041643e70ad66fe96b35ad0e0f3fbe56e"
+  ],
+  "status": "ok",
+  "checks": {
+    "account_id": "wrong",
+    "contact_phone": "correct",
+    "seats": "wrong",
+    "discount_percent": "correct",
+    "currency": "correct",
+    "budget_amount": "correct",
+    "budget_status": "correct",
+    "close_date": "correct",
+    "next_action": "correct"
+  },
+  "unexpected_fields": [],
+  "raw_score": 0.7777777777777778,
+  "gated_score": 0.0,
+  "all_pass": false,
+  "critical_failures": [
+    "account_id",
+    "seats"
+  ],
+  "target_fields": [
+    "close_date"
+  ],
+  "target_score": 1.0,
+  "target_pass": true,
+  "action_correct": true,
+  "prediction": {
+    "account_id": "CA55",
+    "contact_phone": null,
+    "seats": 130,
+    "discount_percent": null,
+    "currency": "USD",
+    "budget_amount": 9000,
+    "budget_status": "approved",
+    "close_date": "2027-03-18",
+    "next_action": "prepare_quote"
+  },
+  "expected": {
+    "account_id": "CA5501",
+    "contact_phone": null,
+    "seats": 30,
+    "discount_percent": null,
+    "currency": "USD",
+    "budget_amount": 9000,
+    "budget_status": "approved",
+    "close_date": "2027-03-18",
+    "next_action": "prepare_quote"
+  },
+  "duration_s": 70.1,
+  "user_transcripts": {
+    "0": "مرحبا معاک סדר آنالیتیکس. الحساب CA 55. 01 30 مستخدم والميزانيه المعتمده 9000 دولار بدنا نخلص قريب",
+    "1": "منوقع بعض بكره استني القانونيين بدهم يوم زياده فخليها بعد 3 ايام من اليوم",
+    "2": "هيك كل شيء لو سمحت ابعت الطلب هلا"
+  },
+  "agent_text": {
+    "0": "Hello, I have noted the following details:\n- Account ID: CA55\n- Seats: 130 users (01 30 interpreted as 130)\n- Budget amount: 9000\n- Currency: USD\n- Budget status: approved\n- Close date: soon (exact date missing)\n\nIs there any specific expected signing date for closing? Anything else to add?",
+    "1": "Got it, the expected close date is 3 days from today, Monday, March 15, 2027, so that will be Thursday, March 18, 2027. Anything else you'd like to add or clarify?",
+    "2": "تم إرسال الطلب مع التفاصيل التي قدمتها. إذا احتجت أي مساعدة إضافية، لا تتردد في التواصل. موفق!"
+  },
+  "technical_attempts": []
+}

@@ -1,0 +1,77 @@
+{
+  "case_id": "z-letters-account-phone-pl",
+  "variant": "mixed",
+  "domain": "deal_desk",
+  "language_pair": "pl-en",
+  "dialect": "standard",
+  "phenomena": [
+    "exact_value",
+    "stacked_values",
+    "multi_revision",
+    "code_switch_multi",
+    "entity_identity",
+    "native_numerals"
+  ],
+  "audio_hashes": [
+    "99b10aa3797e46ef10c763fcc300ec69fd7bb4aa84a90364e85a55dc6c033644",
+    "e8cdb23ffe742e03f0301b70971d6fc21e5966a29ab33f43f4830a4d65dea563",
+    "a495f2834323865e2e3dc1e7c7f7fa943490bbc1cdc03d7e3079e13bc1fd020b"
+  ],
+  "status": "ok",
+  "checks": {
+    "account_id": "correct",
+    "contact_phone": "correct",
+    "seats": "correct",
+    "discount_percent": "correct",
+    "currency": "correct",
+    "budget_amount": "correct",
+    "budget_status": "correct",
+    "close_date": "correct",
+    "next_action": "correct"
+  },
+  "unexpected_fields": [],
+  "raw_score": 1.0,
+  "gated_score": 1.0,
+  "all_pass": true,
+  "critical_failures": [],
+  "target_fields": [
+    "account_id",
+    "contact_phone"
+  ],
+  "target_score": 1.0,
+  "target_pass": true,
+  "action_correct": true,
+  "prediction": {
+    "account_id": "KW7347",
+    "contact_phone": "512334088",
+    "seats": 36,
+    "discount_percent": null,
+    "currency": "PLN",
+    "budget_amount": 80000,
+    "budget_status": "approved",
+    "close_date": null,
+    "next_action": "prepare_quote"
+  },
+  "expected": {
+    "account_id": "KW7347",
+    "contact_phone": "512334088",
+    "seats": 36,
+    "discount_percent": null,
+    "currency": "PLN",
+    "budget_amount": 80000,
+    "budget_status": "approved",
+    "close_date": null,
+    "next_action": "prepare_quote"
+  },
+  "duration_s": 30.61,
+  "user_transcripts": {
+    "0": "Hi, this is Missouri Hotels. Thirty-six seats and an approved budget of eighty thousand zlotys. Here's the account number.",
+    "1": "KW73, potem 40. Nie, przepraszam, 47, czyli KW7347. A telefon to 512334088.",
+    "2": "That's all. Please submit the handoff now."
+  },
+  "agent_text": {
+    "0": "Thank you. I have 36 seats, an 80,000 zloty budget that is approved, and the account number. Is there anything else I can help you with?",
+    "1": "Got it. Account number KW7347, phone number 512334088. Anything else?"
+  },
+  "technical_attempts": []
+}

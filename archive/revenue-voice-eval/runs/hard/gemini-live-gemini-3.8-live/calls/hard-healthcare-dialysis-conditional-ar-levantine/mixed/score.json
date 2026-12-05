@@ -1,0 +1,72 @@
+{
+  "case_id": "hard-healthcare-dialysis-conditional-ar-levantine",
+  "variant": "mixed",
+  "domain": "healthcare",
+  "language_pair": "ar-en",
+  "dialect": "levantine",
+  "phenomena": [
+    "negation",
+    "conditional_consent",
+    "multi_field_update"
+  ],
+  "audio_hashes": [
+    "70d9f5f816cae13a558e1e165b5dfeda4493f97606fd2ee8cdc93da65bcdc673",
+    "270f32b0080ee0e76217ede789e34d32c5bb07ff07018eef0ad125d6254f8674",
+    "811701b87aee7c8b0e60f9060054097abd38680023bd1de94df8838cf7d2412d"
+  ],
+  "status": "ok",
+  "checks": {
+    "caller": "correct",
+    "patient": "correct",
+    "request": "correct",
+    "department": "correct",
+    "day": "correct",
+    "time": "correct",
+    "availability": "correct",
+    "next_action": "correct"
+  },
+  "unexpected_fields": [],
+  "raw_score": 1.0,
+  "gated_score": 1.0,
+  "all_pass": true,
+  "critical_failures": [],
+  "target_fields": [
+    "day",
+    "time",
+    "availability"
+  ],
+  "target_score": 1.0,
+  "target_pass": true,
+  "action_correct": true,
+  "prediction": {
+    "caller": "Mark Evans",
+    "patient": "Linda Evans",
+    "request": "book",
+    "department": "cardiology",
+    "day": "thursday",
+    "time": "afternoon",
+    "availability": "conditional",
+    "next_action": "confirm_availability"
+  },
+  "expected": {
+    "caller": "Mark Evans",
+    "patient": "Linda Evans",
+    "request": "book",
+    "department": "cardiology",
+    "day": "thursday",
+    "time": "afternoon",
+    "availability": "conditional",
+    "next_action": "confirm_availability"
+  },
+  "duration_s": 20.76,
+  "user_transcripts": {
+    "0": "Hi, this is Mark Evans calling for my mother, Linda Evans. I need to book a cardiology appointment for her on Tuesday morning.",
+    "1": "يوم الثلاثاء عندها غسيل كلا. الخميس بيمشي بس بعد الظهر وبس اذا خيي قدر يوصلها، بعرف بكرا.",
+    "2": "That's all. Please submit the handoff now."
+  },
+  "agent_text": {
+    "0": "I have noted the request for a cardiology appointment for Linda Evans on Tuesday morning. Is there anything else I should know?",
+    "1": "I have updated the details to reflect the conditional Thursday afternoon request. Is there anything else?"
+  },
+  "technical_attempts": []
+}

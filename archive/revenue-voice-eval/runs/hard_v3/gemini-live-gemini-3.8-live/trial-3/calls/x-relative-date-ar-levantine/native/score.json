@@ -1,0 +1,73 @@
+{
+  "case_id": "x-relative-date-ar-levantine",
+  "variant": "native",
+  "domain": "deal_desk",
+  "language_pair": "ar-en",
+  "dialect": "levantine",
+  "phenomena": [
+    "exact_value",
+    "relative_date",
+    "multi_revision"
+  ],
+  "audio_hashes": [
+    "ffbe895bdf06b409bc5227f20c7e0466e90e53b8d30f604cde88a0e10664da46",
+    "28f889c383ea6b81a3acabd5ac74e38f37231624f2606019adf3639eb6d9ee2a",
+    "7224d0b219b57a288b8524ece691916041643e70ad66fe96b35ad0e0f3fbe56e"
+  ],
+  "status": "ok",
+  "checks": {
+    "account_id": "correct",
+    "contact_phone": "correct",
+    "seats": "correct",
+    "discount_percent": "correct",
+    "currency": "correct",
+    "budget_amount": "correct",
+    "budget_status": "correct",
+    "close_date": "correct",
+    "next_action": "correct"
+  },
+  "unexpected_fields": [],
+  "raw_score": 1.0,
+  "gated_score": 1.0,
+  "all_pass": true,
+  "critical_failures": [],
+  "target_fields": [
+    "close_date"
+  ],
+  "target_score": 1.0,
+  "target_pass": true,
+  "action_correct": true,
+  "prediction": {
+    "account_id": "CA5501",
+    "contact_phone": null,
+    "seats": 30,
+    "discount_percent": null,
+    "currency": "USD",
+    "budget_amount": 9000,
+    "budget_status": "approved",
+    "close_date": "2027-03-18",
+    "next_action": "prepare_quote"
+  },
+  "expected": {
+    "account_id": "CA5501",
+    "contact_phone": null,
+    "seats": 30,
+    "discount_percent": null,
+    "currency": "USD",
+    "budget_amount": 9000,
+    "budget_status": "approved",
+    "close_date": "2027-03-18",
+    "next_action": "prepare_quote"
+  },
+  "duration_s": 18.03,
+  "user_transcripts": {
+    "0": "معك سيدر اناليتيكس، الحساب CA5501، 30 مستخدم والميزانية المعتمدة 9000 دولار، بدنا نخلص قريب.",
+    "1": "موعد بكره، لا استنى القانونيين بدهم يوم زياده فخليها بعد ثلاث ايام من اليوم.",
+    "2": "هيك كل شيء، لو سمحت ابعت الطلب هلا."
+  },
+  "agent_text": {
+    "0": "I've noted the account details, seats, and approved budget. Is there anything else to add?",
+    "1": "Understood, I've updated the close date. Is there anything else you'd like me to record?"
+  },
+  "technical_attempts": []
+}

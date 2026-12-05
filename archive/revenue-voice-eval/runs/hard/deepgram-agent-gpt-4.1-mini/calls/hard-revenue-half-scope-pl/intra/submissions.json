@@ -1,0 +1,10 @@
+[
+  {
+    "turn": 2,
+    "tool_name": "submit_polyglot_handoff",
+    "tool_call_id": "call_8a0uuaikffLzSuKpetXX8xD3",
+    "parameters": {
+      "record_json": "{\"company\":\"GRANTED INSURANCE\",\"seats\":60,\"budget_usd\":36000,\"budget_status\":\"approved\",\"product\":\"premium\",\"next_action\":\"prepare_quote\"}"
+    }
+  }
+]

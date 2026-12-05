@@ -1,0 +1,77 @@
+{
+  "case_id": "z-phone-seats-pl",
+  "variant": "english",
+  "domain": "deal_desk",
+  "language_pair": "pl-en",
+  "dialect": "standard",
+  "phenomena": [
+    "exact_value",
+    "stacked_values",
+    "multi_revision",
+    "code_switch_multi",
+    "native_numerals",
+    "negation"
+  ],
+  "audio_hashes": [
+    "7ce0d61bc0401e167102fe6a89d8349733f5c8b1a21bd155a48df86d31847f8b",
+    "8ded0aef22c68e050a17a1d4554e292aa22708156d9ae1a70252810e5c33b4a9",
+    "a495f2834323865e2e3dc1e7c7f7fa943490bbc1cdc03d7e3079e13bc1fd020b"
+  ],
+  "status": "ok",
+  "checks": {
+    "account_id": "correct",
+    "contact_phone": "correct",
+    "seats": "correct",
+    "discount_percent": "correct",
+    "currency": "correct",
+    "budget_amount": "correct",
+    "budget_status": "correct",
+    "close_date": "correct",
+    "next_action": "correct"
+  },
+  "unexpected_fields": [],
+  "raw_score": 1.0,
+  "gated_score": 1.0,
+  "all_pass": true,
+  "critical_failures": [],
+  "target_fields": [
+    "contact_phone",
+    "seats"
+  ],
+  "target_score": 1.0,
+  "target_pass": true,
+  "action_correct": true,
+  "prediction": {
+    "account_id": "WL3550",
+    "contact_phone": "604817922",
+    "seats": 112,
+    "discount_percent": null,
+    "currency": "PLN",
+    "budget_amount": 60000,
+    "budget_status": "approved",
+    "close_date": null,
+    "next_action": "prepare_quote"
+  },
+  "expected": {
+    "account_id": "WL3550",
+    "contact_phone": "604817922",
+    "seats": 112,
+    "discount_percent": null,
+    "currency": "PLN",
+    "budget_amount": 60000,
+    "budget_status": "approved",
+    "close_date": null,
+    "next_action": "prepare_quote"
+  },
+  "duration_s": 11.69,
+  "user_transcripts": {
+    "0": "Hi, this is Wawel Logistics, account W L three five five zero. Our approved budget is sixty thousand zlotys. Two updates.",
+    "1": "My number is six zero four, eight one seven, two two nine. No, the end is nine two two. And we need one hundred and twelve seats, not one hundred and twenty.",
+    "2": "That's all. Please submit the handoff now."
+  },
+  "agent_text": {
+    "0": "I've noted the account ID and the approved budget. Please go ahead with your updates.",
+    "1": "Got it. I've updated your phone number and the seat count. Is there anything else?"
+  },
+  "technical_attempts": []
+}

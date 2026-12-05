@@ -1,0 +1,10 @@
+[
+  {
+    "turn": 2,
+    "tool_name": "submit_polyglot_handoff",
+    "tool_call_id": "call_6734726457696306857",
+    "parameters": {
+      "record_json": "{\n  \"company\": \"Granite Insurance\",\n  \"seats\": 60,\n  \"budget_usd\": 36000,\n  \"budget_status\": \"approved\",\n  \"product\": \"premium\",\n  \"next_action\": \"prepare_quote\"\n}"
+    }
+  }
+]

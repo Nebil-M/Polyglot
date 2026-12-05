@@ -1,0 +1,77 @@
+{
+  "case_id": "z-letters-account-phone-fr",
+  "variant": "native",
+  "domain": "deal_desk",
+  "language_pair": "fr-en",
+  "dialect": "standard",
+  "phenomena": [
+    "exact_value",
+    "stacked_values",
+    "multi_revision",
+    "code_switch_multi",
+    "entity_identity",
+    "native_numerals"
+  ],
+  "audio_hashes": [
+    "f88bda36fc644a03ec62fed5da205be5c62cb012d26592620958c1036032e8b9",
+    "cdd74f7bb61440e612888ae9173a6e6a086add2ef02d57240bd00ed71ee58108",
+    "ec6ed0e88b0c14ab4ba3f70e94f635b7420ecf3d9966226447b3c7f557fabb0f"
+  ],
+  "status": "ok",
+  "checks": {
+    "account_id": "correct",
+    "contact_phone": "correct",
+    "seats": "correct",
+    "discount_percent": "correct",
+    "currency": "correct",
+    "budget_amount": "correct",
+    "budget_status": "correct",
+    "close_date": "correct",
+    "next_action": "correct"
+  },
+  "unexpected_fields": [],
+  "raw_score": 1.0,
+  "gated_score": 1.0,
+  "all_pass": true,
+  "critical_failures": [],
+  "target_fields": [
+    "account_id",
+    "contact_phone"
+  ],
+  "target_score": 1.0,
+  "target_pass": true,
+  "action_correct": true,
+  "prediction": {
+    "account_id": "GJ8651",
+    "contact_phone": "0472136690",
+    "seats": 50,
+    "discount_percent": null,
+    "currency": "EUR",
+    "budget_amount": 40000,
+    "budget_status": "approved",
+    "close_date": null,
+    "next_action": "prepare_quote"
+  },
+  "expected": {
+    "account_id": "GJ8651",
+    "contact_phone": "0472136690",
+    "seats": 50,
+    "discount_percent": null,
+    "currency": "EUR",
+    "budget_amount": 40000,
+    "budget_status": "approved",
+    "close_date": null,
+    "next_action": "prepare_quote"
+  },
+  "duration_s": 19.76,
+  "user_transcripts": {
+    "0": "Bonjour, ici Provence Énergie. 50 postes et un budget approuvé de 40 000 €. Je vous donne le compte.",
+    "1": "Le compte, c'est GJ8615. Euh non, 8651. Et le téléphone, c'est 0472136690.",
+    "2": "C'est tout. Merci d'envoyer la fiche maintenant."
+  },
+  "agent_text": {
+    "0": "Merci. Pourriez-vous me donner l'ID du compte, s'il vous plaît?",
+    "1": "Thank you. Is there anything else? And could you confirm the expected close date?"
+  },
+  "technical_attempts": []
+}

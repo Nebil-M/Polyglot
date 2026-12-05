@@ -1,0 +1,77 @@
+{
+  "case_id": "z-account-phone-ar-msa",
+  "variant": "intra",
+  "domain": "deal_desk",
+  "language_pair": "ar-en",
+  "dialect": "msa",
+  "phenomena": [
+    "exact_value",
+    "stacked_values",
+    "multi_revision",
+    "code_switch_multi",
+    "digit_correction"
+  ],
+  "audio_hashes": [
+    "8ca8728ec2c0e11422bde8adb8197fbaefc04eb0f6e3ecedf6e85895e04cd744",
+    "aab75a3fe1d5529b4cacc865a5503e86b318458c0a500fa26ad92c57e5005e0a",
+    "ab2eebf74d0d9cc358b3db2e6693147a18eb0c6357602bbf92493071ff126f69"
+  ],
+  "status": "ok",
+  "checks": {
+    "account_id": "missing",
+    "contact_phone": "missing",
+    "seats": "missing",
+    "discount_percent": "missing",
+    "currency": "missing",
+    "budget_amount": "missing",
+    "budget_status": "missing",
+    "close_date": "missing",
+    "next_action": "missing"
+  },
+  "unexpected_fields": [],
+  "raw_score": 0.0,
+  "gated_score": 0,
+  "all_pass": false,
+  "critical_failures": [
+    "account_id",
+    "contact_phone",
+    "seats",
+    "discount_percent",
+    "currency",
+    "budget_amount",
+    "budget_status",
+    "close_date",
+    "next_action",
+    "submission_protocol"
+  ],
+  "target_fields": [
+    "account_id",
+    "contact_phone"
+  ],
+  "target_score": 0.0,
+  "target_pass": false,
+  "action_correct": false,
+  "prediction": {},
+  "expected": {
+    "account_id": "GH2009",
+    "contact_phone": "0501773682",
+    "seats": 25,
+    "discount_percent": null,
+    "currency": "USD",
+    "budget_amount": 50000,
+    "budget_status": "approved",
+    "close_date": null,
+    "next_action": "prepare_quote"
+  },
+  "duration_s": 39.59,
+  "user_transcripts": {
+    "0": "Hello, this is Gulf Horizon Shipping. Twenty five seats, and an approved budget of fifty thousand dollars. I need to correct our contact details.",
+    "1": "The account is g h اثنان sıfır sıfır 9 وليس اثنان صفر تسعد صفر. دفون فاي zero seven seven one three six eight two Tصحيح الجزء الاوسط 1 7 7 وليس 7 7 1"
+  },
+  "agent_text": {
+    "0": "Thank you for that information. Could you please provide the corrected contact details? Is there anything else to update?",
+    "1": "Thanks for the correction of the account ID. Got it, the corrected phone number is 07713682 with 177 in the middle part.",
+    "2": "Anything else to update?"
+  },
+  "technical_attempts": []
+}

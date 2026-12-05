@@ -1,0 +1,82 @@
+{
+  "case_id": "z-account-seats-budget-ar-gulf",
+  "variant": "mixed",
+  "domain": "deal_desk",
+  "language_pair": "ar-en",
+  "dialect": "gulf",
+  "phenomena": [
+    "exact_value",
+    "stacked_values",
+    "multi_revision",
+    "code_switch_multi",
+    "currency"
+  ],
+  "audio_hashes": [
+    "fc5136ccee30f2c892c6ad77cb5c572ff493c9d359bf230984f0e2b18bb256e2",
+    "385710708702277ba3ab7a09bb309d877699f77747cb9edd9baefdd2ab670554",
+    "c6a13786641d757b258b47d0bfa866a28abd2b38399ebe65b8b646276cf69352"
+  ],
+  "status": "ok",
+  "checks": {
+    "account_id": "wrong",
+    "contact_phone": "correct",
+    "seats": "wrong",
+    "discount_percent": "correct",
+    "currency": "correct",
+    "budget_amount": "correct",
+    "budget_status": "correct",
+    "close_date": "correct",
+    "next_action": "correct"
+  },
+  "unexpected_fields": [],
+  "raw_score": 0.7777777777777778,
+  "gated_score": 0.0,
+  "all_pass": false,
+  "critical_failures": [
+    "account_id",
+    "seats"
+  ],
+  "target_fields": [
+    "account_id",
+    "seats",
+    "budget_amount",
+    "currency"
+  ],
+  "target_score": 0.5,
+  "target_pass": false,
+  "action_correct": true,
+  "prediction": {
+    "account_id": "NiceRetail",
+    "contact_phone": null,
+    "seats": 45,
+    "discount_percent": null,
+    "currency": "SAR",
+    "budget_amount": 90000,
+    "budget_status": "approved",
+    "close_date": null,
+    "next_action": "prepare_quote"
+  },
+  "expected": {
+    "account_id": "NR5813",
+    "contact_phone": null,
+    "seats": 54,
+    "discount_percent": null,
+    "currency": "SAR",
+    "budget_amount": 90000,
+    "budget_status": "approved",
+    "close_date": null,
+    "next_action": "prepare_quote"
+  },
+  "duration_s": 29.09,
+  "user_transcripts": {
+    "0": "Hi. This is Nice Retail. Quick update on our deal. A few numbers changed.",
+    "1": "Elحساب, n r - خمسه. 8 3 1 لا اسف. 5 1 تلاته. المستخدمين من 40 الي 45 لا. 54. والميزانيه 90 1000 ريال. معتمده.",
+    "2": "That's all. Please submit the handoff now."
+  },
+  "agent_text": {
+    "0": "Hello! Please go ahead and provide the updated numbers for your deal.",
+    "1": "I heard you mention something about the account and numbers: \"خمسه. So the number of seats has changed from 40 to 45. Thank you for the update.",
+    "2": "The budget is 90,000 SAR and it is approved. The handoff has been submitted with 45 seats, a budget of 90,000 SAR approved, and next action is to prepare the quote."
+  },
+  "technical_attempts": []
+}

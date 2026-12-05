@@ -45,6 +45,8 @@ def clean(rule: Optional[str], value: Any) -> Any:
     text = str(value)
     if rule == "digits":
         return re.sub(r"[^0-9]", "", text)
+    if rule == "name":
+        return re.sub(r"[\W_]+", "", text.casefold())
     if rule == "alnum":
         return re.sub(r"[^A-Za-z0-9]", "", text).upper()
     found = re.search(r"\d{4}-\d{2}-\d{2}", text)
@@ -86,7 +88,7 @@ def score(record: CallRecord, submissions: List[dict]) -> ScoreResult:
     for name, expected in record.expected.items():
         rule = record.fields[name].normalize
         got = submitted.get(name)
-        if matches(clean(rule, got), clean(rule, expected)):
+        if any(matches(clean(rule, got), clean(rule, answer)) for answer in [expected, *record.accept.get(name, [])]):
             labels[name] = "correct"
         else:
             labels[name] = "missed" if got is None else "wrong"

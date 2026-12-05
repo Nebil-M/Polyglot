@@ -9,8 +9,8 @@ voice: CwhRBWXzGAHq8TQ4Fs17
 finish: That's all. Please submit the handoff now.
 # The handoff form the model fills in. Each field is `text`, `integer` or a list of allowed values; any field may be left empty.
 fields:
-  caller: {type: text, description: Caller name.}
-  patient: {type: text, description: Patient name.}
+  caller: {type: text, normalize: name, description: Caller name.}
+  patient: {type: text, normalize: name, description: Patient name.}
   request: {type: [book, reschedule, cancel], description: Request.}
   department: {type: [neurology, cardiology, orthopedics, dermatology], description: Department.}
   day: {type: [monday, tuesday, wednesday, thursday, friday], description: Day.}

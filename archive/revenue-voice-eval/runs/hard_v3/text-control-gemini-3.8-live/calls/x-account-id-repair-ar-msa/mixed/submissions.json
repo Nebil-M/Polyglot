@@ -1,0 +1,10 @@
+[
+  {
+    "turn": 2,
+    "tool_name": "submit_polyglot_handoff",
+    "tool_call_id": "call_9829680053359721880",
+    "parameters": {
+      "record_json": "{\n  \"account_id\": \"GR4069\",\n  \"contact_phone\": null,\n  \"seats\": 100,\n  \"discount_percent\": null,\n  \"currency\": \"USD\",\n  \"budget_amount\": 30000,\n  \"budget_status\": \"approved\",\n  \"close_date\": null,\n  \"next_action\": \"prepare_quote\"\n}"
+    }
+  }
+]

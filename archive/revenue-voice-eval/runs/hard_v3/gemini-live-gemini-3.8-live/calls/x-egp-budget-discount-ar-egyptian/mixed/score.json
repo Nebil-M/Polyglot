@@ -1,0 +1,76 @@
+{
+  "case_id": "x-egp-budget-discount-ar-egyptian",
+  "variant": "mixed",
+  "domain": "deal_desk",
+  "language_pair": "ar-en",
+  "dialect": "egyptian",
+  "phenomena": [
+    "exact_value",
+    "currency",
+    "native_numerals",
+    "negation"
+  ],
+  "audio_hashes": [
+    "ae43774ae57409089e47f6fa5b8648d29344df91fa2c7d48440c24274f3fea72",
+    "3e3d01f033b8eae0401d97a4a51b69b9221975825863ef01212f36ae31870b6b",
+    "1a9aa668b08eb0ca4ab232399b8c37e6f9786d23054ede2d255b3b2e28511d2e"
+  ],
+  "status": "ok",
+  "checks": {
+    "account_id": "correct",
+    "contact_phone": "correct",
+    "seats": "correct",
+    "discount_percent": "correct",
+    "currency": "correct",
+    "budget_amount": "correct",
+    "budget_status": "correct",
+    "close_date": "correct",
+    "next_action": "correct"
+  },
+  "unexpected_fields": [],
+  "raw_score": 1.0,
+  "gated_score": 1.0,
+  "all_pass": true,
+  "critical_failures": [],
+  "target_fields": [
+    "currency",
+    "budget_amount",
+    "discount_percent"
+  ],
+  "target_score": 1.0,
+  "target_pass": true,
+  "action_correct": true,
+  "prediction": {
+    "account_id": "NF3318",
+    "contact_phone": null,
+    "seats": 60,
+    "discount_percent": 12,
+    "currency": "EGP",
+    "budget_amount": 250000,
+    "budget_status": "approved",
+    "close_date": null,
+    "next_action": "prepare_quote"
+  },
+  "expected": {
+    "account_id": "NF3318",
+    "contact_phone": null,
+    "seats": 60,
+    "discount_percent": 12,
+    "currency": "EGP",
+    "budget_amount": 250000,
+    "budget_status": "approved",
+    "close_date": null,
+    "next_action": "prepare_quote"
+  },
+  "duration_s": 15.9,
+  "user_transcripts": {
+    "0": "This is Nile Foods, account NF3318. We need 60 seats. Let me confirm the budget for you.",
+    "1": "الميزانية المعتمدة 250,000 جنيه مصري مش دولار واحنا متوقعين خصم 12%.",
+    "2": "That's all. Please submit the handoff now."
+  },
+  "agent_text": {
+    "0": "Got it, I have logged the account and seat count. Please go ahead with the budget details.",
+    "1": "Thank you for those updates. Is there anything else I can help you with?"
+  },
+  "technical_attempts": []
+}

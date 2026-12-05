@@ -9,8 +9,8 @@ voice: CwhRBWXzGAHq8TQ4Fs17
 finish: That's all. Please submit the handoff now.
 # The handoff form the model fills in. Each field is `text`, `integer` or a list of allowed values; any field may be left empty.
 fields:
-  project: {type: text, description: Project name.}
-  owner: {type: text, description: Person name.}
+  project: {type: text, normalize: name, description: Project name.}
+  owner: {type: text, normalize: name, description: Person name.}
   task: {type: [send_report, review_design, update_budget, prepare_demo], description: Task.}
   deadline: {type: [monday, tuesday, wednesday, thursday, friday], description: Deadline.}
   commitment: {type: [confirmed, tentative, unresolved], description: Commitment.}

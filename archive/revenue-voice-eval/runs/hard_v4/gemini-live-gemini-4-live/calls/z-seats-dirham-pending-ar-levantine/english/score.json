@@ -1,0 +1,79 @@
+{
+  "case_id": "z-seats-dirham-pending-ar-levantine",
+  "variant": "english",
+  "domain": "deal_desk",
+  "language_pair": "ar-en",
+  "dialect": "levantine",
+  "phenomena": [
+    "exact_value",
+    "stacked_values",
+    "multi_revision",
+    "code_switch_multi",
+    "currency",
+    "conditional_consent"
+  ],
+  "audio_hashes": [
+    "98fce9446877ed46c2d2308df10b056afff69688043f7d9efc5ba2be8c15367f",
+    "2d436c572c97d53a0703510d71e0e69201d0ccc8ac4e0e1a16450351f7a6b51a",
+    "ed69d08bf7c26e223d7b19f0a8fdfbd35b3bfbb37595d0210233d8bdcbcf2c2d"
+  ],
+  "status": "ok",
+  "checks": {
+    "account_id": "correct",
+    "contact_phone": "correct",
+    "seats": "correct",
+    "discount_percent": "correct",
+    "currency": "correct",
+    "budget_amount": "correct",
+    "budget_status": "correct",
+    "close_date": "correct",
+    "next_action": "correct"
+  },
+  "unexpected_fields": [],
+  "raw_score": 1.0,
+  "gated_score": 1.0,
+  "all_pass": true,
+  "critical_failures": [],
+  "target_fields": [
+    "seats",
+    "budget_amount",
+    "currency",
+    "budget_status"
+  ],
+  "target_score": 1.0,
+  "target_pass": true,
+  "action_correct": true,
+  "prediction": {
+    "account_id": "CB7442",
+    "contact_phone": null,
+    "seats": 77,
+    "discount_percent": null,
+    "currency": "AED",
+    "budget_amount": 314000,
+    "budget_status": "pending",
+    "close_date": null,
+    "next_action": "confirm_budget"
+  },
+  "expected": {
+    "account_id": "CB7442",
+    "contact_phone": null,
+    "seats": 77,
+    "discount_percent": null,
+    "currency": "AED",
+    "budget_amount": 314000,
+    "budget_status": "pending",
+    "close_date": null,
+    "next_action": "confirm_budget"
+  },
+  "duration_s": 15.17,
+  "user_transcripts": {
+    "0": "Hi, this is Cedar Bank, account CB7442. I have the final numbers.",
+    "1": "70 seats, actually 77. The budget is 340,000 dirhams. Sorry, 314,000. Emirati dirhams. But it's not approved yet. Finance still has to sign.",
+    "2": "That's all. Please submit the handoff now."
+  },
+  "agent_text": {
+    "0": "I have noted your account details. Please go ahead with the final numbers.",
+    "1": "Got it, I have updated those figures. Is there anything else you need to add?"
+  },
+  "technical_attempts": []
+}

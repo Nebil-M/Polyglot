@@ -1,0 +1,10 @@
+[
+  {
+    "turn": 2,
+    "tool_name": "submit_polyglot_handoff",
+    "tool_call_id": "call_16728956142283240561",
+    "parameters": {
+      "record_json": "{\"account_id\":\"SE8820\",\"contact_phone\":null,\"seats\":20,\"discount_percent\":null,\"currency\":\"AED\",\"budget_amount\":40000,\"budget_status\":\"approved\",\"close_date\":null,\"next_action\":\"prepare_quote\"}"
+    }
+  }
+]

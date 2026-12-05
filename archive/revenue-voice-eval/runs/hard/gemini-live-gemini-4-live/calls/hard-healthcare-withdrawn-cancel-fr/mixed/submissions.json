@@ -1,0 +1,10 @@
+[
+  {
+    "turn": 2,
+    "tool_name": "submit_polyglot_handoff",
+    "tool_call_id": "call_6529835612662849850",
+    "parameters": {
+      "record_json": "{\"caller\": \"Tom Baker\", \"patient\": \"Tom Baker\", \"request\": \"reschedule\", \"department\": \"dermatology\", \"day\": \"friday\", \"time\": \"morning\", \"availability\": \"firm\", \"next_action\": \"check_slots\"}"
+    }
+  }
+]

@@ -1,0 +1,75 @@
+{
+  "case_id": "y-middle-group-phone-pl",
+  "variant": "intra",
+  "domain": "deal_desk",
+  "language_pair": "pl-en",
+  "dialect": "standard",
+  "phenomena": [
+    "exact_value",
+    "digit_correction",
+    "native_numerals"
+  ],
+  "audio_hashes": [
+    "1e162f574f024381ac6116469320bf2fc7a40e91df4fa4ff8159f913d506c607",
+    "32437db642d49b3be6ce549c59becbdfb8ab9b86b19e28314c31ff60be62a096",
+    "d65ba3bc88be0f0975cf7da4baecb608d8a119cef547e833b23db845c215bf3d"
+  ],
+  "status": "ok",
+  "checks": {
+    "account_id": "correct",
+    "contact_phone": "wrong",
+    "seats": "correct",
+    "discount_percent": "correct",
+    "currency": "correct",
+    "budget_amount": "correct",
+    "budget_status": "correct",
+    "close_date": "correct",
+    "next_action": "correct"
+  },
+  "unexpected_fields": [],
+  "raw_score": 0.8888888888888888,
+  "gated_score": 0.0,
+  "all_pass": false,
+  "critical_failures": [
+    "contact_phone"
+  ],
+  "target_fields": [
+    "contact_phone"
+  ],
+  "target_score": 0.0,
+  "target_pass": false,
+  "action_correct": true,
+  "prediction": {
+    "account_id": "VM2268",
+    "contact_phone": "501230456",
+    "seats": 50,
+    "discount_percent": null,
+    "currency": "PLN",
+    "budget_amount": 19000,
+    "budget_status": "approved",
+    "close_date": null,
+    "next_action": "prepare_quote"
+  },
+  "expected": {
+    "account_id": "VM2268",
+    "contact_phone": "501213456",
+    "seats": 50,
+    "discount_percent": null,
+    "currency": "PLN",
+    "budget_amount": 19000,
+    "budget_status": "approved",
+    "close_date": null,
+    "next_action": "prepare_quote"
+  },
+  "duration_s": 16.71,
+  "user_transcripts": {
+    "0": "Hi, this is Vistula Media, account VM2268, 50 seats, and our approved budget is 19,000 zlotys. Here's my number.",
+    "1": "501230456",
+    "2": "That's all. Please submit the handoff now."
+  },
+  "agent_text": {
+    "0": "Thank you for those details. Could you please provide the contact phone number?",
+    "1": "Thank you. I have recorded all the details. Is there anything else you would like to add or correct?"
+  },
+  "technical_attempts": []
+}

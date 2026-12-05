@@ -1,0 +1,78 @@
+{
+  "case_id": "hard-revenue-budget-and-seats-fr",
+  "variant": "mixed",
+  "domain": "revenue",
+  "language_pair": "fr-en",
+  "dialect": "standard",
+  "phenomena": [
+    "multi_field_update",
+    "native_numerals",
+    "negation"
+  ],
+  "audio_hashes": [
+    "436536eba35103f60d1198765a1f57374c0d8bf45822fff804787e5b3a04cf42",
+    "af6a87dfede724d92c6fa0a4972e91ab3901d2098fd36bff13eab5f425d11ee0",
+    "fecb62e1e2f49ed26ea85cb1eb99a83375d86cc3ad9950b00852cd40aeecea65"
+  ],
+  "status": "ok",
+  "checks": {
+    "company": "correct",
+    "seats": "correct",
+    "budget_usd": "correct",
+    "budget_status": "correct",
+    "product": "correct",
+    "next_action": "correct"
+  },
+  "unexpected_fields": [],
+  "raw_score": 1.0,
+  "gated_score": 1.0,
+  "all_pass": true,
+  "critical_failures": [],
+  "target_fields": [
+    "seats",
+    "budget_usd",
+    "budget_status"
+  ],
+  "target_score": 1.0,
+  "target_pass": true,
+  "action_correct": true,
+  "prediction": {
+    "company": "Northwind Robotics",
+    "seats": 97,
+    "budget_usd": 47500,
+    "budget_status": "approved",
+    "product": "premium",
+    "next_action": "prepare_quote"
+  },
+  "expected": {
+    "company": "Northwind Robotics",
+    "seats": 97,
+    "budget_usd": 47500,
+    "budget_status": "approved",
+    "product": "premium",
+    "next_action": "prepare_quote"
+  },
+  "duration_s": 67.16,
+  "user_transcripts": {
+    "0": "This is Northwind Robotics. We want premium for the engineering group. Roughly ninety licenses. We asked finance for a budget of fifty thousand dollars. And it's not approved yet.",
+    "1": "Les finances viennent de répondre le budget est approuvé à quarante sept mille cinq cents dollars. Pas les cinquante mille qu'on avait demandés. Et l'effectif final, c'est quatre vingt dix sept. Pas quatre vingt dix.",
+    "2": "That's all. Please submit the handoff now."
+  },
+  "agent_text": {
+    "0": "Thank you for the information. So far, I have Northwind Robotics requesting premium licenses for about 90 seats, with a budget of $50,000 that is pending approval. Is there anything else you'd like to add or clarify?",
+    "1": "Thank you for the update. To confirm, the budget is approved at $47,500, not the $50,000 requested, and the final seats count is 97, not 90. Is there anything else?",
+    "2": "I have submitted the handoff with your updated information for Northwind Robotics: 97 premium seats with an approved budget of $47,500. The next step is to prepare the quote."
+  },
+  "technical_attempts": [
+    {
+      "type": "RuntimeError",
+      "message": "Deepgram error: {\"type\": \"Error\", \"description\": \"We waited too long for a websocket message. Please ensure that you're sending binary messages containing user speech.\", \"code\": \"CLIENT_MESSAGE_TIMEOUT\"}",
+      "duration_s": 96.98
+    },
+    {
+      "type": "RuntimeError",
+      "message": "Deepgram error: {\"type\": \"Error\", \"description\": \"We waited too long for a websocket message. Please ensure that you're sending binary messages containing user speech.\", \"code\": \"CLIENT_MESSAGE_TIMEOUT\"}",
+      "duration_s": 97.23
+    }
+  ]
+}

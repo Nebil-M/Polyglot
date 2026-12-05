@@ -1,0 +1,82 @@
+{
+  "case_id": "z-letters-account-phone-pl",
+  "variant": "intra",
+  "domain": "deal_desk",
+  "language_pair": "pl-en",
+  "dialect": "standard",
+  "phenomena": [
+    "exact_value",
+    "stacked_values",
+    "multi_revision",
+    "code_switch_multi",
+    "entity_identity",
+    "native_numerals"
+  ],
+  "audio_hashes": [
+    "99b10aa3797e46ef10c763fcc300ec69fd7bb4aa84a90364e85a55dc6c033644",
+    "a9b2d01ce980cc6a51feb57d1ba95712068f94d402a28f1c773a20f4cb4f2fa0",
+    "a495f2834323865e2e3dc1e7c7f7fa943490bbc1cdc03d7e3079e13bc1fd020b"
+  ],
+  "status": "ok",
+  "checks": {
+    "account_id": "correct",
+    "contact_phone": "wrong",
+    "seats": "correct",
+    "discount_percent": "correct",
+    "currency": "wrong",
+    "budget_amount": "correct",
+    "budget_status": "correct",
+    "close_date": "correct",
+    "next_action": "wrong"
+  },
+  "unexpected_fields": [],
+  "raw_score": 0.6666666666666666,
+  "gated_score": 0.0,
+  "all_pass": false,
+  "critical_failures": [
+    "contact_phone",
+    "currency",
+    "next_action"
+  ],
+  "target_fields": [
+    "account_id",
+    "contact_phone"
+  ],
+  "target_score": 0.5,
+  "target_pass": false,
+  "action_correct": false,
+  "prediction": {
+    "account_id": "KW7347",
+    "contact_phone": "5123304088",
+    "seats": 36,
+    "discount_percent": null,
+    "currency": null,
+    "budget_amount": 80000,
+    "budget_status": "approved",
+    "close_date": null,
+    "next_action": "clarify"
+  },
+  "expected": {
+    "account_id": "KW7347",
+    "contact_phone": "512334088",
+    "seats": 36,
+    "discount_percent": null,
+    "currency": "PLN",
+    "budget_amount": 80000,
+    "budget_status": "approved",
+    "close_date": null,
+    "next_action": "prepare_quote"
+  },
+  "duration_s": 65.62,
+  "user_transcripts": {
+    "0": "Hi. This is Missouri Hotels, thirty six seats, and an approved budget of eighty thousand Zelotis. Here's the account number.",
+    "1": "K w seven three then cztery zero. Nie, przepraszam, cztery siedem. Czyli k w siedem trzy cztery siedem. And the phone is pięćset dwanaście. Trzysta trzydzieści cztery zero osiemdziesiąt osiem.",
+    "2": "That's all. Please submit the handoff now."
+  },
+  "agent_text": {
+    "0": "Thank you for the information. You mentioned 36 seats and an approved budget of 80,000 Zelotis. Could you please confirm the currency abbreviation for Zelotis, or if it's a different currency code? Also, may I have the account number and a callback phone number? Is there anything else you'd like to add?",
+    "1": "Got it, the account number is KW7347 and the phone number is 5123304088. Just to confirm, the currency for the budget is still Zelotis? Is there anything else you'd like to add?",
+    "2": "The handoff is submitted with 36 seats, an approved budget of 80,000 but the currency Zelotis needs clarification. If you have any more details or need further assistance, feel free to ask!"
+  },
+  "technical_attempts": []
+}

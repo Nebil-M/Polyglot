@@ -1,0 +1,78 @@
+{
+  "case_id": "z-phone-seats-vigesimal-fr",
+  "variant": "mixed",
+  "domain": "deal_desk",
+  "language_pair": "fr-en",
+  "dialect": "standard",
+  "phenomena": [
+    "exact_value",
+    "stacked_values",
+    "multi_revision",
+    "code_switch_multi",
+    "native_numerals"
+  ],
+  "audio_hashes": [
+    "623c0b1cb102cb7eb7cb1726d4772f2a385b0762d47092148674cafd8c8bbedb",
+    "b1ca82ee57aada2c41d318cf009f0db5d74b7197f18a1b4ce2bf4c94149f9a8a",
+    "00387908f981af853d08cff811356bdca374266a57408bc6f612dbb20a2aa7b7"
+  ],
+  "status": "ok",
+  "checks": {
+    "account_id": "correct",
+    "contact_phone": "wrong",
+    "seats": "correct",
+    "discount_percent": "correct",
+    "currency": "correct",
+    "budget_amount": "correct",
+    "budget_status": "correct",
+    "close_date": "correct",
+    "next_action": "correct"
+  },
+  "unexpected_fields": [],
+  "raw_score": 0.8888888888888888,
+  "gated_score": 0.0,
+  "all_pass": false,
+  "critical_failures": [
+    "contact_phone"
+  ],
+  "target_fields": [
+    "contact_phone",
+    "seats"
+  ],
+  "target_score": 0.5,
+  "target_pass": false,
+  "action_correct": true,
+  "prediction": {
+    "account_id": "LS4179",
+    "contact_phone": "0697718081",
+    "seats": 76,
+    "discount_percent": null,
+    "currency": "EUR",
+    "budget_amount": 35000,
+    "budget_status": "approved",
+    "close_date": null,
+    "next_action": "prepare_quote"
+  },
+  "expected": {
+    "account_id": "LS4179",
+    "contact_phone": "0697718199",
+    "seats": 76,
+    "discount_percent": null,
+    "currency": "EUR",
+    "budget_amount": 35000,
+    "budget_status": "approved",
+    "close_date": null,
+    "next_action": "prepare_quote"
+  },
+  "duration_s": 12.38,
+  "user_transcripts": {
+    "0": "Hi, this is Lumière Studios, account L S four one seven nine. Our approved budget is thirty-five thousand euros. Here are the updates.",
+    "1": "Mon numéro, c'est zéro six, quatre-vingt-dix-sept, soixante et onze, quatre-vingts, quatre-vingt-dix-neuf. Pardon, pas quatre-vingts, quatre-vingt-un. Et il nous faut quatre-vingt-seize postes, non, soixante-seize.",
+    "2": "That's all. Please submit the handoff now."
+  },
+  "agent_text": {
+    "0": "I have noted the account and the approved budget details. Please provide any updates.",
+    "1": "I've updated the phone number and seat count. Is there anything else I should know?"
+  },
+  "technical_attempts": []
+}

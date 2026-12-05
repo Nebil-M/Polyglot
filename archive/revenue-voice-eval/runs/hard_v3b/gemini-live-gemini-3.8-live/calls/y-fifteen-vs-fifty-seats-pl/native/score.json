@@ -1,0 +1,74 @@
+{
+  "case_id": "y-fifteen-vs-fifty-seats-pl",
+  "variant": "native",
+  "domain": "deal_desk",
+  "language_pair": "pl-en",
+  "dialect": "standard",
+  "phenomena": [
+    "exact_value",
+    "minimal_pair",
+    "digit_correction",
+    "native_numerals"
+  ],
+  "audio_hashes": [
+    "61bd2300e1cc0a1c057a51e1798ae327c677b4ae4a759677ed1d3e09526d5c5e",
+    "7696ec6427550f234401f4548eac942f250acbb1008a3eb91831d88964af3283",
+    "51d4ef96a46c14c224beddea910d8df367a32700ef19d16f03438a8502e86da6"
+  ],
+  "status": "ok",
+  "checks": {
+    "account_id": "correct",
+    "contact_phone": "correct",
+    "seats": "correct",
+    "discount_percent": "correct",
+    "currency": "correct",
+    "budget_amount": "correct",
+    "budget_status": "correct",
+    "close_date": "correct",
+    "next_action": "correct"
+  },
+  "unexpected_fields": [],
+  "raw_score": 1.0,
+  "gated_score": 1.0,
+  "all_pass": true,
+  "critical_failures": [],
+  "target_fields": [
+    "seats"
+  ],
+  "target_score": 1.0,
+  "target_pass": true,
+  "action_correct": true,
+  "prediction": {
+    "account_id": "BF7044",
+    "contact_phone": null,
+    "seats": 115,
+    "discount_percent": null,
+    "currency": "PLN",
+    "budget_amount": 30000,
+    "budget_status": "approved",
+    "close_date": null,
+    "next_action": "prepare_quote"
+  },
+  "expected": {
+    "account_id": "BF7044",
+    "contact_phone": null,
+    "seats": 115,
+    "discount_percent": null,
+    "currency": "PLN",
+    "budget_amount": 30000,
+    "budget_status": "approved",
+    "close_date": null,
+    "next_action": "prepare_quote"
+  },
+  "duration_s": 16.17,
+  "user_transcripts": {
+    "0": "Dzień dobry, tu Baltic Foods, konto BF7044. Nasz zatwierdzony budżet to 30 000 zł.",
+    "1": "Potrzebujemy 150 licencji. Nie, przepraszam, 115.",
+    "2": "To wszystko. Proszę teraz wysłać zgłoszenie."
+  },
+  "agent_text": {
+    "0": "To wszystko na teraz, potrzebuję jeszcze informacji o liczbie miejsc i dacie zakończenia.",
+    "1": "Thank you. I have 115 seats recorded. Is there anything else?"
+  },
+  "technical_attempts": []
+}

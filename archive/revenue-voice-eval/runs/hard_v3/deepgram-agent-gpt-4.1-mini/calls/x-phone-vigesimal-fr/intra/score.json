@@ -1,0 +1,76 @@
+{
+  "case_id": "x-phone-vigesimal-fr",
+  "variant": "intra",
+  "domain": "deal_desk",
+  "language_pair": "fr-en",
+  "dialect": "standard",
+  "phenomena": [
+    "exact_value",
+    "digit_correction",
+    "native_numerals"
+  ],
+  "audio_hashes": [
+    "061230bab9cfdc3b20122183f2564bef5185c5fd0a7fa595329b0fba15f41029",
+    "8b85488037468a2c48145bee2ac827c07621255a6ac32029607349aab5f68213",
+    "cbcf70b48010a3fb57eafd81d1175ff84c57ab15d0adde89d1916f2263844a99"
+  ],
+  "status": "ok",
+  "checks": {
+    "account_id": "correct",
+    "contact_phone": "wrong",
+    "seats": "correct",
+    "discount_percent": "correct",
+    "currency": "correct",
+    "budget_amount": "correct",
+    "budget_status": "correct",
+    "close_date": "correct",
+    "next_action": "correct"
+  },
+  "unexpected_fields": [],
+  "raw_score": 0.8888888888888888,
+  "gated_score": 0.0,
+  "all_pass": false,
+  "critical_failures": [
+    "contact_phone"
+  ],
+  "target_fields": [
+    "contact_phone"
+  ],
+  "target_score": 0.0,
+  "target_pass": false,
+  "action_correct": true,
+  "prediction": {
+    "account_id": "nw8112",
+    "contact_phone": "0678910422",
+    "seats": 50,
+    "discount_percent": null,
+    "currency": "EUR",
+    "budget_amount": 20000,
+    "budget_status": "approved",
+    "close_date": null,
+    "next_action": "prepare_quote"
+  },
+  "expected": {
+    "account_id": "NW8112",
+    "contact_phone": "0668910422",
+    "seats": 50,
+    "discount_percent": null,
+    "currency": "EUR",
+    "budget_amount": 20000,
+    "budget_status": "approved",
+    "close_date": null,
+    "next_action": "prepare_quote"
+  },
+  "duration_s": 47.07,
+  "user_transcripts": {
+    "0": "Hello? This is Northwind Robotics, account n w eight one one two. Fifty seats, Our approved budget is twenty thousand euros. Here's my direct line.",
+    "1": "Hitz zéro six, soixante dix huit, quatre vingt onze, zéro quatre, vingt deux. Pardon pas soixante dix huit. Soixante huit.",
+    "2": "That's all. Please submit the handoff now."
+  },
+  "agent_text": {
+    "0": "Hello! Thank you for the information. Just to confirm: \n- Account ID: nw8112\n- Seats: 50\n- Budget Amount: 20,000\n- Currency: EUR\n- Budget Status: approved\n- Contact Phone: null (Please provide your direct line digits only if you'd like it recorded)\n\nIs there anything else you'd like to add or correct?",
+    "1": "Thank you for the phone number: 0678910422. Is there anything else you'd like to add or correct?",
+    "2": "The handoff has been submitted with the details provided. If you need further assistance, feel free to reach out!"
+  },
+  "technical_attempts": []
+}

@@ -1,0 +1,73 @@
+{
+  "case_id": "x-phone-hundreds-pl",
+  "variant": "english",
+  "domain": "deal_desk",
+  "language_pair": "pl-en",
+  "dialect": "standard",
+  "phenomena": [
+    "exact_value",
+    "digit_correction",
+    "native_numerals"
+  ],
+  "audio_hashes": [
+    "fadae3c6ca83dee6bc2cd09ea2bd17fa741d5fa62bef606852a61b51294a7d0c",
+    "97d8b8246af05e8564fd4da382b138d5217bd493206f257eb86b6e526b069885",
+    "fa3618783a8908087d974fe925eb3ae85978e1cc86202192e5fbcbafb09345c7"
+  ],
+  "status": "ok",
+  "checks": {
+    "account_id": "correct",
+    "contact_phone": "correct",
+    "seats": "correct",
+    "discount_percent": "correct",
+    "currency": "correct",
+    "budget_amount": "correct",
+    "budget_status": "correct",
+    "close_date": "correct",
+    "next_action": "correct"
+  },
+  "unexpected_fields": [],
+  "raw_score": 1.0,
+  "gated_score": 1.0,
+  "all_pass": true,
+  "critical_failures": [],
+  "target_fields": [
+    "contact_phone"
+  ],
+  "target_score": 1.0,
+  "target_pass": true,
+  "action_correct": true,
+  "prediction": {
+    "account_id": "BH6031",
+    "contact_phone": "612340576",
+    "seats": 70,
+    "discount_percent": null,
+    "currency": "PLN",
+    "budget_amount": 21000,
+    "budget_status": "approved",
+    "close_date": null,
+    "next_action": "prepare_quote"
+  },
+  "expected": {
+    "account_id": "BH6031",
+    "contact_phone": "612340576",
+    "seats": 70,
+    "discount_percent": null,
+    "currency": "PLN",
+    "budget_amount": 21000,
+    "budget_status": "approved",
+    "close_date": null,
+    "next_action": "prepare_quote"
+  },
+  "duration_s": 15.95,
+  "user_transcripts": {
+    "0": "Hi, this is Birchwood Health, account BH6031, 70 seats, and our approved budget is 21,000 zlotys. Here's my callback number.",
+    "1": "612340576",
+    "2": "That's all. Please submit the handoff now."
+  },
+  "agent_text": {
+    "0": "Got it. Is there anything else you'd like to add or correct?",
+    "1": "I've updated the callback number. Is there anything else you need to change or add?"
+  },
+  "technical_attempts": []
+}

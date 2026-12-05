@@ -1,0 +1,75 @@
+{
+  "case_id": "y-sar-budget-repair-ar-gulf",
+  "variant": "intra",
+  "domain": "deal_desk",
+  "language_pair": "ar-en",
+  "dialect": "gulf",
+  "phenomena": [
+    "exact_value",
+    "currency",
+    "native_numerals",
+    "digit_correction"
+  ],
+  "audio_hashes": [
+    "82a21d599e79aa5ccd8cca3de843ad1ddc7898314779eedf9ab2eef18a47825d",
+    "0b713fc0bd13772ccb438f9fc970d00b783c239323647c39cf55b59552760a47",
+    "5d3f366d177645bbc6b41976aa3cf8eecd34a341fcc8f2abbcae6688d3ee6108"
+  ],
+  "status": "ok",
+  "checks": {
+    "account_id": "correct",
+    "contact_phone": "correct",
+    "seats": "correct",
+    "discount_percent": "correct",
+    "currency": "correct",
+    "budget_amount": "correct",
+    "budget_status": "correct",
+    "close_date": "correct",
+    "next_action": "correct"
+  },
+  "unexpected_fields": [],
+  "raw_score": 1.0,
+  "gated_score": 1.0,
+  "all_pass": true,
+  "critical_failures": [],
+  "target_fields": [
+    "budget_amount",
+    "currency"
+  ],
+  "target_score": 1.0,
+  "target_pass": true,
+  "action_correct": true,
+  "prediction": {
+    "account_id": "DE4119",
+    "contact_phone": null,
+    "seats": 55,
+    "discount_percent": null,
+    "currency": "SAR",
+    "budget_amount": 125000,
+    "budget_status": "approved",
+    "close_date": null,
+    "next_action": "prepare_quote"
+  },
+  "expected": {
+    "account_id": "DE4119",
+    "contact_phone": null,
+    "seats": 55,
+    "discount_percent": null,
+    "currency": "SAR",
+    "budget_amount": 125000,
+    "budget_status": "approved",
+    "close_date": null,
+    "next_action": "prepare_quote"
+  },
+  "duration_s": 17.27,
+  "user_transcripts": {
+    "0": "Hi, this is June Energy. Account DE4119. 55 seats. And the budget is approved. Let me give you the budget.",
+    "1": "Our budget is 120,000 riyals. Asif, 125,000 Saudi riyals.",
+    "2": "That's all. Please submit the handoff now."
+  },
+  "agent_text": {
+    "0": "Got it, I have those initial details. Please go ahead and provide the budget amount.",
+    "1": "Thanks for the correction. I have those updated figures recorded. Is there anything else you need to add today?"
+  },
+  "technical_attempts": []
+}

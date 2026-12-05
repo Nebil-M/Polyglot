@@ -1,0 +1,78 @@
+{
+  "case_id": "x-egp-budget-discount-ar-egyptian",
+  "variant": "intra",
+  "domain": "deal_desk",
+  "language_pair": "ar-en",
+  "dialect": "egyptian",
+  "phenomena": [
+    "exact_value",
+    "currency",
+    "native_numerals",
+    "negation"
+  ],
+  "audio_hashes": [
+    "ae43774ae57409089e47f6fa5b8648d29344df91fa2c7d48440c24274f3fea72",
+    "3db383d39dfd4dc2449b6acf1fc018536824881de0a34d28f535c8a96c52a2f1",
+    "1a9aa668b08eb0ca4ab232399b8c37e6f9786d23054ede2d255b3b2e28511d2e"
+  ],
+  "status": "ok",
+  "checks": {
+    "account_id": "correct",
+    "contact_phone": "correct",
+    "seats": "correct",
+    "discount_percent": "correct",
+    "currency": "correct",
+    "budget_amount": "wrong",
+    "budget_status": "correct",
+    "close_date": "correct",
+    "next_action": "correct"
+  },
+  "unexpected_fields": [],
+  "raw_score": 0.8888888888888888,
+  "gated_score": 0.0,
+  "all_pass": false,
+  "critical_failures": [
+    "budget_amount"
+  ],
+  "target_fields": [
+    "currency",
+    "budget_amount",
+    "discount_percent"
+  ],
+  "target_score": 0.6666666666666666,
+  "target_pass": false,
+  "action_correct": true,
+  "prediction": {
+    "account_id": "nf3318",
+    "contact_phone": null,
+    "seats": 60,
+    "discount_percent": 12,
+    "currency": "EGP",
+    "budget_amount": 2501000,
+    "budget_status": "approved",
+    "close_date": null,
+    "next_action": "prepare_quote"
+  },
+  "expected": {
+    "account_id": "NF3318",
+    "contact_phone": null,
+    "seats": 60,
+    "discount_percent": 12,
+    "currency": "EGP",
+    "budget_amount": 250000,
+    "budget_status": "approved",
+    "close_date": null,
+    "next_action": "prepare_quote"
+  },
+  "duration_s": 31.06,
+  "user_transcripts": {
+    "0": "This is Nile Foods. Account n f three three one eight. We need sixty seats. Let me confirm the budget for you.",
+    "1": "The approved budget is 250 1000 جنيه مصرi. مش دولار. اند و اكسبكت خصم 12%",
+    "2": "That's all. Please submit the handoff now."
+  },
+  "agent_text": {
+    "0": "Thanks for the information from Nile Foods with account ID nf3318 and the need for 60 seats. Please let me know the budget details when you confirm. Is there anything else?",
+    "1": "Got it, the approved budget is 250,1000 EGP (Egyptian Pound). Understood, you expect a 12% discount."
+  },
+  "technical_attempts": []
+}

@@ -1,0 +1,10 @@
+[
+  {
+    "turn": 2,
+    "tool_name": "submit_polyglot_handoff",
+    "tool_call_id": "call_14779356653589615123",
+    "parameters": {
+      "record_json": "{\"company\": \"لومن ريتيل\", \"seats\": 40, \"budget_usd\": 10000, \"budget_status\": \"pending\", \"product\": null, \"next_action\": \"clarify_product\"}"
+    }
+  }
+]

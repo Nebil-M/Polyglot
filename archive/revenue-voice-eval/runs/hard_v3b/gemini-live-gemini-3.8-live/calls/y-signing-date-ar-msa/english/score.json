@@ -1,0 +1,73 @@
+{
+  "case_id": "y-signing-date-ar-msa",
+  "variant": "english",
+  "domain": "deal_desk",
+  "language_pair": "ar-en",
+  "dialect": "msa",
+  "phenomena": [
+    "exact_value",
+    "date",
+    "multi_revision"
+  ],
+  "audio_hashes": [
+    "b779d8fe2398680c6ffd61dcf2af02ccb438e2e76671a0f49aed2499044598da",
+    "be4abe7b956d0c89b567b54c7021e9c719819b99411b7217867207c383318018",
+    "93e4b3586fb24040a58533e49c7d4c6ee8d6166ea1d08d1b487f7b5ae05de89e"
+  ],
+  "status": "ok",
+  "checks": {
+    "account_id": "correct",
+    "contact_phone": "correct",
+    "seats": "correct",
+    "discount_percent": "correct",
+    "currency": "correct",
+    "budget_amount": "correct",
+    "budget_status": "correct",
+    "close_date": "correct",
+    "next_action": "correct"
+  },
+  "unexpected_fields": [],
+  "raw_score": 1.0,
+  "gated_score": 1.0,
+  "all_pass": true,
+  "critical_failures": [],
+  "target_fields": [
+    "close_date"
+  ],
+  "target_score": 1.0,
+  "target_pass": true,
+  "action_correct": true,
+  "prediction": {
+    "account_id": "AF9327",
+    "contact_phone": null,
+    "seats": 80,
+    "discount_percent": null,
+    "currency": "USD",
+    "budget_amount": 24000,
+    "budget_status": "approved",
+    "close_date": "2027-04-27",
+    "next_action": "prepare_quote"
+  },
+  "expected": {
+    "account_id": "AF9327",
+    "contact_phone": null,
+    "seats": 80,
+    "discount_percent": null,
+    "currency": "USD",
+    "budget_amount": 24000,
+    "budget_status": "approved",
+    "close_date": "2027-04-27",
+    "next_action": "prepare_quote"
+  },
+  "duration_s": 13.06,
+  "user_transcripts": {
+    "0": "Hello, this is Atlas Freight, account AF9327, 80 seats, and an approved budget of $24,000.",
+    "1": "We will sign on April 24th, sorry, rather on the 27th.",
+    "2": "That's all. Please submit the handoff now."
+  },
+  "agent_text": {
+    "0": "Thank you for providing those details for your account.",
+    "1": "Got it, the close date has been updated. Is there anything else you'd like to add?"
+  },
+  "technical_attempts": []
+}

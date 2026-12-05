@@ -1,0 +1,10 @@
+[
+  {
+    "turn": 2,
+    "tool_name": "submit_polyglot_handoff",
+    "tool_call_id": "call_5332182500759917989",
+    "parameters": {
+      "record_json": "{\"company\": \"Northwind Robotics\", \"seats\": 97, \"budget_usd\": 47500, \"budget_status\": \"approved\", \"product\": \"premium\", \"next_action\": \"prepare_quote\"}"
+    }
+  }
+]

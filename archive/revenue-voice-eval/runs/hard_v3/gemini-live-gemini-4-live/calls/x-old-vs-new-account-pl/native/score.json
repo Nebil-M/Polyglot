@@ -1,0 +1,75 @@
+{
+  "case_id": "x-old-vs-new-account-pl",
+  "variant": "native",
+  "domain": "deal_desk",
+  "language_pair": "pl-en",
+  "dialect": "standard",
+  "phenomena": [
+    "exact_value",
+    "entity_identity",
+    "digit_correction"
+  ],
+  "audio_hashes": [
+    "421c15682ddb3d16a5bdc8ba42963244b4d5c859d1011e686935ebf4938a0bdf",
+    "27445e1f19ecb2832f7905a4be02a0b39c6497745677df6167acb09669bb1e52",
+    "620fb6a2b50b504eb5460eff67dc3fdbb5c876ca38af755b5833c1106481086f"
+  ],
+  "status": "ok",
+  "checks": {
+    "account_id": "wrong",
+    "contact_phone": "correct",
+    "seats": "correct",
+    "discount_percent": "correct",
+    "currency": "correct",
+    "budget_amount": "correct",
+    "budget_status": "correct",
+    "close_date": "correct",
+    "next_action": "correct"
+  },
+  "unexpected_fields": [],
+  "raw_score": 0.8888888888888888,
+  "gated_score": 0.0,
+  "all_pass": false,
+  "critical_failures": [
+    "account_id"
+  ],
+  "target_fields": [
+    "account_id"
+  ],
+  "target_score": 0.0,
+  "target_pass": false,
+  "action_correct": true,
+  "prediction": {
+    "account_id": "OL5118",
+    "contact_phone": null,
+    "seats": 60,
+    "discount_percent": null,
+    "currency": "USD",
+    "budget_amount": 15000,
+    "budget_status": "approved",
+    "close_date": null,
+    "next_action": "prepare_quote"
+  },
+  "expected": {
+    "account_id": "OL5181",
+    "contact_phone": null,
+    "seats": 60,
+    "discount_percent": null,
+    "currency": "USD",
+    "budget_amount": 15000,
+    "budget_status": "approved",
+    "close_date": null,
+    "next_action": "prepare_quote"
+  },
+  "duration_s": 16.11,
+  "user_transcripts": {
+    "0": "Dzień dobry, tu Orion Labs. 60 licencji, a nasz zatwierdzony budżet to 15 000 dolarów. Podam numer konta.",
+    "1": "To OL5118.",
+    "2": "To wszystko. Proszę teraz wysłać zgłoszenie."
+  },
+  "agent_text": {
+    "0": "Got it, 60 licenses and a 15 000 dollar approved budget. I've got that noted, please go ahead.",
+    "1": "Thanks for the correction. Is there anything else I should update for you?"
+  },
+  "technical_attempts": []
+}

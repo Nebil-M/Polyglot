@@ -1,0 +1,10 @@
+[
+  {
+    "turn": 2,
+    "tool_name": "submit_polyglot_handoff",
+    "tool_call_id": "call_3OFTwYCxQGVbsh4ZZfsDVZMj",
+    "parameters": {
+      "record_json": "{\"account_id\":\"nf3318\",\"contact_phone\":null,\"seats\":60,\"discount_percent\":12,\"currency\":\"EGP\",\"budget_amount\":250000,\"budget_status\":\"approved\",\"close_date\":null,\"next_action\":\"prepare_quote\"}"
+    }
+  }
+]

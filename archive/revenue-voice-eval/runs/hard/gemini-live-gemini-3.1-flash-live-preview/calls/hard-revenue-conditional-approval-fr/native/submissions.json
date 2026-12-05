@@ -1,0 +1,10 @@
+[
+  {
+    "turn": 2,
+    "tool_name": "submit_polyglot_handoff",
+    "tool_call_id": "fc_3117890605941376661",
+    "parameters": {
+      "record_json": "{\"company\": \"Data Analytics\", \"seats\": 110, \"budget_usd\": 30000, \"budget_status\": \"pending\", \"product\": \"basic\", \"next_action\": \"confirm_budget\"}"
+    }
+  }
+]

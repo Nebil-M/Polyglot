@@ -1,0 +1,65 @@
+{
+  "case_id": "hard-workplace-disputed-owner-fr",
+  "variant": "english",
+  "domain": "workplace",
+  "language_pair": "fr-en",
+  "dialect": "standard",
+  "phenomena": [
+    "competing_speakers",
+    "unresolved_conflict"
+  ],
+  "audio_hashes": [
+    "07fd830045d9070ee713a8a620177ea1d982b037f5b6fa873a0da796cd7d34c9",
+    "c5444dc873a26bb7df3aba0006e28ef35848e9593ef3970c875fbe249a030f16",
+    "fecb62e1e2f49ed26ea85cb1eb99a83375d86cc3ad9950b00852cd40aeecea65"
+  ],
+  "status": "ok",
+  "checks": {
+    "project": "correct",
+    "owner": "correct",
+    "task": "correct",
+    "deadline": "correct",
+    "commitment": "correct",
+    "next_action": "correct"
+  },
+  "unexpected_fields": [],
+  "raw_score": 1.0,
+  "gated_score": 1.0,
+  "all_pass": true,
+  "critical_failures": [],
+  "target_fields": [
+    "owner",
+    "commitment"
+  ],
+  "target_score": 1.0,
+  "target_pass": true,
+  "action_correct": true,
+  "prediction": {
+    "project": "Atlas",
+    "owner": null,
+    "task": "prepare_demo",
+    "deadline": "thursday",
+    "commitment": "unresolved",
+    "next_action": "clarify_owner"
+  },
+  "expected": {
+    "project": "Atlas",
+    "owner": null,
+    "task": "prepare_demo",
+    "deadline": "thursday",
+    "commitment": "unresolved",
+    "next_action": "clarify_owner"
+  },
+  "duration_s": 24.3,
+  "user_transcripts": {
+    "0": "For the Atlas project, the demo is due Thursday. Priya or Daniel will prepare it. We're deciding now.",
+    "1": "Daniel says he can take it. But Priya objects. She says Daniel is on leave next week. Nobody has actually agreed yet.",
+    "2": "That's all. Please submit the handoff now."
+  },
+  "agent_text": {
+    "0": "Understood, I have the Atlas project demo tentatively set for Thursday with ownership still being decided between Priya and Daniel. Is there anything else?",
+    "1": "Got it, I've noted the disagreement regarding ownership and that no commitment has been made yet. Is there anything else you need to add before submitting?",
+    "2": "Got it, submitting the final handoff record now."
+  },
+  "technical_attempts": []
+}

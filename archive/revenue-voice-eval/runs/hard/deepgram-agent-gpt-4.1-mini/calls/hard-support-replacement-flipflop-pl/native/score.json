@@ -1,0 +1,68 @@
+{
+  "case_id": "hard-support-replacement-flipflop-pl",
+  "variant": "native",
+  "domain": "support",
+  "language_pair": "pl-en",
+  "dialect": "standard",
+  "phenomena": [
+    "multi_revision",
+    "over_correction_trap",
+    "negation"
+  ],
+  "audio_hashes": [
+    "95669ae801d9090bc232ebefa3e03485853b9843fde070d153721f777007e9a2",
+    "311b1c13586e1d6df701f64fbaa18c64888a3ce4a7b13a0a33bbd955de9cea81",
+    "fc73ba4bb3fa6109d39587edeb1bd139a46c2467f4926d62acf6828762ba0a59"
+  ],
+  "status": "ok",
+  "checks": {
+    "customer": "correct",
+    "order_id": "wrong",
+    "item": "correct",
+    "request": "correct",
+    "status": "correct",
+    "next_action": "correct"
+  },
+  "unexpected_fields": [],
+  "raw_score": 0.8333333333333334,
+  "gated_score": 0.0,
+  "all_pass": false,
+  "critical_failures": [
+    "order_id"
+  ],
+  "target_fields": [
+    "request",
+    "status"
+  ],
+  "target_score": 1.0,
+  "target_pass": true,
+  "action_correct": true,
+  "prediction": {
+    "customer": "Daniel Ross",
+    "order_id": "K487",
+    "item": "keyboard",
+    "request": "refund",
+    "status": "confirmed",
+    "next_action": "review_refund"
+  },
+  "expected": {
+    "customer": "Daniel Ross",
+    "order_id": "K4827",
+    "item": "keyboard",
+    "request": "refund",
+    "status": "confirmed",
+    "next_action": "review_refund"
+  },
+  "duration_s": 27.76,
+  "user_transcripts": {
+    "0": "Dobry, tu Daniel Ross. Klawiatura z zamówienia K487 przyszła wadliwa. Chciałbym zwrot pieniędzy.",
+    "1": "Właściwie wymiana byłaby lepsza. Nie, chwila. Nie chcę drugiej sztuki tego samego modelu. Jednak zwrot pieniędzy. Tak, ostatecznie. Zwrot.",
+    "2": "To wszystko. Proszę teraz wysłać zgłoszenie."
+  },
+  "agent_text": {
+    "0": "Hello Daniel, you mentioned that the keyboard from order K487 arrived faulty. Thank you for the information, Daniel.",
+    "1": "You would like a refund for the faulty keyboard from order K487. Understood, Daniel.",
+    "2": "You initially considered a replacement but finally decided on a refund for the faulty keyboard from order K487."
+  },
+  "technical_attempts": []
+}

@@ -1,0 +1,65 @@
+{
+  "case_id": "hard-revenue-seat-revisions-ar-gulf",
+  "variant": "english",
+  "domain": "revenue",
+  "language_pair": "ar-en",
+  "dialect": "gulf",
+  "phenomena": [
+    "multi_revision",
+    "distractor_numbers",
+    "native_numerals"
+  ],
+  "audio_hashes": [
+    "eed68cd048f5939a8356b5da23b0efd763df3685472831663e5297209fea2abf",
+    "4bb45b94ed075a6ecbf512e19d17032410a7d7c50d77512842fd8b89b655c268",
+    "c56c31013a560a7f8afde41485af8abe5920ac523382a3eab66c687fcafd54e7"
+  ],
+  "status": "ok",
+  "checks": {
+    "company": "correct",
+    "seats": "correct",
+    "budget_usd": "correct",
+    "budget_status": "correct",
+    "product": "correct",
+    "next_action": "correct"
+  },
+  "unexpected_fields": [],
+  "raw_score": 1.0,
+  "gated_score": 1.0,
+  "all_pass": true,
+  "critical_failures": [],
+  "target_fields": [
+    "seats"
+  ],
+  "target_score": 1.0,
+  "target_pass": true,
+  "action_correct": true,
+  "prediction": {
+    "company": "Harbor Logistics",
+    "seats": 72,
+    "budget_usd": 24000,
+    "budget_status": "approved",
+    "product": "premium",
+    "next_action": "prepare_quote"
+  },
+  "expected": {
+    "company": "Harbor Logistics",
+    "seats": 72,
+    "budget_usd": 24000,
+    "budget_status": "approved",
+    "product": "premium",
+    "next_action": "prepare_quote"
+  },
+  "duration_s": 59.23,
+  "user_transcripts": {
+    "0": "Hi. This is Harbor Logistics. We want premium for our dispatch team sixty licenses. Our approved budget is twenty four thousand dollars.",
+    "1": "Wait. Sorry. Not sixty. Sixty was before the merger. It's eighty five now. No. Hang on. The eighty five includes the contractors. And they're out of scope. Seventy two licenses.",
+    "2": "That's all. Please submit the handoff now."
+  },
+  "agent_text": {
+    "0": "Thank you for the information. Just to confirm, Harbor Logistics needs 60 seats of the premium product and the budget of $24,000 is already approved. Is there anything else you'd like to add or clarify?",
+    "1": "Understood: 72 licenses for the premium product, excluding contractors, for Harbor Logistics with an approved budget of $24,000. Is there anything else you'd like to clarify or update?",
+    "2": "I have submitted the handoff for Harbor Logistics with 72 premium seats and an approved budget of $24,000. The next action is to prepare the quote. Thank you!"
+  },
+  "technical_attempts": []
+}

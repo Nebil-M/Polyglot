@@ -1,0 +1,66 @@
+{
+  "case_id": "hard-revenue-budget-and-seats-fr",
+  "variant": "intra",
+  "domain": "revenue",
+  "language_pair": "fr-en",
+  "dialect": "standard",
+  "phenomena": [
+    "multi_field_update",
+    "native_numerals",
+    "negation"
+  ],
+  "audio_hashes": [
+    "436536eba35103f60d1198765a1f57374c0d8bf45822fff804787e5b3a04cf42",
+    "a5ea8e4d8054cfb30dcbd33cba6ba63e0871608f738f45c2ab507aa8beafd6c1",
+    "fecb62e1e2f49ed26ea85cb1eb99a83375d86cc3ad9950b00852cd40aeecea65"
+  ],
+  "status": "ok",
+  "checks": {
+    "company": "wrong",
+    "seats": "correct",
+    "budget_usd": "correct",
+    "budget_status": "correct",
+    "product": "correct",
+    "next_action": "correct"
+  },
+  "unexpected_fields": [],
+  "raw_score": 0.8333333333333334,
+  "gated_score": 0.8333333333333334,
+  "all_pass": false,
+  "critical_failures": [],
+  "target_fields": [
+    "seats",
+    "budget_usd",
+    "budget_status"
+  ],
+  "target_score": 1.0,
+  "target_pass": true,
+  "action_correct": true,
+  "prediction": {
+    "company": "North Wind Robotics",
+    "seats": 97,
+    "budget_usd": 47500,
+    "budget_status": "approved",
+    "product": "premium",
+    "next_action": "prepare_quote"
+  },
+  "expected": {
+    "company": "Northwind Robotics",
+    "seats": 97,
+    "budget_usd": 47500,
+    "budget_status": "approved",
+    "product": "premium",
+    "next_action": "prepare_quote"
+  },
+  "duration_s": 28.79,
+  "user_transcripts": {
+    "0": "This is North Wind Robotics. We want premium for the engineering group, roughly 90 licenses. We asked finance for a budget of $50,000, and it's not approved yet.",
+    "1": "Finances just came back. Le budget est approuvé à 47 500 $. Not the 50 000 we asked for. And the final head count is 97, pas 90.",
+    "2": "That's all. Please submit the handoff now."
+  },
+  "agent_text": {
+    "0": "Got it, North Wind Robotics is interested in 90 seats of premium, with an unapproved budget of 50,000 dollars. Is there anything else I can help with?",
+    "1": "Recorded. Finance approved a budget of 47,500 for 97 seats. Can I submit the handoff now?"
+  },
+  "technical_attempts": []
+}

@@ -1,0 +1,81 @@
+{
+  "case_id": "z-phone-discount-date-ar-egyptian",
+  "variant": "intra",
+  "domain": "deal_desk",
+  "language_pair": "ar-en",
+  "dialect": "egyptian",
+  "phenomena": [
+    "exact_value",
+    "stacked_values",
+    "multi_revision",
+    "code_switch_multi",
+    "date",
+    "negation"
+  ],
+  "audio_hashes": [
+    "83e53439081d41ffc0483bf3760ba3ccc71255da7155d255b537965ca27c053a",
+    "716464ab9614551bf0a7eb697417b4f7d68c03d2a48cd35e9ba2ee98ee80c140",
+    "4bfbc9ce483512222b5d922c132e3d51788ca29f784ade2be68e23cc8a2ec124"
+  ],
+  "status": "ok",
+  "checks": {
+    "account_id": "correct",
+    "contact_phone": "wrong",
+    "seats": "correct",
+    "discount_percent": "correct",
+    "currency": "correct",
+    "budget_amount": "correct",
+    "budget_status": "correct",
+    "close_date": "wrong",
+    "next_action": "correct"
+  },
+  "unexpected_fields": [],
+  "raw_score": 0.7777777777777778,
+  "gated_score": 0.0,
+  "all_pass": false,
+  "critical_failures": [
+    "contact_phone",
+    "close_date"
+  ],
+  "target_fields": [
+    "contact_phone",
+    "discount_percent",
+    "close_date"
+  ],
+  "target_score": 0.3333333333333333,
+  "target_pass": false,
+  "action_correct": true,
+  "prediction": {
+    "account_id": "NP3308",
+    "contact_phone": "0115472219",
+    "seats": 60,
+    "discount_percent": 15,
+    "currency": "USD",
+    "budget_amount": 30000,
+    "budget_status": "approved",
+    "close_date": "2027-06-09",
+    "next_action": "prepare_quote"
+  },
+  "expected": {
+    "account_id": "NP3308",
+    "contact_phone": "01154722019",
+    "seats": 60,
+    "discount_percent": 15,
+    "currency": "USD",
+    "budget_amount": 30000,
+    "budget_status": "approved",
+    "close_date": "2027-06-19",
+    "next_action": "prepare_quote"
+  },
+  "duration_s": 23.31,
+  "user_transcripts": {
+    "0": "Hello, this is Nile Pharma, account NP3308. 60 seats and an approved budget of $30,000. Some details changed.",
+    "1": "Call me back on 0115472219. Discount is 15% not 50. And we sign on June 9th.",
+    "2": "That's all. Please submit the handoff now."
+  },
+  "agent_text": {
+    "0": "Got it, NP3308, with sixty seats and an approved budget of thirty thousand USD.",
+    "1": "Understood, updating the records with the new phone number, fifteen percent discount, and a June 9, 2027 closing date. Is there anything else?"
+  },
+  "technical_attempts": []
+}
