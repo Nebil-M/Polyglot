@@ -117,9 +117,12 @@ def graphics(scene, template):
     if scene.note:
         draw.rounded_rectangle((76, 340, 1204, 492), radius=14, fill=PANEL, outline=STROKE)
         draw.multiline_text((102, 368), scene.note, WHITE, FONT["caption"], spacing=10)
+    card_count = max(1, len(scene.cards))
+    gap = 22
+    card_width = (WIDTH - 152 - (card_count - 1) * gap) // card_count
     for i, card in enumerate(scene.cards):
-        x = 76 + i * 575
-        draw.rounded_rectangle((x, 343, x + 553, 497), radius=14, fill=PANEL, outline=STROKE, width=1)
+        x = 76 + i * (card_width + gap)
+        draw.rounded_rectangle((x, 343, x + card_width, 497), radius=14, fill=PANEL, outline=STROKE, width=1)
         draw.text((x + 24, 366), card.label, MUTED, FONT["mono"])
         draw.text((x + 24, 394), card.result, card.tone, FONT["panel"])
         draw.text((x + 24, 450), card.detail, WHITE, FONT["small"])

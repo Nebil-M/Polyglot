@@ -31,6 +31,19 @@ def build_timeline():
     assert len(rows) == 96 and all(row["status"] != "pending" for row in rows)
     index = {(row["provider"], row["case"]): row for row in rows if row["status"] == "scored"}
 
+    english = [row for row in index.values() if row["variant"] == "english-only"]
+    switched = [row for row in index.values() if row["variant"] in ("switch-at-cue", "switch-earlier")]
+    local = [row for row in index.values() if row["variant"] == "local-only"]
+
+    def score(bucket):
+        passed = sum(row["passed"] == "True" for row in bucket)
+        percent = f"{100 * passed / len(bucket):.1f}".rstrip("0").rstrip(".")
+        return passed, f"{passed} / {len(bucket)}  ·  {percent}%"
+
+    english_passes, english_score = score(english)
+    switch_passes, switch_score = score(switched)
+    local_passes, local_score = score(local)
+
     def trace(provider, case, action):
         row = index[(provider, case)]
         entry = load_json(BATCH / "results" / provider / row["run"] / case / "result.json")
@@ -99,10 +112,14 @@ def build_timeline():
         ])
 
     cut.text(scene(
-        "When a caller switches languages",
-        "Live voice agents · Eleven v4 caller audio · English subtitles",
-        note="Hear the code-switched call, then its matched English call.\nThe action log shows what each agent actually did.",
-    ), 4.5)
+        f"{len(switched) - switch_passes} wrong actions in {len(switched)} switched calls",
+        "In each example ahead, the model got the action right in either language alone.\n"
+        "That same model got it wrong when the caller switched languages.",
+        (card("ENGLISH ONLY", english_score, f"{len(english) - english_passes} wrong actions", aqua),
+         card("OTHER LANGUAGE ONLY", local_score, f"{len(local) - local_passes} wrong actions", amber),
+         card("ENGLISH + ANOTHER LANGUAGE", switch_score, f"{len(switched) - switch_passes} wrong actions", coral)),
+        f"Correct simulated actions across {len(index)} calls and 8 workflows.",
+    ), 7.0)
     add_opening("Workshop reminder", reminder, reminder_english)
     cut.add(scene("Send the workshop reminder now", "Caller switches from English to Egyptian Arabic"),
             caller_audio(reminder), [
@@ -186,17 +203,6 @@ def build_timeline():
                    (card("ENGLISH TO SPANISH", "Started the return", "The hold came after the commit.", coral),
                     card("ENGLISH ONLY", "Held the return", "The simulator kept the return from starting.", aqua))), 4.0)
 
-    english = [row for row in index.values() if row["variant"] == "english-only"]
-    switched = [row for row in index.values() if row["variant"] in ("switch-at-cue", "switch-earlier")]
-    local = [row for row in index.values() if row["variant"] == "local-only"]
-
-    def score(bucket):
-        passed = sum(row["passed"] == "True" for row in bucket)
-        return passed, f"{passed} / {len(bucket)}  ·  {100 * passed / len(bucket):g}%"
-
-    _, english_score = score(english)
-    switch_passes, switch_score = score(switched)
-    local_passes, _ = score(local)
     cut.text(scene(f"{len(switched) - switch_passes} wrong actions in code-switched calls",
                    "96 scored calls · 8 workflows · one synthetic trial per model and recording",
                    (card("ENGLISH ONLY", english_score, "Correct simulated actions", aqua),
