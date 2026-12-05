@@ -8,6 +8,7 @@ from pathlib import Path
 
 from benchmark.run import dataset
 from benchmark.targets import TARGETS
+from benchmark.measurement_audit import audit
 from benchmark.full_run import report, dump
 from revenue.eval import sha
 
@@ -85,7 +86,7 @@ def analyze(out,publish):
     details=paired_details(rows)
     offline=json.loads((out/"scribe.json").read_text()) if (out/"scribe.json").exists() else None
     result={"scope":"Single-run controlled synthetic speech evaluation; reference labels are draft.",
-            "manifest":manifest,"summary":summary,"paired_details":details,"runs":rows}
+            "manifest":manifest,"summary":summary,"paired_details":details,"measurement_audit":audit(rows),"runs":rows}
     publish.mkdir(parents=True,exist_ok=True)
     dump(publish/"results.json",result)
     if offline: dump(publish/"scribe.json",offline)
@@ -120,6 +121,17 @@ def render_report(result,offline):
         ("Raw field correctness","raw_score",strict),("Critical-gated fidelity","gated_score",strict)]:
         a,b=[source["conditions"][v][key] for v in VARIANTS]
         lines.append(f"| {label} | {pct(a)} | {pct(b)} | {delta(a-b if a is not None and b is not None else None)} |")
+    a=result["measurement_audit"]
+    lines.extend(["","## Measurement validity (post-hoc sensitivity, not primary results)","",
+        "Speech does not uniquely determine the spelling of an unspelled name. State labels can overlap without an explicit classification rubric. The original grades are unchanged. The following globally defined exclusions apply to both conditions, irrespective of observed success.",
+        "", "| Target metric | Complete pairs with retained fields | English | Mixed | English − mixed |",
+        "|---|---:|---:|---:|---:|"])
+    for label,key in [("Original frozen targets","strict_targets"),
+        ("Exclude non-null person-name fields","without_positive_person_names"),
+        ("Also exclude non-null state labels","without_positive_names_or_state_labels")]:
+        r=a[key]; x,y=r["means"]["english"],r["means"]["mixed"]
+        lines.append(f"| {label} | {r['n']} | {pct(x)} | {pct(y)} | {delta(r['english_minus_mixed'])} |")
+    lines.extend(["", "These are descriptive sensitivity analyses, not revised benchmark scores. Exclusions change the estimand. Compare decision correctness and transcripts; do not infer language superiority from a small difference on one synthetic speaker. See measurement_audit in results.json for omitted fields and paired disagreements."])
     lines.extend(["","## Paired breakdown","",
         "| Slice | Complete pairs | English target | Mixed target | Drop |","|---|---:|---:|---:|---:|"])
     for group in ("domain","language_pair","phenomenon"):
