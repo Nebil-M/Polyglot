@@ -237,3 +237,15 @@ def test_verifier_gets_elevenlabs_key_for_scribe(tmp_path):
     record = load_records(SITUATIONS, tasks=["correction-01"])[0]
     assert 'ELEVENLABS_API_KEY = "${ELEVENLABS_API_KEY}"' in task_toml(record, "vercel", "openai/gpt-5-mini", "elevenlabs/scribe_v2")
     assert "ELEVENLABS_API_KEY" not in task_toml(record, "mock", "mock", "none")
+
+
+def test_metric_counts_failed_tasks_in_groups(tmp_path):
+    lines = [
+        {"task_id": "polyglot/hospital-correction-01-code_switched", "result": {}},
+        {"task_id": "polyglot/hospital-correction-01-control", "result": {"rewards": {"reward": 1.0, "variant/control": 1.0, "situation/hospital": 1.0, "situation/hospital/variant/control": 1.0}}},
+    ]
+    (tmp_path / "in.jsonl").write_text("\n".join(json.dumps(line) for line in lines))
+    subprocess.run([sys.executable, str(ROOT / "valkyrie/metric.py"), "-i", str(tmp_path / "in.jsonl"), "-o", str(tmp_path / "o.json")], check=True)
+    output = json.loads((tmp_path / "o.json").read_text())
+    assert output["situation_hospital"] == pytest.approx(50)
+    assert output["situation_hospital_code_switch_gap"] == pytest.approx(100)

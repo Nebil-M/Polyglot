@@ -17,6 +17,17 @@ def rewards_of(line):
     return line
 
 
+def failed_rewards(line):
+    """Zero rewards for a task with no verifier result, with group keys read from its ID (`<situation>-<task>-<variant>`)."""
+    task = str(line.get("task_id", "") if isinstance(line, dict) else "").rsplit("/", 1)[-1]
+    rewards = {"reward": 0.0}
+    for variant in ("code_switched", "control"):
+        if task.endswith("-" + variant):
+            situation = task.split("-", 1)[0]
+            rewards.update({f"variant/{variant}": 0.0, f"situation/{situation}": 0.0, f"situation/{situation}/variant/{variant}": 0.0})
+    return rewards
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("-i", required=True)
@@ -25,7 +36,7 @@ def main():
     lines = [json.loads(line) for line in open(args.i) if line.strip()]
     values = defaultdict(list)
     for line in lines:
-        rewards = rewards_of(line) or {}
+        rewards = rewards_of(line) or failed_rewards(line)
         values["reward"].append(float(rewards.get("reward", 0.0)))
         for key, value in rewards.items():
             if key != "reward":
