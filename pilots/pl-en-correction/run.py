@@ -4,10 +4,12 @@
 import argparse
 import base64
 import hashlib
+import io
 import json
 import os
 import sys
 import tempfile
+import wave
 from pathlib import Path
 from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
@@ -17,8 +19,7 @@ PILOT_DIR = Path(__file__).resolve().parent
 API_URL = "https://api.openai.com/v1/chat/completions"
 CASES = ("mixed", "english")
 INSTRUCTIONS = (
-    "The first recording is a finished call. "
-    "The second recording asks questions about that call. "
+    "You will hear a finished call followed by spoken questions about it. "
     "Answer those questions aloud in English using only the call."
 )
 
@@ -32,6 +33,18 @@ def read_wav(path: Path) -> bytes:
     if not is_wav(data):
         raise ValueError(f"Expected a nonempty WAV recording at {path}")
     return data
+
+
+def gemini_pcm(data: bytes, path: Path) -> bytes:
+    try:
+        with wave.open(io.BytesIO(data), "rb") as audio:
+            if (audio.getnchannels(), audio.getsampwidth(), audio.getframerate()) == (1, 2, 16000):
+                frames = audio.readframes(audio.getnframes())
+                if frames and len(frames) == audio.getnframes() * 2:
+                    return frames
+    except (wave.Error, EOFError):
+        pass
+    raise ValueError(f"Gemini needs a complete 16 kHz mono PCM16 WAV at {path}")
 
 
 def audio_part(data: bytes, audio_format: str) -> dict:
@@ -85,37 +98,64 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--audio-dir", type=Path, default=PILOT_DIR / "audio")
     parser.add_argument("--output-dir", type=Path, default=PILOT_DIR / "results")
-    parser.add_argument("--model", default="gpt-audio-1.5")
+    parser.add_argument("--provider", choices=("openai", "gemini"), default="openai")
+    parser.add_argument("--model", help="Override the selected provider's default model")
     args = parser.parse_args()
-    api_key = os.environ.get("OPENAI_API_KEY", "").strip()
+    use_gemini = args.provider == "gemini"
+    key_name = "GEMINI_API_KEY" if use_gemini else "OPENAI_API_KEY"
+    api_key = os.environ.get(key_name, "").strip()
     if not api_key:
-        parser.error("Set OPENAI_API_KEY before running the pilot")
+        parser.error(f"Set {key_name} before running the pilot")
 
     case = "input"
     try:
-        follow_up_path = args.audio_dir / "follow-up.mp3"
-        follow_up_audio = follow_up_path.read_bytes()
-        if len(follow_up_audio) <= 10 or not follow_up_audio.startswith((b"ID3", b"\xff")):
-            raise ValueError(f"Expected a nonempty MP3 recording at {follow_up_path}")
-        follow_up = audio_part(follow_up_audio, "mp3")
-        calls = {name: read_wav(args.audio_dir / f"{name}.wav") for name in CASES}
+        call_paths = {name: args.audio_dir / f"{name}.wav" for name in CASES}
+        calls = {name: read_wav(path) for name, path in call_paths.items()}
         if calls["mixed"] == calls["english"]:
             raise ValueError("The two call recordings are identical")
+
+        follow_up_path = args.audio_dir / "follow-up.wav"
+        if use_gemini or follow_up_path.exists():
+            follow_up_audio = read_wav(follow_up_path)
+            follow_up_format = "wav"
+        else:
+            follow_up_path = args.audio_dir / "follow-up.mp3"
+            follow_up_audio = follow_up_path.read_bytes()
+            if len(follow_up_audio) <= 10 or not follow_up_audio.startswith((b"ID3", b"\xff")):
+                raise ValueError(f"Expected a nonempty MP3 recording at {follow_up_path}")
+            follow_up_format = "mp3"
+
+        if use_gemini:
+            import gemini_live
+
+            model = args.model or gemini_live.DEFAULT_MODEL
+            call_pcm = {name: gemini_pcm(data, call_paths[name]) for name, data in calls.items()}
+            follow_up_pcm = gemini_pcm(follow_up_audio, follow_up_path)
+        else:
+            model = args.model or "gpt-audio-1.5"
+            follow_up = audio_part(follow_up_audio, follow_up_format)
 
         args.output_dir.mkdir(parents=True, exist_ok=True)
         run_dir = Path(tempfile.mkdtemp(prefix="run-", dir=args.output_dir))
         follow_up_sha = hashlib.sha256(follow_up_audio).hexdigest()
         manifest = {
-            "requested_model": args.model,
+            "provider": args.provider,
+            "requested_model": model,
+            "follow_up_file": follow_up_path.name,
             "follow_up_sha256": follow_up_sha,
             "call_sha256": {name: hashlib.sha256(data).hexdigest() for name, data in calls.items()},
         }
         (run_dir / "run.json").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
-        print(f"Model: {args.model}")
+        print(f"Model: {args.provider} / {model}")
         print(f"Shared follow-up SHA-256: {follow_up_sha}")
         print(f"Results: {run_dir}", flush=True)
         for case, call in calls.items():
-            answer, transcript = spoken_answer(api_key, args.model, audio_part(call, "wav"), follow_up)
+            if use_gemini:
+                answer, transcript = gemini_live.spoken_answer(
+                    api_key, model, call_pcm[case], follow_up_pcm, INSTRUCTIONS
+                )
+            else:
+                answer, transcript = spoken_answer(api_key, model, audio_part(call, "wav"), follow_up)
             case_dir = run_dir / case
             case_dir.mkdir()
             (case_dir / "answer.wav").write_bytes(answer)

@@ -2,35 +2,47 @@
 
 **A benchmark for semantic fidelity in multilingual voice agents performing real-world tasks.**
 
-Polyglot tests whether voice agents preserve facts and intent when speakers
-code-switch, correct themselves, express uncertainty or give conflicting
-information. It uses matched monolingual and code-switched recordings with
-domain-specific task scoring.
+Voice agents can sound fluent while silently changing a quantity, dropping
+a correction or acting on a budget that was never approved. Polyglot measures
+whether the intended meaning survives language switches all the way to the
+agent's task outcome.
 
-The unified suite targets four real-world domains:
+## Flagship: stateful Revenue + Voice
 
-- **Revenue & sales** — 16 paired scenarios; a dedicated revenue-fidelity score.
-- **Healthcare administration** — 8 paired scheduling and routing scenarios.
-- **Customer support** — 8 paired ticket and resolution scenarios.
-- **Workplace productivity** — 8 paired meeting and action-item scenarios.
+[**Run the stateful CRM benchmark**](benchmark/actions/README.md). Six
+fictional business tasks (18 matched dialogues), covering Arabic–English,
+French–English and Polish–English. Agent actions execute against a sandbox
+with stale CRM records, a price catalog, quote creation and follow-ups.
+The judge checks actual state and tool history, not prose similarity.
 
-**40 draft pairs / 80 conversation scripts** across Arabic–English,
-French–English and Polish–English. Language experts must review and record the
-scripts before live testing. Amharic is planned but not yet included.
-
-## Start here
-
-- [Unified benchmark](benchmark/README.md): methodology, dataset, recording and execution.
-- [Original idea specification](idea-spec.md): the initial research question.
-- [Polish–English correction pilot](pilots/pl-en-correction/README.md): fixed spoken-answer evaluation.
-- [Revenue pilot](revenue/README.md): the first domain-specific implementation.
-
-```bash
-python3 -m benchmark.run --list
-python3 -m unittest benchmark.test_benchmark -v
+```sh
+python3 -m benchmark.actions.demo > judge-audit.json
+python3 -m unittest benchmark.actions.test_actions -v
 ```
 
-Built for the Frontier AI Evals Hackathon at Cornell, with a shared voice
-evaluation across all domains and a dedicated revenue subset. ElevenLabs
-Scribe and optional TTS are integrated into the unified harness. The project
-is a draft benchmark, not a validated leaderboard.
+| Speech condition | Input |
+|---|---|
+| English | Matched original and corrected English utterances |
+| Inter-turn switch | Correction delivered in the other language |
+| Intra-turn switch | Task-critical phrase switches within a sentence |
+
+ElevenLabs synthesizes matched customer turns and provides an ASR cascade;
+native audio-model execution and gold-text controls are separate. The
+design draws on [CoSE-E](https://arxiv.org/abs/2609.35645) and extends
+semantic ASR evaluation to end-to-end agent action fidelity.
+
+## Complementary tasks
+
+- [Polish–English correction pilot](pilots/pl-en-correction/README.md):
+  fixed ElevenLabs spoken follow-up, OpenAI and Gemini Live spoken answers.
+- [Multi-domain comprehension suite](benchmark/README.md):
+  40 draft pairs across revenue, healthcare administration, support and workplace.
+- [Original idea specification](idea-spec.md).
+
+## Status
+
+Draft speech-first scripts, deterministic stateful judge, tested execution
+harness. Human linguistic review and live provider runs are required before
+reporting model scores. Amharic is planned; not yet included. The
+judge audit is an integrity check, not a model result. No external business
+systems are modified.
