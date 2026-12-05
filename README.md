@@ -92,14 +92,15 @@ Every core task is a three-turn call: setup → task-critical turn → "please s
 ## Reproduce
 
 ```bash
-./reproduce.sh --live openai-realtime
+cp .env.example .env && ./reproduce.sh
 ```
 
-That reruns the whole benchmark (216 calls, all in parallel; for `openai-realtime` and `gemini-4-live` also the live interruptions) on one system and rebuilds the leaderboard, reports and figures. It sets up its own Python environment on first run. Keys go in `.env` (`cp .env.example .env`).
+This reruns the whole benchmark on every system that has a key in `.env`:
+- the core tasks;
+- the deal tasks;
+- the live interruptions, for OpenAI and Gemini 4 Live.
 
-- Systems: `openai-realtime`, `gemini-3.1-flash-live-preview`, `gemini-4-live`, `gemini-3.8-live`, `deepgram-agent`, `gemini-text`.
-- `./reproduce.sh` with no arguments rebuilds every number and figure from the saved runs, with no keys needed.
-- Hosted on Vals AI Valkyrie: run `cb569e9b-0786-4471-a5d4-068ed0dbc975` ([setup](valkyrie/README.md)).
+Everything runs in parallel. It then rebuilds the leaderboard, the reports and the figures, and it sets up its own Python environment on first run. With no keys, it rebuilds every number and figure from the saved runs. To rerun only some systems, name them: `./reproduce.sh openai-realtime deepgram-agent`. The same benchmark also runs hosted on Vals AI Valkyrie: run `cb569e9b-0786-4471-a5d4-068ed0dbc975` ([setup](valkyrie/README.md)).
 
 ## Repository
 

@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
-# Offline: regenerate every report from the tracked slim run JSONs (benchmark/results/runs); no API keys, no network.
-# Live:    ./reproduce.sh --live SYSTEM   (keys from .env; SYSTEM = gemini-3.8-live | gemini-4-live | gemini-3.1-flash-live-preview |
-#          deepgram-agent | openai-realtime | gemini-text) reruns trial 1 of every slice into benchmark/runs/.
+# ./reproduce.sh            reruns the whole benchmark on every system that has a key in .env, then rebuilds all results.
+#                           With no keys it rebuilds every result and figure from the saved runs (offline).
+# ./reproduce.sh SYSTEM...  reruns only those systems.
 set -euo pipefail
 cd "$(dirname "$0")"
 [ -f .env ] && { set -a; . ./.env; set +a; }
@@ -14,29 +14,42 @@ else
 fi
 case "$PY" in */*) PY="$(cd "$(dirname "$PY")" && pwd)/$(basename "$PY")" ;; esac
 
-if [ "${1:-}" = "--live" ]; then
-  SYS="${2:?usage: ./reproduce.sh --live SYSTEM}"
-  CRM=()
+run_system() {  # one system: core tasks (both sets), deal tasks and live interruptions, all in parallel
+  local SYS="$1" W CRM=() LIVE=
   case "$SYS" in
-    deepgram-agent) ARGS=(--system deepgram-agent); CRM=(--system deepgram) ;;
-    gemini-text) ARGS=(--system gemini-text --model gemini-3.8-live) ;;
-    openai-realtime) ARGS=(--system openai-realtime); CRM=(--system openai-realtime) ;;  # needs OPENAI_API_KEY
-    *) ARGS=(--system gemini-live --model "$SYS"); CRM=(--system gemini-live --model "$SYS") ;;
+    deepgram-agent)  ARGS=(--system deepgram-agent); CRM=(--system deepgram); W=16 ;;
+    openai-realtime) ARGS=(--system openai-realtime); CRM=(--system openai-realtime); W=16; LIVE=openai ;;
+    gemini-text)     ARGS=(--system gemini-text --model gemini-3.8-live); W=8 ;;
+    *)               ARGS=(--system gemini-live --model "$SYS"); CRM=(--system gemini-live --model "$SYS"); W=4
+                     [ "$SYS" = gemini-4-live ] && LIVE=gemini ;;
   esac
-  W="${WORKERS:-16}"   # calls in flight per task set; everything below runs at once (~5 min)
+  W="${WORKERS:-$W}"
   for task in semantic exact; do
     "$PY" -m benchmark.voice_run "${ARGS[@]}" --dataset benchmark/tasks/$task/cases.json --workers "$W" &
   done
   [ ${#CRM[@]} -gt 0 ] && REVENUE_WORKERS="$W" "$PY" -m benchmark.revenue_state "${CRM[@]}" &
-  case "$SYS" in  # live interruptions exist for the providers Alex's runner supports
-    openai-realtime) LIVE=openai ;; gemini-4-live) LIVE=gemini ;; *) LIVE= ;;
-  esac
   [ -n "$LIVE" ] && (cd benchmark/live && PARALLEL=32 "$PY" run.py "$LIVE" --out "rerun/$LIVE" && "$PY" score.py "rerun/$LIVE" --csv "rerun/$LIVE.csv") &
   wait
+}
+
+SYSTEMS=("$@")
+if [ ${#SYSTEMS[@]} -eq 0 ]; then
+  [ -n "${OPENAI_API_KEY:-}" ] && SYSTEMS+=(openai-realtime)
+  [ -n "${DEEPGRAM_API_KEY:-}" ] && SYSTEMS+=(deepgram-agent)
+  [ -n "${GEMINI_API_KEY:-}${GEMINI_API_KEYS:-}" ] && SYSTEMS+=(gemini-3.1-flash-live-preview gemini-4-live gemini-3.8-live gemini-text)
+fi
+LIVE_RUN=0
+if [ ${#SYSTEMS[@]} -gt 0 ]; then
+  LIVE_RUN=1
+  echo "rerunning: ${SYSTEMS[*]}"
+  for sys in "${SYSTEMS[@]}"; do run_system "$sys" & done
+  wait
+else
+  echo "no keys in .env: rebuilding all results from the saved runs"
 fi
 
 # Reports read the tracked slim copies (benchmark/results/runs); --live refreshes them from the full local runs.
-[ "${1:-}" = "--live" ] && "$PY" -m benchmark.make_slim
+[ "$LIVE_RUN" = 1 ] && "$PY" -m benchmark.make_slim
 S=benchmark/results/runs
 "$PY" -m benchmark.voice_report --runs $S/semantic --out benchmark/results/semantic
 "$PY" -m benchmark.voice_report --runs $S/exact --out benchmark/results/exact
