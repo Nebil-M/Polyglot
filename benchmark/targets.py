@@ -43,8 +43,8 @@ TARGETS.update({
 })
 
 
-def target_metrics(case_id, checks):
-    fields=TARGETS[case_id]
+def target_metrics(case_id, checks, targets=None):
+    fields=TARGETS[case_id] if targets is None else targets
     correct=sum(checks.get(f)=="correct" for f in fields)
     return {"target_fields":list(fields),"target_score":correct/len(fields),
             "target_pass":correct==len(fields),"action_correct":checks.get("next_action")=="correct"}

@@ -1,0 +1,4 @@
+{
+  "headline_exclude_phenomena": ["relative_date"],
+  "reason": "The two relative_date cases are confounded by the artificial \"Today is Monday, March 15, 2027\" anchor in the deal_desk policy, which conflicts with the models' real clock (e.g. gemini-4-live resolves dates against Dec 2026 in every condition including English). Excluded from headline metrics on design grounds, symmetric across systems and variants; raw values retained."
+}

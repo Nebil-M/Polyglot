@@ -12,3 +12,8 @@ hard_runs/
 hard/audio/.cache/
 hard_agents.local.json
 !hard/audio/
+revenue_state_runs/
+!hard_v3/audio/
+hard_v3_runs/
+revenue_state_runs/
+hard_v3/audio/.cache/

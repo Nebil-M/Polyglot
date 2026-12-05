@@ -1,0 +1,23 @@
+name: polyglot-hard-voice
+install_cmd: bash setup.sh
+run_cmd: >-
+  python3 /bundle/polyglot-hard-voice/run_agent.py "{problem_statement_path}" "{task_id}"
+  --model "{model}"
+final_output: /logs/artifacts
+output_artifacts:
+- path: artifacts/submissions.json
+  source: /logs/artifacts/submissions.json
+- path: artifacts/transcripts.json
+  source: /logs/artifacts/transcripts.json
+  required: false
+- path: artifacts/agent.wav
+  source: /logs/artifacts/agent.wav
+  required: false
+secrets:
+  GEMINI_API_KEY: polyglot-hard-gemini
+  DEEPGRAM_API_KEY: polyglot-hard-deepgram
+defaults:
+  model:
+    type: str
+    required: true
+    description: "System under test: gemini-live:<model> (e.g. gemini-live:gemini-3.8-live) or deepgram:<think model> (e.g. deepgram:gpt-4.1-mini)"

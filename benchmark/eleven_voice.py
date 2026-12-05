@@ -214,7 +214,7 @@ def parse_submission(call):
     except (KeyError,ValueError,TypeError): return {}
 
 
-def evaluate_submissions(calls,case,spec):
+def evaluate_submissions(calls,case,spec,targets=None):
     final=[c for c in calls if c["turn"]==2 and c.get("tool_name")==TOOL]
     early=[c for c in calls if c["turn"]!=2]
     pred=parse_submission(final[0]) if len(final)==1 else {}
@@ -222,7 +222,7 @@ def evaluate_submissions(calls,case,spec):
     if early or len(final)!=1 or len(calls)!=1:
         result["critical_failures"].append("submission_protocol")
         result["all_pass"]=False; result["gated_score"]=0
-    result.update(target_metrics(case["id"],result["checks"]))
+    result.update(target_metrics(case["id"],result["checks"],targets))
     if "submission_protocol" in result["critical_failures"]:
         result.update(target_score=0.0,target_pass=False,action_correct=False)
     return pred,result
