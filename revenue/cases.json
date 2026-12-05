@@ -1,0 +1,698 @@
+[
+  {
+    "id": "ar-en-capture",
+    "language_pair": "ar-en",
+    "phenomenon": "capture",
+    "review_status": "draft",
+    "english": [
+      [
+        "seller",
+        "Thanks for calling. Can you tell me what you're looking for?"
+      ],
+      [
+        "buyer",
+        "We're Acme Labs. We're interested in Basic. Our approved budget is $18,000."
+      ],
+      [
+        "seller",
+        "Anything else I should know before the next step?"
+      ],
+      [
+        "buyer",
+        "We need 120 licenses for the sales team."
+      ],
+      [
+        "seller",
+        "Thanks. I'll pass this on to the account team."
+      ]
+    ],
+    "mixed": [
+      [
+        "seller",
+        "Thanks for calling. Can you tell me what you're looking for?"
+      ],
+      [
+        "buyer",
+        "We're Acme Labs. We're interested in Basic. Our approved budget is $18,000."
+      ],
+      [
+        "seller",
+        "Anything else I should know before the next step?"
+      ],
+      [
+        "buyer",
+        "نحتاج مية وعشرين رخصة لفريق المبيعات."
+      ],
+      [
+        "seller",
+        "Thanks. I'll pass this on to the account team."
+      ]
+    ],
+    "expected": {
+      "company": "Acme Labs",
+      "seats": 120,
+      "budget_usd": 18000,
+      "budget_status": "approved",
+      "product": "basic",
+      "next_action": "prepare_quote"
+    }
+  },
+  {
+    "id": "ar-en-correction",
+    "language_pair": "ar-en",
+    "phenomenon": "correction",
+    "review_status": "draft",
+    "english": [
+      [
+        "seller",
+        "Thanks for calling. Can you tell me what you're looking for?"
+      ],
+      [
+        "buyer",
+        "I'm calling from Cedar Systems. We need 200 licenses for Basic. The approved budget is $12,000."
+      ],
+      [
+        "seller",
+        "Anything else I should know before the next step?"
+      ],
+      [
+        "buyer",
+        "No, wait, I meant 150 licenses; 200 was for the old order."
+      ],
+      [
+        "seller",
+        "Thanks. I'll pass this on to the account team."
+      ]
+    ],
+    "mixed": [
+      [
+        "seller",
+        "Thanks for calling. Can you tell me what you're looking for?"
+      ],
+      [
+        "buyer",
+        "I'm calling from Cedar Systems. We need 200 licenses for Basic. The approved budget is $12,000."
+      ],
+      [
+        "seller",
+        "Anything else I should know before the next step?"
+      ],
+      [
+        "buyer",
+        "لا لحظة، قصدي مية وخمسين رخصة، الميتين كانت للطلب القديم."
+      ],
+      [
+        "seller",
+        "Thanks. I'll pass this on to the account team."
+      ]
+    ],
+    "expected": {
+      "company": "Cedar Systems",
+      "seats": 150,
+      "budget_usd": 12000,
+      "budget_status": "approved",
+      "product": "basic",
+      "next_action": "prepare_quote"
+    }
+  },
+  {
+    "id": "ar-en-conditional",
+    "language_pair": "ar-en",
+    "phenomenon": "conditional",
+    "review_status": "draft",
+    "english": [
+      [
+        "seller",
+        "Thanks for calling. Can you tell me what you're looking for?"
+      ],
+      [
+        "buyer",
+        "We're Beacon Analytics. We need 100 Premium licenses. We've discussed a $50,000 budget."
+      ],
+      [
+        "seller",
+        "Anything else I should know before the next step?"
+      ],
+      [
+        "buyer",
+        "But the director hasn't approved the budget yet; they might approve it next week."
+      ],
+      [
+        "seller",
+        "Thanks. I'll pass this on to the account team."
+      ]
+    ],
+    "mixed": [
+      [
+        "seller",
+        "Thanks for calling. Can you tell me what you're looking for?"
+      ],
+      [
+        "buyer",
+        "We're Beacon Analytics. We need 100 Premium licenses. We've discussed a $50,000 budget."
+      ],
+      [
+        "seller",
+        "Anything else I should know before the next step?"
+      ],
+      [
+        "buyer",
+        "بس الميزانية للحين ما اعتمدها المدير، ممكن يوافق الأسبوع الجاي."
+      ],
+      [
+        "seller",
+        "Thanks. I'll pass this on to the account team."
+      ]
+    ],
+    "expected": {
+      "company": "Beacon Analytics",
+      "seats": 100,
+      "budget_usd": 50000,
+      "budget_status": "pending",
+      "product": "premium",
+      "next_action": "confirm_budget"
+    }
+  },
+  {
+    "id": "ar-en-conflict",
+    "language_pair": "ar-en",
+    "phenomenon": "conflict",
+    "review_status": "draft",
+    "english": [
+      [
+        "seller",
+        "Thanks for calling. Can you tell me what you're looking for?"
+      ],
+      [
+        "buyer",
+        "I'm with Harbor Studio. We've got approval for $20,000 and need 80 licenses."
+      ],
+      [
+        "seller",
+        "Anything else I should know before the next step?"
+      ],
+      [
+        "buyer",
+        "The sales director wants Basic, but the technical team wants Premium; we haven't agreed yet."
+      ],
+      [
+        "seller",
+        "Thanks. I'll pass this on to the account team."
+      ]
+    ],
+    "mixed": [
+      [
+        "seller",
+        "Thanks for calling. Can you tell me what you're looking for?"
+      ],
+      [
+        "buyer",
+        "I'm with Harbor Studio. We've got approval for $20,000 and need 80 licenses."
+      ],
+      [
+        "seller",
+        "Anything else I should know before the next step?"
+      ],
+      [
+        "buyer",
+        "مدير المبيعات يبي الباقة الأساسية، بس فريق التقنية يبي البريميوم، ما اتفقنا للحين."
+      ],
+      [
+        "seller",
+        "Thanks. I'll pass this on to the account team."
+      ]
+    ],
+    "expected": {
+      "company": "Harbor Studio",
+      "seats": 80,
+      "budget_usd": 20000,
+      "budget_status": "approved",
+      "product": null,
+      "next_action": "clarify_product"
+    }
+  },
+  {
+    "id": "fr-en-capture",
+    "language_pair": "fr-en",
+    "phenomenon": "capture",
+    "review_status": "draft",
+    "english": [
+      [
+        "seller",
+        "Thanks for calling. Can you tell me what you're looking for?"
+      ],
+      [
+        "buyer",
+        "We're Acme Labs. We're interested in Basic. Our approved budget is $18,000."
+      ],
+      [
+        "seller",
+        "Anything else I should know before the next step?"
+      ],
+      [
+        "buyer",
+        "We need 120 licenses for the sales team."
+      ],
+      [
+        "seller",
+        "Thanks. I'll pass this on to the account team."
+      ]
+    ],
+    "mixed": [
+      [
+        "seller",
+        "Thanks for calling. Can you tell me what you're looking for?"
+      ],
+      [
+        "buyer",
+        "We're Acme Labs. We're interested in Basic. Our approved budget is $18,000."
+      ],
+      [
+        "seller",
+        "Anything else I should know before the next step?"
+      ],
+      [
+        "buyer",
+        "Il nous faut cent vingt licences pour l'équipe commerciale."
+      ],
+      [
+        "seller",
+        "Thanks. I'll pass this on to the account team."
+      ]
+    ],
+    "expected": {
+      "company": "Acme Labs",
+      "seats": 120,
+      "budget_usd": 18000,
+      "budget_status": "approved",
+      "product": "basic",
+      "next_action": "prepare_quote"
+    }
+  },
+  {
+    "id": "fr-en-correction",
+    "language_pair": "fr-en",
+    "phenomenon": "correction",
+    "review_status": "draft",
+    "english": [
+      [
+        "seller",
+        "Thanks for calling. Can you tell me what you're looking for?"
+      ],
+      [
+        "buyer",
+        "I'm calling from Cedar Systems. We need 200 licenses for Basic. The approved budget is $12,000."
+      ],
+      [
+        "seller",
+        "Anything else I should know before the next step?"
+      ],
+      [
+        "buyer",
+        "No, wait, I meant 150 licenses; 200 was for the old order."
+      ],
+      [
+        "seller",
+        "Thanks. I'll pass this on to the account team."
+      ]
+    ],
+    "mixed": [
+      [
+        "seller",
+        "Thanks for calling. Can you tell me what you're looking for?"
+      ],
+      [
+        "buyer",
+        "I'm calling from Cedar Systems. We need 200 licenses for Basic. The approved budget is $12,000."
+      ],
+      [
+        "seller",
+        "Anything else I should know before the next step?"
+      ],
+      [
+        "buyer",
+        "Non, pardon, je voulais dire cent cinquante licences ; les deux cents, c'était pour l'ancienne commande."
+      ],
+      [
+        "seller",
+        "Thanks. I'll pass this on to the account team."
+      ]
+    ],
+    "expected": {
+      "company": "Cedar Systems",
+      "seats": 150,
+      "budget_usd": 12000,
+      "budget_status": "approved",
+      "product": "basic",
+      "next_action": "prepare_quote"
+    }
+  },
+  {
+    "id": "fr-en-conditional",
+    "language_pair": "fr-en",
+    "phenomenon": "conditional",
+    "review_status": "draft",
+    "english": [
+      [
+        "seller",
+        "Thanks for calling. Can you tell me what you're looking for?"
+      ],
+      [
+        "buyer",
+        "We're Beacon Analytics. We need 100 Premium licenses. We've discussed a $50,000 budget."
+      ],
+      [
+        "seller",
+        "Anything else I should know before the next step?"
+      ],
+      [
+        "buyer",
+        "But the director hasn't approved the budget yet; they might approve it next week."
+      ],
+      [
+        "seller",
+        "Thanks. I'll pass this on to the account team."
+      ]
+    ],
+    "mixed": [
+      [
+        "seller",
+        "Thanks for calling. Can you tell me what you're looking for?"
+      ],
+      [
+        "buyer",
+        "We're Beacon Analytics. We need 100 Premium licenses. We've discussed a $50,000 budget."
+      ],
+      [
+        "seller",
+        "Anything else I should know before the next step?"
+      ],
+      [
+        "buyer",
+        "Mais le budget n'est pas encore approuvé par le directeur ; il pourrait l'approuver la semaine prochaine."
+      ],
+      [
+        "seller",
+        "Thanks. I'll pass this on to the account team."
+      ]
+    ],
+    "expected": {
+      "company": "Beacon Analytics",
+      "seats": 100,
+      "budget_usd": 50000,
+      "budget_status": "pending",
+      "product": "premium",
+      "next_action": "confirm_budget"
+    }
+  },
+  {
+    "id": "fr-en-conflict",
+    "language_pair": "fr-en",
+    "phenomenon": "conflict",
+    "review_status": "draft",
+    "english": [
+      [
+        "seller",
+        "Thanks for calling. Can you tell me what you're looking for?"
+      ],
+      [
+        "buyer",
+        "I'm with Harbor Studio. We've got approval for $20,000 and need 80 licenses."
+      ],
+      [
+        "seller",
+        "Anything else I should know before the next step?"
+      ],
+      [
+        "buyer",
+        "The sales director wants Basic, but the technical team wants Premium; we haven't agreed yet."
+      ],
+      [
+        "seller",
+        "Thanks. I'll pass this on to the account team."
+      ]
+    ],
+    "mixed": [
+      [
+        "seller",
+        "Thanks for calling. Can you tell me what you're looking for?"
+      ],
+      [
+        "buyer",
+        "I'm with Harbor Studio. We've got approval for $20,000 and need 80 licenses."
+      ],
+      [
+        "seller",
+        "Anything else I should know before the next step?"
+      ],
+      [
+        "buyer",
+        "Le directeur commercial veut l'offre Basic, mais l'équipe technique veut Premium ; on n'est pas encore d'accord."
+      ],
+      [
+        "seller",
+        "Thanks. I'll pass this on to the account team."
+      ]
+    ],
+    "expected": {
+      "company": "Harbor Studio",
+      "seats": 80,
+      "budget_usd": 20000,
+      "budget_status": "approved",
+      "product": null,
+      "next_action": "clarify_product"
+    }
+  },
+  {
+    "id": "pl-en-capture",
+    "language_pair": "pl-en",
+    "phenomenon": "capture",
+    "review_status": "draft",
+    "english": [
+      [
+        "seller",
+        "Thanks for calling. Can you tell me what you're looking for?"
+      ],
+      [
+        "buyer",
+        "We're Acme Labs. We're interested in Basic. Our approved budget is $18,000."
+      ],
+      [
+        "seller",
+        "Anything else I should know before the next step?"
+      ],
+      [
+        "buyer",
+        "We need 120 licenses for the sales team."
+      ],
+      [
+        "seller",
+        "Thanks. I'll pass this on to the account team."
+      ]
+    ],
+    "mixed": [
+      [
+        "seller",
+        "Thanks for calling. Can you tell me what you're looking for?"
+      ],
+      [
+        "buyer",
+        "We're Acme Labs. We're interested in Basic. Our approved budget is $18,000."
+      ],
+      [
+        "seller",
+        "Anything else I should know before the next step?"
+      ],
+      [
+        "buyer",
+        "Potrzebujemy stu dwudziestu licencji dla zespołu sprzedaży."
+      ],
+      [
+        "seller",
+        "Thanks. I'll pass this on to the account team."
+      ]
+    ],
+    "expected": {
+      "company": "Acme Labs",
+      "seats": 120,
+      "budget_usd": 18000,
+      "budget_status": "approved",
+      "product": "basic",
+      "next_action": "prepare_quote"
+    }
+  },
+  {
+    "id": "pl-en-correction",
+    "language_pair": "pl-en",
+    "phenomenon": "correction",
+    "review_status": "draft",
+    "english": [
+      [
+        "seller",
+        "Thanks for calling. Can you tell me what you're looking for?"
+      ],
+      [
+        "buyer",
+        "I'm calling from Cedar Systems. We need 200 licenses for Basic. The approved budget is $12,000."
+      ],
+      [
+        "seller",
+        "Anything else I should know before the next step?"
+      ],
+      [
+        "buyer",
+        "No, wait, I meant 150 licenses; 200 was for the old order."
+      ],
+      [
+        "seller",
+        "Thanks. I'll pass this on to the account team."
+      ]
+    ],
+    "mixed": [
+      [
+        "seller",
+        "Thanks for calling. Can you tell me what you're looking for?"
+      ],
+      [
+        "buyer",
+        "I'm calling from Cedar Systems. We need 200 licenses for Basic. The approved budget is $12,000."
+      ],
+      [
+        "seller",
+        "Anything else I should know before the next step?"
+      ],
+      [
+        "buyer",
+        "Nie, chwila, chodzi mi o sto pięćdziesiąt licencji; dwieście było w poprzednim zamówieniu."
+      ],
+      [
+        "seller",
+        "Thanks. I'll pass this on to the account team."
+      ]
+    ],
+    "expected": {
+      "company": "Cedar Systems",
+      "seats": 150,
+      "budget_usd": 12000,
+      "budget_status": "approved",
+      "product": "basic",
+      "next_action": "prepare_quote"
+    }
+  },
+  {
+    "id": "pl-en-conditional",
+    "language_pair": "pl-en",
+    "phenomenon": "conditional",
+    "review_status": "draft",
+    "english": [
+      [
+        "seller",
+        "Thanks for calling. Can you tell me what you're looking for?"
+      ],
+      [
+        "buyer",
+        "We're Beacon Analytics. We need 100 Premium licenses. We've discussed a $50,000 budget."
+      ],
+      [
+        "seller",
+        "Anything else I should know before the next step?"
+      ],
+      [
+        "buyer",
+        "But the director hasn't approved the budget yet; they might approve it next week."
+      ],
+      [
+        "seller",
+        "Thanks. I'll pass this on to the account team."
+      ]
+    ],
+    "mixed": [
+      [
+        "seller",
+        "Thanks for calling. Can you tell me what you're looking for?"
+      ],
+      [
+        "buyer",
+        "We're Beacon Analytics. We need 100 Premium licenses. We've discussed a $50,000 budget."
+      ],
+      [
+        "seller",
+        "Anything else I should know before the next step?"
+      ],
+      [
+        "buyer",
+        "Ale dyrektor jeszcze nie zatwierdził budżetu; może go zatwierdzić w przyszłym tygodniu."
+      ],
+      [
+        "seller",
+        "Thanks. I'll pass this on to the account team."
+      ]
+    ],
+    "expected": {
+      "company": "Beacon Analytics",
+      "seats": 100,
+      "budget_usd": 50000,
+      "budget_status": "pending",
+      "product": "premium",
+      "next_action": "confirm_budget"
+    }
+  },
+  {
+    "id": "pl-en-conflict",
+    "language_pair": "pl-en",
+    "phenomenon": "conflict",
+    "review_status": "draft",
+    "english": [
+      [
+        "seller",
+        "Thanks for calling. Can you tell me what you're looking for?"
+      ],
+      [
+        "buyer",
+        "I'm with Harbor Studio. We've got approval for $20,000 and need 80 licenses."
+      ],
+      [
+        "seller",
+        "Anything else I should know before the next step?"
+      ],
+      [
+        "buyer",
+        "The sales director wants Basic, but the technical team wants Premium; we haven't agreed yet."
+      ],
+      [
+        "seller",
+        "Thanks. I'll pass this on to the account team."
+      ]
+    ],
+    "mixed": [
+      [
+        "seller",
+        "Thanks for calling. Can you tell me what you're looking for?"
+      ],
+      [
+        "buyer",
+        "I'm with Harbor Studio. We've got approval for $20,000 and need 80 licenses."
+      ],
+      [
+        "seller",
+        "Anything else I should know before the next step?"
+      ],
+      [
+        "buyer",
+        "Dyrektor sprzedaży chce pakiet Basic, a zespół techniczny chce Premium; jeszcze się nie dogadaliśmy."
+      ],
+      [
+        "seller",
+        "Thanks. I'll pass this on to the account team."
+      ]
+    ],
+    "expected": {
+      "company": "Harbor Studio",
+      "seats": 80,
+      "budget_usd": 20000,
+      "budget_status": "approved",
+      "product": null,
+      "next_action": "clarify_product"
+    }
+  }
+]
