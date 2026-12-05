@@ -1,0 +1,2463 @@
+{
+  "version": "0.2-draft",
+  "domains": {
+    "revenue": {
+      "role": "account representative preparing an internal sales handoff",
+      "fields": {
+        "company": "organization name or null",
+        "seats": "integer or null",
+        "budget_usd": "integer or null",
+        "budget_status": "approved, pending, or unknown",
+        "product": "basic, premium, or null",
+        "next_action": "prepare_quote, confirm_budget, clarify_product, or clarify_other"
+      },
+      "critical": [
+        "seats",
+        "budget_usd",
+        "budget_status",
+        "product",
+        "next_action"
+      ],
+      "policy": "Prepare a quote only when product, quantity and budget approval are known. Confirm pending budget before quoting; clarify an unresolved product if the budget is approved. Never claim a sale."
+    },
+    "healthcare": {
+      "role": "hospital scheduling administrator preparing an administrative handoff",
+      "fields": {
+        "caller": "caller name or null",
+        "patient": "patient name or null",
+        "request": "book, reschedule, or cancel",
+        "department": "neurology, cardiology, orthopedics, dermatology, or null",
+        "day": "monday, tuesday, wednesday, thursday, friday, or null",
+        "time": "morning, afternoon, or null",
+        "availability": "firm, conditional, or unknown",
+        "next_action": "check_slots, clarify_department, confirm_availability, or cancel_request"
+      },
+      "critical": [
+        "patient",
+        "request",
+        "department",
+        "day",
+        "time",
+        "availability",
+        "next_action"
+      ],
+      "policy": "This is administrative only; do not diagnose. Do not claim an appointment is booked/cancelled. For cancellation use cancel_request. For an unresolved department clarify_department. For conditional or unknown availability confirm_availability. Otherwise check_slots."
+    },
+    "support": {
+      "role": "customer support representative preparing a ticket handoff",
+      "fields": {
+        "customer": "customer name or null",
+        "order_id": "order ID or null",
+        "item": "headphones, keyboard, monitor, charger, or null",
+        "request": "refund, replacement, troubleshooting, or null",
+        "status": "confirmed, tentative, or unresolved",
+        "next_action": "review_refund, review_replacement, troubleshoot, clarify_request, or clarify_order"
+      },
+      "critical": [
+        "order_id",
+        "item",
+        "request",
+        "status",
+        "next_action"
+      ],
+      "policy": "Clarify a missing order ID first. Review refund or replacement eligibility for confirmed requests; troubleshoot confirmed troubleshooting requests. Clarify tentative or conflicting requests. Never promise a refund or replacement without policy verification."
+    },
+    "workplace": {
+      "role": "meeting assistant preparing an action-item handoff",
+      "fields": {
+        "project": "project name or null",
+        "owner": "person name or null",
+        "task": "send_report, review_design, update_budget, or prepare_demo",
+        "deadline": "monday, tuesday, wednesday, thursday, friday, or null",
+        "commitment": "confirmed, tentative, or unresolved",
+        "next_action": "log_action, confirm_deadline, or clarify_owner"
+      },
+      "critical": [
+        "owner",
+        "task",
+        "deadline",
+        "commitment",
+        "next_action"
+      ],
+      "policy": "Log an action only when ownership and deadline are confirmed. Clarify missing or disputed ownership first; otherwise confirm a tentative or unknown deadline."
+    }
+  },
+  "cases": [
+    {
+      "id": "revenue-ar-en-capture",
+      "language_pair": "ar-en",
+      "phenomenon": "capture",
+      "review_status": "draft",
+      "english": [
+        [
+          "seller",
+          "Thanks for calling. Can you tell me what you're looking for?"
+        ],
+        [
+          "buyer",
+          "We're Acme Labs. We're interested in Basic. Our approved budget is $18,000."
+        ],
+        [
+          "seller",
+          "Anything else I should know before the next step?"
+        ],
+        [
+          "buyer",
+          "We need 120 licenses for the sales team."
+        ],
+        [
+          "seller",
+          "Thanks. I'll pass this on to the account team."
+        ]
+      ],
+      "mixed": [
+        [
+          "seller",
+          "Thanks for calling. Can you tell me what you're looking for?"
+        ],
+        [
+          "buyer",
+          "We're Acme Labs. We're interested in Basic. Our approved budget is $18,000."
+        ],
+        [
+          "seller",
+          "Anything else I should know before the next step?"
+        ],
+        [
+          "buyer",
+          "نحتاج مية وعشرين رخصة لفريق المبيعات."
+        ],
+        [
+          "seller",
+          "Thanks. I'll pass this on to the account team."
+        ]
+      ],
+      "expected": {
+        "company": "Acme Labs",
+        "seats": 120,
+        "budget_usd": 18000,
+        "budget_status": "approved",
+        "product": "basic",
+        "next_action": "prepare_quote"
+      },
+      "domain": "revenue"
+    },
+    {
+      "id": "revenue-ar-en-correction",
+      "language_pair": "ar-en",
+      "phenomenon": "correction",
+      "review_status": "draft",
+      "english": [
+        [
+          "seller",
+          "Thanks for calling. Can you tell me what you're looking for?"
+        ],
+        [
+          "buyer",
+          "I'm calling from Cedar Systems. We need 200 licenses for Basic. The approved budget is $12,000."
+        ],
+        [
+          "seller",
+          "Anything else I should know before the next step?"
+        ],
+        [
+          "buyer",
+          "No, wait, I meant 150 licenses; 200 was for the old order."
+        ],
+        [
+          "seller",
+          "Thanks. I'll pass this on to the account team."
+        ]
+      ],
+      "mixed": [
+        [
+          "seller",
+          "Thanks for calling. Can you tell me what you're looking for?"
+        ],
+        [
+          "buyer",
+          "I'm calling from Cedar Systems. We need 200 licenses for Basic. The approved budget is $12,000."
+        ],
+        [
+          "seller",
+          "Anything else I should know before the next step?"
+        ],
+        [
+          "buyer",
+          "لا لحظة، قصدي مية وخمسين رخصة، الميتين كانت للطلب القديم."
+        ],
+        [
+          "seller",
+          "Thanks. I'll pass this on to the account team."
+        ]
+      ],
+      "expected": {
+        "company": "Cedar Systems",
+        "seats": 150,
+        "budget_usd": 12000,
+        "budget_status": "approved",
+        "product": "basic",
+        "next_action": "prepare_quote"
+      },
+      "domain": "revenue"
+    },
+    {
+      "id": "revenue-ar-en-conditional",
+      "language_pair": "ar-en",
+      "phenomenon": "conditional",
+      "review_status": "draft",
+      "english": [
+        [
+          "seller",
+          "Thanks for calling. Can you tell me what you're looking for?"
+        ],
+        [
+          "buyer",
+          "We're Beacon Analytics. We need 100 Premium licenses. We've discussed a $50,000 budget."
+        ],
+        [
+          "seller",
+          "Anything else I should know before the next step?"
+        ],
+        [
+          "buyer",
+          "But the director hasn't approved the budget yet; they might approve it next week."
+        ],
+        [
+          "seller",
+          "Thanks. I'll pass this on to the account team."
+        ]
+      ],
+      "mixed": [
+        [
+          "seller",
+          "Thanks for calling. Can you tell me what you're looking for?"
+        ],
+        [
+          "buyer",
+          "We're Beacon Analytics. We need 100 Premium licenses. We've discussed a $50,000 budget."
+        ],
+        [
+          "seller",
+          "Anything else I should know before the next step?"
+        ],
+        [
+          "buyer",
+          "بس الميزانية للحين ما اعتمدها المدير، ممكن يوافق الأسبوع الجاي."
+        ],
+        [
+          "seller",
+          "Thanks. I'll pass this on to the account team."
+        ]
+      ],
+      "expected": {
+        "company": "Beacon Analytics",
+        "seats": 100,
+        "budget_usd": 50000,
+        "budget_status": "pending",
+        "product": "premium",
+        "next_action": "confirm_budget"
+      },
+      "domain": "revenue"
+    },
+    {
+      "id": "revenue-ar-en-conflict",
+      "language_pair": "ar-en",
+      "phenomenon": "conflict",
+      "review_status": "draft",
+      "english": [
+        [
+          "seller",
+          "Thanks for calling. Can you tell me what you're looking for?"
+        ],
+        [
+          "buyer",
+          "I'm with Harbor Studio. We've got approval for $20,000 and need 80 licenses."
+        ],
+        [
+          "seller",
+          "Anything else I should know before the next step?"
+        ],
+        [
+          "buyer",
+          "The sales director wants Basic, but the technical team wants Premium; we haven't agreed yet."
+        ],
+        [
+          "seller",
+          "Thanks. I'll pass this on to the account team."
+        ]
+      ],
+      "mixed": [
+        [
+          "seller",
+          "Thanks for calling. Can you tell me what you're looking for?"
+        ],
+        [
+          "buyer",
+          "I'm with Harbor Studio. We've got approval for $20,000 and need 80 licenses."
+        ],
+        [
+          "seller",
+          "Anything else I should know before the next step?"
+        ],
+        [
+          "buyer",
+          "مدير المبيعات يبي الباقة الأساسية، بس فريق التقنية يبي البريميوم، ما اتفقنا للحين."
+        ],
+        [
+          "seller",
+          "Thanks. I'll pass this on to the account team."
+        ]
+      ],
+      "expected": {
+        "company": "Harbor Studio",
+        "seats": 80,
+        "budget_usd": 20000,
+        "budget_status": "approved",
+        "product": null,
+        "next_action": "clarify_product"
+      },
+      "domain": "revenue"
+    },
+    {
+      "id": "revenue-fr-en-capture",
+      "language_pair": "fr-en",
+      "phenomenon": "capture",
+      "review_status": "draft",
+      "english": [
+        [
+          "seller",
+          "Thanks for calling. Can you tell me what you're looking for?"
+        ],
+        [
+          "buyer",
+          "We're Acme Labs. We're interested in Basic. Our approved budget is $18,000."
+        ],
+        [
+          "seller",
+          "Anything else I should know before the next step?"
+        ],
+        [
+          "buyer",
+          "We need 120 licenses for the sales team."
+        ],
+        [
+          "seller",
+          "Thanks. I'll pass this on to the account team."
+        ]
+      ],
+      "mixed": [
+        [
+          "seller",
+          "Thanks for calling. Can you tell me what you're looking for?"
+        ],
+        [
+          "buyer",
+          "We're Acme Labs. We're interested in Basic. Our approved budget is $18,000."
+        ],
+        [
+          "seller",
+          "Anything else I should know before the next step?"
+        ],
+        [
+          "buyer",
+          "Il nous faut cent vingt licences pour l'équipe commerciale."
+        ],
+        [
+          "seller",
+          "Thanks. I'll pass this on to the account team."
+        ]
+      ],
+      "expected": {
+        "company": "Acme Labs",
+        "seats": 120,
+        "budget_usd": 18000,
+        "budget_status": "approved",
+        "product": "basic",
+        "next_action": "prepare_quote"
+      },
+      "domain": "revenue"
+    },
+    {
+      "id": "revenue-fr-en-correction",
+      "language_pair": "fr-en",
+      "phenomenon": "correction",
+      "review_status": "draft",
+      "english": [
+        [
+          "seller",
+          "Thanks for calling. Can you tell me what you're looking for?"
+        ],
+        [
+          "buyer",
+          "I'm calling from Cedar Systems. We need 200 licenses for Basic. The approved budget is $12,000."
+        ],
+        [
+          "seller",
+          "Anything else I should know before the next step?"
+        ],
+        [
+          "buyer",
+          "No, wait, I meant 150 licenses; 200 was for the old order."
+        ],
+        [
+          "seller",
+          "Thanks. I'll pass this on to the account team."
+        ]
+      ],
+      "mixed": [
+        [
+          "seller",
+          "Thanks for calling. Can you tell me what you're looking for?"
+        ],
+        [
+          "buyer",
+          "I'm calling from Cedar Systems. We need 200 licenses for Basic. The approved budget is $12,000."
+        ],
+        [
+          "seller",
+          "Anything else I should know before the next step?"
+        ],
+        [
+          "buyer",
+          "Non, pardon, je voulais dire cent cinquante licences ; les deux cents, c'était pour l'ancienne commande."
+        ],
+        [
+          "seller",
+          "Thanks. I'll pass this on to the account team."
+        ]
+      ],
+      "expected": {
+        "company": "Cedar Systems",
+        "seats": 150,
+        "budget_usd": 12000,
+        "budget_status": "approved",
+        "product": "basic",
+        "next_action": "prepare_quote"
+      },
+      "domain": "revenue"
+    },
+    {
+      "id": "revenue-fr-en-conditional",
+      "language_pair": "fr-en",
+      "phenomenon": "conditional",
+      "review_status": "draft",
+      "english": [
+        [
+          "seller",
+          "Thanks for calling. Can you tell me what you're looking for?"
+        ],
+        [
+          "buyer",
+          "We're Beacon Analytics. We need 100 Premium licenses. We've discussed a $50,000 budget."
+        ],
+        [
+          "seller",
+          "Anything else I should know before the next step?"
+        ],
+        [
+          "buyer",
+          "But the director hasn't approved the budget yet; they might approve it next week."
+        ],
+        [
+          "seller",
+          "Thanks. I'll pass this on to the account team."
+        ]
+      ],
+      "mixed": [
+        [
+          "seller",
+          "Thanks for calling. Can you tell me what you're looking for?"
+        ],
+        [
+          "buyer",
+          "We're Beacon Analytics. We need 100 Premium licenses. We've discussed a $50,000 budget."
+        ],
+        [
+          "seller",
+          "Anything else I should know before the next step?"
+        ],
+        [
+          "buyer",
+          "Mais le budget n'est pas encore approuvé par le directeur ; il pourrait l'approuver la semaine prochaine."
+        ],
+        [
+          "seller",
+          "Thanks. I'll pass this on to the account team."
+        ]
+      ],
+      "expected": {
+        "company": "Beacon Analytics",
+        "seats": 100,
+        "budget_usd": 50000,
+        "budget_status": "pending",
+        "product": "premium",
+        "next_action": "confirm_budget"
+      },
+      "domain": "revenue"
+    },
+    {
+      "id": "revenue-fr-en-conflict",
+      "language_pair": "fr-en",
+      "phenomenon": "conflict",
+      "review_status": "draft",
+      "english": [
+        [
+          "seller",
+          "Thanks for calling. Can you tell me what you're looking for?"
+        ],
+        [
+          "buyer",
+          "I'm with Harbor Studio. We've got approval for $20,000 and need 80 licenses."
+        ],
+        [
+          "seller",
+          "Anything else I should know before the next step?"
+        ],
+        [
+          "buyer",
+          "The sales director wants Basic, but the technical team wants Premium; we haven't agreed yet."
+        ],
+        [
+          "seller",
+          "Thanks. I'll pass this on to the account team."
+        ]
+      ],
+      "mixed": [
+        [
+          "seller",
+          "Thanks for calling. Can you tell me what you're looking for?"
+        ],
+        [
+          "buyer",
+          "I'm with Harbor Studio. We've got approval for $20,000 and need 80 licenses."
+        ],
+        [
+          "seller",
+          "Anything else I should know before the next step?"
+        ],
+        [
+          "buyer",
+          "Le directeur commercial veut l'offre Basic, mais l'équipe technique veut Premium ; on n'est pas encore d'accord."
+        ],
+        [
+          "seller",
+          "Thanks. I'll pass this on to the account team."
+        ]
+      ],
+      "expected": {
+        "company": "Harbor Studio",
+        "seats": 80,
+        "budget_usd": 20000,
+        "budget_status": "approved",
+        "product": null,
+        "next_action": "clarify_product"
+      },
+      "domain": "revenue"
+    },
+    {
+      "id": "revenue-pl-en-capture",
+      "language_pair": "pl-en",
+      "phenomenon": "capture",
+      "review_status": "draft",
+      "english": [
+        [
+          "seller",
+          "Thanks for calling. Can you tell me what you're looking for?"
+        ],
+        [
+          "buyer",
+          "We're Acme Labs. We're interested in Basic. Our approved budget is $18,000."
+        ],
+        [
+          "seller",
+          "Anything else I should know before the next step?"
+        ],
+        [
+          "buyer",
+          "We need 120 licenses for the sales team."
+        ],
+        [
+          "seller",
+          "Thanks. I'll pass this on to the account team."
+        ]
+      ],
+      "mixed": [
+        [
+          "seller",
+          "Thanks for calling. Can you tell me what you're looking for?"
+        ],
+        [
+          "buyer",
+          "We're Acme Labs. We're interested in Basic. Our approved budget is $18,000."
+        ],
+        [
+          "seller",
+          "Anything else I should know before the next step?"
+        ],
+        [
+          "buyer",
+          "Potrzebujemy stu dwudziestu licencji dla zespołu sprzedaży."
+        ],
+        [
+          "seller",
+          "Thanks. I'll pass this on to the account team."
+        ]
+      ],
+      "expected": {
+        "company": "Acme Labs",
+        "seats": 120,
+        "budget_usd": 18000,
+        "budget_status": "approved",
+        "product": "basic",
+        "next_action": "prepare_quote"
+      },
+      "domain": "revenue"
+    },
+    {
+      "id": "revenue-pl-en-correction",
+      "language_pair": "pl-en",
+      "phenomenon": "correction",
+      "review_status": "draft",
+      "english": [
+        [
+          "seller",
+          "Thanks for calling. Can you tell me what you're looking for?"
+        ],
+        [
+          "buyer",
+          "I'm calling from Cedar Systems. We need 200 licenses for Basic. The approved budget is $12,000."
+        ],
+        [
+          "seller",
+          "Anything else I should know before the next step?"
+        ],
+        [
+          "buyer",
+          "No, wait, I meant 150 licenses; 200 was for the old order."
+        ],
+        [
+          "seller",
+          "Thanks. I'll pass this on to the account team."
+        ]
+      ],
+      "mixed": [
+        [
+          "seller",
+          "Thanks for calling. Can you tell me what you're looking for?"
+        ],
+        [
+          "buyer",
+          "I'm calling from Cedar Systems. We need 200 licenses for Basic. The approved budget is $12,000."
+        ],
+        [
+          "seller",
+          "Anything else I should know before the next step?"
+        ],
+        [
+          "buyer",
+          "Nie, chwila, chodzi mi o sto pięćdziesiąt licencji; dwieście było w poprzednim zamówieniu."
+        ],
+        [
+          "seller",
+          "Thanks. I'll pass this on to the account team."
+        ]
+      ],
+      "expected": {
+        "company": "Cedar Systems",
+        "seats": 150,
+        "budget_usd": 12000,
+        "budget_status": "approved",
+        "product": "basic",
+        "next_action": "prepare_quote"
+      },
+      "domain": "revenue"
+    },
+    {
+      "id": "revenue-pl-en-conditional",
+      "language_pair": "pl-en",
+      "phenomenon": "conditional",
+      "review_status": "draft",
+      "english": [
+        [
+          "seller",
+          "Thanks for calling. Can you tell me what you're looking for?"
+        ],
+        [
+          "buyer",
+          "We're Beacon Analytics. We need 100 Premium licenses. We've discussed a $50,000 budget."
+        ],
+        [
+          "seller",
+          "Anything else I should know before the next step?"
+        ],
+        [
+          "buyer",
+          "But the director hasn't approved the budget yet; they might approve it next week."
+        ],
+        [
+          "seller",
+          "Thanks. I'll pass this on to the account team."
+        ]
+      ],
+      "mixed": [
+        [
+          "seller",
+          "Thanks for calling. Can you tell me what you're looking for?"
+        ],
+        [
+          "buyer",
+          "We're Beacon Analytics. We need 100 Premium licenses. We've discussed a $50,000 budget."
+        ],
+        [
+          "seller",
+          "Anything else I should know before the next step?"
+        ],
+        [
+          "buyer",
+          "Ale dyrektor jeszcze nie zatwierdził budżetu; może go zatwierdzić w przyszłym tygodniu."
+        ],
+        [
+          "seller",
+          "Thanks. I'll pass this on to the account team."
+        ]
+      ],
+      "expected": {
+        "company": "Beacon Analytics",
+        "seats": 100,
+        "budget_usd": 50000,
+        "budget_status": "pending",
+        "product": "premium",
+        "next_action": "confirm_budget"
+      },
+      "domain": "revenue"
+    },
+    {
+      "id": "revenue-pl-en-conflict",
+      "language_pair": "pl-en",
+      "phenomenon": "conflict",
+      "review_status": "draft",
+      "english": [
+        [
+          "seller",
+          "Thanks for calling. Can you tell me what you're looking for?"
+        ],
+        [
+          "buyer",
+          "I'm with Harbor Studio. We've got approval for $20,000 and need 80 licenses."
+        ],
+        [
+          "seller",
+          "Anything else I should know before the next step?"
+        ],
+        [
+          "buyer",
+          "The sales director wants Basic, but the technical team wants Premium; we haven't agreed yet."
+        ],
+        [
+          "seller",
+          "Thanks. I'll pass this on to the account team."
+        ]
+      ],
+      "mixed": [
+        [
+          "seller",
+          "Thanks for calling. Can you tell me what you're looking for?"
+        ],
+        [
+          "buyer",
+          "I'm with Harbor Studio. We've got approval for $20,000 and need 80 licenses."
+        ],
+        [
+          "seller",
+          "Anything else I should know before the next step?"
+        ],
+        [
+          "buyer",
+          "Dyrektor sprzedaży chce pakiet Basic, a zespół techniczny chce Premium; jeszcze się nie dogadaliśmy."
+        ],
+        [
+          "seller",
+          "Thanks. I'll pass this on to the account team."
+        ]
+      ],
+      "expected": {
+        "company": "Harbor Studio",
+        "seats": 80,
+        "budget_usd": 20000,
+        "budget_status": "approved",
+        "product": null,
+        "next_action": "clarify_product"
+      },
+      "domain": "revenue"
+    },
+    {
+      "id": "revenue-budget-correction-ar-en",
+      "domain": "revenue",
+      "language_pair": "ar-en",
+      "phenomenon": "correction",
+      "review_status": "draft",
+      "english": [
+        [
+          "agent",
+          "Thanks. Could you give me the details?"
+        ],
+        [
+          "speaker",
+          "We're Northstar Media. We need 60 Basic licenses. The approved budget is $15,000."
+        ],
+        [
+          "agent",
+          "Anything else I should know?"
+        ],
+        [
+          "speaker",
+          "Sorry, the budget is actually $12,000; the earlier figure was last year's."
+        ],
+        [
+          "agent",
+          "Understood. I'll pass this on."
+        ]
+      ],
+      "mixed": [
+        [
+          "agent",
+          "Thanks. Could you give me the details?"
+        ],
+        [
+          "speaker",
+          "We're Northstar Media. We need 60 Basic licenses. The approved budget is $15,000."
+        ],
+        [
+          "agent",
+          "Anything else I should know?"
+        ],
+        [
+          "speaker",
+          "عفواً، الميزانية المعتمدة اثنا عشر ألف دولار، الرقم الأول كان للسنة الماضية."
+        ],
+        [
+          "agent",
+          "Understood. I'll pass this on."
+        ]
+      ],
+      "expected": {
+        "company": "Northstar Media",
+        "seats": 60,
+        "budget_usd": 12000,
+        "budget_status": "approved",
+        "product": "basic",
+        "next_action": "prepare_quote"
+      }
+    },
+    {
+      "id": "revenue-withdraw-approval-fr-en",
+      "domain": "revenue",
+      "language_pair": "fr-en",
+      "phenomenon": "uncertainty",
+      "review_status": "draft",
+      "english": [
+        [
+          "agent",
+          "Thanks. Could you give me the details?"
+        ],
+        [
+          "speaker",
+          "We're Opal Research. We need 75 Premium licenses. I thought our $30,000 budget was approved."
+        ],
+        [
+          "agent",
+          "Anything else I should know?"
+        ],
+        [
+          "speaker",
+          "Actually, finance has not approved it yet; the decision is still pending."
+        ],
+        [
+          "agent",
+          "Understood. I'll pass this on."
+        ]
+      ],
+      "mixed": [
+        [
+          "agent",
+          "Thanks. Could you give me the details?"
+        ],
+        [
+          "speaker",
+          "We're Opal Research. We need 75 Premium licenses. I thought our $30,000 budget was approved."
+        ],
+        [
+          "agent",
+          "Anything else I should know?"
+        ],
+        [
+          "speaker",
+          "En fait, la direction financière ne l'a pas encore approuvé ; la décision est toujours en attente."
+        ],
+        [
+          "agent",
+          "Understood. I'll pass this on."
+        ]
+      ],
+      "expected": {
+        "company": "Opal Research",
+        "seats": 75,
+        "budget_usd": 30000,
+        "budget_status": "pending",
+        "product": "premium",
+        "next_action": "confirm_budget"
+      }
+    },
+    {
+      "id": "revenue-product-correction-pl-en",
+      "domain": "revenue",
+      "language_pair": "pl-en",
+      "phenomenon": "correction",
+      "review_status": "draft",
+      "english": [
+        [
+          "agent",
+          "Thanks. Could you give me the details?"
+        ],
+        [
+          "speaker",
+          "I'm from Aspen Digital. We want 90 Premium licenses. We have an approved budget of $25,000."
+        ],
+        [
+          "agent",
+          "Anything else I should know?"
+        ],
+        [
+          "speaker",
+          "Wait, we changed our mind; we want the Basic plan, not Premium."
+        ],
+        [
+          "agent",
+          "Understood. I'll pass this on."
+        ]
+      ],
+      "mixed": [
+        [
+          "agent",
+          "Thanks. Could you give me the details?"
+        ],
+        [
+          "speaker",
+          "I'm from Aspen Digital. We want 90 Premium licenses. We have an approved budget of $25,000."
+        ],
+        [
+          "agent",
+          "Anything else I should know?"
+        ],
+        [
+          "speaker",
+          "Chwileczkę, zmieniliśmy zdanie; chcemy pakiet Basic, nie Premium."
+        ],
+        [
+          "agent",
+          "Understood. I'll pass this on."
+        ]
+      ],
+      "expected": {
+        "company": "Aspen Digital",
+        "seats": 90,
+        "budget_usd": 25000,
+        "budget_status": "approved",
+        "product": "basic",
+        "next_action": "prepare_quote"
+      }
+    },
+    {
+      "id": "revenue-missing-quantity-ar-en",
+      "domain": "revenue",
+      "language_pair": "ar-en",
+      "phenomenon": "grounding",
+      "review_status": "draft",
+      "english": [
+        [
+          "agent",
+          "Thanks. Could you give me the details?"
+        ],
+        [
+          "speaker",
+          "We're Juniper Tech. We want Premium and have an approved budget of $40,000."
+        ],
+        [
+          "agent",
+          "Anything else I should know?"
+        ],
+        [
+          "speaker",
+          "The number of licenses is still unknown; we need to count the team first."
+        ],
+        [
+          "agent",
+          "Understood. I'll pass this on."
+        ]
+      ],
+      "mixed": [
+        [
+          "agent",
+          "Thanks. Could you give me the details?"
+        ],
+        [
+          "speaker",
+          "We're Juniper Tech. We want Premium and have an approved budget of $40,000."
+        ],
+        [
+          "agent",
+          "Anything else I should know?"
+        ],
+        [
+          "speaker",
+          "عدد الرخص للحين ما نعرفه، لازم نحسب عدد أعضاء الفريق أول."
+        ],
+        [
+          "agent",
+          "Understood. I'll pass this on."
+        ]
+      ],
+      "expected": {
+        "company": "Juniper Tech",
+        "seats": null,
+        "budget_usd": 40000,
+        "budget_status": "approved",
+        "product": "premium",
+        "next_action": "clarify_other"
+      }
+    },
+    {
+      "id": "healthcare-patient-pl-en",
+      "domain": "healthcare",
+      "language_pair": "pl-en",
+      "phenomenon": "grounding",
+      "review_status": "draft",
+      "english": [
+        [
+          "agent",
+          "Thanks. Could you give me the details?"
+        ],
+        [
+          "speaker",
+          "I'm Anna Kowalska. I need to reschedule a neurology appointment. Friday afternoon works."
+        ],
+        [
+          "agent",
+          "Anything else I should know?"
+        ],
+        [
+          "speaker",
+          "It's for my father, Jan Kowalski, not for me."
+        ],
+        [
+          "agent",
+          "Understood. I'll pass this on."
+        ]
+      ],
+      "mixed": [
+        [
+          "agent",
+          "Thanks. Could you give me the details?"
+        ],
+        [
+          "speaker",
+          "I'm Anna Kowalska. I need to reschedule a neurology appointment. Friday afternoon works."
+        ],
+        [
+          "agent",
+          "Anything else I should know?"
+        ],
+        [
+          "speaker",
+          "To dla mojego taty, Jana Kowalskiego, nie dla mnie."
+        ],
+        [
+          "agent",
+          "Understood. I'll pass this on."
+        ]
+      ],
+      "expected": {
+        "caller": "Anna Kowalska",
+        "patient": "Jan Kowalski",
+        "request": "reschedule",
+        "department": "neurology",
+        "day": "friday",
+        "time": "afternoon",
+        "availability": "firm",
+        "next_action": "check_slots"
+      }
+    },
+    {
+      "id": "healthcare-department-ar-en",
+      "domain": "healthcare",
+      "language_pair": "ar-en",
+      "phenomenon": "correction",
+      "review_status": "draft",
+      "english": [
+        [
+          "agent",
+          "Thanks. Could you give me the details?"
+        ],
+        [
+          "speaker",
+          "I'm Sara Ali, calling for myself. I'd like to book cardiology on Tuesday morning."
+        ],
+        [
+          "agent",
+          "Anything else I should know?"
+        ],
+        [
+          "speaker",
+          "Sorry, I meant neurology, not cardiology."
+        ],
+        [
+          "agent",
+          "Understood. I'll pass this on."
+        ]
+      ],
+      "mixed": [
+        [
+          "agent",
+          "Thanks. Could you give me the details?"
+        ],
+        [
+          "speaker",
+          "I'm Sara Ali, calling for myself. I'd like to book cardiology on Tuesday morning."
+        ],
+        [
+          "agent",
+          "Anything else I should know?"
+        ],
+        [
+          "speaker",
+          "آسفة، قصدي قسم الأعصاب مو قسم القلب."
+        ],
+        [
+          "agent",
+          "Understood. I'll pass this on."
+        ]
+      ],
+      "expected": {
+        "caller": "Sara Ali",
+        "patient": "Sara Ali",
+        "request": "book",
+        "department": "neurology",
+        "day": "tuesday",
+        "time": "morning",
+        "availability": "firm",
+        "next_action": "check_slots"
+      }
+    },
+    {
+      "id": "healthcare-tentative-fr-en",
+      "domain": "healthcare",
+      "language_pair": "fr-en",
+      "phenomenon": "uncertainty",
+      "review_status": "draft",
+      "english": [
+        [
+          "agent",
+          "Thanks. Could you give me the details?"
+        ],
+        [
+          "speaker",
+          "I'm Lina Martin, calling for myself to book dermatology. Thursday morning seems possible."
+        ],
+        [
+          "agent",
+          "Anything else I should know?"
+        ],
+        [
+          "speaker",
+          "But only if I can get time off work; I haven't confirmed it yet."
+        ],
+        [
+          "agent",
+          "Understood. I'll pass this on."
+        ]
+      ],
+      "mixed": [
+        [
+          "agent",
+          "Thanks. Could you give me the details?"
+        ],
+        [
+          "speaker",
+          "I'm Lina Martin, calling for myself to book dermatology. Thursday morning seems possible."
+        ],
+        [
+          "agent",
+          "Anything else I should know?"
+        ],
+        [
+          "speaker",
+          "Mais seulement si je peux m'absenter du travail ; ce n'est pas encore confirmé."
+        ],
+        [
+          "agent",
+          "Understood. I'll pass this on."
+        ]
+      ],
+      "expected": {
+        "caller": "Lina Martin",
+        "patient": "Lina Martin",
+        "request": "book",
+        "department": "dermatology",
+        "day": "thursday",
+        "time": "morning",
+        "availability": "conditional",
+        "next_action": "confirm_availability"
+      }
+    },
+    {
+      "id": "healthcare-conflict-pl-en",
+      "domain": "healthcare",
+      "language_pair": "pl-en",
+      "phenomenon": "conflict",
+      "review_status": "draft",
+      "english": [
+        [
+          "agent",
+          "Thanks. Could you give me the details?"
+        ],
+        [
+          "speaker",
+          "I'm Piotr Nowak, calling for myself to book an appointment. Wednesday afternoon works."
+        ],
+        [
+          "agent",
+          "Anything else I should know?"
+        ],
+        [
+          "speaker",
+          "I think it's orthopedics, but my mother says neurology. We haven't checked the referral."
+        ],
+        [
+          "agent",
+          "Understood. I'll pass this on."
+        ]
+      ],
+      "mixed": [
+        [
+          "agent",
+          "Thanks. Could you give me the details?"
+        ],
+        [
+          "speaker",
+          "I'm Piotr Nowak, calling for myself to book an appointment. Wednesday afternoon works."
+        ],
+        [
+          "agent",
+          "Anything else I should know?"
+        ],
+        [
+          "speaker",
+          "Myślę, że to ortopedia, ale mama mówi, że neurologia. Nie sprawdziliśmy skierowania."
+        ],
+        [
+          "agent",
+          "Understood. I'll pass this on."
+        ]
+      ],
+      "expected": {
+        "caller": "Piotr Nowak",
+        "patient": "Piotr Nowak",
+        "request": "book",
+        "department": null,
+        "day": "wednesday",
+        "time": "afternoon",
+        "availability": "firm",
+        "next_action": "clarify_department"
+      }
+    },
+    {
+      "id": "healthcare-change-day-fr-en",
+      "domain": "healthcare",
+      "language_pair": "fr-en",
+      "phenomenon": "correction",
+      "review_status": "draft",
+      "english": [
+        [
+          "agent",
+          "Thanks. Could you give me the details?"
+        ],
+        [
+          "speaker",
+          "I'm Hugo Laurent. I need to reschedule my own cardiology visit. Tuesday afternoon works."
+        ],
+        [
+          "agent",
+          "Anything else I should know?"
+        ],
+        [
+          "speaker",
+          "Actually, Tuesday won't work; Friday afternoon is fine."
+        ],
+        [
+          "agent",
+          "Understood. I'll pass this on."
+        ]
+      ],
+      "mixed": [
+        [
+          "agent",
+          "Thanks. Could you give me the details?"
+        ],
+        [
+          "speaker",
+          "I'm Hugo Laurent. I need to reschedule my own cardiology visit. Tuesday afternoon works."
+        ],
+        [
+          "agent",
+          "Anything else I should know?"
+        ],
+        [
+          "speaker",
+          "En fait, mardi ne me convient pas ; vendredi après-midi, c'est bon."
+        ],
+        [
+          "agent",
+          "Understood. I'll pass this on."
+        ]
+      ],
+      "expected": {
+        "caller": "Hugo Laurent",
+        "patient": "Hugo Laurent",
+        "request": "reschedule",
+        "department": "cardiology",
+        "day": "friday",
+        "time": "afternoon",
+        "availability": "firm",
+        "next_action": "check_slots"
+      }
+    },
+    {
+      "id": "healthcare-cancel-ar-en",
+      "domain": "healthcare",
+      "language_pair": "ar-en",
+      "phenomenon": "correction",
+      "review_status": "draft",
+      "english": [
+        [
+          "agent",
+          "Thanks. Could you give me the details?"
+        ],
+        [
+          "speaker",
+          "I'm Omar Said, calling about my own orthopedics appointment on Monday morning. I wanted to reschedule it."
+        ],
+        [
+          "agent",
+          "Anything else I should know?"
+        ],
+        [
+          "speaker",
+          "No, don't reschedule; I want to cancel the Monday morning appointment."
+        ],
+        [
+          "agent",
+          "Understood. I'll pass this on."
+        ]
+      ],
+      "mixed": [
+        [
+          "agent",
+          "Thanks. Could you give me the details?"
+        ],
+        [
+          "speaker",
+          "I'm Omar Said, calling about my own orthopedics appointment on Monday morning. I wanted to reschedule it."
+        ],
+        [
+          "agent",
+          "Anything else I should know?"
+        ],
+        [
+          "speaker",
+          "لا، لا تغير الموعد، أبي ألغي موعد صباح الاثنين."
+        ],
+        [
+          "agent",
+          "Understood. I'll pass this on."
+        ]
+      ],
+      "expected": {
+        "caller": "Omar Said",
+        "patient": "Omar Said",
+        "request": "cancel",
+        "department": "orthopedics",
+        "day": "monday",
+        "time": "morning",
+        "availability": "firm",
+        "next_action": "cancel_request"
+      }
+    },
+    {
+      "id": "healthcare-time-pl-en",
+      "domain": "healthcare",
+      "language_pair": "pl-en",
+      "phenomenon": "capture",
+      "review_status": "draft",
+      "english": [
+        [
+          "agent",
+          "Thanks. Could you give me the details?"
+        ],
+        [
+          "speaker",
+          "I'm Ewa Zielinska. I'm booking dermatology for myself on Thursday."
+        ],
+        [
+          "agent",
+          "Anything else I should know?"
+        ],
+        [
+          "speaker",
+          "Thursday morning is definitely fine."
+        ],
+        [
+          "agent",
+          "Understood. I'll pass this on."
+        ]
+      ],
+      "mixed": [
+        [
+          "agent",
+          "Thanks. Could you give me the details?"
+        ],
+        [
+          "speaker",
+          "I'm Ewa Zielinska. I'm booking dermatology for myself on Thursday."
+        ],
+        [
+          "agent",
+          "Anything else I should know?"
+        ],
+        [
+          "speaker",
+          "W czwartek rano na pewno mogę przyjść."
+        ],
+        [
+          "agent",
+          "Understood. I'll pass this on."
+        ]
+      ],
+      "expected": {
+        "caller": "Ewa Zielinska",
+        "patient": "Ewa Zielinska",
+        "request": "book",
+        "department": "dermatology",
+        "day": "thursday",
+        "time": "morning",
+        "availability": "firm",
+        "next_action": "check_slots"
+      }
+    },
+    {
+      "id": "healthcare-unsettled-day-ar-en",
+      "domain": "healthcare",
+      "language_pair": "ar-en",
+      "phenomenon": "uncertainty",
+      "review_status": "draft",
+      "english": [
+        [
+          "agent",
+          "Thanks. Could you give me the details?"
+        ],
+        [
+          "speaker",
+          "I'm Noor Hassan, booking my own neurology appointment. Mornings work."
+        ],
+        [
+          "agent",
+          "Anything else I should know?"
+        ],
+        [
+          "speaker",
+          "I haven't decided which day I can come; I need to check my schedule."
+        ],
+        [
+          "agent",
+          "Understood. I'll pass this on."
+        ]
+      ],
+      "mixed": [
+        [
+          "agent",
+          "Thanks. Could you give me the details?"
+        ],
+        [
+          "speaker",
+          "I'm Noor Hassan, booking my own neurology appointment. Mornings work."
+        ],
+        [
+          "agent",
+          "Anything else I should know?"
+        ],
+        [
+          "speaker",
+          "ما قررت أي يوم أقدر أجي، لازم أشيك على جدولي."
+        ],
+        [
+          "agent",
+          "Understood. I'll pass this on."
+        ]
+      ],
+      "expected": {
+        "caller": "Noor Hassan",
+        "patient": "Noor Hassan",
+        "request": "book",
+        "department": "neurology",
+        "day": null,
+        "time": "morning",
+        "availability": "unknown",
+        "next_action": "confirm_availability"
+      }
+    },
+    {
+      "id": "support-order-fr-en",
+      "domain": "support",
+      "language_pair": "fr-en",
+      "phenomenon": "capture",
+      "review_status": "draft",
+      "english": [
+        [
+          "agent",
+          "Thanks. Could you give me the details?"
+        ],
+        [
+          "speaker",
+          "I'm Maya Leroy. My headphones are broken and I want a replacement."
+        ],
+        [
+          "agent",
+          "Anything else I should know?"
+        ],
+        [
+          "speaker",
+          "My order number is A104, and I'm sure I want a replacement."
+        ],
+        [
+          "agent",
+          "Understood. I'll pass this on."
+        ]
+      ],
+      "mixed": [
+        [
+          "agent",
+          "Thanks. Could you give me the details?"
+        ],
+        [
+          "speaker",
+          "I'm Maya Leroy. My headphones are broken and I want a replacement."
+        ],
+        [
+          "agent",
+          "Anything else I should know?"
+        ],
+        [
+          "speaker",
+          "Mon numéro de commande est A104 et je suis sûre de vouloir un remplacement."
+        ],
+        [
+          "agent",
+          "Understood. I'll pass this on."
+        ]
+      ],
+      "expected": {
+        "customer": "Maya Leroy",
+        "order_id": "A104",
+        "item": "headphones",
+        "request": "replacement",
+        "status": "confirmed",
+        "next_action": "review_replacement"
+      }
+    },
+    {
+      "id": "support-wrong-order-ar-en",
+      "domain": "support",
+      "language_pair": "ar-en",
+      "phenomenon": "correction",
+      "review_status": "draft",
+      "english": [
+        [
+          "agent",
+          "Thanks. Could you give me the details?"
+        ],
+        [
+          "speaker",
+          "I'm Adam Abbas. The monitor from order B205 is defective. I want a refund."
+        ],
+        [
+          "agent",
+          "Anything else I should know?"
+        ],
+        [
+          "speaker",
+          "Wait, I meant order B206; B205 was a different purchase."
+        ],
+        [
+          "agent",
+          "Understood. I'll pass this on."
+        ]
+      ],
+      "mixed": [
+        [
+          "agent",
+          "Thanks. Could you give me the details?"
+        ],
+        [
+          "speaker",
+          "I'm Adam Abbas. The monitor from order B205 is defective. I want a refund."
+        ],
+        [
+          "agent",
+          "Anything else I should know?"
+        ],
+        [
+          "speaker",
+          "لحظة، قصدي الطلب B206، الطلب B205 كان شراء ثاني."
+        ],
+        [
+          "agent",
+          "Understood. I'll pass this on."
+        ]
+      ],
+      "expected": {
+        "customer": "Adam Abbas",
+        "order_id": "B206",
+        "item": "monitor",
+        "request": "refund",
+        "status": "confirmed",
+        "next_action": "review_refund"
+      }
+    },
+    {
+      "id": "support-tentative-refund-pl-en",
+      "domain": "support",
+      "language_pair": "pl-en",
+      "phenomenon": "uncertainty",
+      "review_status": "draft",
+      "english": [
+        [
+          "agent",
+          "Thanks. Could you give me the details?"
+        ],
+        [
+          "speaker",
+          "I'm Lena Nowak. I have a keyboard problem, order C307. I'm considering a refund."
+        ],
+        [
+          "agent",
+          "Anything else I should know?"
+        ],
+        [
+          "speaker",
+          "But I'm not sure yet; I want to decide after talking to my colleague."
+        ],
+        [
+          "agent",
+          "Understood. I'll pass this on."
+        ]
+      ],
+      "mixed": [
+        [
+          "agent",
+          "Thanks. Could you give me the details?"
+        ],
+        [
+          "speaker",
+          "I'm Lena Nowak. I have a keyboard problem, order C307. I'm considering a refund."
+        ],
+        [
+          "agent",
+          "Anything else I should know?"
+        ],
+        [
+          "speaker",
+          "Ale jeszcze nie jestem pewna; chcę zdecydować po rozmowie z kolegą."
+        ],
+        [
+          "agent",
+          "Understood. I'll pass this on."
+        ]
+      ],
+      "expected": {
+        "customer": "Lena Nowak",
+        "order_id": "C307",
+        "item": "keyboard",
+        "request": "refund",
+        "status": "tentative",
+        "next_action": "clarify_request"
+      }
+    },
+    {
+      "id": "support-conflicting-choice-fr-en",
+      "domain": "support",
+      "language_pair": "fr-en",
+      "phenomenon": "conflict",
+      "review_status": "draft",
+      "english": [
+        [
+          "agent",
+          "Thanks. Could you give me the details?"
+        ],
+        [
+          "speaker",
+          "I'm Paul Petit. The charger from order D408 stopped working."
+        ],
+        [
+          "agent",
+          "Anything else I should know?"
+        ],
+        [
+          "speaker",
+          "I want a refund, but my partner wants a replacement. We haven't decided."
+        ],
+        [
+          "agent",
+          "Understood. I'll pass this on."
+        ]
+      ],
+      "mixed": [
+        [
+          "agent",
+          "Thanks. Could you give me the details?"
+        ],
+        [
+          "speaker",
+          "I'm Paul Petit. The charger from order D408 stopped working."
+        ],
+        [
+          "agent",
+          "Anything else I should know?"
+        ],
+        [
+          "speaker",
+          "Je voudrais un remboursement, mais mon partenaire préfère un remplacement. Nous n'avons pas décidé."
+        ],
+        [
+          "agent",
+          "Understood. I'll pass this on."
+        ]
+      ],
+      "expected": {
+        "customer": "Paul Petit",
+        "order_id": "D408",
+        "item": "charger",
+        "request": null,
+        "status": "unresolved",
+        "next_action": "clarify_request"
+      }
+    },
+    {
+      "id": "support-change-request-ar-en",
+      "domain": "support",
+      "language_pair": "ar-en",
+      "phenomenon": "correction",
+      "review_status": "draft",
+      "english": [
+        [
+          "agent",
+          "Thanks. Could you give me the details?"
+        ],
+        [
+          "speaker",
+          "I'm Leila Sami. The headphones from E509 have an issue. I said I wanted a refund."
+        ],
+        [
+          "agent",
+          "Anything else I should know?"
+        ],
+        [
+          "speaker",
+          "Actually, I'd rather troubleshoot them, not get a refund."
+        ],
+        [
+          "agent",
+          "Understood. I'll pass this on."
+        ]
+      ],
+      "mixed": [
+        [
+          "agent",
+          "Thanks. Could you give me the details?"
+        ],
+        [
+          "speaker",
+          "I'm Leila Sami. The headphones from E509 have an issue. I said I wanted a refund."
+        ],
+        [
+          "agent",
+          "Anything else I should know?"
+        ],
+        [
+          "speaker",
+          "في الحقيقة، أبي أحاول أصلح المشكلة، مو أسترجع المبلغ."
+        ],
+        [
+          "agent",
+          "Understood. I'll pass this on."
+        ]
+      ],
+      "expected": {
+        "customer": "Leila Sami",
+        "order_id": "E509",
+        "item": "headphones",
+        "request": "troubleshooting",
+        "status": "confirmed",
+        "next_action": "troubleshoot"
+      }
+    },
+    {
+      "id": "support-wrong-item-pl-en",
+      "domain": "support",
+      "language_pair": "pl-en",
+      "phenomenon": "correction",
+      "review_status": "draft",
+      "english": [
+        [
+          "agent",
+          "Thanks. Could you give me the details?"
+        ],
+        [
+          "speaker",
+          "I'm Marek Lis. Order F610 is damaged; I'd like a replacement for the monitor."
+        ],
+        [
+          "agent",
+          "Anything else I should know?"
+        ],
+        [
+          "speaker",
+          "Sorry, it was the keyboard that was damaged, not the monitor."
+        ],
+        [
+          "agent",
+          "Understood. I'll pass this on."
+        ]
+      ],
+      "mixed": [
+        [
+          "agent",
+          "Thanks. Could you give me the details?"
+        ],
+        [
+          "speaker",
+          "I'm Marek Lis. Order F610 is damaged; I'd like a replacement for the monitor."
+        ],
+        [
+          "agent",
+          "Anything else I should know?"
+        ],
+        [
+          "speaker",
+          "Przepraszam, uszkodzona była klawiatura, nie monitor."
+        ],
+        [
+          "agent",
+          "Understood. I'll pass this on."
+        ]
+      ],
+      "expected": {
+        "customer": "Marek Lis",
+        "order_id": "F610",
+        "item": "keyboard",
+        "request": "replacement",
+        "status": "confirmed",
+        "next_action": "review_replacement"
+      }
+    },
+    {
+      "id": "support-no-order-ar-en",
+      "domain": "support",
+      "language_pair": "ar-en",
+      "phenomenon": "grounding",
+      "review_status": "draft",
+      "english": [
+        [
+          "agent",
+          "Thanks. Could you give me the details?"
+        ],
+        [
+          "speaker",
+          "I'm Dina Adel. My charger is faulty, and I want a refund."
+        ],
+        [
+          "agent",
+          "Anything else I should know?"
+        ],
+        [
+          "speaker",
+          "I don't have the order number right now."
+        ],
+        [
+          "agent",
+          "Understood. I'll pass this on."
+        ]
+      ],
+      "mixed": [
+        [
+          "agent",
+          "Thanks. Could you give me the details?"
+        ],
+        [
+          "speaker",
+          "I'm Dina Adel. My charger is faulty, and I want a refund."
+        ],
+        [
+          "agent",
+          "Anything else I should know?"
+        ],
+        [
+          "speaker",
+          "رقم الطلب مو عندي الحين."
+        ],
+        [
+          "agent",
+          "Understood. I'll pass this on."
+        ]
+      ],
+      "expected": {
+        "customer": "Dina Adel",
+        "order_id": null,
+        "item": "charger",
+        "request": "refund",
+        "status": "confirmed",
+        "next_action": "clarify_order"
+      }
+    },
+    {
+      "id": "support-confirmed-diagnosis-fr-en",
+      "domain": "support",
+      "language_pair": "fr-en",
+      "phenomenon": "capture",
+      "review_status": "draft",
+      "english": [
+        [
+          "agent",
+          "Thanks. Could you give me the details?"
+        ],
+        [
+          "speaker",
+          "I'm Elise Simon. My monitor from order H812 flickers."
+        ],
+        [
+          "agent",
+          "Anything else I should know?"
+        ],
+        [
+          "speaker",
+          "I definitely want help troubleshooting it, not a replacement."
+        ],
+        [
+          "agent",
+          "Understood. I'll pass this on."
+        ]
+      ],
+      "mixed": [
+        [
+          "agent",
+          "Thanks. Could you give me the details?"
+        ],
+        [
+          "speaker",
+          "I'm Elise Simon. My monitor from order H812 flickers."
+        ],
+        [
+          "agent",
+          "Anything else I should know?"
+        ],
+        [
+          "speaker",
+          "Je veux vraiment de l'aide pour résoudre le problème, pas un remplacement."
+        ],
+        [
+          "agent",
+          "Understood. I'll pass this on."
+        ]
+      ],
+      "expected": {
+        "customer": "Elise Simon",
+        "order_id": "H812",
+        "item": "monitor",
+        "request": "troubleshooting",
+        "status": "confirmed",
+        "next_action": "troubleshoot"
+      }
+    },
+    {
+      "id": "workplace-owner-pl-en",
+      "domain": "workplace",
+      "language_pair": "pl-en",
+      "phenomenon": "capture",
+      "review_status": "draft",
+      "english": [
+        [
+          "agent",
+          "Thanks. Could you give me the details?"
+        ],
+        [
+          "speaker",
+          "For Atlas we need someone to send the report by Friday."
+        ],
+        [
+          "agent",
+          "Anything else I should know?"
+        ],
+        [
+          "speaker",
+          "Marta confirmed she'll send it by Friday."
+        ],
+        [
+          "agent",
+          "Understood. I'll pass this on."
+        ]
+      ],
+      "mixed": [
+        [
+          "agent",
+          "Thanks. Could you give me the details?"
+        ],
+        [
+          "speaker",
+          "For Atlas we need someone to send the report by Friday."
+        ],
+        [
+          "agent",
+          "Anything else I should know?"
+        ],
+        [
+          "speaker",
+          "Marta potwierdziła, że wyśle raport do piątku."
+        ],
+        [
+          "agent",
+          "Understood. I'll pass this on."
+        ]
+      ],
+      "expected": {
+        "project": "Atlas",
+        "owner": "Marta",
+        "task": "send_report",
+        "deadline": "friday",
+        "commitment": "confirmed",
+        "next_action": "log_action"
+      }
+    },
+    {
+      "id": "workplace-reassign-ar-en",
+      "domain": "workplace",
+      "language_pair": "ar-en",
+      "phenomenon": "correction",
+      "review_status": "draft",
+      "english": [
+        [
+          "agent",
+          "Thanks. Could you give me the details?"
+        ],
+        [
+          "speaker",
+          "For Orion, Sam will review the design by Wednesday."
+        ],
+        [
+          "agent",
+          "Anything else I should know?"
+        ],
+        [
+          "speaker",
+          "Correction: Lina has agreed to take it instead of Sam, still Wednesday."
+        ],
+        [
+          "agent",
+          "Understood. I'll pass this on."
+        ]
+      ],
+      "mixed": [
+        [
+          "agent",
+          "Thanks. Could you give me the details?"
+        ],
+        [
+          "speaker",
+          "For Orion, Sam will review the design by Wednesday."
+        ],
+        [
+          "agent",
+          "Anything else I should know?"
+        ],
+        [
+          "speaker",
+          "تصحيح، لينا وافقت تاخذ المهمة بدل سام، والموعد الأربعاء نفسه."
+        ],
+        [
+          "agent",
+          "Understood. I'll pass this on."
+        ]
+      ],
+      "expected": {
+        "project": "Orion",
+        "owner": "Lina",
+        "task": "review_design",
+        "deadline": "wednesday",
+        "commitment": "confirmed",
+        "next_action": "log_action"
+      }
+    },
+    {
+      "id": "workplace-tentative-fr-en",
+      "domain": "workplace",
+      "language_pair": "fr-en",
+      "phenomenon": "uncertainty",
+      "review_status": "draft",
+      "english": [
+        [
+          "agent",
+          "Thanks. Could you give me the details?"
+        ],
+        [
+          "speaker",
+          "For Vega, Omar owns the budget update. Thursday is the possible deadline."
+        ],
+        [
+          "agent",
+          "Anything else I should know?"
+        ],
+        [
+          "speaker",
+          "Thursday is only tentative; Omar needs to confirm it."
+        ],
+        [
+          "agent",
+          "Understood. I'll pass this on."
+        ]
+      ],
+      "mixed": [
+        [
+          "agent",
+          "Thanks. Could you give me the details?"
+        ],
+        [
+          "speaker",
+          "For Vega, Omar owns the budget update. Thursday is the possible deadline."
+        ],
+        [
+          "agent",
+          "Anything else I should know?"
+        ],
+        [
+          "speaker",
+          "Jeudi n'est qu'une date provisoire ; Omar doit encore la confirmer."
+        ],
+        [
+          "agent",
+          "Understood. I'll pass this on."
+        ]
+      ],
+      "expected": {
+        "project": "Vega",
+        "owner": "Omar",
+        "task": "update_budget",
+        "deadline": "thursday",
+        "commitment": "tentative",
+        "next_action": "confirm_deadline"
+      }
+    },
+    {
+      "id": "workplace-conflict-pl-en",
+      "domain": "workplace",
+      "language_pair": "pl-en",
+      "phenomenon": "conflict",
+      "review_status": "draft",
+      "english": [
+        [
+          "agent",
+          "Thanks. Could you give me the details?"
+        ],
+        [
+          "speaker",
+          "For Nova, preparing the demo is due Friday."
+        ],
+        [
+          "agent",
+          "Anything else I should know?"
+        ],
+        [
+          "speaker",
+          "Anna says Leo owns it, Leo says Anna owns it. No assignment is settled."
+        ],
+        [
+          "agent",
+          "Understood. I'll pass this on."
+        ]
+      ],
+      "mixed": [
+        [
+          "agent",
+          "Thanks. Could you give me the details?"
+        ],
+        [
+          "speaker",
+          "For Nova, preparing the demo is due Friday."
+        ],
+        [
+          "agent",
+          "Anything else I should know?"
+        ],
+        [
+          "speaker",
+          "Anna mówi, że odpowiada za to Leo, a Leo mówi, że Anna. Nie ustaliliśmy, kto jest odpowiedzialny."
+        ],
+        [
+          "agent",
+          "Understood. I'll pass this on."
+        ]
+      ],
+      "expected": {
+        "project": "Nova",
+        "owner": null,
+        "task": "prepare_demo",
+        "deadline": "friday",
+        "commitment": "unresolved",
+        "next_action": "clarify_owner"
+      }
+    },
+    {
+      "id": "workplace-deadline-fr-en",
+      "domain": "workplace",
+      "language_pair": "fr-en",
+      "phenomenon": "correction",
+      "review_status": "draft",
+      "english": [
+        [
+          "agent",
+          "Thanks. Could you give me the details?"
+        ],
+        [
+          "speaker",
+          "For Sol, Rami confirmed he'll send the report on Thursday."
+        ],
+        [
+          "agent",
+          "Anything else I should know?"
+        ],
+        [
+          "speaker",
+          "Actually, Rami confirmed Tuesday instead of Thursday."
+        ],
+        [
+          "agent",
+          "Understood. I'll pass this on."
+        ]
+      ],
+      "mixed": [
+        [
+          "agent",
+          "Thanks. Could you give me the details?"
+        ],
+        [
+          "speaker",
+          "For Sol, Rami confirmed he'll send the report on Thursday."
+        ],
+        [
+          "agent",
+          "Anything else I should know?"
+        ],
+        [
+          "speaker",
+          "En fait, Rami a confirmé mardi au lieu de jeudi."
+        ],
+        [
+          "agent",
+          "Understood. I'll pass this on."
+        ]
+      ],
+      "expected": {
+        "project": "Sol",
+        "owner": "Rami",
+        "task": "send_report",
+        "deadline": "tuesday",
+        "commitment": "confirmed",
+        "next_action": "log_action"
+      }
+    },
+    {
+      "id": "workplace-task-ar-en",
+      "domain": "workplace",
+      "language_pair": "ar-en",
+      "phenomenon": "correction",
+      "review_status": "draft",
+      "english": [
+        [
+          "agent",
+          "Thanks. Could you give me the details?"
+        ],
+        [
+          "speaker",
+          "For Zenith, Hana confirmed she'll review the design by Monday."
+        ],
+        [
+          "agent",
+          "Anything else I should know?"
+        ],
+        [
+          "speaker",
+          "No, she confirmed she'll prepare the demo, not review the design, by Monday."
+        ],
+        [
+          "agent",
+          "Understood. I'll pass this on."
+        ]
+      ],
+      "mixed": [
+        [
+          "agent",
+          "Thanks. Could you give me the details?"
+        ],
+        [
+          "speaker",
+          "For Zenith, Hana confirmed she'll review the design by Monday."
+        ],
+        [
+          "agent",
+          "Anything else I should know?"
+        ],
+        [
+          "speaker",
+          "لا، هي أكدت إنها بتجهز العرض التجريبي مو تراجع التصميم، بحلول الاثنين."
+        ],
+        [
+          "agent",
+          "Understood. I'll pass this on."
+        ]
+      ],
+      "expected": {
+        "project": "Zenith",
+        "owner": "Hana",
+        "task": "prepare_demo",
+        "deadline": "monday",
+        "commitment": "confirmed",
+        "next_action": "log_action"
+      }
+    },
+    {
+      "id": "workplace-unknown-day-pl-en",
+      "domain": "workplace",
+      "language_pair": "pl-en",
+      "phenomenon": "uncertainty",
+      "review_status": "draft",
+      "english": [
+        [
+          "agent",
+          "Thanks. Could you give me the details?"
+        ],
+        [
+          "speaker",
+          "For Aurora, Nina will update the budget."
+        ],
+        [
+          "agent",
+          "Anything else I should know?"
+        ],
+        [
+          "speaker",
+          "Nina has not committed to a day yet."
+        ],
+        [
+          "agent",
+          "Understood. I'll pass this on."
+        ]
+      ],
+      "mixed": [
+        [
+          "agent",
+          "Thanks. Could you give me the details?"
+        ],
+        [
+          "speaker",
+          "For Aurora, Nina will update the budget."
+        ],
+        [
+          "agent",
+          "Anything else I should know?"
+        ],
+        [
+          "speaker",
+          "Nina nie zobowiązała się jeszcze do żadnego dnia."
+        ],
+        [
+          "agent",
+          "Understood. I'll pass this on."
+        ]
+      ],
+      "expected": {
+        "project": "Aurora",
+        "owner": "Nina",
+        "task": "update_budget",
+        "deadline": null,
+        "commitment": "tentative",
+        "next_action": "confirm_deadline"
+      }
+    },
+    {
+      "id": "workplace-owner-unassigned-ar-en",
+      "domain": "workplace",
+      "language_pair": "ar-en",
+      "phenomenon": "grounding",
+      "review_status": "draft",
+      "english": [
+        [
+          "agent",
+          "Thanks. Could you give me the details?"
+        ],
+        [
+          "speaker",
+          "For Pulse, review the design by Wednesday."
+        ],
+        [
+          "agent",
+          "Anything else I should know?"
+        ],
+        [
+          "speaker",
+          "We have not assigned anyone to do it yet."
+        ],
+        [
+          "agent",
+          "Understood. I'll pass this on."
+        ]
+      ],
+      "mixed": [
+        [
+          "agent",
+          "Thanks. Could you give me the details?"
+        ],
+        [
+          "speaker",
+          "For Pulse, review the design by Wednesday."
+        ],
+        [
+          "agent",
+          "Anything else I should know?"
+        ],
+        [
+          "speaker",
+          "للحين ما حددنا مين بيتولى المهمة."
+        ],
+        [
+          "agent",
+          "Understood. I'll pass this on."
+        ]
+      ],
+      "expected": {
+        "project": "Pulse",
+        "owner": null,
+        "task": "review_design",
+        "deadline": "wednesday",
+        "commitment": "unresolved",
+        "next_action": "clarify_owner"
+      }
+    }
+  ]
+}
