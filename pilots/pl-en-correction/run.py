@@ -16,6 +16,7 @@ from urllib.request import Request, urlopen
 
 
 PILOT_DIR = Path(__file__).resolve().parent
+DEFAULT_AUDIO_DIR = PILOT_DIR / "audio"
 API_URL = "https://api.openai.com/v1/chat/completions"
 CASES = ("mixed", "english")
 INSTRUCTIONS = (
@@ -33,6 +34,24 @@ def read_wav(path: Path) -> bytes:
     if not is_wav(data):
         raise ValueError(f"Expected a nonempty WAV recording at {path}")
     return data
+
+
+def read_follow_up(audio_dir: Path, use_gemini: bool) -> tuple[Path, bytes, str]:
+    wav = audio_dir / "follow-up.wav"
+    if wav.exists():
+        return wav, read_wav(wav), "wav"
+
+    mp3 = audio_dir / "follow-up.mp3"
+    if not mp3.exists():
+        shared_wav = DEFAULT_AUDIO_DIR / "follow-up.wav"
+        return shared_wav, read_wav(shared_wav), "wav"
+
+    if use_gemini:
+        raise ValueError(f"Gemini needs a 16 kHz mono PCM16 WAV at {wav}; found only {mp3}")
+    data = mp3.read_bytes()
+    if len(data) <= 10 or not data.startswith((b"ID3", b"\xff")):
+        raise ValueError(f"Expected a nonempty MP3 recording at {mp3}")
+    return mp3, data, "mp3"
 
 
 def gemini_pcm(data: bytes, path: Path) -> bytes:
@@ -96,7 +115,10 @@ def spoken_answer(api_key: str, model: str, call: dict, follow_up: dict) -> tupl
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--audio-dir", type=Path, default=PILOT_DIR / "audio")
+    parser.add_argument(
+        "--audio-dir", type=Path, default=DEFAULT_AUDIO_DIR,
+        help="Directory containing the call pair and any follow-up override",
+    )
     parser.add_argument("--output-dir", type=Path, default=PILOT_DIR / "results")
     parser.add_argument("--provider", choices=("openai", "gemini"), default="openai")
     parser.add_argument("--model", help="Override the selected provider's default model")
@@ -114,16 +136,7 @@ def main() -> int:
         if calls["mixed"] == calls["english"]:
             raise ValueError("The two call recordings are identical")
 
-        follow_up_path = args.audio_dir / "follow-up.wav"
-        if use_gemini or follow_up_path.exists():
-            follow_up_audio = read_wav(follow_up_path)
-            follow_up_format = "wav"
-        else:
-            follow_up_path = args.audio_dir / "follow-up.mp3"
-            follow_up_audio = follow_up_path.read_bytes()
-            if len(follow_up_audio) <= 10 or not follow_up_audio.startswith((b"ID3", b"\xff")):
-                raise ValueError(f"Expected a nonempty MP3 recording at {follow_up_path}")
-            follow_up_format = "mp3"
+        follow_up_path, follow_up_audio, follow_up_format = read_follow_up(args.audio_dir, use_gemini)
 
         if use_gemini:
             import gemini_live
@@ -142,6 +155,7 @@ def main() -> int:
             "provider": args.provider,
             "requested_model": model,
             "follow_up_file": follow_up_path.name,
+            "follow_up_path": os.path.relpath(follow_up_path, PILOT_DIR.parent.parent),
             "follow_up_sha256": follow_up_sha,
             "call_sha256": {name: hashlib.sha256(data).hexdigest() for name, data in calls.items()},
         }
