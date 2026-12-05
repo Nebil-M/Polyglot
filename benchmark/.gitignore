@@ -17,3 +17,6 @@ revenue_state_runs/
 hard_v3_runs/
 revenue_state_runs/
 hard_v3/audio/.cache/
+!hard_v3b/audio/
+hard_v3b/audio/.cache/
+hard_v3b_runs/
