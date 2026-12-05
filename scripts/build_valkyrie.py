@@ -162,6 +162,8 @@ def main() -> None:
     parser.add_argument("--judge-model", default="openai/gpt-5-mini")
     parser.add_argument("--transcribe-model", default=DEFAULT_ASR)
     args = parser.parse_args()
+    if args.judge_via == "openai-compatible" and not args.judge_base_url:
+        parser.error("--judge-via openai-compatible needs --judge-base-url")
     if args.judge_via == "mock":
         args.judge_model, args.transcribe_model = "mock", "none"
     for generated in (args.out / "dataset", args.out / "agent"):
