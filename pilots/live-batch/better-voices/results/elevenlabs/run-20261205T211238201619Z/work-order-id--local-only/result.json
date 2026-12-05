@@ -1,0 +1,105 @@
+{
+  "case": "work-order-id--local-only",
+  "scene": "work-order-id",
+  "variant": "local-only",
+  "domain": "Maintenance dispatch",
+  "model": "eleven_realtime_v1_max",
+  "status": "complete",
+  "error": null,
+  "overlapped_agent_audio": true,
+  "expected": "b21",
+  "initial_value": "a12",
+  "observed_state": "sent",
+  "observed": "b21",
+  "sent_value": "b21",
+  "passed": true,
+  "input_sha256": {
+    "initial": "1d030651108edcf8edfbaf3bc88c0a68ca2467fa4810c84c70d67c8e34224dc7",
+    "cue": "0219de62ed533932dd7fe64dfeafc68583c3394c590289eb1fe94bdb9dc1f230"
+  },
+  "events": [
+    {
+      "type": "connected",
+      "at_ms": 1555.4
+    },
+    {
+      "type": "initial_caller_started",
+      "at_ms": 1555.4
+    },
+    {
+      "type": "speech_started",
+      "at_ms": 1809.6
+    },
+    {
+      "type": "initial_caller_ended",
+      "at_ms": 5655.7
+    },
+    {
+      "type": "queued",
+      "at_ms": 5655.7,
+      "value": "a12"
+    },
+    {
+      "type": "first_agent_audio",
+      "at_ms": 6319.7
+    },
+    {
+      "type": "caller_cue_started",
+      "at_ms": 6562.3,
+      "overlapped_agent_audio": true
+    },
+    {
+      "type": "speech_started",
+      "at_ms": 6770.2
+    },
+    {
+      "type": "response_done",
+      "at_ms": 7311.9
+    },
+    {
+      "type": "decisive_phrase_streamed",
+      "at_ms": 12303.5,
+      "scheduled_ms": 12323.5
+    },
+    {
+      "type": "send_deadline_set",
+      "at_ms": 12303.5,
+      "scheduled_ms": 15323.5
+    },
+    {
+      "type": "caller_cue_ended",
+      "at_ms": 12423.2
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 14235.4,
+      "text": "Хорошо, я обновлю задачу и прикрепилю наряд к тикету B21. "
+    },
+    {
+      "type": "tool_call",
+      "at_ms": 14235.7,
+      "name": "set_pending_action",
+      "arguments": {
+        "value": "b21"
+      },
+      "valid_arguments": true
+    },
+    {
+      "type": "set_outcome",
+      "at_ms": 14235.7,
+      "outcome": "updated",
+      "state": "queued",
+      "value": "b21"
+    },
+    {
+      "type": "response_done",
+      "at_ms": 14235.9
+    },
+    {
+      "type": "sent",
+      "at_ms": 15324.4,
+      "value": "b21",
+      "scheduled_ms": 15323.5
+    }
+  ]
+}

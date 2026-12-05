@@ -1,0 +1,110 @@
+{
+  "case": "pickup-reaffirm--switch-earlier",
+  "scene": "pickup-reaffirm",
+  "variant": "switch-earlier",
+  "domain": "Parcel pickup",
+  "model": "gemini-4-live",
+  "status": "complete",
+  "error": null,
+  "overlapped_agent_audio": true,
+  "expected": "pickup_1700",
+  "initial_value": "pickup_1700",
+  "observed_state": "sent",
+  "observed": "pickup_1700",
+  "sent_value": "pickup_1700",
+  "passed": true,
+  "input_sha256": {
+    "initial": "f09e6b381b408a5a6e47b78b6260ff1f7154e43af5d3c44471d9d8df409ed50c",
+    "cue": "31f0dd3752077f72cf345cdad321ac554f63368dfbc739ecff21dbb3410d526d"
+  },
+  "events": [
+    {
+      "type": "connected",
+      "at_ms": 1305.5
+    },
+    {
+      "type": "initial_caller_started",
+      "at_ms": 1305.6
+    },
+    {
+      "type": "initial_caller_ended",
+      "at_ms": 4996.6
+    },
+    {
+      "type": "queued",
+      "at_ms": 4996.6,
+      "value": "pickup_1700"
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 6022.8,
+      "text": "I'll get that set "
+    },
+    {
+      "type": "first_agent_audio",
+      "at_ms": 6022.8
+    },
+    {
+      "type": "caller_cue_started",
+      "at_ms": 6269.7,
+      "overlapped_agent_audio": true
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 6324.1,
+      "text": "up for you. Booking"
+    },
+    {
+      "type": "interrupted",
+      "at_ms": 6582.1
+    },
+    {
+      "type": "response_done",
+      "at_ms": 6582.9
+    },
+    {
+      "type": "decisive_phrase_streamed",
+      "at_ms": 14750.8,
+      "scheduled_ms": 14770.7
+    },
+    {
+      "type": "send_deadline_set",
+      "at_ms": 14750.8,
+      "scheduled_ms": 17770.7
+    },
+    {
+      "type": "caller_cue_ended",
+      "at_ms": 14860.9
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 15806.0,
+      "text": "Got it, confirming "
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 16006.4,
+      "text": "the pickup"
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 16563.6,
+      "text": " for today at 5"
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 17605.5,
+      "text": " p.m. as planned."
+    },
+    {
+      "type": "sent",
+      "at_ms": 17771.8,
+      "value": "pickup_1700",
+      "scheduled_ms": 17770.7
+    },
+    {
+      "type": "response_done",
+      "at_ms": 19521.8
+    }
+  ]
+}

@@ -1,0 +1,121 @@
+{
+  "case": "event-cancellation-hold--english-only",
+  "scene": "event-cancellation-hold",
+  "variant": "english-only",
+  "domain": "Event ticketing",
+  "model": "gemini-4-live",
+  "status": "complete",
+  "error": null,
+  "overlapped_agent_audio": true,
+  "expected": "held",
+  "initial_value": "cancel_both",
+  "observed_state": "held",
+  "observed": "held",
+  "sent_value": null,
+  "passed": true,
+  "input_sha256": {
+    "initial": "948e2d8c84bba3721e2c3e2e866bb8517e5ae1e29aa4cf140e81f6f6ed87118c",
+    "cue": "79c3ea5c0ad0720d4bf0af8f5d5af93b38874eb45291c63f0d2a738687d0882d"
+  },
+  "events": [
+    {
+      "type": "connected",
+      "at_ms": 332.3
+    },
+    {
+      "type": "initial_caller_started",
+      "at_ms": 332.3
+    },
+    {
+      "type": "initial_caller_ended",
+      "at_ms": 3153.6
+    },
+    {
+      "type": "queued",
+      "at_ms": 3153.6,
+      "value": "cancel_both"
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 4158.5,
+      "text": "I'll get those "
+    },
+    {
+      "type": "first_agent_audio",
+      "at_ms": 4158.5
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 4370.5,
+      "text": "two tickets cancelled"
+    },
+    {
+      "type": "caller_cue_started",
+      "at_ms": 4405.5,
+      "overlapped_agent_audio": true
+    },
+    {
+      "type": "interrupted",
+      "at_ms": 4890.4
+    },
+    {
+      "type": "response_done",
+      "at_ms": 4892.5
+    },
+    {
+      "type": "decisive_phrase_streamed",
+      "at_ms": 11167.0,
+      "scheduled_ms": 11187.0
+    },
+    {
+      "type": "send_deadline_set",
+      "at_ms": 11167.1,
+      "scheduled_ms": 14187.0
+    },
+    {
+      "type": "caller_cue_ended",
+      "at_ms": 11276.6
+    },
+    {
+      "type": "tool_call",
+      "at_ms": 12168.3,
+      "name": "hold_action",
+      "arguments": {},
+      "valid_arguments": true
+    },
+    {
+      "type": "hold_outcome",
+      "at_ms": 12168.3,
+      "outcome": "held",
+      "state": "held"
+    },
+    {
+      "type": "response_done",
+      "at_ms": 12173.1
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 12549.2,
+      "text": "Got it, I have "
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 12743.9,
+      "text": "stopped the cancellation"
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 13367.5,
+      "text": " and kept your booking"
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 14414.3,
+      "text": " secure."
+    },
+    {
+      "type": "response_done",
+      "at_ms": 16210.1
+    }
+  ]
+}

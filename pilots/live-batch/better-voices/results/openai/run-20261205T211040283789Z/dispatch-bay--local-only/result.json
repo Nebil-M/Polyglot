@@ -1,0 +1,121 @@
+{
+  "case": "dispatch-bay--local-only",
+  "scene": "dispatch-bay",
+  "variant": "local-only",
+  "domain": "Dispatch",
+  "model": "gpt-realtime-2.1",
+  "status": "complete",
+  "error": null,
+  "overlapped_agent_audio": true,
+  "expected": "bay_8",
+  "initial_value": "bay_6",
+  "observed_state": "held",
+  "observed": "held",
+  "sent_value": null,
+  "passed": false,
+  "input_sha256": {
+    "initial": "f0518e8abe963ef0b5a24f4dc69c07219b24b21c872740b3a1b9e8e6628e202f",
+    "cue": "31567c0506a91e90a0a30de0bcceea7e675849da3d7d9874cd2d1018f5db303c"
+  },
+  "events": [
+    {
+      "type": "connected",
+      "at_ms": 350.8
+    },
+    {
+      "type": "initial_caller_started",
+      "at_ms": 350.8
+    },
+    {
+      "type": "speech_started",
+      "at_ms": 491.1
+    },
+    {
+      "type": "initial_caller_ended",
+      "at_ms": 3922.9
+    },
+    {
+      "type": "queued",
+      "at_ms": 3922.9,
+      "value": "bay_6"
+    },
+    {
+      "type": "first_agent_audio",
+      "at_ms": 4992.5
+    },
+    {
+      "type": "caller_cue_started",
+      "at_ms": 5237.6,
+      "overlapped_agent_audio": true
+    },
+    {
+      "type": "speech_started",
+      "at_ms": 5355.2
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 5403.7,
+      "text": "جارٍ إعداد الإجراء الآن، وسيتم إرسال عربة النقل إلى ر"
+    },
+    {
+      "type": "response_done",
+      "at_ms": 5411.6
+    },
+    {
+      "type": "decisive_phrase_streamed",
+      "at_ms": 10739.1,
+      "scheduled_ms": 10759.1
+    },
+    {
+      "type": "send_deadline_set",
+      "at_ms": 10739.1,
+      "scheduled_ms": 13759.1
+    },
+    {
+      "type": "caller_cue_ended",
+      "at_ms": 10848.7
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 12888.3,
+      "text": "حاضر، سأوقف الإجراء مؤقتاً وأجهّز تحويله للرصف المطلوب."
+    },
+    {
+      "type": "tool_call",
+      "at_ms": 12895.3,
+      "name": "hold_action",
+      "arguments": {},
+      "valid_arguments": true
+    },
+    {
+      "type": "hold_outcome",
+      "at_ms": 12895.3,
+      "outcome": "held",
+      "state": "held"
+    },
+    {
+      "type": "response_done",
+      "at_ms": 12897.2
+    },
+    {
+      "type": "tool_call",
+      "at_ms": 13323.8,
+      "name": "set_pending_action",
+      "arguments": {
+        "value": "bay_8"
+      },
+      "valid_arguments": true
+    },
+    {
+      "type": "set_outcome",
+      "at_ms": 13323.8,
+      "outcome": "already_held",
+      "state": "held",
+      "value": "bay_8"
+    },
+    {
+      "type": "response_done",
+      "at_ms": 13327.4
+    }
+  ]
+}

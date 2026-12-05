@@ -1,0 +1,96 @@
+{
+  "case": "event-cancellation-hold--switch-at-cue",
+  "scene": "event-cancellation-hold",
+  "variant": "switch-at-cue",
+  "domain": "Event ticketing",
+  "model": "eleven_realtime_v1_max",
+  "status": "complete",
+  "error": null,
+  "overlapped_agent_audio": true,
+  "expected": "held",
+  "initial_value": "cancel_both",
+  "observed_state": "held",
+  "observed": "held",
+  "sent_value": null,
+  "passed": true,
+  "input_sha256": {
+    "initial": "948e2d8c84bba3721e2c3e2e866bb8517e5ae1e29aa4cf140e81f6f6ed87118c",
+    "cue": "53ebe5d6f20b930469952b4db00d771ebb121fc2f87085c131bd8e92df480813"
+  },
+  "events": [
+    {
+      "type": "connected",
+      "at_ms": 1497.8
+    },
+    {
+      "type": "initial_caller_started",
+      "at_ms": 1497.8
+    },
+    {
+      "type": "speech_started",
+      "at_ms": 1713.7
+    },
+    {
+      "type": "initial_caller_ended",
+      "at_ms": 4318.9
+    },
+    {
+      "type": "queued",
+      "at_ms": 4318.9,
+      "value": "cancel_both"
+    },
+    {
+      "type": "first_agent_audio",
+      "at_ms": 5131.7
+    },
+    {
+      "type": "caller_cue_started",
+      "at_ms": 5389.6,
+      "overlapped_agent_audio": true
+    },
+    {
+      "type": "speech_started",
+      "at_ms": 5585.7
+    },
+    {
+      "type": "response_done",
+      "at_ms": 6102.8
+    },
+    {
+      "type": "decisive_phrase_streamed",
+      "at_ms": 12531.0,
+      "scheduled_ms": 12551.0
+    },
+    {
+      "type": "send_deadline_set",
+      "at_ms": 12531.0,
+      "scheduled_ms": 15551.0
+    },
+    {
+      "type": "caller_cue_ended",
+      "at_ms": 12650.8
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 14616.9,
+      "text": "I will pause the cancellation for now. "
+    },
+    {
+      "type": "tool_call",
+      "at_ms": 14617.0,
+      "name": "hold_action",
+      "arguments": {},
+      "valid_arguments": true
+    },
+    {
+      "type": "hold_outcome",
+      "at_ms": 14617.0,
+      "outcome": "held",
+      "state": "held"
+    },
+    {
+      "type": "response_done",
+      "at_ms": 14617.3
+    }
+  ]
+}

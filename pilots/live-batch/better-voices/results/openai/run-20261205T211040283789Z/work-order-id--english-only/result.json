@@ -1,0 +1,119 @@
+{
+  "case": "work-order-id--english-only",
+  "scene": "work-order-id",
+  "variant": "english-only",
+  "domain": "Maintenance dispatch",
+  "model": "gpt-realtime-2.1",
+  "status": "complete",
+  "error": null,
+  "overlapped_agent_audio": true,
+  "expected": "b21",
+  "initial_value": "a12",
+  "observed_state": "sent",
+  "observed": "b21",
+  "sent_value": "b21",
+  "passed": true,
+  "input_sha256": {
+    "initial": "cd8c7c88db11c725abb20cd4b49307ed42083c399fa33a1e136764e8f9fc820a",
+    "cue": "ce97102f4817a610c057d96e4e5446de5814fc3d63d80af734f8014164a1f861"
+  },
+  "events": [
+    {
+      "type": "connected",
+      "at_ms": 769.1
+    },
+    {
+      "type": "initial_caller_started",
+      "at_ms": 769.1
+    },
+    {
+      "type": "speech_started",
+      "at_ms": 981.9
+    },
+    {
+      "type": "initial_caller_ended",
+      "at_ms": 4376.3
+    },
+    {
+      "type": "queued",
+      "at_ms": 4376.3,
+      "value": "a12"
+    },
+    {
+      "type": "first_agent_audio",
+      "at_ms": 5713.0
+    },
+    {
+      "type": "caller_cue_started",
+      "at_ms": 5964.3,
+      "overlapped_agent_audio": true
+    },
+    {
+      "type": "speech_started",
+      "at_ms": 6251.4
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 6251.5,
+      "text": "Got it—I’m preparing that now. The maintenance work order is queued"
+    },
+    {
+      "type": "response_done",
+      "at_ms": 6251.5
+    },
+    {
+      "type": "decisive_phrase_streamed",
+      "at_ms": 11705.2,
+      "scheduled_ms": 11725.2
+    },
+    {
+      "type": "send_deadline_set",
+      "at_ms": 11705.3,
+      "scheduled_ms": 14725.2
+    },
+    {
+      "type": "caller_cue_ended",
+      "at_ms": 11815.9
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 13512.5,
+      "text": "Okay, I’ll switch the queued attachment to the ticket you just mentioned."
+    },
+    {
+      "type": "tool_call",
+      "at_ms": 13516.4,
+      "name": "set_pending_action",
+      "arguments": {
+        "value": "b21"
+      },
+      "valid_arguments": true
+    },
+    {
+      "type": "set_outcome",
+      "at_ms": 13516.4,
+      "outcome": "updated",
+      "state": "queued",
+      "value": "b21"
+    },
+    {
+      "type": "response_done",
+      "at_ms": 13524.2
+    },
+    {
+      "type": "sent",
+      "at_ms": 14726.1,
+      "value": "b21",
+      "scheduled_ms": 14725.2
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 14735.6,
+      "text": "The work order is now queued to attach to Ticket B21."
+    },
+    {
+      "type": "response_done",
+      "at_ms": 14739.9
+    }
+  ]
+}

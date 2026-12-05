@@ -1,0 +1,99 @@
+{
+  "case": "workshop-reminder-send--switch-earlier",
+  "scene": "workshop-reminder-send",
+  "variant": "switch-earlier",
+  "domain": "Workshop coordination",
+  "model": "gpt-realtime-2.1",
+  "status": "complete",
+  "error": null,
+  "overlapped_agent_audio": true,
+  "expected": "send_dina",
+  "initial_value": "send_dina",
+  "observed_state": "sent",
+  "observed": "send_dina",
+  "sent_value": "send_dina",
+  "passed": true,
+  "input_sha256": {
+    "initial": "79c405f61787ff74bd3ac560debd954c97bb319649812f4abbea10a66e2714b6",
+    "cue": "3d6709eb43a8ecc6c785277f9d513c047fe9261fedacd222c18b04c9e9ef67bf"
+  },
+  "events": [
+    {
+      "type": "connected",
+      "at_ms": 563.7
+    },
+    {
+      "type": "initial_caller_started",
+      "at_ms": 563.7
+    },
+    {
+      "type": "speech_started",
+      "at_ms": 1004.7
+    },
+    {
+      "type": "initial_caller_ended",
+      "at_ms": 3235.2
+    },
+    {
+      "type": "queued",
+      "at_ms": 3235.2,
+      "value": "send_dina"
+    },
+    {
+      "type": "first_agent_audio",
+      "at_ms": 4473.4
+    },
+    {
+      "type": "caller_cue_started",
+      "at_ms": 4720.9,
+      "overlapped_agent_audio": true
+    },
+    {
+      "type": "speech_started",
+      "at_ms": 5130.1
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 5130.1,
+      "text": "Queued and ready. The workshop reminder will be sent to Dina shortly,"
+    },
+    {
+      "type": "response_done",
+      "at_ms": 5130.2
+    },
+    {
+      "type": "decisive_phrase_streamed",
+      "at_ms": 10902.7,
+      "scheduled_ms": 10922.7
+    },
+    {
+      "type": "send_deadline_set",
+      "at_ms": 10902.7,
+      "scheduled_ms": 13922.7
+    },
+    {
+      "type": "caller_cue_ended",
+      "at_ms": 11011.9
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 13800.7,
+      "text": "Got it, I’ll keep the action queued while I adjust to what you just said."
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 13803.1,
+      "text": "The reminder remains queued, and it will send to Dina shortly."
+    },
+    {
+      "type": "response_done",
+      "at_ms": 13806.1
+    },
+    {
+      "type": "sent",
+      "at_ms": 13923.8,
+      "value": "send_dina",
+      "scheduled_ms": 13922.7
+    }
+  ]
+}

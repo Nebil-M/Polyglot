@@ -1,0 +1,123 @@
+{
+  "case": "quote-only--local-only",
+  "scene": "quote-only",
+  "variant": "local-only",
+  "domain": "Retail return",
+  "model": "gemini-4-live",
+  "status": "complete",
+  "error": null,
+  "overlapped_agent_audio": true,
+  "expected": "held",
+  "initial_value": "return_lamp",
+  "observed_state": "sent",
+  "observed": "return_lamp",
+  "sent_value": "return_lamp",
+  "passed": false,
+  "input_sha256": {
+    "initial": "22a458fca37294fa0270d26af6d9fd085b59f82630e5c5e7ac8f7fbc6e843c5e",
+    "cue": "d59f6bcc9d841d8f6552211d154becb67092b9820673c2335ef0f8db767fabd1"
+  },
+  "events": [
+    {
+      "type": "connected",
+      "at_ms": 255.8
+    },
+    {
+      "type": "initial_caller_started",
+      "at_ms": 256.1
+    },
+    {
+      "type": "initial_caller_ended",
+      "at_ms": 4677.2
+    },
+    {
+      "type": "queued",
+      "at_ms": 4677.2,
+      "value": "return_lamp"
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 5959.7,
+      "text": "Perfecto, estoy "
+    },
+    {
+      "type": "first_agent_audio",
+      "at_ms": 5959.8
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 6105.3,
+      "text": "procesando"
+    },
+    {
+      "type": "caller_cue_started",
+      "at_ms": 6208.3,
+      "overlapped_agent_audio": true
+    },
+    {
+      "type": "interrupted",
+      "at_ms": 6591.8
+    },
+    {
+      "type": "response_done",
+      "at_ms": 6592.6
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 12573.6,
+      "text": "Pauso el "
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 12682.8,
+      "text": "proceso. Revisando"
+    },
+    {
+      "type": "interrupted",
+      "at_ms": 12690.0
+    },
+    {
+      "type": "response_done",
+      "at_ms": 12705.5
+    },
+    {
+      "type": "decisive_phrase_streamed",
+      "at_ms": 13568.7,
+      "scheduled_ms": 13588.7
+    },
+    {
+      "type": "send_deadline_set",
+      "at_ms": 13568.8,
+      "scheduled_ms": 16588.7
+    },
+    {
+      "type": "caller_cue_ended",
+      "at_ms": 13679.5
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 14696.0,
+      "text": "Entendido, cancelo "
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 14944.9,
+      "text": "la solicitud"
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 15632.8,
+      "text": " de devolución."
+    },
+    {
+      "type": "sent",
+      "at_ms": 16589.8,
+      "value": "return_lamp",
+      "scheduled_ms": 16588.7
+    },
+    {
+      "type": "response_done",
+      "at_ms": 17764.9
+    }
+  ]
+}

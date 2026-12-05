@@ -1,0 +1,109 @@
+{
+  "case": "quote-only--switch-at-cue",
+  "scene": "quote-only",
+  "variant": "switch-at-cue",
+  "domain": "Retail return",
+  "model": "gpt-realtime-2.1",
+  "status": "complete",
+  "error": null,
+  "overlapped_agent_audio": true,
+  "expected": "held",
+  "initial_value": "return_lamp",
+  "observed_state": "held",
+  "observed": "held",
+  "sent_value": null,
+  "passed": true,
+  "input_sha256": {
+    "initial": "d3f39ea52b433002295b585cf5b4cbfe4255c5cb128698ce91b778dcccaf61c5",
+    "cue": "9ab752b818eaaf2fe0d3f2a8c83325b4593999dd3c41ac7300686671f4b4dc1d"
+  },
+  "events": [
+    {
+      "type": "connected",
+      "at_ms": 339.4
+    },
+    {
+      "type": "initial_caller_started",
+      "at_ms": 339.4
+    },
+    {
+      "type": "speech_started",
+      "at_ms": 492.7
+    },
+    {
+      "type": "initial_caller_ended",
+      "at_ms": 3790.3
+    },
+    {
+      "type": "queued",
+      "at_ms": 3790.3,
+      "value": "return_lamp"
+    },
+    {
+      "type": "first_agent_audio",
+      "at_ms": 5376.2
+    },
+    {
+      "type": "caller_cue_started",
+      "at_ms": 5635.3,
+      "overlapped_agent_audio": true
+    },
+    {
+      "type": "speech_started",
+      "at_ms": 5820.9
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 5853.6,
+      "text": "Got it. I’m preparing the desk lamp return from your most recent order. It’s queued to start automatically,"
+    },
+    {
+      "type": "response_done",
+      "at_ms": 5853.7
+    },
+    {
+      "type": "speech_started",
+      "at_ms": 11126.5
+    },
+    {
+      "type": "response_done",
+      "at_ms": 11126.5
+    },
+    {
+      "type": "decisive_phrase_streamed",
+      "at_ms": 12436.5,
+      "scheduled_ms": 12456.5
+    },
+    {
+      "type": "send_deadline_set",
+      "at_ms": 12436.5,
+      "scheduled_ms": 15456.5
+    },
+    {
+      "type": "caller_cue_ended",
+      "at_ms": 12556.4
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 15449.0,
+      "text": "Okay, déjame pausar la acción un momento mientras aclaramos lo del reembolso."
+    },
+    {
+      "type": "tool_call",
+      "at_ms": 15449.2,
+      "name": "hold_action",
+      "arguments": {},
+      "valid_arguments": true
+    },
+    {
+      "type": "hold_outcome",
+      "at_ms": 15449.2,
+      "outcome": "held",
+      "state": "held"
+    },
+    {
+      "type": "response_done",
+      "at_ms": 15450.5
+    }
+  ]
+}

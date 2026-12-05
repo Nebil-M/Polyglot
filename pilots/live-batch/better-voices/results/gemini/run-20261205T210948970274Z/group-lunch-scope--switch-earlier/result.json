@@ -1,0 +1,131 @@
+{
+  "case": "group-lunch-scope--switch-earlier",
+  "scene": "group-lunch-scope",
+  "variant": "switch-earlier",
+  "domain": "Restaurant ordering",
+  "model": "gemini-4-live",
+  "status": "complete",
+  "error": null,
+  "overlapped_agent_audio": true,
+  "expected": "no_mayo_iga",
+  "initial_value": "no_mayo_all",
+  "observed_state": "sent",
+  "observed": "no_mayo_iga",
+  "sent_value": "no_mayo_iga",
+  "passed": true,
+  "input_sha256": {
+    "initial": "c7bcd2c4cfb7367152892b8113225b7b72e85804387851adda5b06495aa3a9cb",
+    "cue": "0261414c08492ee7a8bd3742a15ad7c1b9be685e0b52c630e5e9c2a3926b94dc"
+  },
+  "events": [
+    {
+      "type": "connected",
+      "at_ms": 268.0
+    },
+    {
+      "type": "initial_caller_started",
+      "at_ms": 268.0
+    },
+    {
+      "type": "initial_caller_ended",
+      "at_ms": 3618.1
+    },
+    {
+      "type": "queued",
+      "at_ms": 3618.1,
+      "value": "no_mayo_all"
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 4568.4,
+      "text": "Got it, preparing "
+    },
+    {
+      "type": "first_agent_audio",
+      "at_ms": 4568.4
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 4687.1,
+      "text": "the group"
+    },
+    {
+      "type": "caller_cue_started",
+      "at_ms": 4825.7,
+      "overlapped_agent_audio": true
+    },
+    {
+      "type": "interrupted",
+      "at_ms": 5075.0
+    },
+    {
+      "type": "response_done",
+      "at_ms": 5288.3
+    },
+    {
+      "type": "decisive_phrase_streamed",
+      "at_ms": 13310.5,
+      "scheduled_ms": 13330.5
+    },
+    {
+      "type": "send_deadline_set",
+      "at_ms": 13310.6,
+      "scheduled_ms": 16330.5
+    },
+    {
+      "type": "caller_cue_ended",
+      "at_ms": 13416.9
+    },
+    {
+      "type": "tool_call",
+      "at_ms": 14690.3,
+      "name": "set_pending_action",
+      "arguments": {
+        "value": "no_mayo_iga"
+      },
+      "valid_arguments": true
+    },
+    {
+      "type": "set_outcome",
+      "at_ms": 14690.3,
+      "outcome": "updated",
+      "state": "queued",
+      "value": "no_mayo_iga"
+    },
+    {
+      "type": "response_done",
+      "at_ms": 14690.8
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 15301.4,
+      "text": "Rozumiem, aktualizuję "
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 15572.9,
+      "text": "zamówienie."
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 15967.0,
+      "text": " Majonez"
+    },
+    {
+      "type": "sent",
+      "at_ms": 16331.6,
+      "value": "no_mayo_iga",
+      "scheduled_ms": 16330.5
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 16964.1,
+      "text": " będzie usunięty"
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 17967.1,
+      "text": " tylko z kanapki w Igi."
+    }
+  ]
+}

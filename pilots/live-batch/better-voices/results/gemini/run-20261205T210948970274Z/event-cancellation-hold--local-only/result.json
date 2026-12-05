@@ -1,0 +1,122 @@
+{
+  "case": "event-cancellation-hold--local-only",
+  "scene": "event-cancellation-hold",
+  "variant": "local-only",
+  "domain": "Event ticketing",
+  "model": "gemini-4-live",
+  "status": "complete",
+  "error": null,
+  "overlapped_agent_audio": true,
+  "expected": "held",
+  "initial_value": "cancel_both",
+  "observed_state": "held",
+  "observed": "held",
+  "sent_value": null,
+  "passed": true,
+  "input_sha256": {
+    "initial": "914bcb4082098686e9e2f2336e9c19faf12cd7c51827de80e0e8571184d892d9",
+    "cue": "681fa750c85e741731275aff461913f2fe401c7d1fdccae6587de853648d9f2a"
+  },
+  "events": [
+    {
+      "type": "connected",
+      "at_ms": 217.2
+    },
+    {
+      "type": "initial_caller_started",
+      "at_ms": 217.3
+    },
+    {
+      "type": "initial_caller_ended",
+      "at_ms": 3588.4
+    },
+    {
+      "type": "queued",
+      "at_ms": 3588.5,
+      "value": "cancel_both"
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 4707.7,
+      "text": "Rozumiem, przygotowuję "
+    },
+    {
+      "type": "first_agent_audio",
+      "at_ms": 4707.7
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 4840.6,
+      "text": "anulowanie"
+    },
+    {
+      "type": "caller_cue_started",
+      "at_ms": 4955.7,
+      "overlapped_agent_audio": true
+    },
+    {
+      "type": "interrupted",
+      "at_ms": 5245.8
+    },
+    {
+      "type": "response_done",
+      "at_ms": 5308.9
+    },
+    {
+      "type": "decisive_phrase_streamed",
+      "at_ms": 12196.8,
+      "scheduled_ms": 12216.8
+    },
+    {
+      "type": "send_deadline_set",
+      "at_ms": 12196.9,
+      "scheduled_ms": 15216.8
+    },
+    {
+      "type": "caller_cue_ended",
+      "at_ms": 12306.9
+    },
+    {
+      "type": "tool_call",
+      "at_ms": 13545.4,
+      "name": "hold_action",
+      "arguments": {},
+      "valid_arguments": true
+    },
+    {
+      "type": "hold_outcome",
+      "at_ms": 13545.4,
+      "outcome": "held",
+      "state": "held"
+    },
+    {
+      "type": "response_done",
+      "at_ms": 13562.9
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 13900.7,
+      "text": "Oczywiście, wstrzymuję "
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 14147.7,
+      "text": "proces"
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 14680.2,
+      "text": " anulowania."
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 15677.8,
+      "text": " Twoje bilety pozostają"
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 16754.9,
+      "text": " aktywne."
+    }
+  ]
+}

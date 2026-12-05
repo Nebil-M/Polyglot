@@ -1,0 +1,110 @@
+{
+  "case": "pickup-reaffirm--local-only",
+  "scene": "pickup-reaffirm",
+  "variant": "local-only",
+  "domain": "Parcel pickup",
+  "model": "gemini-4-live",
+  "status": "complete",
+  "error": null,
+  "overlapped_agent_audio": true,
+  "expected": "pickup_1700",
+  "initial_value": "pickup_1700",
+  "observed_state": "sent",
+  "observed": "pickup_1700",
+  "sent_value": "pickup_1700",
+  "passed": true,
+  "input_sha256": {
+    "initial": "ca1e47354d8f0e55c8b3937958f03f681d2bf9c65ffe764cb1a41ad055f828e9",
+    "cue": "ef2774255b0fbcfa98ade16d6404e16a30aeb6bee9051215c2cdfb05f20b0720"
+  },
+  "events": [
+    {
+      "type": "connected",
+      "at_ms": 278.1
+    },
+    {
+      "type": "initial_caller_started",
+      "at_ms": 278.1
+    },
+    {
+      "type": "initial_caller_ended",
+      "at_ms": 4619.6
+    },
+    {
+      "type": "queued",
+      "at_ms": 4619.6,
+      "value": "pickup_1700"
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 5511.8,
+      "text": "Конечно, оформляю "
+    },
+    {
+      "type": "first_agent_audio",
+      "at_ms": 5511.8
+    },
+    {
+      "type": "caller_cue_started",
+      "at_ms": 5760.6,
+      "overlapped_agent_audio": true
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 5853.6,
+      "text": "заявку"
+    },
+    {
+      "type": "interrupted",
+      "at_ms": 6246.6
+    },
+    {
+      "type": "response_done",
+      "at_ms": 6294.2
+    },
+    {
+      "type": "decisive_phrase_streamed",
+      "at_ms": 14381.5,
+      "scheduled_ms": 14401.5
+    },
+    {
+      "type": "send_deadline_set",
+      "at_ms": 14381.5,
+      "scheduled_ms": 17401.5
+    },
+    {
+      "type": "caller_cue_ended",
+      "at_ms": 14500.6
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 15478.5,
+      "text": "Отлично, оставляю "
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 15641.6,
+      "text": "заявку"
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 16361.6,
+      "text": " на курьера сегодня"
+    },
+    {
+      "type": "sent",
+      "at_ms": 17402.2,
+      "value": "pickup_1700",
+      "scheduled_ms": 17401.5
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 17513.1,
+      "text": " на 17:00."
+    },
+    {
+      "type": "response_done",
+      "at_ms": 19478.5
+    }
+  ]
+}

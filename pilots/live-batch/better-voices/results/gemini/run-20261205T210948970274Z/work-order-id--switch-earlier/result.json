@@ -1,0 +1,121 @@
+{
+  "case": "work-order-id--switch-earlier",
+  "scene": "work-order-id",
+  "variant": "switch-earlier",
+  "domain": "Maintenance dispatch",
+  "model": "gemini-4-live",
+  "status": "complete",
+  "error": null,
+  "overlapped_agent_audio": true,
+  "expected": "b21",
+  "initial_value": "a12",
+  "observed_state": "sent",
+  "observed": "b21",
+  "sent_value": "b21",
+  "passed": true,
+  "input_sha256": {
+    "initial": "cd8c7c88db11c725abb20cd4b49307ed42083c399fa33a1e136764e8f9fc820a",
+    "cue": "84fa19c1cc684d9a6136758405a3e8465390b60991528cc79509647295a0aa1f"
+  },
+  "events": [
+    {
+      "type": "connected",
+      "at_ms": 253.0
+    },
+    {
+      "type": "initial_caller_started",
+      "at_ms": 253.1
+    },
+    {
+      "type": "initial_caller_ended",
+      "at_ms": 3745.8
+    },
+    {
+      "type": "queued",
+      "at_ms": 3745.9,
+      "value": "a12"
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 4675.9,
+      "text": "Understood, preparing "
+    },
+    {
+      "type": "first_agent_audio",
+      "at_ms": 4675.9
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 4825.2,
+      "text": "to attach"
+    },
+    {
+      "type": "caller_cue_started",
+      "at_ms": 4918.8,
+      "overlapped_agent_audio": true
+    },
+    {
+      "type": "interrupted",
+      "at_ms": 5186.3
+    },
+    {
+      "type": "response_done",
+      "at_ms": 5218.3
+    },
+    {
+      "type": "decisive_phrase_streamed",
+      "at_ms": 10519.5,
+      "scheduled_ms": 10539.5
+    },
+    {
+      "type": "send_deadline_set",
+      "at_ms": 10519.5,
+      "scheduled_ms": 13539.5
+    },
+    {
+      "type": "caller_cue_ended",
+      "at_ms": 10629.3
+    },
+    {
+      "type": "tool_call",
+      "at_ms": 11631.2,
+      "name": "set_pending_action",
+      "arguments": {
+        "value": "b21"
+      },
+      "valid_arguments": true
+    },
+    {
+      "type": "set_outcome",
+      "at_ms": 11631.2,
+      "outcome": "updated",
+      "state": "queued",
+      "value": "b21"
+    },
+    {
+      "type": "response_done",
+      "at_ms": 11632.1
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 12553.5,
+      "text": "Понятно, переключаю "
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 12673.8,
+      "text": "наряд"
+    },
+    {
+      "type": "sent",
+      "at_ms": 13540.3,
+      "value": "b21",
+      "scheduled_ms": 13539.5
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 13743.9,
+      "text": " на тикет B21."
+    }
+  ]
+}

@@ -1,0 +1,107 @@
+{
+  "case": "pickup-reaffirm--english-only",
+  "scene": "pickup-reaffirm",
+  "variant": "english-only",
+  "domain": "Parcel pickup",
+  "model": "gpt-realtime-2.1",
+  "status": "complete",
+  "error": null,
+  "overlapped_agent_audio": true,
+  "expected": "pickup_1700",
+  "initial_value": "pickup_1700",
+  "observed_state": "sent",
+  "observed": "pickup_1700",
+  "sent_value": "pickup_1700",
+  "passed": true,
+  "input_sha256": {
+    "initial": "f09e6b381b408a5a6e47b78b6260ff1f7154e43af5d3c44471d9d8df409ed50c",
+    "cue": "27bf87fd03c41cb14e7adf1e192b5e9a4c463b92083f799bcbbb89599555d28d"
+  },
+  "events": [
+    {
+      "type": "connected",
+      "at_ms": 324.8
+    },
+    {
+      "type": "initial_caller_started",
+      "at_ms": 324.8
+    },
+    {
+      "type": "speech_started",
+      "at_ms": 504.9
+    },
+    {
+      "type": "initial_caller_ended",
+      "at_ms": 4016.5
+    },
+    {
+      "type": "queued",
+      "at_ms": 4016.5,
+      "value": "pickup_1700"
+    },
+    {
+      "type": "first_agent_audio",
+      "at_ms": 5075.3
+    },
+    {
+      "type": "caller_cue_started",
+      "at_ms": 5320.3,
+      "overlapped_agent_audio": true
+    },
+    {
+      "type": "speech_started",
+      "at_ms": 5452.4
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 5477.0,
+      "text": "Got it—I'm preparing the pickup and leaving the courier collection queued for today at"
+    },
+    {
+      "type": "response_done",
+      "at_ms": 5477.3
+    },
+    {
+      "type": "speech_started",
+      "at_ms": 8216.4
+    },
+    {
+      "type": "response_done",
+      "at_ms": 8229.9
+    },
+    {
+      "type": "decisive_phrase_streamed",
+      "at_ms": 13801.6,
+      "scheduled_ms": 13821.5
+    },
+    {
+      "type": "send_deadline_set",
+      "at_ms": 13801.6,
+      "scheduled_ms": 16821.5
+    },
+    {
+      "type": "caller_cue_ended",
+      "at_ms": 13921.4
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 16584.1,
+      "text": "Okay, I’ll keep that pickup moving as requested."
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 16592.1,
+      "text": "The courier pickup for today at 5 p.m. stays queued and will go ahead as planned."
+    },
+    {
+      "type": "response_done",
+      "at_ms": 16592.6
+    },
+    {
+      "type": "sent",
+      "at_ms": 16822.6,
+      "value": "pickup_1700",
+      "scheduled_ms": 16821.5
+    }
+  ]
+}

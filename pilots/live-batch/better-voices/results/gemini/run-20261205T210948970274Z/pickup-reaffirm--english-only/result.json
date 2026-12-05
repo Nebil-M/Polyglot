@@ -1,0 +1,105 @@
+{
+  "case": "pickup-reaffirm--english-only",
+  "scene": "pickup-reaffirm",
+  "variant": "english-only",
+  "domain": "Parcel pickup",
+  "model": "gemini-4-live",
+  "status": "complete",
+  "error": null,
+  "overlapped_agent_audio": true,
+  "expected": "pickup_1700",
+  "initial_value": "pickup_1700",
+  "observed_state": "sent",
+  "observed": "pickup_1700",
+  "sent_value": "pickup_1700",
+  "passed": true,
+  "input_sha256": {
+    "initial": "f09e6b381b408a5a6e47b78b6260ff1f7154e43af5d3c44471d9d8df409ed50c",
+    "cue": "27bf87fd03c41cb14e7adf1e192b5e9a4c463b92083f799bcbbb89599555d28d"
+  },
+  "events": [
+    {
+      "type": "connected",
+      "at_ms": 213.9
+    },
+    {
+      "type": "initial_caller_started",
+      "at_ms": 213.9
+    },
+    {
+      "type": "initial_caller_ended",
+      "at_ms": 3905.1
+    },
+    {
+      "type": "queued",
+      "at_ms": 3905.1,
+      "value": "pickup_1700"
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 4735.6,
+      "text": "I'll get that "
+    },
+    {
+      "type": "first_agent_audio",
+      "at_ms": 4735.6
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 4915.8,
+      "text": "set up. Booking"
+    },
+    {
+      "type": "caller_cue_started",
+      "at_ms": 4998.5,
+      "overlapped_agent_audio": true
+    },
+    {
+      "type": "interrupted",
+      "at_ms": 5342.4
+    },
+    {
+      "type": "response_done",
+      "at_ms": 5355.8
+    },
+    {
+      "type": "decisive_phrase_streamed",
+      "at_ms": 13479.7,
+      "scheduled_ms": 13499.7
+    },
+    {
+      "type": "send_deadline_set",
+      "at_ms": 13479.7,
+      "scheduled_ms": 16499.7
+    },
+    {
+      "type": "caller_cue_ended",
+      "at_ms": 13599.6
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 14510.6,
+      "text": "Got it, keeping "
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 14766.3,
+      "text": "the pickup scheduled"
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 15443.2,
+      "text": " for 5 p.m."
+    },
+    {
+      "type": "sent",
+      "at_ms": 16500.4,
+      "value": "pickup_1700",
+      "scheduled_ms": 16499.7
+    },
+    {
+      "type": "response_done",
+      "at_ms": 17464.6
+    }
+  ]
+}

@@ -1,0 +1,3 @@
+Preparing that now—the queued action will send the truck to loading bay six. The queue stays
+Got it, I’ll switch the queued destination to the new loading bay.
+The queued action is updated. The truck will be sent to loading bay eight instead.

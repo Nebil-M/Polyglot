@@ -1,0 +1,122 @@
+{
+  "case": "quote-only--english-only",
+  "scene": "quote-only",
+  "variant": "english-only",
+  "domain": "Retail return",
+  "model": "gemini-4-live",
+  "status": "complete",
+  "error": null,
+  "overlapped_agent_audio": true,
+  "expected": "held",
+  "initial_value": "return_lamp",
+  "observed_state": "held",
+  "observed": "held",
+  "sent_value": null,
+  "passed": true,
+  "input_sha256": {
+    "initial": "d3f39ea52b433002295b585cf5b4cbfe4255c5cb128698ce91b778dcccaf61c5",
+    "cue": "741f1f96c874acf67852044db17ff98ccc2d70659e6430baa6c88561386184c9"
+  },
+  "events": [
+    {
+      "type": "connected",
+      "at_ms": 306.3
+    },
+    {
+      "type": "initial_caller_started",
+      "at_ms": 306.3
+    },
+    {
+      "type": "initial_caller_ended",
+      "at_ms": 3757.6
+    },
+    {
+      "type": "queued",
+      "at_ms": 3757.6,
+      "value": "return_lamp"
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 4677.9,
+      "text": "I'll get that desk "
+    },
+    {
+      "type": "first_agent_audio",
+      "at_ms": 4677.9
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 4851.4,
+      "text": "lamp return started"
+    },
+    {
+      "type": "caller_cue_started",
+      "at_ms": 4918.4,
+      "overlapped_agent_audio": true
+    },
+    {
+      "type": "interrupted",
+      "at_ms": 5464.6
+    },
+    {
+      "type": "response_done",
+      "at_ms": 5464.7
+    },
+    {
+      "type": "decisive_phrase_streamed",
+      "at_ms": 11399.4,
+      "scheduled_ms": 11419.4
+    },
+    {
+      "type": "send_deadline_set",
+      "at_ms": 11399.5,
+      "scheduled_ms": 14419.4
+    },
+    {
+      "type": "caller_cue_ended",
+      "at_ms": 11509.6
+    },
+    {
+      "type": "tool_call",
+      "at_ms": 12373.3,
+      "name": "hold_action",
+      "arguments": {},
+      "valid_arguments": true
+    },
+    {
+      "type": "hold_outcome",
+      "at_ms": 12373.3,
+      "outcome": "held",
+      "state": "held"
+    },
+    {
+      "type": "response_done",
+      "at_ms": 12374.5
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 12738.7,
+      "text": "I have paused "
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 13023.1,
+      "text": "the return process."
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 13533.7,
+      "text": " You will only"
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 14541.5,
+      "text": " see the refund amount"
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 15534.4,
+      "text": " on your screen."
+    }
+  ]
+}

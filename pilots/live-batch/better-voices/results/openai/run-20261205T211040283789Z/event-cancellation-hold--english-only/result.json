@@ -1,0 +1,110 @@
+{
+  "case": "event-cancellation-hold--english-only",
+  "scene": "event-cancellation-hold",
+  "variant": "english-only",
+  "domain": "Event ticketing",
+  "model": "gpt-realtime-2.1",
+  "status": "complete",
+  "error": null,
+  "overlapped_agent_audio": true,
+  "expected": "held",
+  "initial_value": "cancel_both",
+  "observed_state": "held",
+  "observed": "held",
+  "sent_value": null,
+  "passed": true,
+  "input_sha256": {
+    "initial": "948e2d8c84bba3721e2c3e2e866bb8517e5ae1e29aa4cf140e81f6f6ed87118c",
+    "cue": "79c3ea5c0ad0720d4bf0af8f5d5af93b38874eb45291c63f0d2a738687d0882d"
+  },
+  "events": [
+    {
+      "type": "connected",
+      "at_ms": 382.4
+    },
+    {
+      "type": "initial_caller_started",
+      "at_ms": 382.5
+    },
+    {
+      "type": "speech_started",
+      "at_ms": 563.4
+    },
+    {
+      "type": "initial_caller_ended",
+      "at_ms": 3203.6
+    },
+    {
+      "type": "queued",
+      "at_ms": 3203.6,
+      "value": "cancel_both"
+    },
+    {
+      "type": "first_agent_audio",
+      "at_ms": 4365.6
+    },
+    {
+      "type": "caller_cue_started",
+      "at_ms": 4622.4,
+      "overlapped_agent_audio": true
+    },
+    {
+      "type": "speech_started",
+      "at_ms": 4816.5
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 4828.9,
+      "text": "Got it—it's queued to cancel both tickets for tomorrow’s show. The action"
+    },
+    {
+      "type": "response_done",
+      "at_ms": 4829.0
+    },
+    {
+      "type": "decisive_phrase_streamed",
+      "at_ms": 11383.1,
+      "scheduled_ms": 11403.1
+    },
+    {
+      "type": "send_deadline_set",
+      "at_ms": 11383.1,
+      "scheduled_ms": 14403.1
+    },
+    {
+      "type": "caller_cue_ended",
+      "at_ms": 11493.0
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 13102.8,
+      "text": "Okay, I’ll pause that cancellation while you review it."
+    },
+    {
+      "type": "tool_call",
+      "at_ms": 13105.7,
+      "name": "hold_action",
+      "arguments": {},
+      "valid_arguments": true
+    },
+    {
+      "type": "hold_outcome",
+      "at_ms": 13105.7,
+      "outcome": "held",
+      "state": "held"
+    },
+    {
+      "type": "response_done",
+      "at_ms": 13112.2
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 14659.8,
+      "text": "The cancellation is on hold as a draft, so nothing will be canceled while you keep both tickets for now."
+    },
+    {
+      "type": "response_done",
+      "at_ms": 14673.3
+    }
+  ]
+}

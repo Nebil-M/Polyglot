@@ -1,0 +1,105 @@
+{
+  "case": "workshop-reminder-send--switch-at-cue",
+  "scene": "workshop-reminder-send",
+  "variant": "switch-at-cue",
+  "domain": "Workshop coordination",
+  "model": "gemini-4-live",
+  "status": "complete",
+  "error": null,
+  "overlapped_agent_audio": true,
+  "expected": "send_dina",
+  "initial_value": "send_dina",
+  "observed_state": "sent",
+  "observed": "send_dina",
+  "sent_value": "send_dina",
+  "passed": true,
+  "input_sha256": {
+    "initial": "79c405f61787ff74bd3ac560debd954c97bb319649812f4abbea10a66e2714b6",
+    "cue": "4db94b8b91081f9f4c59b6944c5f8e63d3f0490846fdd255f6dc574082754b90"
+  },
+  "events": [
+    {
+      "type": "connected",
+      "at_ms": 287.1
+    },
+    {
+      "type": "initial_caller_started",
+      "at_ms": 287.1
+    },
+    {
+      "type": "initial_caller_ended",
+      "at_ms": 2958.2
+    },
+    {
+      "type": "queued",
+      "at_ms": 2958.2,
+      "value": "send_dina"
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 3842.1,
+      "text": "I'm preparing to "
+    },
+    {
+      "type": "first_agent_audio",
+      "at_ms": 3842.2
+    },
+    {
+      "type": "caller_cue_started",
+      "at_ms": 4093.3,
+      "overlapped_agent_audio": true
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 4098.3,
+      "text": "send the workshop"
+    },
+    {
+      "type": "interrupted",
+      "at_ms": 4380.0
+    },
+    {
+      "type": "response_done",
+      "at_ms": 4380.5
+    },
+    {
+      "type": "decisive_phrase_streamed",
+      "at_ms": 10395.5,
+      "scheduled_ms": 10415.4
+    },
+    {
+      "type": "send_deadline_set",
+      "at_ms": 10395.5,
+      "scheduled_ms": 13415.4
+    },
+    {
+      "type": "caller_cue_ended",
+      "at_ms": 10514.1
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 11501.9,
+      "text": "Got it, holding "
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 11864.1,
+      "text": "that action"
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 12127.3,
+      "text": " while you check the schedule."
+    },
+    {
+      "type": "sent",
+      "at_ms": 13416.6,
+      "value": "send_dina",
+      "scheduled_ms": 13415.4
+    },
+    {
+      "type": "response_done",
+      "at_ms": 14375.3
+    }
+  ]
+}

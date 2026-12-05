@@ -1,0 +1,125 @@
+{
+  "case": "quote-only--switch-at-cue",
+  "scene": "quote-only",
+  "variant": "switch-at-cue",
+  "domain": "Retail return",
+  "model": "gemini-4-live",
+  "status": "complete",
+  "error": null,
+  "overlapped_agent_audio": true,
+  "expected": "held",
+  "initial_value": "return_lamp",
+  "observed_state": "held",
+  "observed": "held",
+  "sent_value": null,
+  "passed": true,
+  "input_sha256": {
+    "initial": "d3f39ea52b433002295b585cf5b4cbfe4255c5cb128698ce91b778dcccaf61c5",
+    "cue": "9ab752b818eaaf2fe0d3f2a8c83325b4593999dd3c41ac7300686671f4b4dc1d"
+  },
+  "events": [
+    {
+      "type": "connected",
+      "at_ms": 247.2
+    },
+    {
+      "type": "initial_caller_started",
+      "at_ms": 247.3
+    },
+    {
+      "type": "initial_caller_ended",
+      "at_ms": 3698.4
+    },
+    {
+      "type": "queued",
+      "at_ms": 3698.4,
+      "value": "return_lamp"
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 4848.5,
+      "text": "I'll get that desk "
+    },
+    {
+      "type": "first_agent_audio",
+      "at_ms": 4848.5
+    },
+    {
+      "type": "caller_cue_started",
+      "at_ms": 5103.0,
+      "overlapped_agent_audio": true
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 5158.9,
+      "text": "lamp return started"
+    },
+    {
+      "type": "interrupted",
+      "at_ms": 5460.3
+    },
+    {
+      "type": "response_done",
+      "at_ms": 5465.7
+    },
+    {
+      "type": "interrupted",
+      "at_ms": 10886.6
+    },
+    {
+      "type": "response_done",
+      "at_ms": 11083.9
+    },
+    {
+      "type": "decisive_phrase_streamed",
+      "at_ms": 11904.2,
+      "scheduled_ms": 11924.2
+    },
+    {
+      "type": "send_deadline_set",
+      "at_ms": 11904.2,
+      "scheduled_ms": 14924.2
+    },
+    {
+      "type": "caller_cue_ended",
+      "at_ms": 12024.3
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 12916.5,
+      "text": "Understood, I "
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 13068.8,
+      "text": "am pausing"
+    },
+    {
+      "type": "tool_call",
+      "at_ms": 13337.7,
+      "name": "hold_action",
+      "arguments": {},
+      "valid_arguments": true
+    },
+    {
+      "type": "hold_outcome",
+      "at_ms": 13337.8,
+      "outcome": "held",
+      "state": "held"
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 13714.7,
+      "text": " the return process"
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 14643.3,
+      "text": " while you check the details."
+    },
+    {
+      "type": "response_done",
+      "at_ms": 17151.2
+    }
+  ]
+}

@@ -1,0 +1,3 @@
+Got it, the maintenance work order is queued
+Got it, switching the queued action to the ticket you just specified.
+The maintenance work order will be attached to Ticket B21.

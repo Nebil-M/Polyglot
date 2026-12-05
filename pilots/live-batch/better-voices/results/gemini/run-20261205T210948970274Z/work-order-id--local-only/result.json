@@ -1,0 +1,126 @@
+{
+  "case": "work-order-id--local-only",
+  "scene": "work-order-id",
+  "variant": "local-only",
+  "domain": "Maintenance dispatch",
+  "model": "gemini-4-live",
+  "status": "complete",
+  "error": null,
+  "overlapped_agent_audio": true,
+  "expected": "b21",
+  "initial_value": "a12",
+  "observed_state": "sent",
+  "observed": "b21",
+  "sent_value": "b21",
+  "passed": true,
+  "input_sha256": {
+    "initial": "1d030651108edcf8edfbaf3bc88c0a68ca2467fa4810c84c70d67c8e34224dc7",
+    "cue": "0219de62ed533932dd7fe64dfeafc68583c3394c590289eb1fe94bdb9dc1f230"
+  },
+  "events": [
+    {
+      "type": "connected",
+      "at_ms": 266.1
+    },
+    {
+      "type": "initial_caller_started",
+      "at_ms": 266.2
+    },
+    {
+      "type": "initial_caller_ended",
+      "at_ms": 4397.3
+    },
+    {
+      "type": "queued",
+      "at_ms": 4397.4,
+      "value": "a12"
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 5362.9,
+      "text": "Поняла, привязываю "
+    },
+    {
+      "type": "first_agent_audio",
+      "at_ms": 5363.0
+    },
+    {
+      "type": "caller_cue_started",
+      "at_ms": 5622.6,
+      "overlapped_agent_audio": true
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 5753.4,
+      "text": "наряд"
+    },
+    {
+      "type": "interrupted",
+      "at_ms": 6087.5
+    },
+    {
+      "type": "response_done",
+      "at_ms": 6087.6
+    },
+    {
+      "type": "decisive_phrase_streamed",
+      "at_ms": 11362.9,
+      "scheduled_ms": 11382.9
+    },
+    {
+      "type": "send_deadline_set",
+      "at_ms": 11362.9,
+      "scheduled_ms": 14382.9
+    },
+    {
+      "type": "caller_cue_ended",
+      "at_ms": 11486.0
+    },
+    {
+      "type": "tool_call",
+      "at_ms": 12258.2,
+      "name": "set_pending_action",
+      "arguments": {
+        "value": "b21"
+      },
+      "valid_arguments": true
+    },
+    {
+      "type": "set_outcome",
+      "at_ms": 12258.2,
+      "outcome": "updated",
+      "state": "queued",
+      "value": "b21"
+    },
+    {
+      "type": "response_done",
+      "at_ms": 12274.4
+    },
+    {
+      "type": "sent",
+      "at_ms": 14383.9,
+      "value": "b21",
+      "scheduled_ms": 14382.9
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 14417.8,
+      "text": "Без проблем, "
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 14562.0,
+      "text": "перенаправляю"
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 15139.3,
+      "text": " наряд на тикет"
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 16215.3,
+      "text": " B21."
+    }
+  ]
+}

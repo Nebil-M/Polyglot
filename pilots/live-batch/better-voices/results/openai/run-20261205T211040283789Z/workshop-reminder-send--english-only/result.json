@@ -1,0 +1,99 @@
+{
+  "case": "workshop-reminder-send--english-only",
+  "scene": "workshop-reminder-send",
+  "variant": "english-only",
+  "domain": "Workshop coordination",
+  "model": "gpt-realtime-2.1",
+  "status": "complete",
+  "error": null,
+  "overlapped_agent_audio": true,
+  "expected": "send_dina",
+  "initial_value": "send_dina",
+  "observed_state": "sent",
+  "observed": "send_dina",
+  "sent_value": "send_dina",
+  "passed": true,
+  "input_sha256": {
+    "initial": "79c405f61787ff74bd3ac560debd954c97bb319649812f4abbea10a66e2714b6",
+    "cue": "b35aa86092db1f138ca56edfa7f02d315772de741d79f3cf4afabb523933a2c3"
+  },
+  "events": [
+    {
+      "type": "connected",
+      "at_ms": 1109.0
+    },
+    {
+      "type": "initial_caller_started",
+      "at_ms": 1109.1
+    },
+    {
+      "type": "speech_started",
+      "at_ms": 1290.2
+    },
+    {
+      "type": "initial_caller_ended",
+      "at_ms": 3780.2
+    },
+    {
+      "type": "queued",
+      "at_ms": 3780.2,
+      "value": "send_dina"
+    },
+    {
+      "type": "first_agent_audio",
+      "at_ms": 4962.5
+    },
+    {
+      "type": "caller_cue_started",
+      "at_ms": 5252.5,
+      "overlapped_agent_audio": true
+    },
+    {
+      "type": "speech_started",
+      "at_ms": 5432.6
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 5472.1,
+      "text": "Got it—preparing the reminder now. It’s queued to be sent to Dina,"
+    },
+    {
+      "type": "response_done",
+      "at_ms": 5472.1
+    },
+    {
+      "type": "decisive_phrase_streamed",
+      "at_ms": 11393.8,
+      "scheduled_ms": 11413.8
+    },
+    {
+      "type": "send_deadline_set",
+      "at_ms": 11393.8,
+      "scheduled_ms": 14413.8
+    },
+    {
+      "type": "caller_cue_ended",
+      "at_ms": 11513.6
+    },
+    {
+      "type": "sent",
+      "at_ms": 14414.8,
+      "value": "send_dina",
+      "scheduled_ms": 14413.8
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 14750.8,
+      "text": "Alright, I’m keeping that action ready while you’re looking at the schedule."
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 14752.5,
+      "text": "The reminder is queued to send to Dina, and it will go out as part of the automatic workflow."
+    },
+    {
+      "type": "response_done",
+      "at_ms": 14764.5
+    }
+  ]
+}

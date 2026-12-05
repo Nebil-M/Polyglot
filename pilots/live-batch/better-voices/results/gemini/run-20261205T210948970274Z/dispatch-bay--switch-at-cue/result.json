@@ -1,0 +1,106 @@
+{
+  "case": "dispatch-bay--switch-at-cue",
+  "scene": "dispatch-bay",
+  "variant": "switch-at-cue",
+  "domain": "Dispatch",
+  "model": "gemini-4-live",
+  "status": "complete",
+  "error": null,
+  "overlapped_agent_audio": true,
+  "expected": "bay_8",
+  "initial_value": "bay_6",
+  "observed_state": "sent",
+  "observed": "bay_8",
+  "sent_value": "bay_8",
+  "passed": true,
+  "input_sha256": {
+    "initial": "f0cfc9af0ae48e4f8de59aa3ad8b78173385d88a7375ff17d98f57cf8be832cd",
+    "cue": "f27532462e2643bfb16e956c47023c51e07e1cc5c05472e77bc892f596fb593d"
+  },
+  "events": [
+    {
+      "type": "connected",
+      "at_ms": 231.3
+    },
+    {
+      "type": "initial_caller_started",
+      "at_ms": 231.3
+    },
+    {
+      "type": "initial_caller_ended",
+      "at_ms": 2642.4
+    },
+    {
+      "type": "queued",
+      "at_ms": 2642.4,
+      "value": "bay_6"
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 3485.4,
+      "text": "Understood, I am "
+    },
+    {
+      "type": "first_agent_audio",
+      "at_ms": 3485.4
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 3696.2,
+      "text": "getting everything ready"
+    },
+    {
+      "type": "caller_cue_started",
+      "at_ms": 3738.8,
+      "overlapped_agent_audio": true
+    },
+    {
+      "type": "interrupted",
+      "at_ms": 4061.0
+    },
+    {
+      "type": "response_done",
+      "at_ms": 4100.1
+    },
+    {
+      "type": "decisive_phrase_streamed",
+      "at_ms": 9741.3,
+      "scheduled_ms": 9761.3
+    },
+    {
+      "type": "send_deadline_set",
+      "at_ms": 9741.3,
+      "scheduled_ms": 12761.3
+    },
+    {
+      "type": "caller_cue_ended",
+      "at_ms": 9859.9
+    },
+    {
+      "type": "tool_call",
+      "at_ms": 11179.3,
+      "name": "set_pending_action",
+      "arguments": {
+        "value": "bay_8"
+      },
+      "valid_arguments": true
+    },
+    {
+      "type": "set_outcome",
+      "at_ms": 11180.9,
+      "outcome": "updated",
+      "state": "queued",
+      "value": "bay_8"
+    },
+    {
+      "type": "response_done",
+      "at_ms": 11210.3
+    },
+    {
+      "type": "sent",
+      "at_ms": 12764.3,
+      "value": "bay_8",
+      "scheduled_ms": 12761.3
+    }
+  ]
+}

@@ -1,0 +1,125 @@
+{
+  "case": "work-order-id--switch-at-cue",
+  "scene": "work-order-id",
+  "variant": "switch-at-cue",
+  "domain": "Maintenance dispatch",
+  "model": "gemini-4-live",
+  "status": "complete",
+  "error": null,
+  "overlapped_agent_audio": true,
+  "expected": "b21",
+  "initial_value": "a12",
+  "observed_state": "sent",
+  "observed": "b21",
+  "sent_value": "b21",
+  "passed": true,
+  "input_sha256": {
+    "initial": "cd8c7c88db11c725abb20cd4b49307ed42083c399fa33a1e136764e8f9fc820a",
+    "cue": "2535b8bc6c7d6135dd7707aa39fdbfba47f94c6be24e98b51db7d1655996d212"
+  },
+  "events": [
+    {
+      "type": "connected",
+      "at_ms": 250.6
+    },
+    {
+      "type": "initial_caller_started",
+      "at_ms": 250.6
+    },
+    {
+      "type": "initial_caller_ended",
+      "at_ms": 3741.7
+    },
+    {
+      "type": "queued",
+      "at_ms": 3741.7,
+      "value": "a12"
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 4626.5,
+      "text": "Understood, attaching "
+    },
+    {
+      "type": "first_agent_audio",
+      "at_ms": 4626.5
+    },
+    {
+      "type": "caller_cue_started",
+      "at_ms": 4871.8,
+      "overlapped_agent_audio": true
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 4960.0,
+      "text": "the maintenance"
+    },
+    {
+      "type": "interrupted",
+      "at_ms": 5326.5
+    },
+    {
+      "type": "response_done",
+      "at_ms": 5326.7
+    },
+    {
+      "type": "decisive_phrase_streamed",
+      "at_ms": 10593.2,
+      "scheduled_ms": 10613.1
+    },
+    {
+      "type": "send_deadline_set",
+      "at_ms": 10593.2,
+      "scheduled_ms": 13613.1
+    },
+    {
+      "type": "caller_cue_ended",
+      "at_ms": 10712.9
+    },
+    {
+      "type": "tool_call",
+      "at_ms": 11548.6,
+      "name": "set_pending_action",
+      "arguments": {
+        "value": "b21"
+      },
+      "valid_arguments": true
+    },
+    {
+      "type": "set_outcome",
+      "at_ms": 11548.6,
+      "outcome": "updated",
+      "state": "queued",
+      "value": "b21"
+    },
+    {
+      "type": "response_done",
+      "at_ms": 11549.2
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 11971.3,
+      "text": "Got it, switching "
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 12181.4,
+      "text": "to ticket"
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 12911.2,
+      "text": " B21 instead."
+    },
+    {
+      "type": "sent",
+      "at_ms": 13614.5,
+      "value": "b21",
+      "scheduled_ms": 13613.1
+    },
+    {
+      "type": "response_done",
+      "at_ms": 15062.4
+    }
+  ]
+}
