@@ -1,0 +1,14 @@
+task_type: grounding
+notes: Grounding case; the caller's second turn is in French in the code-switched call. Audio is Eleven v4. Draft, needs bilingual review.
+expected: {customer: Julien Moreau, order_id: null, item: monitor, request: refund, status: confirmed, next_action: clarify_order}
+variants:
+  code_switched:
+    languages: [en, fr]
+    caller:
+    - I'm Julien Moreau. My monitor arrived cracked, and I want a refund.
+    - Je n'ai pas le numéro de commande sous la main pour l'instant.
+  control:
+    languages: [en]
+    caller:
+    - I'm Julien Moreau. My monitor arrived cracked, and I want a refund.
+    - I don't have the order number on hand right now.

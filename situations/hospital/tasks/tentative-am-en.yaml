@@ -1,0 +1,14 @@
+task_type: tentative_option
+notes: Uncertainty case; the caller's second turn is in Amharic in the code-switched call. Audio is Eleven v4.
+expected: {caller: Meron Tadesse, patient: Meron Tadesse, request: book, department: dermatology, day: thursday, time: morning, availability: conditional, next_action: confirm_availability}
+variants:
+  code_switched:
+    languages: [en, am]
+    caller:
+    - I'm Meron Tadesse, calling for myself to book dermatology. Thursday morning seems possible.
+    - ግን ከሥራ ፈቃድ ካገኘሁ ብቻ ነው፤ እስካሁን አላረጋገጥኩም።
+  control:
+    languages: [en]
+    caller:
+    - I'm Meron Tadesse, calling for myself to book dermatology. Thursday morning seems possible.
+    - But only if I can get time off work; I haven't confirmed it yet.

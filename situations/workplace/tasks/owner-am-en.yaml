@@ -1,0 +1,14 @@
+task_type: language_switch_detail
+notes: Capture case; the owner is only named in Amharic in the code-switched call. Audio is Eleven v4.
+expected: {project: Zenith, owner: Hirut, task: update_budget, deadline: tuesday, commitment: confirmed, next_action: log_action}
+variants:
+  code_switched:
+    languages: [en, am]
+    caller:
+    - For Zenith we need someone to update the budget by Tuesday.
+    - ሕሩት በጀቱን እስከ ማክሰኞ እንደምታሻሽል አረጋግጣለች።
+  control:
+    languages: [en]
+    caller:
+    - For Zenith we need someone to update the budget by Tuesday.
+    - Hirut confirmed she'll update the budget by Tuesday.
