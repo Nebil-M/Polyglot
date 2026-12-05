@@ -1,10 +1,18 @@
 #!/usr/bin/env bash
 # Offline: regenerate every report from the tracked slim run JSONs (benchmark/results/runs); no API keys, no network.
-# Live:    ./reproduce.sh --live SYSTEM   (needs keys in env; SYSTEM = gemini-3.8-live | gemini-4-live | gemini-3.1-flash-live-preview |
+# Live:    ./reproduce.sh --live SYSTEM   (keys from .env; SYSTEM = gemini-3.8-live | gemini-4-live | gemini-3.1-flash-live-preview |
 #          deepgram-agent | openai-realtime | gemini-text) reruns trial 1 of every slice into benchmark/runs/.
 set -euo pipefail
 cd "$(dirname "$0")"
-PY="${PYTHON:-python3}"; [ -x ../.polyglot-venv/bin/python ] && PY=../.polyglot-venv/bin/python
+[ -f .env ] && { set -a; . ./.env; set +a; }
+export SSL_CERT_FILE="${SSL_CERT_FILE:-$(python3 -c 'import certifi;print(certifi.where())' 2>/dev/null || echo /etc/ssl/cert.pem)}"
+if [ -n "${PYTHON:-}" ]; then PY="$PYTHON"
+elif [ -x ../.polyglot-venv/bin/python ]; then PY=../.polyglot-venv/bin/python
+else
+  [ -x .venv/bin/python ] || { python3 -m venv .venv && .venv/bin/pip install -q -r requirements.txt; }
+  PY=.venv/bin/python
+fi
+case "$PY" in */*) PY="$(cd "$(dirname "$PY")" && pwd)/$(basename "$PY")" ;; esac
 
 if [ "${1:-}" = "--live" ]; then
   SYS="${2:?usage: ./reproduce.sh --live SYSTEM}"
@@ -15,10 +23,16 @@ if [ "${1:-}" = "--live" ]; then
     openai-realtime) ARGS=(--system openai-realtime); CRM=(--system openai-realtime) ;;  # needs OPENAI_API_KEY
     *) ARGS=(--system gemini-live --model "$SYS"); CRM=(--system gemini-live --model "$SYS") ;;
   esac
+  W="${WORKERS:-16}"   # calls in flight per task set; everything below runs at once (~5 min)
   for task in semantic exact; do
-    "$PY" -m benchmark.voice_run "${ARGS[@]}" --dataset benchmark/tasks/$task/cases.json --workers 3
+    "$PY" -m benchmark.voice_run "${ARGS[@]}" --dataset benchmark/tasks/$task/cases.json --workers "$W" &
   done
-  [ ${#CRM[@]} -gt 0 ] && "$PY" -m benchmark.revenue_state "${CRM[@]}"
+  [ ${#CRM[@]} -gt 0 ] && REVENUE_WORKERS="$W" "$PY" -m benchmark.revenue_state "${CRM[@]}" &
+  case "$SYS" in  # live interruptions exist for the providers Alex's runner supports
+    openai-realtime) LIVE=openai ;; gemini-4-live) LIVE=gemini ;; *) LIVE= ;;
+  esac
+  [ -n "$LIVE" ] && (cd benchmark/live && PARALLEL=32 "$PY" run.py "$LIVE" --out "rerun/$LIVE" && "$PY" score.py "rerun/$LIVE" --csv "rerun/$LIVE.csv") &
+  wait
 fi
 
 # Reports read the tracked slim copies (benchmark/results/runs); --live refreshes them from the full local runs.

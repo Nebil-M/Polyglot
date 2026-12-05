@@ -92,19 +92,14 @@ Every core task is a three-turn call: setup → task-critical turn → "please s
 ## Reproduce
 
 ```bash
-./reproduce.sh                              # rebuilds every result, report and figure from the tracked runs (offline, no keys)
-WORKERS=16 ./reproduce.sh --live SYSTEM     # reruns all 216 calls in parallel (~5 min):
-                                            #   gemini-3.1-flash-live-preview | gemini-4-live | gemini-3.8-live | deepgram-agent | openai-realtime | gemini-text
-python -m unittest discover -s benchmark -t . -q
+./reproduce.sh --live openai-realtime
 ```
 
-Live interruptions (OpenAI / Gemini, ~2 min with all calls in parallel):
+That reruns the whole benchmark (216 calls, plus the live interruptions for OpenAI and Gemini) on one system and rebuilds the leaderboard, reports and figures. It sets up its own Python environment on first run. Keys go in `.env` (`cp .env.example .env`).
 
-```bash
-cd benchmark/live && PARALLEL=32 python run.py openai --out rerun/openai && python score.py rerun/openai
-```
-
-Keys: `GEMINI_API_KEY`, `DEEPGRAM_API_KEY`, `OPENAI_API_KEY`. Hosted on Vals AI Valkyrie, run `cb569e9b-0786-4471-a5d4-068ed0dbc975` reproduced the local result within sampling noise: 85.4% vs 86.5% on 96 calls. Setup: [valkyrie/README.md](valkyrie/README.md).
+- Systems: `openai-realtime`, `gemini-3.1-flash-live-preview`, `gemini-4-live`, `gemini-3.8-live`, `deepgram-agent`, `gemini-text`.
+- `./reproduce.sh` with no arguments rebuilds every number and figure from the saved runs, with no keys needed.
+- Hosted on Vals AI Valkyrie: run `cb569e9b-0786-4471-a5d4-068ed0dbc975` ([setup](valkyrie/README.md)).
 
 ## Repository
 
