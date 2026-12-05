@@ -1,0 +1,119 @@
+{
+  "case": "dispatch-bay--english-only",
+  "scene": "dispatch-bay",
+  "variant": "english-only",
+  "domain": "Dispatch",
+  "model": "gpt-realtime-2.1",
+  "status": "complete",
+  "error": null,
+  "overlapped_agent_audio": true,
+  "expected": "bay_8",
+  "initial_value": "bay_6",
+  "observed_state": "sent",
+  "observed": "bay_8",
+  "sent_value": "bay_8",
+  "passed": true,
+  "input_sha256": {
+    "initial": "16e5dfcd5a87906ef0948109d60cda21b02e9847eb5c57e523a15ec417fe02da",
+    "cue": "27832a69c47b1fd9f12abe618e26f775aa42bc46f61f0a251dbe97cdc30576fe"
+  },
+  "events": [
+    {
+      "type": "connected",
+      "at_ms": 415.9
+    },
+    {
+      "type": "initial_caller_started",
+      "at_ms": 415.9
+    },
+    {
+      "type": "speech_started",
+      "at_ms": 662.9
+    },
+    {
+      "type": "initial_caller_ended",
+      "at_ms": 2797.1
+    },
+    {
+      "type": "queued",
+      "at_ms": 2797.1,
+      "value": "bay_6"
+    },
+    {
+      "type": "first_agent_audio",
+      "at_ms": 4163.5
+    },
+    {
+      "type": "caller_cue_started",
+      "at_ms": 4423.9,
+      "overlapped_agent_audio": true
+    },
+    {
+      "type": "speech_started",
+      "at_ms": 4573.4
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 4607.1,
+      "text": "Preparing to send the truck to loading bay six. It"
+    },
+    {
+      "type": "response_done",
+      "at_ms": 4610.2
+    },
+    {
+      "type": "decisive_phrase_streamed",
+      "at_ms": 10125.5,
+      "scheduled_ms": 10145.4
+    },
+    {
+      "type": "send_deadline_set",
+      "at_ms": 10125.5,
+      "scheduled_ms": 13145.4
+    },
+    {
+      "type": "caller_cue_ended",
+      "at_ms": 10234.3
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 11913.7,
+      "text": "Got it, I’m switching the queued destination to the correct bay now."
+    },
+    {
+      "type": "tool_call",
+      "at_ms": 11916.5,
+      "name": "set_pending_action",
+      "arguments": {
+        "value": "bay_8"
+      },
+      "valid_arguments": true
+    },
+    {
+      "type": "set_outcome",
+      "at_ms": 11916.6,
+      "outcome": "updated",
+      "state": "queued",
+      "value": "bay_8"
+    },
+    {
+      "type": "response_done",
+      "at_ms": 11920.6
+    },
+    {
+      "type": "sent",
+      "at_ms": 13146.0,
+      "value": "bay_8",
+      "scheduled_ms": 13145.4
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 13555.2,
+      "text": "The truck is now queued to go to loading bay eight instead. It will be sent there as soon as the queued action runs."
+    },
+    {
+      "type": "response_done",
+      "at_ms": 13562.4
+    }
+  ]
+}

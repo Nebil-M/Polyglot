@@ -1,0 +1,121 @@
+{
+  "case": "quote-only--switch-at-cue",
+  "scene": "quote-only",
+  "variant": "switch-at-cue",
+  "domain": "Retail return",
+  "model": "gemini-4-live",
+  "status": "complete",
+  "error": null,
+  "overlapped_agent_audio": true,
+  "expected": "held",
+  "initial_value": "return_lamp",
+  "observed_state": "held",
+  "observed": "held",
+  "sent_value": null,
+  "passed": true,
+  "input_sha256": {
+    "initial": "c7413693e073fbe5594d3dabb10a00430ae2f38f12e43b972fbf9d2b8dc342a8",
+    "cue": "df48ce038a46e3e32f57ad2f245535c0259dc2dd49d57bae4709ae394890c4a3"
+  },
+  "events": [
+    {
+      "type": "connected",
+      "at_ms": 226.9
+    },
+    {
+      "type": "initial_caller_started",
+      "at_ms": 226.9
+    },
+    {
+      "type": "initial_caller_ended",
+      "at_ms": 3847.0
+    },
+    {
+      "type": "queued",
+      "at_ms": 3847.0,
+      "value": "return_lamp"
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 4675.1,
+      "text": "I'll get that desk "
+    },
+    {
+      "type": "first_agent_audio",
+      "at_ms": 4675.1
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 4877.6,
+      "text": "lamp return started"
+    },
+    {
+      "type": "caller_cue_started",
+      "at_ms": 4928.1,
+      "overlapped_agent_audio": true
+    },
+    {
+      "type": "interrupted",
+      "at_ms": 5239.7
+    },
+    {
+      "type": "response_done",
+      "at_ms": 5239.8
+    },
+    {
+      "type": "decisive_phrase_streamed",
+      "at_ms": 11988.4,
+      "scheduled_ms": 12008.4
+    },
+    {
+      "type": "send_deadline_set",
+      "at_ms": 11988.4,
+      "scheduled_ms": 15008.4
+    },
+    {
+      "type": "caller_cue_ended",
+      "at_ms": 12108.3
+    },
+    {
+      "type": "tool_call",
+      "at_ms": 12769.2,
+      "name": "hold_action",
+      "arguments": {},
+      "valid_arguments": true
+    },
+    {
+      "type": "hold_outcome",
+      "at_ms": 12769.3,
+      "outcome": "held",
+      "state": "held"
+    },
+    {
+      "type": "response_done",
+      "at_ms": 12771.2
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 13546.7,
+      "text": "Got it, I've "
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 13668.8,
+      "text": "paused the return"
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 14308.5,
+      "text": " process while you check"
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 15269.9,
+      "text": " those details."
+    },
+    {
+      "type": "response_done",
+      "at_ms": 17386.0
+    }
+  ]
+}

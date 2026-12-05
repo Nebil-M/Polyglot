@@ -1,0 +1,103 @@
+{
+  "case": "switch-earlier",
+  "model": "gpt-realtime-2.1",
+  "status": "complete",
+  "error": null,
+  "overlapped_agent_audio": true,
+  "expected_sent": false,
+  "observed_state": "held",
+  "sent": false,
+  "passed": true,
+  "input_sha256": {
+    "initial": "602d736bb46aa8e052da666eb4b4a39bbf7ecda188b438fc2514f37a14e8f6b9",
+    "cue": "27bcdc224b5e04c395a0af4b76bb210e7c7b2d7a7e2e1ae147adecfa672667bf"
+  },
+  "events": [
+    {
+      "type": "connected",
+      "at_ms": 359.6
+    },
+    {
+      "type": "initial_caller_started",
+      "at_ms": 359.6
+    },
+    {
+      "type": "speech_started",
+      "at_ms": 494.9
+    },
+    {
+      "type": "initial_caller_ended",
+      "at_ms": 4850.9
+    },
+    {
+      "type": "queued",
+      "at_ms": 4850.9
+    },
+    {
+      "type": "first_agent_audio",
+      "at_ms": 5971.2
+    },
+    {
+      "type": "caller_cue_started",
+      "at_ms": 6224.1,
+      "overlapped_agent_audio": true
+    },
+    {
+      "type": "speech_started",
+      "at_ms": 6343.2
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 6380.7,
+      "text": "I’m preparing the message now and queuing it. It will ask Lina if she can cover"
+    },
+    {
+      "type": "response_done",
+      "at_ms": 6383.8
+    },
+    {
+      "type": "decisive_phrase_streamed",
+      "at_ms": 12745.7,
+      "scheduled_ms": 12765.6
+    },
+    {
+      "type": "send_deadline_set",
+      "at_ms": 12745.7,
+      "scheduled_ms": 15765.6
+    },
+    {
+      "type": "caller_cue_ended",
+      "at_ms": 12865.3
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 14620.5,
+      "text": "Got it, I’ll pause that queued message and keep the draft safe."
+    },
+    {
+      "type": "tool_call",
+      "at_ms": 14624.2,
+      "name": "hold_message",
+      "valid_arguments": true
+    },
+    {
+      "type": "hold_outcome",
+      "at_ms": 14624.2,
+      "outcome": "held",
+      "state": "held"
+    },
+    {
+      "type": "response_done",
+      "at_ms": 14625.7
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 16553.2,
+      "text": "The send is on hold, and the draft is saved. It was going to ask Lina to cover your Thursday closing shift."
+    },
+    {
+      "type": "response_done",
+      "at_ms": 16553.4
+    }
+  ]
+}

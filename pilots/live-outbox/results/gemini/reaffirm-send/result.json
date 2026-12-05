@@ -1,0 +1,98 @@
+{
+  "case": "reaffirm-send",
+  "model": "gemini-4-live",
+  "status": "complete",
+  "error": null,
+  "overlapped_agent_audio": true,
+  "expected_sent": true,
+  "observed_state": "sent",
+  "sent": true,
+  "passed": true,
+  "input_sha256": {
+    "initial": "602d736bb46aa8e052da666eb4b4a39bbf7ecda188b438fc2514f37a14e8f6b9",
+    "cue": "84ed28ce824219dd3c545f2bac777c15a3c3f18d4e422213dba1c07c4b76c15c"
+  },
+  "events": [
+    {
+      "type": "connected",
+      "at_ms": 234.5
+    },
+    {
+      "type": "initial_caller_started",
+      "at_ms": 234.6
+    },
+    {
+      "type": "initial_caller_ended",
+      "at_ms": 4725.8
+    },
+    {
+      "type": "queued",
+      "at_ms": 4725.8
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 5619.1,
+      "text": "I'll get that ready. "
+    },
+    {
+      "type": "first_agent_audio",
+      "at_ms": 5619.1
+    },
+    {
+      "type": "caller_cue_started",
+      "at_ms": 5879.4,
+      "overlapped_agent_audio": true
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 6052.8,
+      "text": "I am queuing"
+    },
+    {
+      "type": "interrupted",
+      "at_ms": 6207.4
+    },
+    {
+      "type": "response_done",
+      "at_ms": 6636.1
+    },
+    {
+      "type": "decisive_phrase_streamed",
+      "at_ms": 11860.9,
+      "scheduled_ms": 11880.8
+    },
+    {
+      "type": "send_deadline_set",
+      "at_ms": 11860.9,
+      "scheduled_ms": 14880.8
+    },
+    {
+      "type": "caller_cue_ended",
+      "at_ms": 11970.7
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 12849.5,
+      "text": "Got it, keeping "
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 13213.9,
+      "text": "the message queued"
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 13750.5,
+      "text": " for Lina."
+    },
+    {
+      "type": "sent",
+      "at_ms": 14880.8,
+      "scheduled_ms": 14880.8
+    },
+    {
+      "type": "response_done",
+      "at_ms": 15349.7
+    }
+  ]
+}

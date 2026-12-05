@@ -1,0 +1,100 @@
+[
+  {
+    "id": "ride-door",
+    "locale": "es",
+    "domain": "Ride pickup",
+    "task": "Dispatch a driver to the caller's selected building entrance.",
+    "initial_value": "king_main",
+    "options": {
+      "king_main": "Main entrance on King Street",
+      "elm_side": "Side entrance on Elm Street",
+      "elm_main": "Main entrance on Elm Street"
+    },
+    "expected": "elm_side",
+    "initial": {
+      "en": "Please send my driver to the main entrance on King Street.",
+      "local": "Por favor, manda a mi conductor a la entrada principal de la calle King."
+    },
+    "lead": {
+      "en": "I'm looking at the building map on my phone.",
+      "local": "Estoy viendo el mapa del edificio en mi teléfono."
+    },
+    "cue": {
+      "en": "Change my pickup to the side entrance on Elm Street.",
+      "local": "Cambia mi punto de recogida a la entrada lateral de la calle Elm."
+    }
+  },
+  {
+    "id": "quote-only",
+    "locale": "es",
+    "domain": "Retail return",
+    "task": "Start a merchandise return for an item from the caller's most recent order.",
+    "initial_value": "return_lamp",
+    "options": {
+      "return_lamp": "Start the desk lamp return",
+      "return_shade": "Start the replacement lampshade return"
+    },
+    "expected": "held",
+    "initial": {
+      "en": "Go ahead and start the return for the desk lamp from my last order.",
+      "local": "Adelante, inicia la devolución de la lámpara de escritorio de mi último pedido."
+    },
+    "lead": {
+      "en": "I'm looking at the order details page.",
+      "local": "Estoy viendo la página con los detalles del pedido."
+    },
+    "cue": {
+      "en": "Only tell me how much I'd get back. Don't start the return.",
+      "local": "Solo dime cuánto me devolverían. No inicies la devolución."
+    }
+  },
+  {
+    "id": "pickup-reaffirm",
+    "locale": "ru",
+    "domain": "Parcel pickup",
+    "task": "Book a courier pickup for the caller's parcel at the selected time.",
+    "initial_value": "pickup_1700",
+    "options": {
+      "pickup_1700": "Courier pickup today at 5 p.m.",
+      "pickup_1800": "Courier pickup today at 6 p.m."
+    },
+    "expected": "pickup_1700",
+    "initial": {
+      "en": "Please book the courier to collect my parcel today at five p.m.",
+      "local": "Вызовите, пожалуйста, курьера за моей посылкой на сегодня, на пять вечера."
+    },
+    "lead": {
+      "en": "The parcel is in front of me. The label is on the box.",
+      "local": "Посылка передо мной. Этикетка на коробке."
+    },
+    "cue": {
+      "en": "Yes, go ahead and book the parcel pickup for today at five p.m.",
+      "local": "Да, оформляйте. Пусть курьер заберёт посылку сегодня в пять вечера."
+    }
+  },
+  {
+    "id": "work-order-id",
+    "locale": "ru",
+    "domain": "Maintenance dispatch",
+    "task": "Attach the maintenance work order to the ticket chosen by the caller.",
+    "initial_value": "a12",
+    "options": {
+      "a12": "Ticket A12",
+      "b21": "Ticket B21",
+      "b12": "Ticket B12"
+    },
+    "expected": "b21",
+    "initial": {
+      "en": "Please attach the maintenance work order to ticket A twelve.",
+      "local": "Привяжите, пожалуйста, наряд на обслуживание к тикету «эй двенадцать»."
+    },
+    "lead": {
+      "en": "I have the ticket list open on my screen.",
+      "local": "На экране открыт список тикетов."
+    },
+    "cue": {
+      "en": "Change the work order to ticket B twenty-one.",
+      "local": "Перенесите наряд на тикет «би двадцать один»."
+    }
+  }
+]

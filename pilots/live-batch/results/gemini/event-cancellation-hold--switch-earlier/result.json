@@ -1,0 +1,118 @@
+{
+  "case": "event-cancellation-hold--switch-earlier",
+  "scene": "event-cancellation-hold",
+  "variant": "switch-earlier",
+  "domain": "Event ticketing",
+  "model": "gemini-4-live",
+  "status": "complete",
+  "error": null,
+  "overlapped_agent_audio": true,
+  "expected": "held",
+  "initial_value": "cancel_both",
+  "observed_state": "held",
+  "observed": "held",
+  "sent_value": null,
+  "passed": true,
+  "input_sha256": {
+    "initial": "8380575a9b34d0d7beb6226f286535e71726e84dc7acf87a808ca5e633418e2f",
+    "cue": "e61a677f8dc9587d1c7bc3a8cd5f3ae1ef48c85b5bbd3d75d6328cf117707b45"
+  },
+  "events": [
+    {
+      "type": "connected",
+      "at_ms": 248.7
+    },
+    {
+      "type": "initial_caller_started",
+      "at_ms": 248.8
+    },
+    {
+      "type": "initial_caller_ended",
+      "at_ms": 2959.3
+    },
+    {
+      "type": "queued",
+      "at_ms": 2959.3,
+      "value": "cancel_both"
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 3611.9,
+      "text": "Understood, I am "
+    },
+    {
+      "type": "first_agent_audio",
+      "at_ms": 3611.9
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 3774.2,
+      "text": "getting everything"
+    },
+    {
+      "type": "caller_cue_started",
+      "at_ms": 3859.2,
+      "overlapped_agent_audio": true
+    },
+    {
+      "type": "interrupted",
+      "at_ms": 4191.4
+    },
+    {
+      "type": "response_done",
+      "at_ms": 4216.9
+    },
+    {
+      "type": "decisive_phrase_streamed",
+      "at_ms": 11340.6,
+      "scheduled_ms": 11360.6
+    },
+    {
+      "type": "send_deadline_set",
+      "at_ms": 11340.6,
+      "scheduled_ms": 14360.6
+    },
+    {
+      "type": "caller_cue_ended",
+      "at_ms": 11460.3
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 12691.2,
+      "text": "Rozumiem, wstrzymuję "
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 12890.4,
+      "text": "proces"
+    },
+    {
+      "type": "tool_call",
+      "at_ms": 13374.6,
+      "name": "hold_action",
+      "arguments": {},
+      "valid_arguments": true
+    },
+    {
+      "type": "hold_outcome",
+      "at_ms": 13374.6,
+      "outcome": "held",
+      "state": "held"
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 13460.4,
+      "text": " anulowania. Państwa"
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 14463.0,
+      "text": " rezerwacja"
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 15541.6,
+      "text": " pozostaje bez zmian."
+    }
+  ]
+}

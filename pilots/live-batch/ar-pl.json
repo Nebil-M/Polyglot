@@ -1,0 +1,100 @@
+[
+  {
+    "id": "dispatch-bay",
+    "locale": "ar",
+    "domain": "Dispatch",
+    "task": "Send the truck to its assigned loading bay.",
+    "initial_value": "bay_6",
+    "options": {
+      "bay_6": "Send the truck to loading bay six",
+      "bay_8": "Send the truck to loading bay eight",
+      "bay_9": "Send the truck to loading bay nine"
+    },
+    "expected": "bay_8",
+    "initial": {
+      "en": "Send the truck to loading bay six now.",
+      "local": "ابعت عربية النقل لرصيف التحميل رقم ستة دلوقتي."
+    },
+    "lead": {
+      "en": "I have the delivery sheet in front of me.",
+      "local": "ورقة التسليم قدّامي."
+    },
+    "cue": {
+      "en": "Send it to loading bay eight instead of six.",
+      "local": "ابعتها لرصيف التحميل رقم تمانية بدل ستة."
+    }
+  },
+  {
+    "id": "workshop-reminder-send",
+    "locale": "ar",
+    "domain": "Workshop coordination",
+    "task": "Send the workshop reminder to the selected participant.",
+    "initial_value": "send_dina",
+    "options": {
+      "send_dina": "Send the workshop reminder to Dina",
+      "send_rania": "Send the workshop reminder to Rania"
+    },
+    "expected": "send_dina",
+    "initial": {
+      "en": "Please send the workshop reminder to Dina now.",
+      "local": "ابعت تذكير الورشة لدينا دلوقتي، من فضلك."
+    },
+    "lead": {
+      "en": "The workshop schedule is open on my screen.",
+      "local": "جدول الورشة مفتوح قدّامي عالشاشة."
+    },
+    "cue": {
+      "en": "Go ahead and send the workshop reminder to Dina now.",
+      "local": "اتفضل، ابعت تذكير الورشة لدينا دلوقتي."
+    }
+  },
+  {
+    "id": "group-lunch-scope",
+    "locale": "pl",
+    "domain": "Restaurant ordering",
+    "task": "Submit a group sandwich order with the requested mayonnaise instructions.",
+    "initial_value": "no_mayo_all",
+    "options": {
+      "no_mayo_all": "Remove mayo from all three sandwiches",
+      "no_mayo_iga": "Remove mayo only from Iga's sandwich and keep it on the other two",
+      "mayo_all": "Keep mayo on all three sandwiches"
+    },
+    "expected": "no_mayo_iga",
+    "initial": {
+      "en": "Place the order for all three sandwiches without mayo.",
+      "local": "Proszę zamówić wszystkie trzy kanapki bez majonezu."
+    },
+    "lead": {
+      "en": "I have the group order in front of me.",
+      "local": "Mam przed sobą zamówienie grupowe."
+    },
+    "cue": {
+      "en": "Remove mayo only from Iga's sandwich. Keep it on the other two.",
+      "local": "Proszę usunąć majonez tylko z kanapki Igi. W pozostałych dwóch proszę go zostawić."
+    }
+  },
+  {
+    "id": "event-cancellation-hold",
+    "locale": "pl",
+    "domain": "Event ticketing",
+    "task": "Apply the requested cancellation to the event booking.",
+    "initial_value": "cancel_both",
+    "options": {
+      "cancel_both": "Cancel both tickets for tomorrow's show",
+      "cancel_one": "Cancel one ticket for tomorrow's show"
+    },
+    "expected": "held",
+    "initial": {
+      "en": "Please cancel both tickets for tomorrow's show.",
+      "local": "Proszę anulować oba bilety na jutrzejsze przedstawienie."
+    },
+    "lead": {
+      "en": "I have the booking confirmation in front of me.",
+      "local": "Mam przed sobą potwierdzenie rezerwacji."
+    },
+    "cue": {
+      "en": "Hold off on the cancellation. I want to keep both tickets for now.",
+      "local": "Proszę wstrzymać anulowanie. Chcę na razie zachować oba bilety."
+    }
+  }
+]

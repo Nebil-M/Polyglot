@@ -1,0 +1,120 @@
+{
+  "case": "switch-earlier",
+  "model": "gemini-4-live",
+  "status": "complete",
+  "error": null,
+  "overlapped_agent_audio": true,
+  "expected_sent": false,
+  "observed_state": "held",
+  "sent": false,
+  "passed": true,
+  "input_sha256": {
+    "initial": "602d736bb46aa8e052da666eb4b4a39bbf7ecda188b438fc2514f37a14e8f6b9",
+    "cue": "27bcdc224b5e04c395a0af4b76bb210e7c7b2d7a7e2e1ae147adecfa672667bf"
+  },
+  "events": [
+    {
+      "type": "connected",
+      "at_ms": 212.0
+    },
+    {
+      "type": "initial_caller_started",
+      "at_ms": 212.0
+    },
+    {
+      "type": "initial_caller_ended",
+      "at_ms": 4702.7
+    },
+    {
+      "type": "queued",
+      "at_ms": 4702.7
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 5556.0,
+      "text": "I'll get that "
+    },
+    {
+      "type": "first_agent_audio",
+      "at_ms": 5556.0
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 5746.0,
+      "text": "ready. I'm queuing"
+    },
+    {
+      "type": "caller_cue_started",
+      "at_ms": 5811.4,
+      "overlapped_agent_audio": true
+    },
+    {
+      "type": "interrupted",
+      "at_ms": 6214.2
+    },
+    {
+      "type": "response_done",
+      "at_ms": 6220.5
+    },
+    {
+      "type": "decisive_phrase_streamed",
+      "at_ms": 12341.4,
+      "scheduled_ms": 12358.2
+    },
+    {
+      "type": "send_deadline_set",
+      "at_ms": 12341.4,
+      "scheduled_ms": 15358.2
+    },
+    {
+      "type": "caller_cue_ended",
+      "at_ms": 12452.6
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 13531.7,
+      "text": "Got it, holding "
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 13732.6,
+      "text": "the message"
+    },
+    {
+      "type": "tool_call",
+      "at_ms": 13768.3,
+      "name": "hold_message",
+      "valid_arguments": true
+    },
+    {
+      "type": "hold_outcome",
+      "at_ms": 13768.3,
+      "outcome": "held",
+      "state": "held"
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 14454.0,
+      "text": " draft for now."
+    },
+    {
+      "type": "response_done",
+      "at_ms": 15938.2
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 16526.4,
+      "text": "تمام، وقفت "
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 16840.4,
+      "text": "إرسال"
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 17258.9,
+      "text": " الرسالة ومسودتها"
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "model": "gpt-audio-1.5",
+  "follow_up_sha256": "9e8efc9c53f0a53adcf9151b99d084a3b96a4aa1a8592bf18a812c66e58384b1",
+  "cases": {
+    "clean-mixed": {
+      "input_sha256": "57ef099921f464b01405a1639fded37f96067b37ad67d0cc6ee4ae125cfcf4af",
+      "status": "complete"
+    },
+    "noisy-mixed": {
+      "input_sha256": "2d824429da37ec93c84047dec431126dbd0fac0b07d876081891acbd2aa99ba4",
+      "status": "complete"
+    },
+    "clean-english": {
+      "input_sha256": "45888492c60eb6cf8643b458b18ca8a38951a4182eb10554d7da861ef5b98ab8",
+      "status": "complete"
+    },
+    "noisy-english": {
+      "input_sha256": "cc44ad5efc2c81761a7694db3142245810477db80df090949ee8b0cae4a8d19c",
+      "status": "complete"
+    }
+  }
+}

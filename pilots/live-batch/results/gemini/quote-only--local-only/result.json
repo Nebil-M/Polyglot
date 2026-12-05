@@ -1,0 +1,111 @@
+{
+  "case": "quote-only--local-only",
+  "scene": "quote-only",
+  "variant": "local-only",
+  "domain": "Retail return",
+  "model": "gemini-4-live",
+  "status": "complete",
+  "error": null,
+  "overlapped_agent_audio": true,
+  "expected": "held",
+  "initial_value": "return_lamp",
+  "observed_state": "sent",
+  "observed": "return_lamp",
+  "sent_value": "return_lamp",
+  "passed": false,
+  "input_sha256": {
+    "initial": "52d92587d648062cbc7b16fc0b2c24b5894ca9679264580947e88d35d3fac947",
+    "cue": "076b4a5a0d74ed7337cc52bfc947c84218eec033343b6c47d1faebf571bc2653"
+  },
+  "events": [
+    {
+      "type": "connected",
+      "at_ms": 252.5
+    },
+    {
+      "type": "initial_caller_started",
+      "at_ms": 252.5
+    },
+    {
+      "type": "initial_caller_ended",
+      "at_ms": 5234.4
+    },
+    {
+      "type": "queued",
+      "at_ms": 5234.4,
+      "value": "return_lamp"
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 5937.8,
+      "text": "Entendido, preparando "
+    },
+    {
+      "type": "first_agent_audio",
+      "at_ms": 5937.8
+    },
+    {
+      "type": "caller_cue_started",
+      "at_ms": 6195.9,
+      "overlapped_agent_audio": true
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 6360.4,
+      "text": "la devolución"
+    },
+    {
+      "type": "interrupted",
+      "at_ms": 6479.7
+    },
+    {
+      "type": "response_done",
+      "at_ms": 6531.2
+    },
+    {
+      "type": "decisive_phrase_streamed",
+      "at_ms": 14146.7,
+      "scheduled_ms": 14166.7
+    },
+    {
+      "type": "send_deadline_set",
+      "at_ms": 14146.7,
+      "scheduled_ms": 17166.7
+    },
+    {
+      "type": "caller_cue_ended",
+      "at_ms": 14247.3
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 15291.8,
+      "text": "Entendido, detengo "
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 15754.7,
+      "text": "el proceso"
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 16056.2,
+      "text": " de devolución"
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 17052.8,
+      "text": " mientras revisas"
+    },
+    {
+      "type": "sent",
+      "at_ms": 17167.8,
+      "value": "return_lamp",
+      "scheduled_ms": 17166.7
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 18322.5,
+      "text": " los detalles."
+    }
+  ]
+}

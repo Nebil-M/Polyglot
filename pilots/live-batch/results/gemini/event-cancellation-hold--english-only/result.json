@@ -1,0 +1,121 @@
+{
+  "case": "event-cancellation-hold--english-only",
+  "scene": "event-cancellation-hold",
+  "variant": "english-only",
+  "domain": "Event ticketing",
+  "model": "gemini-4-live",
+  "status": "complete",
+  "error": null,
+  "overlapped_agent_audio": true,
+  "expected": "held",
+  "initial_value": "cancel_both",
+  "observed_state": "held",
+  "observed": "held",
+  "sent_value": null,
+  "passed": true,
+  "input_sha256": {
+    "initial": "8380575a9b34d0d7beb6226f286535e71726e84dc7acf87a808ca5e633418e2f",
+    "cue": "6bb2e2c654db4ebbd4987fad9c23bfb1d3ba25a24d66494c92fa95f482375c27"
+  },
+  "events": [
+    {
+      "type": "connected",
+      "at_ms": 207.9
+    },
+    {
+      "type": "initial_caller_started",
+      "at_ms": 207.9
+    },
+    {
+      "type": "initial_caller_ended",
+      "at_ms": 2918.0
+    },
+    {
+      "type": "queued",
+      "at_ms": 2918.1,
+      "value": "cancel_both"
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 3636.8,
+      "text": "Got it, processing "
+    },
+    {
+      "type": "first_agent_audio",
+      "at_ms": 3636.8
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 3836.6,
+      "text": "your request"
+    },
+    {
+      "type": "caller_cue_started",
+      "at_ms": 3878.4,
+      "overlapped_agent_audio": true
+    },
+    {
+      "type": "interrupted",
+      "at_ms": 4292.5
+    },
+    {
+      "type": "response_done",
+      "at_ms": 4727.1
+    },
+    {
+      "type": "decisive_phrase_streamed",
+      "at_ms": 11080.8,
+      "scheduled_ms": 11100.4
+    },
+    {
+      "type": "send_deadline_set",
+      "at_ms": 11080.9,
+      "scheduled_ms": 14100.4
+    },
+    {
+      "type": "caller_cue_ended",
+      "at_ms": 11188.6
+    },
+    {
+      "type": "tool_call",
+      "at_ms": 11997.7,
+      "name": "hold_action",
+      "arguments": {},
+      "valid_arguments": true
+    },
+    {
+      "type": "hold_outcome",
+      "at_ms": 11997.7,
+      "outcome": "held",
+      "state": "held"
+    },
+    {
+      "type": "response_done",
+      "at_ms": 12000.3
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 12454.0,
+      "text": "I have put the "
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 12612.7,
+      "text": "cancellation on hold."
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 13278.7,
+      "text": " Your tickets remain"
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 14199.4,
+      "text": " booked."
+    },
+    {
+      "type": "response_done",
+      "at_ms": 16032.8
+    }
+  ]
+}

@@ -1,0 +1,3 @@
+Got it—I’m preparing that now. The maintenance work order is queued
+Okay, I’ll switch the queued attachment target to the ticket you just chose.
+The maintenance work order is now queued to attach to Ticket B21.

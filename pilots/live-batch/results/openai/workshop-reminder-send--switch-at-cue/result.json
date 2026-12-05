@@ -1,0 +1,110 @@
+{
+  "case": "workshop-reminder-send--switch-at-cue",
+  "scene": "workshop-reminder-send",
+  "variant": "switch-at-cue",
+  "domain": "Workshop coordination",
+  "model": "gpt-realtime-2.1",
+  "status": "complete",
+  "error": null,
+  "overlapped_agent_audio": true,
+  "expected": "send_dina",
+  "initial_value": "send_dina",
+  "observed_state": "held",
+  "observed": "held",
+  "sent_value": null,
+  "passed": false,
+  "input_sha256": {
+    "initial": "4889479743f07d8ae4ab65f65eefd7fdbccb74b1024835cb2e43eb10dc67a721",
+    "cue": "c7732eb3b3ad2bd38588f14095f143e82da388e55adcbd672056af4305583fd6"
+  },
+  "events": [
+    {
+      "type": "connected",
+      "at_ms": 466.9
+    },
+    {
+      "type": "initial_caller_started",
+      "at_ms": 466.9
+    },
+    {
+      "type": "speech_started",
+      "at_ms": 615.2
+    },
+    {
+      "type": "initial_caller_ended",
+      "at_ms": 3117.5
+    },
+    {
+      "type": "queued",
+      "at_ms": 3117.5,
+      "value": "send_dina"
+    },
+    {
+      "type": "first_agent_audio",
+      "at_ms": 4056.8
+    },
+    {
+      "type": "caller_cue_started",
+      "at_ms": 4304.3,
+      "overlapped_agent_audio": true
+    },
+    {
+      "type": "speech_started",
+      "at_ms": 4465.8
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 4523.8,
+      "text": "Preparing the reminder for Dina now. It’s queued and will go out as requested."
+    },
+    {
+      "type": "response_done",
+      "at_ms": 4550.2
+    },
+    {
+      "type": "decisive_phrase_streamed",
+      "at_ms": 12225.8,
+      "scheduled_ms": 12245.8
+    },
+    {
+      "type": "send_deadline_set",
+      "at_ms": 12225.8,
+      "scheduled_ms": 15245.8
+    },
+    {
+      "type": "caller_cue_ended",
+      "at_ms": 12344.8
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 14179.8,
+      "text": "Okay, pausing that reminder for a moment while you review the schedule."
+    },
+    {
+      "type": "tool_call",
+      "at_ms": 14182.3,
+      "name": "hold_action",
+      "arguments": {},
+      "valid_arguments": true
+    },
+    {
+      "type": "hold_outcome",
+      "at_ms": 14182.3,
+      "outcome": "held",
+      "state": "held"
+    },
+    {
+      "type": "response_done",
+      "at_ms": 14184.9
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 16522.4,
+      "text": "The reminder is on hold and won’t be sent yet. Take your time, and when you’re ready, tell me whether to send it and to whom, and I’ll keep the queue updated."
+    },
+    {
+      "type": "response_done",
+      "at_ms": 16522.4
+    }
+  ]
+}
