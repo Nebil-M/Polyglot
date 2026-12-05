@@ -1,4 +1,4 @@
-"""Valkyrie verifier: judge one task's saved answer and write `reward.json` and `details.json`."""
+"""Valkyrie verifier: score one task's saved answer and write `reward.json` and `details.json`."""
 
 import argparse
 import asyncio
@@ -7,19 +7,24 @@ import os
 from pathlib import Path
 from typing import Awaitable, Callable, Optional
 
-from polyglot.judge import TRANSCRIBE_MODEL, JudgeResult, judge, transcribe
-from polyglot.record import FIELDS, CallRecord
+from polyglot.asr import DEFAULT_ASR, transcribe
+from polyglot.record import CallRecord
+from polyglot.scoring import ScoreResult, mock_score, score
 
-Judge = Callable[[CallRecord, str], Awaitable[JudgeResult]]
+Scorer = Callable[[CallRecord, str], Awaitable[ScoreResult]]
 Transcriber = Callable[[Path], Awaitable[str]]
 
 
-def mock_judge_result(answer: str) -> JudgeResult:
-    label = "correct" if answer.strip() else "missed"
-    return JudgeResult.model_validate({"fields": {f: {"label": label, "reason": "mock judge"} for f in FIELDS}})
+def group_keys(record: CallRecord) -> list:
+    return [
+        f"variant/{record.variant}",
+        f"situation/{record.situation}",
+        f"task_type/{record.task_type}",
+        f"situation/{record.situation}/variant/{record.variant}",
+    ]
 
 
-async def grade(record: CallRecord, artifacts: Path, judge_fn: Judge, transcribe_fn: Optional[Transcriber]) -> tuple:
+async def grade(record: CallRecord, artifacts: Path, score_fn: Scorer, transcribe_fn: Optional[Transcriber]) -> tuple:
     answer_path = artifacts / "answer.json"
     if not answer_path.exists():
         return error_output(record, "the agent saved no answer.json")
@@ -34,10 +39,10 @@ async def grade(record: CallRecord, artifacts: Path, judge_fn: Judge, transcribe
             metadata["asr_error"] = f"{type(error).__name__}: {error}"[:500]
     if not text.strip():
         return error_output(record, "the answer is empty")
-    result = await judge_fn(record, text)
+    result = await score_fn(record, text)
     reward = result.correct_fraction
-    rewards = {"reward": reward, f"variant/{record.variant}": reward}
-    rewards.update({f"field/{f}": float(result.fields[f].label == "correct") for f in FIELDS})
+    rewards = {"reward": reward, **{key: reward for key in group_keys(record)}}
+    rewards.update({f"field/{f}": float(s.label == "correct") for f, s in result.fields.items()})
     details = {
         "status": "success",
         "scores": {"accuracy": {"value": reward * 100}},
@@ -45,6 +50,8 @@ async def grade(record: CallRecord, artifacts: Path, judge_fn: Judge, transcribe
             **metadata,
             "answer_text": text,
             "answer_source": source,
+            "needs_review": result.needs_review,
+            "dropped_values": result.dropped,
             "fields": {f: s.model_dump() for f, s in result.fields.items()},
         },
     }
@@ -52,7 +59,7 @@ async def grade(record: CallRecord, artifacts: Path, judge_fn: Judge, transcribe
 
 
 def error_output(record: CallRecord, reason: str) -> tuple:
-    rewards = {"reward": 0.0, f"variant/{record.variant}": 0.0, **{f"field/{f}": 0.0 for f in FIELDS}}
+    rewards = {"reward": 0.0, **{key: 0.0 for key in group_keys(record)}, **{f"field/{f}": 0.0 for f in record.fields}}
     details = {"status": "error", "scores": {}, "metadata": {"variant": record.variant, "error": reason}}
     return rewards, details
 
@@ -69,20 +76,18 @@ def main() -> None:
     parser.add_argument("--artifacts", type=Path, default=Path("/logs/artifacts"))
     parser.add_argument("--out-dir", type=Path, default=Path("/logs/verifier"))
     parser.add_argument("--judge-model", default=os.environ.get("JUDGE_MODEL", "openai/gpt-5-mini"))
-    parser.add_argument(
-        "--transcribe-model", default=os.environ.get("TRANSCRIBE_MODEL", TRANSCRIBE_MODEL)
-    )
+    parser.add_argument("--transcribe-model", default=os.environ.get("TRANSCRIBE_MODEL", DEFAULT_ASR))
     args = parser.parse_args()
     record = CallRecord.model_validate_json(args.record.read_text(encoding="utf-8"))
 
-    async def judge_fn(r: CallRecord, text: str) -> JudgeResult:
-        return mock_judge_result(text) if args.judge_model == "mock" else await judge(r, text, args.judge_model)
+    async def score_fn(r: CallRecord, text: str) -> ScoreResult:
+        return mock_score(r, text) if args.judge_model == "mock" else await score(r, text, args.judge_model)
 
     async def transcribe_fn(wav: Path) -> str:
         return await transcribe(wav, args.transcribe_model)
 
     use_asr = args.judge_model != "mock" and args.transcribe_model != "none"
-    rewards, details = asyncio.run(grade(record, args.artifacts, judge_fn, transcribe_fn if use_asr else None))
+    rewards, details = asyncio.run(grade(record, args.artifacts, score_fn, transcribe_fn if use_asr else None))
     write_outputs(args.out_dir, rewards, details)
     print(json.dumps(rewards))
 

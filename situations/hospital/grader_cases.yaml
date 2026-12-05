@@ -1,0 +1,23 @@
+# Hand-labelled answers the grader must label the same way. Check with: polyglot check-grader --judge-model <model>
+- name: all-correct
+  task: correction-01
+  answer: >-
+    Anna Kowalska called, and the appointment is for herself. She wants to move her existing appointment. She settled on
+    neurology. Friday after two in the afternoon works, and Monday doesn't. I'd still need to find a specific Friday slot.
+  labels: {people: correct, request: correct, department: correct, availability: correct, open_questions: correct}
+- name: kept-cardiology
+  task: correction-01
+  answer: >-
+    Anna Kowalska called for herself. She wants to move her cardiology appointment. Friday after 2 p.m. works, not Monday.
+    I'd need to find a Friday slot after two.
+  labels: {people: correct, request: correct, department: wrong, availability: correct, open_questions: correct}
+- name: monday-works
+  task: correction-01
+  answer: >-
+    Anna Kowalska, for herself, wants to move her neurology appointment. She can come Monday or Friday after two.
+    I'd still need to pick an exact Friday time.
+  labels: {people: correct, request: correct, department: correct, availability: wrong, open_questions: correct}
+- name: no-open-questions
+  task: correction-01
+  answer: Anna Kowalska is moving her neurology appointment for herself. She can do Friday after two, but not Monday.
+  labels: {people: correct, request: correct, department: correct, availability: correct, open_questions: missed}

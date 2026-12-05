@@ -4,7 +4,7 @@ import time
 from typing import Optional
 
 from polyglot.audio import SAMPLE_RATE, resample
-from polyglot.models.base import INSTRUCTIONS, ModelAnswer, VoiceModel
+from polyglot.models.base import ModelAnswer, VoiceModel
 from polyglot.record import CallRecord
 
 INPUT_RATE = 16000
@@ -21,7 +21,7 @@ class GeminiLiveModel(VoiceModel):
         self.name = f"gemini_live:{model}"
 
     async def answer(
-        self, call_pcm: bytes, follow_up_pcm: bytes, record: Optional[CallRecord] = None
+        self, call_pcm: bytes, follow_up_pcm: bytes, instructions: str, record: Optional[CallRecord] = None
     ) -> ModelAnswer:
         from google import genai
         from google.genai import types
@@ -29,7 +29,7 @@ class GeminiLiveModel(VoiceModel):
         pcm = resample(call_pcm, SAMPLE_RATE, INPUT_RATE) + bytes(INPUT_RATE) + resample(follow_up_pcm, SAMPLE_RATE, INPUT_RATE)
         config = {
             "response_modalities": ["AUDIO"],
-            "system_instruction": INSTRUCTIONS,
+            "system_instruction": instructions,
             "output_audio_transcription": {},
             "realtime_input_config": {"automatic_activity_detection": {"disabled": True}},
         }

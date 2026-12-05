@@ -6,7 +6,7 @@ from typing import Optional
 
 from polyglot.audio import SAMPLE_RATE, resample, wav_bytes
 from polyglot.client import async_client, model_id
-from polyglot.models.base import INSTRUCTIONS, ModelAnswer, VoiceModel
+from polyglot.models.base import ModelAnswer, VoiceModel
 from polyglot.record import CallRecord
 
 
@@ -23,7 +23,7 @@ class OpenAIAudioModel(VoiceModel):
         self.name = f"openai_audio:{model}"
 
     async def answer(
-        self, call_pcm: bytes, follow_up_pcm: bytes, record: Optional[CallRecord] = None
+        self, call_pcm: bytes, follow_up_pcm: bytes, instructions: str, record: Optional[CallRecord] = None
     ) -> ModelAnswer:
         started = time.monotonic()
         response = await async_client().chat.completions.create(
@@ -32,7 +32,7 @@ class OpenAIAudioModel(VoiceModel):
             modalities=["text", "audio"],
             audio={"voice": self.voice, "format": "wav"},
             messages=[
-                {"role": "system", "content": INSTRUCTIONS},
+                {"role": "system", "content": instructions},
                 {"role": "user", "content": [_audio_part(call_pcm), _audio_part(follow_up_pcm)]},
             ],
         )

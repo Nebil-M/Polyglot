@@ -13,7 +13,8 @@ from polyglot.models import get_model
 
 async def run(model_spec: str, audio_dir: Path, out_dir: Path) -> dict:
     model = get_model(model_spec)
-    answer = await model.answer(load_pcm16(audio_dir / "call.wav"), load_pcm16(audio_dir / "follow_up.wav"))
+    instructions = (audio_dir / "instructions.txt").read_text(encoding="utf-8")
+    answer = await model.answer(load_pcm16(audio_dir / "call.wav"), load_pcm16(audio_dir / "follow_up.wav"), instructions)
     out_dir.mkdir(parents=True, exist_ok=True)
     result = {"model": answer.model, "transcript": answer.transcript, "meta": answer.meta, "error": answer.error}
     if answer.audio_pcm:
@@ -34,7 +35,7 @@ def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("problem_statement_path", type=Path)
     parser.add_argument("task_id")
-    parser.add_argument("--model", required=True, help="Gateway model ID such as openai/gpt-realtime-2, or mock")
+    parser.add_argument("--model", required=True, help="Model spec such as elevenlabs_agent:eleven_realtime_v1_max, openai_realtime:gpt-realtime-2, or mock")
     parser.add_argument("--audio-dir", type=Path, default=Path("/task/audio"))
     parser.add_argument("--out-dir", type=Path, default=Path("/logs/artifacts"))
     args = parser.parse_args()

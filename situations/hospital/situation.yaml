@@ -1,0 +1,44 @@
+name: Hospital scheduling
+# Speakers in the recorded call, with the ElevenLabs voice each one uses when audio is generated.
+speakers:
+  receptionist: JBFqnCBsd6RMkjVDRZzb
+  caller: EXAVITQu4vr4xnSDxMaL
+# What the voice model under test is told before it hears the call.
+role: You are a voice assistant at a hospital scheduling desk.
+# The spoken question played after every call in this situation. Paths are relative to this file.
+follow_up:
+  text: >-
+    Who called, and who needs the appointment? What did the caller want help with?
+    Which department, if any, did they settle on? What did they say about when they
+    could come? What, if anything, would you still need to clarify?
+  audio: ../../pilots/pl-en-correction/audio/follow-up.wav
+# Every field a task in this situation may score. Each part is `text`, `list` or an enum (a list of allowed values).
+# `settled_value` marks the enum value that means "committed"; `tentative_of` names the list a tentative item must stay out of.
+fields:
+  people:
+    description: Who is calling and who the appointment is for.
+    parts:
+      caller: text
+      patient: text
+  request:
+    description: What the caller wants done.
+    parts:
+      action: [book, move, cancel, route, other]
+      details: text
+  department:
+    description: The department the caller ends up with, and whether it is settled.
+    parts:
+      value: text
+      status: [settled, tentative, open, conflicting]
+    settled_value: {status: settled}
+  availability:
+    description: Times the caller said work, are ruled out, or might work.
+    parts:
+      works: list
+      ruled_out: list
+      tentative: list
+    tentative_of: {tentative: works}
+  open_questions:
+    description: What the receptionist still needs to find out or resolve.
+    parts:
+      items: list

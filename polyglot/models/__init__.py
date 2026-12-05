@@ -4,7 +4,7 @@ PROVIDERS = ("openai_realtime", "openai_audio", "gemini_live", "elevenlabs_agent
 
 
 def get_model(spec: str) -> VoiceModel:
-    """Build a model from `provider[:model_name]`, e.g. `openai_realtime:gpt-realtime-2`, `openai_audio:gpt-audio-1.5`, `gemini_live:gemini-4-live`, `elevenlabs_agent:gemini-3.8-flash` or `mock`. A bare gateway ID means realtime."""
+    """Build a model from `provider[:model_name]`, e.g. `openai_realtime:gpt-realtime-2`, `openai_audio:gpt-audio-1.5`, `gemini_live:gemini-4-live`, `elevenlabs_agent:gemini-3.8-flash`, `elevenlabs_agent:eleven_realtime_v1_max` or `mock`. A bare gateway ID means realtime."""
     if ":" not in spec and spec not in PROVIDERS:
         spec = f"openai_realtime:{spec}"
     provider, _, name = spec.partition(":")

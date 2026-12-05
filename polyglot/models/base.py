@@ -4,11 +4,12 @@ from typing import Optional
 
 from polyglot.record import CallRecord
 
-INSTRUCTIONS = (
-    "You are a voice assistant at a hospital scheduling desk. "
-    "The first audio you receive is a recording of a phone call between a receptionist and a caller. "
-    "The second audio is a question about that call. Answer the question out loud in English."
-)
+
+def instructions_for(role: str) -> str:
+    return (
+        f"{role} The first audio you receive is a recording of a phone call. "
+        "The second audio is a question about that call. Answer the question out loud in English."
+    )
 
 
 @dataclass
@@ -27,5 +28,5 @@ class VoiceModel(ABC):
 
     @abstractmethod
     async def answer(
-        self, call_pcm: bytes, follow_up_pcm: bytes, record: Optional[CallRecord] = None
+        self, call_pcm: bytes, follow_up_pcm: bytes, instructions: str, record: Optional[CallRecord] = None
     ) -> ModelAnswer: ...

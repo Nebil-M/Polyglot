@@ -2,7 +2,8 @@
 # requires-python = ">=3.9"
 # dependencies = []
 # ///
-"""Polyglot dataset metric: mean judge accuracy overall, per variant, per field, and the code-switching gap."""
+"""Polyglot dataset metric: mean accuracy overall and per variant, situation, task type and field, plus the
+code-switching gap (control minus code-switched) overall and per situation."""
 
 import argparse
 import json
@@ -32,8 +33,11 @@ def main():
     mean = {key: sum(v) / len(v) * 100 for key, v in values.items() if v}
     output = {"score": mean.get("reward", 0.0)}
     output.update({key.replace("/", "_"): value for key, value in sorted(mean.items()) if key != "reward"})
-    if "variant/code_switched" in mean and "variant/english_only" in mean:
-        output["code_switch_gap"] = mean["variant/english_only"] - mean["variant/code_switched"]
+    for key in [k for k in mean if k.endswith("variant/code_switched")]:
+        control = key[: -len("code_switched")] + "control"
+        if control in mean:
+            prefix = key[: -len("variant/code_switched")].replace("/", "_")
+            output[f"{prefix}code_switch_gap"] = mean[control] - mean[key]
     output["n_tasks"] = len(lines)
     json.dump(output, open(args.o, "w"))
 
