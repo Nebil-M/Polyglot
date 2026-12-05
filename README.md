@@ -5,10 +5,16 @@ Eval framework for voice-first models under code-switching, mixed grammar and no
 
 ```bash
 python -m venv .venv && .venv/bin/pip install -e '.[dev]'
-.venv/bin/python scripts/espeak_placeholder_audio.py   # robotic placeholder audio, needs espeak-ng + ffmpeg
-export AI_GATEWAY_API_KEY=...                            # Vercel AI Gateway key
-.venv/bin/polyglot run --model openai_realtime:openai/gpt-realtime-2
+cp .env.example .env                                    # paste OPENAI_API_KEY, GEMINI_API_KEY, ELEVENLABS_API_KEY
+set -a && . ./.env && set +a
+.venv/bin/python scripts/elevenlabs_call_audio.py       # call audio via ElevenLabs (needs ffmpeg)
+.venv/bin/polyglot run --model openai_audio:gpt-audio-1.5
+.venv/bin/polyglot run --model gemini_live:gemini-4-live
 ```
+
+- Model specs: `openai_audio:<model>`, `openai_realtime:<model>`, `gemini_live:<model>`, `mock`.
+- The follow-up question is the ElevenLabs recording from `pilots/pl-en-correction/audio/follow-up.wav`.
+- `scripts/espeak_placeholder_audio.py` writes robotic offline call audio for pipeline tests only.
 
 ## Run on Valkyrie
 

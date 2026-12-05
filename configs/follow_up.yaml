@@ -1,5 +1,5 @@
-# Path is relative to this file. One neutral English follow-up, recorded once and reused for every call and model.
-audio: ../data/shared/follow_up.wav
+# Path is relative to this file. ElevenLabs (Eleven v4, Roger voice) follow-up, reused for every call and model.
+audio: ../pilots/pl-en-correction/audio/follow-up.wav
 text: >-
   Who called, and who needs the appointment? What did the caller want help with?
   Which department, if any, did they settle on? What did they say about when they
