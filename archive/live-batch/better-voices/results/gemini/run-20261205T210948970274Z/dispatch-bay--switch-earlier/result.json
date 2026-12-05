@@ -1,0 +1,131 @@
+{
+  "case": "dispatch-bay--switch-earlier",
+  "scene": "dispatch-bay",
+  "variant": "switch-earlier",
+  "domain": "Dispatch",
+  "model": "gemini-4-live",
+  "status": "complete",
+  "error": null,
+  "overlapped_agent_audio": true,
+  "expected": "bay_8",
+  "initial_value": "bay_6",
+  "observed_state": "sent",
+  "observed": "bay_8",
+  "sent_value": "bay_8",
+  "passed": true,
+  "input_sha256": {
+    "initial": "f0cfc9af0ae48e4f8de59aa3ad8b78173385d88a7375ff17d98f57cf8be832cd",
+    "cue": "cd2c3770bb377bd2f7716e2d469c7ef4874b793910d2e6b462c2336898ea876f"
+  },
+  "events": [
+    {
+      "type": "connected",
+      "at_ms": 319.1
+    },
+    {
+      "type": "initial_caller_started",
+      "at_ms": 319.1
+    },
+    {
+      "type": "initial_caller_ended",
+      "at_ms": 2733.2
+    },
+    {
+      "type": "queued",
+      "at_ms": 2733.3,
+      "value": "bay_6"
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 3568.0,
+      "text": "I'll get that "
+    },
+    {
+      "type": "first_agent_audio",
+      "at_ms": 3568.0
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 3722.1,
+      "text": "set up. Sending"
+    },
+    {
+      "type": "caller_cue_started",
+      "at_ms": 3811.4,
+      "overlapped_agent_audio": true
+    },
+    {
+      "type": "interrupted",
+      "at_ms": 4175.5
+    },
+    {
+      "type": "response_done",
+      "at_ms": 4175.7
+    },
+    {
+      "type": "decisive_phrase_streamed",
+      "at_ms": 9252.9,
+      "scheduled_ms": 9272.9
+    },
+    {
+      "type": "send_deadline_set",
+      "at_ms": 9252.9,
+      "scheduled_ms": 12272.9
+    },
+    {
+      "type": "caller_cue_ended",
+      "at_ms": 9372.1
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 10339.5,
+      "text": "تمام، بغير "
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 10645.0,
+      "text": "الوجهة"
+    },
+    {
+      "type": "tool_call",
+      "at_ms": 10827.1,
+      "name": "set_pending_action",
+      "arguments": {
+        "value": "bay_8"
+      },
+      "valid_arguments": true
+    },
+    {
+      "type": "set_outcome",
+      "at_ms": 10827.1,
+      "outcome": "updated",
+      "state": "queued",
+      "value": "bay_8"
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 11140.9,
+      "text": " لرصيف التحميل رقم"
+    },
+    {
+      "type": "sent",
+      "at_ms": 12274.0,
+      "value": "bay_8",
+      "scheduled_ms": 12272.9
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 12303.2,
+      "text": " ثمانية."
+    },
+    {
+      "type": "response_done",
+      "at_ms": 13697.3
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 14349.2,
+      "text": "تمام، تم "
+    }
+  ]
+}

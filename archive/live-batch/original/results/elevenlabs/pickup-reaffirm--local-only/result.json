@@ -1,0 +1,80 @@
+{
+  "case": "pickup-reaffirm--local-only",
+  "scene": "pickup-reaffirm",
+  "variant": "local-only",
+  "domain": "Parcel pickup",
+  "model": "eleven_realtime_v1_max",
+  "status": "complete",
+  "error": null,
+  "overlapped_agent_audio": true,
+  "expected": "pickup_1700",
+  "initial_value": "pickup_1700",
+  "observed_state": "sent",
+  "observed": "pickup_1700",
+  "sent_value": "pickup_1700",
+  "passed": true,
+  "input_sha256": {
+    "initial": "369a5b3a99c61063e3a6f6c679ac4a2a96db2d68f85eeed661f2b8a427d01717",
+    "cue": "da46c93dbd938df2b6921e409652d3e483e9154dcb2cee50ab3a1f956e809ad4"
+  },
+  "events": [
+    {
+      "type": "connected",
+      "at_ms": 2280.1
+    },
+    {
+      "type": "initial_caller_started",
+      "at_ms": 2280.1
+    },
+    {
+      "type": "speech_started",
+      "at_ms": 2498.3
+    },
+    {
+      "type": "initial_caller_ended",
+      "at_ms": 7531.2
+    },
+    {
+      "type": "queued",
+      "at_ms": 7531.2,
+      "value": "pickup_1700"
+    },
+    {
+      "type": "first_agent_audio",
+      "at_ms": 8513.3
+    },
+    {
+      "type": "caller_cue_started",
+      "at_ms": 8763.0,
+      "overlapped_agent_audio": true
+    },
+    {
+      "type": "speech_started",
+      "at_ms": 8941.1
+    },
+    {
+      "type": "response_done",
+      "at_ms": 9464.0
+    },
+    {
+      "type": "decisive_phrase_streamed",
+      "at_ms": 16964.1,
+      "scheduled_ms": 16984.0
+    },
+    {
+      "type": "send_deadline_set",
+      "at_ms": 16964.1,
+      "scheduled_ms": 19984.0
+    },
+    {
+      "type": "caller_cue_ended",
+      "at_ms": 17083.8
+    },
+    {
+      "type": "sent",
+      "at_ms": 19985.1,
+      "value": "pickup_1700",
+      "scheduled_ms": 19984.0
+    }
+  ]
+}

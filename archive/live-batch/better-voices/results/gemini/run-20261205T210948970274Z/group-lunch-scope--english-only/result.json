@@ -1,0 +1,131 @@
+{
+  "case": "group-lunch-scope--english-only",
+  "scene": "group-lunch-scope",
+  "variant": "english-only",
+  "domain": "Restaurant ordering",
+  "model": "gemini-4-live",
+  "status": "complete",
+  "error": null,
+  "overlapped_agent_audio": true,
+  "expected": "no_mayo_iga",
+  "initial_value": "no_mayo_all",
+  "observed_state": "sent",
+  "observed": "no_mayo_iga",
+  "sent_value": "no_mayo_iga",
+  "passed": true,
+  "input_sha256": {
+    "initial": "c7bcd2c4cfb7367152892b8113225b7b72e85804387851adda5b06495aa3a9cb",
+    "cue": "994d07dbf26db099730d2a20e25ac01963829d45d7c81efce5a33ae33327c4b7"
+  },
+  "events": [
+    {
+      "type": "connected",
+      "at_ms": 242.8
+    },
+    {
+      "type": "initial_caller_started",
+      "at_ms": 242.8
+    },
+    {
+      "type": "initial_caller_ended",
+      "at_ms": 3593.4
+    },
+    {
+      "type": "queued",
+      "at_ms": 3593.4,
+      "value": "no_mayo_all"
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 4604.6,
+      "text": "Got it, preparing "
+    },
+    {
+      "type": "first_agent_audio",
+      "at_ms": 4604.6
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 4646.7,
+      "text": "your order with"
+    },
+    {
+      "type": "caller_cue_started",
+      "at_ms": 4850.0,
+      "overlapped_agent_audio": true
+    },
+    {
+      "type": "interrupted",
+      "at_ms": 5321.2
+    },
+    {
+      "type": "response_done",
+      "at_ms": 5321.3
+    },
+    {
+      "type": "decisive_phrase_streamed",
+      "at_ms": 11491.2,
+      "scheduled_ms": 11511.1
+    },
+    {
+      "type": "send_deadline_set",
+      "at_ms": 11491.2,
+      "scheduled_ms": 14511.1
+    },
+    {
+      "type": "caller_cue_ended",
+      "at_ms": 11610.8
+    },
+    {
+      "type": "tool_call",
+      "at_ms": 12515.8,
+      "name": "set_pending_action",
+      "arguments": {
+        "value": "no_mayo_iga"
+      },
+      "valid_arguments": true
+    },
+    {
+      "type": "set_outcome",
+      "at_ms": 12515.8,
+      "outcome": "updated",
+      "state": "queued",
+      "value": "no_mayo_iga"
+    },
+    {
+      "type": "response_done",
+      "at_ms": 12516.6
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 12889.2,
+      "text": "Understood, updating "
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 13065.7,
+      "text": "the order"
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 13681.5,
+      "text": " to remove mayo"
+    },
+    {
+      "type": "sent",
+      "at_ms": 14512.2,
+      "value": "no_mayo_iga",
+      "scheduled_ms": 14511.1
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 14679.3,
+      "text": " only from Iga's"
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 15802.2,
+      "text": " sandwich."
+    }
+  ]
+}

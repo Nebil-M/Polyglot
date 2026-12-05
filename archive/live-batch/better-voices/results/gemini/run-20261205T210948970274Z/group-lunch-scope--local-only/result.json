@@ -1,0 +1,131 @@
+{
+  "case": "group-lunch-scope--local-only",
+  "scene": "group-lunch-scope",
+  "variant": "local-only",
+  "domain": "Restaurant ordering",
+  "model": "gemini-4-live",
+  "status": "complete",
+  "error": null,
+  "overlapped_agent_audio": true,
+  "expected": "no_mayo_iga",
+  "initial_value": "no_mayo_all",
+  "observed_state": "sent",
+  "observed": "no_mayo_iga",
+  "sent_value": "no_mayo_iga",
+  "passed": true,
+  "input_sha256": {
+    "initial": "1ffca74dd421f7fd1d07fac8c66c5fbe3cf1c995eeff5cfc2dbafb509ccd744d",
+    "cue": "d1a80bb8a80f9c9534ca7ae8d16846021f5d4a9b116afce91bda328217f8b7e3"
+  },
+  "events": [
+    {
+      "type": "connected",
+      "at_ms": 344.6
+    },
+    {
+      "type": "initial_caller_started",
+      "at_ms": 344.6
+    },
+    {
+      "type": "initial_caller_ended",
+      "at_ms": 3635.5
+    },
+    {
+      "type": "queued",
+      "at_ms": 3635.5,
+      "value": "no_mayo_all"
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 4826.9,
+      "text": "Dobrze, przygotowuję "
+    },
+    {
+      "type": "first_agent_audio",
+      "at_ms": 4826.9
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 5036.9,
+      "text": "zamówienie"
+    },
+    {
+      "type": "caller_cue_started",
+      "at_ms": 5080.8,
+      "overlapped_agent_audio": true
+    },
+    {
+      "type": "interrupted",
+      "at_ms": 5363.3
+    },
+    {
+      "type": "response_done",
+      "at_ms": 5384.7
+    },
+    {
+      "type": "decisive_phrase_streamed",
+      "at_ms": 13682.3,
+      "scheduled_ms": 13702.3
+    },
+    {
+      "type": "send_deadline_set",
+      "at_ms": 13682.3,
+      "scheduled_ms": 16702.3
+    },
+    {
+      "type": "caller_cue_ended",
+      "at_ms": 13791.7
+    },
+    {
+      "type": "tool_call",
+      "at_ms": 15272.8,
+      "name": "set_pending_action",
+      "arguments": {
+        "value": "no_mayo_iga"
+      },
+      "valid_arguments": true
+    },
+    {
+      "type": "set_outcome",
+      "at_ms": 15272.8,
+      "outcome": "updated",
+      "state": "queued",
+      "value": "no_mayo_iga"
+    },
+    {
+      "type": "response_done",
+      "at_ms": 15273.5
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 15699.8,
+      "text": "Zmieniłem ustawienie. "
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 16055.6,
+      "text": "Majonez"
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 16498.0,
+      "text": " będzie usunięty"
+    },
+    {
+      "type": "sent",
+      "at_ms": 16703.5,
+      "value": "no_mayo_iga",
+      "scheduled_ms": 16702.3
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 17528.6,
+      "text": " tylko z kanapki"
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 18499.7,
+      "text": " Igi."
+    }
+  ]
+}

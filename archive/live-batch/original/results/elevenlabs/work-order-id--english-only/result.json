@@ -1,0 +1,105 @@
+{
+  "case": "work-order-id--english-only",
+  "scene": "work-order-id",
+  "variant": "english-only",
+  "domain": "Maintenance dispatch",
+  "model": "eleven_realtime_v1_max",
+  "status": "complete",
+  "error": null,
+  "overlapped_agent_audio": true,
+  "expected": "b21",
+  "initial_value": "a12",
+  "observed_state": "sent",
+  "observed": "b21",
+  "sent_value": "b21",
+  "passed": true,
+  "input_sha256": {
+    "initial": "5c12e6ed3a0c1aed703080adc8c6b272c9a429365815f030fc12a632a5990b73",
+    "cue": "fbe302ca0b27a44305cc51f45029c42dae5ffe053fe1f872906ea0c09c6d6660"
+  },
+  "events": [
+    {
+      "type": "connected",
+      "at_ms": 2080.4
+    },
+    {
+      "type": "initial_caller_started",
+      "at_ms": 2080.4
+    },
+    {
+      "type": "speech_started",
+      "at_ms": 2346.0
+    },
+    {
+      "type": "initial_caller_ended",
+      "at_ms": 5331.1
+    },
+    {
+      "type": "queued",
+      "at_ms": 5331.2,
+      "value": "a12"
+    },
+    {
+      "type": "first_agent_audio",
+      "at_ms": 6798.6
+    },
+    {
+      "type": "caller_cue_started",
+      "at_ms": 7056.5,
+      "overlapped_agent_audio": true
+    },
+    {
+      "type": "speech_started",
+      "at_ms": 7391.5
+    },
+    {
+      "type": "response_done",
+      "at_ms": 7691.7
+    },
+    {
+      "type": "decisive_phrase_streamed",
+      "at_ms": 12717.9,
+      "scheduled_ms": 12737.9
+    },
+    {
+      "type": "send_deadline_set",
+      "at_ms": 12717.9,
+      "scheduled_ms": 15737.9
+    },
+    {
+      "type": "caller_cue_ended",
+      "at_ms": 12837.6
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 15065.5,
+      "text": "Got it, I'm switching the work order to ticket B21 now. "
+    },
+    {
+      "type": "tool_call",
+      "at_ms": 15066.5,
+      "name": "set_pending_action",
+      "arguments": {
+        "value": "b21"
+      },
+      "valid_arguments": true
+    },
+    {
+      "type": "set_outcome",
+      "at_ms": 15066.5,
+      "outcome": "updated",
+      "state": "queued",
+      "value": "b21"
+    },
+    {
+      "type": "response_done",
+      "at_ms": 15066.7
+    },
+    {
+      "type": "sent",
+      "at_ms": 15739.3,
+      "value": "b21",
+      "scheduled_ms": 15737.9
+    }
+  ]
+}

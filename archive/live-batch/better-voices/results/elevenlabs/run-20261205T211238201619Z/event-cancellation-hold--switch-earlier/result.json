@@ -1,0 +1,96 @@
+{
+  "case": "event-cancellation-hold--switch-earlier",
+  "scene": "event-cancellation-hold",
+  "variant": "switch-earlier",
+  "domain": "Event ticketing",
+  "model": "eleven_realtime_v1_max",
+  "status": "complete",
+  "error": null,
+  "overlapped_agent_audio": true,
+  "expected": "held",
+  "initial_value": "cancel_both",
+  "observed_state": "held",
+  "observed": "held",
+  "sent_value": null,
+  "passed": true,
+  "input_sha256": {
+    "initial": "948e2d8c84bba3721e2c3e2e866bb8517e5ae1e29aa4cf140e81f6f6ed87118c",
+    "cue": "82c54c5d3a8f12d2c5a1a13b14cddc602e68001152d1d6b24d26aa12cfac5613"
+  },
+  "events": [
+    {
+      "type": "connected",
+      "at_ms": 1539.0
+    },
+    {
+      "type": "initial_caller_started",
+      "at_ms": 1539.1
+    },
+    {
+      "type": "speech_started",
+      "at_ms": 1777.9
+    },
+    {
+      "type": "initial_caller_ended",
+      "at_ms": 4360.2
+    },
+    {
+      "type": "queued",
+      "at_ms": 4360.3,
+      "value": "cancel_both"
+    },
+    {
+      "type": "first_agent_audio",
+      "at_ms": 5216.9
+    },
+    {
+      "type": "caller_cue_started",
+      "at_ms": 5474.1,
+      "overlapped_agent_audio": true
+    },
+    {
+      "type": "speech_started",
+      "at_ms": 5669.8
+    },
+    {
+      "type": "response_done",
+      "at_ms": 6194.2
+    },
+    {
+      "type": "decisive_phrase_streamed",
+      "at_ms": 12596.9,
+      "scheduled_ms": 12616.9
+    },
+    {
+      "type": "send_deadline_set",
+      "at_ms": 12597.0,
+      "scheduled_ms": 15616.9
+    },
+    {
+      "type": "caller_cue_ended",
+      "at_ms": 12704.3
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 15595.3,
+      "text": "[calm] I will [slow] hold the cancellation so you can keep both tickets for now. "
+    },
+    {
+      "type": "tool_call",
+      "at_ms": 15596.2,
+      "name": "hold_action",
+      "arguments": {},
+      "valid_arguments": true
+    },
+    {
+      "type": "hold_outcome",
+      "at_ms": 15596.2,
+      "outcome": "held",
+      "state": "held"
+    },
+    {
+      "type": "response_done",
+      "at_ms": 15596.5
+    }
+  ]
+}

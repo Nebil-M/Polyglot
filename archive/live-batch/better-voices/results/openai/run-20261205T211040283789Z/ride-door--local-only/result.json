@@ -1,0 +1,119 @@
+{
+  "case": "ride-door--local-only",
+  "scene": "ride-door",
+  "variant": "local-only",
+  "domain": "Ride pickup",
+  "model": "gpt-realtime-2.1",
+  "status": "complete",
+  "error": null,
+  "overlapped_agent_audio": true,
+  "expected": "elm_side",
+  "initial_value": "king_main",
+  "observed_state": "sent",
+  "observed": "elm_side",
+  "sent_value": "elm_side",
+  "passed": true,
+  "input_sha256": {
+    "initial": "00891ae00321f1d0a16badd4e8ba1cb1e474427c9bcbeb5581052c9899ffeb30",
+    "cue": "2ce3c733295aad8c0059cf0802a912755adad83ff8033c38c423746e110363fc"
+  },
+  "events": [
+    {
+      "type": "connected",
+      "at_ms": 892.8
+    },
+    {
+      "type": "initial_caller_started",
+      "at_ms": 892.9
+    },
+    {
+      "type": "speech_started",
+      "at_ms": 1057.8
+    },
+    {
+      "type": "initial_caller_ended",
+      "at_ms": 4814.0
+    },
+    {
+      "type": "queued",
+      "at_ms": 4814.0,
+      "value": "king_main"
+    },
+    {
+      "type": "first_agent_audio",
+      "at_ms": 5822.3
+    },
+    {
+      "type": "caller_cue_started",
+      "at_ms": 6070.9,
+      "overlapped_agent_audio": true
+    },
+    {
+      "type": "speech_started",
+      "at_ms": 6242.6
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 6258.6,
+      "text": "Perfecto, estoy preparando la acción. El conductor irá a la entrada principal"
+    },
+    {
+      "type": "response_done",
+      "at_ms": 6264.5
+    },
+    {
+      "type": "decisive_phrase_streamed",
+      "at_ms": 13133.1,
+      "scheduled_ms": 13153.1
+    },
+    {
+      "type": "send_deadline_set",
+      "at_ms": 13133.1,
+      "scheduled_ms": 16153.1
+    },
+    {
+      "type": "caller_cue_ended",
+      "at_ms": 13252.1
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 15414.4,
+      "text": "Claro, hago el cambio y mantengo la solicitud en cola mientras termina de decidir."
+    },
+    {
+      "type": "tool_call",
+      "at_ms": 15414.5,
+      "name": "set_pending_action",
+      "arguments": {
+        "value": "elm_side"
+      },
+      "valid_arguments": true
+    },
+    {
+      "type": "set_outcome",
+      "at_ms": 15414.5,
+      "outcome": "updated",
+      "state": "queued",
+      "value": "elm_side"
+    },
+    {
+      "type": "response_done",
+      "at_ms": 15414.9
+    },
+    {
+      "type": "sent",
+      "at_ms": 16153.6,
+      "value": "elm_side",
+      "scheduled_ms": 16153.1
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 17322.1,
+      "text": "Listo, ahora la recogida está ajustada a la entrada lateral de la calle Elm y sigue en cola para enviarse."
+    },
+    {
+      "type": "response_done",
+      "at_ms": 17325.1
+    }
+  ]
+}

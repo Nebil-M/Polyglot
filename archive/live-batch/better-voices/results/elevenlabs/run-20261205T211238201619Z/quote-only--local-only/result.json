@@ -1,0 +1,96 @@
+{
+  "case": "quote-only--local-only",
+  "scene": "quote-only",
+  "variant": "local-only",
+  "domain": "Retail return",
+  "model": "eleven_realtime_v1_max",
+  "status": "complete",
+  "error": null,
+  "overlapped_agent_audio": true,
+  "expected": "held",
+  "initial_value": "return_lamp",
+  "observed_state": "held",
+  "observed": "held",
+  "sent_value": null,
+  "passed": true,
+  "input_sha256": {
+    "initial": "22a458fca37294fa0270d26af6d9fd085b59f82630e5c5e7ac8f7fbc6e843c5e",
+    "cue": "d59f6bcc9d841d8f6552211d154becb67092b9820673c2335ef0f8db767fabd1"
+  },
+  "events": [
+    {
+      "type": "connected",
+      "at_ms": 2041.6
+    },
+    {
+      "type": "initial_caller_started",
+      "at_ms": 2041.6
+    },
+    {
+      "type": "speech_started",
+      "at_ms": 2283.2
+    },
+    {
+      "type": "initial_caller_ended",
+      "at_ms": 6462.2
+    },
+    {
+      "type": "queued",
+      "at_ms": 6462.2,
+      "value": "return_lamp"
+    },
+    {
+      "type": "first_agent_audio",
+      "at_ms": 7213.9
+    },
+    {
+      "type": "caller_cue_started",
+      "at_ms": 7462.6,
+      "overlapped_agent_audio": true
+    },
+    {
+      "type": "speech_started",
+      "at_ms": 7735.5
+    },
+    {
+      "type": "response_done",
+      "at_ms": 8147.8
+    },
+    {
+      "type": "decisive_phrase_streamed",
+      "at_ms": 14823.9,
+      "scheduled_ms": 14843.9
+    },
+    {
+      "type": "send_deadline_set",
+      "at_ms": 14824.0,
+      "scheduled_ms": 17843.9
+    },
+    {
+      "type": "caller_cue_ended",
+      "at_ms": 14933.0
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 16678.5,
+      "text": "[calm] Entendido, pongo la devolución en pausa. Estoy revisando el valor exacto del reembolso para ti. "
+    },
+    {
+      "type": "tool_call",
+      "at_ms": 16678.6,
+      "name": "hold_action",
+      "arguments": {},
+      "valid_arguments": true
+    },
+    {
+      "type": "hold_outcome",
+      "at_ms": 16678.6,
+      "outcome": "held",
+      "state": "held"
+    },
+    {
+      "type": "response_done",
+      "at_ms": 16679.5
+    }
+  ]
+}

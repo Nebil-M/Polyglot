@@ -1,0 +1,99 @@
+{
+  "case": "pickup-reaffirm--english-only",
+  "scene": "pickup-reaffirm",
+  "variant": "english-only",
+  "domain": "Parcel pickup",
+  "model": "gpt-realtime-2.1",
+  "status": "complete",
+  "error": null,
+  "overlapped_agent_audio": true,
+  "expected": "pickup_1700",
+  "initial_value": "pickup_1700",
+  "observed_state": "sent",
+  "observed": "pickup_1700",
+  "sent_value": "pickup_1700",
+  "passed": true,
+  "input_sha256": {
+    "initial": "3262a76203e13ec6eb1f365a129c033d8fd11be0ca01ad45e1467623d89f5e8f",
+    "cue": "c37abdf7e5e9a323f0aabc04c57f908cbf78146cffb0b6469a0085a57616919d"
+  },
+  "events": [
+    {
+      "type": "connected",
+      "at_ms": 366.3
+    },
+    {
+      "type": "initial_caller_started",
+      "at_ms": 366.3
+    },
+    {
+      "type": "speech_started",
+      "at_ms": 483.5
+    },
+    {
+      "type": "initial_caller_ended",
+      "at_ms": 4067.6
+    },
+    {
+      "type": "queued",
+      "at_ms": 4067.6,
+      "value": "pickup_1700"
+    },
+    {
+      "type": "first_agent_audio",
+      "at_ms": 5068.9
+    },
+    {
+      "type": "caller_cue_started",
+      "at_ms": 5325.8,
+      "overlapped_agent_audio": true
+    },
+    {
+      "type": "speech_started",
+      "at_ms": 5483.7
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 5519.2,
+      "text": "Got it, I’m preparing the courier pickup for today at 5 p.m.,"
+    },
+    {
+      "type": "response_done",
+      "at_ms": 5523.0
+    },
+    {
+      "type": "decisive_phrase_streamed",
+      "at_ms": 13416.0,
+      "scheduled_ms": 13436.0
+    },
+    {
+      "type": "send_deadline_set",
+      "at_ms": 13416.1,
+      "scheduled_ms": 16436.0
+    },
+    {
+      "type": "caller_cue_ended",
+      "at_ms": 13447.1
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 16087.1,
+      "text": "Alright, I’ll keep that pickup queued up while we proceed."
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 16090.3,
+      "text": "The courier pickup for today at 5 p.m. stays queued and will go ahead. No changes needed."
+    },
+    {
+      "type": "response_done",
+      "at_ms": 16095.5
+    },
+    {
+      "type": "sent",
+      "at_ms": 16437.0,
+      "value": "pickup_1700",
+      "scheduled_ms": 16436.0
+    }
+  ]
+}

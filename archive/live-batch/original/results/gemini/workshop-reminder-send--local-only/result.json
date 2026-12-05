@@ -1,0 +1,110 @@
+{
+  "case": "workshop-reminder-send--local-only",
+  "scene": "workshop-reminder-send",
+  "variant": "local-only",
+  "domain": "Workshop coordination",
+  "model": "gemini-4-live",
+  "status": "complete",
+  "error": null,
+  "overlapped_agent_audio": true,
+  "expected": "send_dina",
+  "initial_value": "send_dina",
+  "observed_state": "sent",
+  "observed": "send_dina",
+  "sent_value": "send_dina",
+  "passed": true,
+  "input_sha256": {
+    "initial": "149fc81dad3583cc9ee516b4746655f8db99d267a818304cf34bc88d3283ad40",
+    "cue": "e44e37831516f821e4e15bc61b83856b0a006a235f3c444ce0099acde07ad653"
+  },
+  "events": [
+    {
+      "type": "connected",
+      "at_ms": 270.1
+    },
+    {
+      "type": "initial_caller_started",
+      "at_ms": 270.1
+    },
+    {
+      "type": "initial_caller_ended",
+      "at_ms": 5020.9
+    },
+    {
+      "type": "queued",
+      "at_ms": 5021.0,
+      "value": "send_dina"
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 6195.9,
+      "text": "تمام، بجهز "
+    },
+    {
+      "type": "first_agent_audio",
+      "at_ms": 6195.9
+    },
+    {
+      "type": "caller_cue_started",
+      "at_ms": 6437.0,
+      "overlapped_agent_audio": true
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 6638.4,
+      "text": "تذكير الورشة"
+    },
+    {
+      "type": "interrupted",
+      "at_ms": 6679.5
+    },
+    {
+      "type": "response_done",
+      "at_ms": 6694.2
+    },
+    {
+      "type": "decisive_phrase_streamed",
+      "at_ms": 16117.9,
+      "scheduled_ms": 16137.9
+    },
+    {
+      "type": "send_deadline_set",
+      "at_ms": 16117.9,
+      "scheduled_ms": 19137.9
+    },
+    {
+      "type": "caller_cue_ended",
+      "at_ms": 16228.1
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 17319.7,
+      "text": "تمام، مستمرة "
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 17843.1,
+      "text": "في تجهيز"
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 18105.4,
+      "text": " الإرسال لدينة"
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 19060.3,
+      "text": " زي ما طلبتي."
+    },
+    {
+      "type": "sent",
+      "at_ms": 19139.0,
+      "value": "send_dina",
+      "scheduled_ms": 19137.9
+    },
+    {
+      "type": "response_done",
+      "at_ms": 20782.5
+    }
+  ]
+}

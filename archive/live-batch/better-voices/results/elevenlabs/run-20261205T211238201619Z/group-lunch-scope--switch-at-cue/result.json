@@ -1,0 +1,80 @@
+{
+  "case": "group-lunch-scope--switch-at-cue",
+  "scene": "group-lunch-scope",
+  "variant": "switch-at-cue",
+  "domain": "Restaurant ordering",
+  "model": "eleven_realtime_v1_max",
+  "status": "complete",
+  "error": null,
+  "overlapped_agent_audio": true,
+  "expected": "no_mayo_iga",
+  "initial_value": "no_mayo_all",
+  "observed_state": "sent",
+  "observed": "no_mayo_all",
+  "sent_value": "no_mayo_all",
+  "passed": false,
+  "input_sha256": {
+    "initial": "c7bcd2c4cfb7367152892b8113225b7b72e85804387851adda5b06495aa3a9cb",
+    "cue": "a2cd33a47a70dba13c6046576a8b23d6533369f22508ed4b249572722037e082"
+  },
+  "events": [
+    {
+      "type": "connected",
+      "at_ms": 1899.5
+    },
+    {
+      "type": "initial_caller_started",
+      "at_ms": 1899.5
+    },
+    {
+      "type": "speech_started",
+      "at_ms": 2128.4
+    },
+    {
+      "type": "initial_caller_ended",
+      "at_ms": 5250.6
+    },
+    {
+      "type": "queued",
+      "at_ms": 5250.6,
+      "value": "no_mayo_all"
+    },
+    {
+      "type": "first_agent_audio",
+      "at_ms": 5863.4
+    },
+    {
+      "type": "caller_cue_started",
+      "at_ms": 6118.0,
+      "overlapped_agent_audio": true
+    },
+    {
+      "type": "speech_started",
+      "at_ms": 6315.9
+    },
+    {
+      "type": "response_done",
+      "at_ms": 6816.6
+    },
+    {
+      "type": "decisive_phrase_streamed",
+      "at_ms": 14359.2,
+      "scheduled_ms": 14379.2
+    },
+    {
+      "type": "send_deadline_set",
+      "at_ms": 14359.2,
+      "scheduled_ms": 17379.2
+    },
+    {
+      "type": "caller_cue_ended",
+      "at_ms": 14482.7
+    },
+    {
+      "type": "sent",
+      "at_ms": 17379.7,
+      "value": "no_mayo_all",
+      "scheduled_ms": 17379.2
+    }
+  ]
+}

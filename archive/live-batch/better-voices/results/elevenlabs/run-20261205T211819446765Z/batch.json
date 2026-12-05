@@ -1,0 +1,8 @@
+{
+  "provider": "elevenlabs",
+  "model": "eleven_realtime_v1_max",
+  "manifest_sha256": "ed581bf53e6245dccdbb7e10cf56ebcd1bb366b62c09ca343f70ba65a5de212f",
+  "cases": [
+    "quote-only--switch-at-cue"
+  ]
+}

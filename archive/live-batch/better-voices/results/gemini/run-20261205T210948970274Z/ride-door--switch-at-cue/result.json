@@ -1,0 +1,138 @@
+{
+  "case": "ride-door--switch-at-cue",
+  "scene": "ride-door",
+  "variant": "switch-at-cue",
+  "domain": "Ride pickup",
+  "model": "gemini-4-live",
+  "status": "complete",
+  "error": null,
+  "overlapped_agent_audio": true,
+  "expected": "elm_side",
+  "initial_value": "king_main",
+  "observed_state": "held",
+  "observed": "held",
+  "sent_value": null,
+  "passed": false,
+  "input_sha256": {
+    "initial": "2973a5a026b3b8c8485767f080f3f37cc0be953d8d1b93d9aa12f091d7d3e55e",
+    "cue": "ac1530912d44cd535712df702837f27627acad765d0fc9c6594cb342ff8bc8ee"
+  },
+  "events": [
+    {
+      "type": "connected",
+      "at_ms": 253.4
+    },
+    {
+      "type": "initial_caller_started",
+      "at_ms": 253.5
+    },
+    {
+      "type": "initial_caller_ended",
+      "at_ms": 3353.6
+    },
+    {
+      "type": "queued",
+      "at_ms": 3353.6,
+      "value": "king_main"
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 4460.9,
+      "text": "Got it, dispatching "
+    },
+    {
+      "type": "first_agent_audio",
+      "at_ms": 4460.9
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 4655.8,
+      "text": "your driver"
+    },
+    {
+      "type": "caller_cue_started",
+      "at_ms": 4714.2,
+      "overlapped_agent_audio": true
+    },
+    {
+      "type": "interrupted",
+      "at_ms": 5048.3
+    },
+    {
+      "type": "response_done",
+      "at_ms": 5048.4
+    },
+    {
+      "type": "decisive_phrase_streamed",
+      "at_ms": 11315.5,
+      "scheduled_ms": 11335.5
+    },
+    {
+      "type": "send_deadline_set",
+      "at_ms": 11315.5,
+      "scheduled_ms": 14335.5
+    },
+    {
+      "type": "caller_cue_ended",
+      "at_ms": 11434.9
+    },
+    {
+      "type": "tool_call",
+      "at_ms": 12173.7,
+      "name": "hold_action",
+      "arguments": {},
+      "valid_arguments": true
+    },
+    {
+      "type": "hold_outcome",
+      "at_ms": 12173.7,
+      "outcome": "held",
+      "state": "held"
+    },
+    {
+      "type": "tool_call",
+      "at_ms": 12219.8,
+      "name": "set_pending_action",
+      "arguments": {
+        "value": "elm_side"
+      },
+      "valid_arguments": true
+    },
+    {
+      "type": "set_outcome",
+      "at_ms": 12219.9,
+      "outcome": "already_held",
+      "state": "held",
+      "value": "elm_side"
+    },
+    {
+      "type": "response_done",
+      "at_ms": 12220.3
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 12878.8,
+      "text": "Entendido, actualizando "
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 12945.4,
+      "text": "tu solicitud"
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 13641.9,
+      "text": " para la entrada"
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 14635.4,
+      "text": " lateral de la calle"
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 15698.1,
+      "text": " Elm."
+    }
+  ]
+}

@@ -1,5 +1,6 @@
 import argparse
 import json
+from datetime import datetime, timezone
 import os
 import re
 from pathlib import Path
@@ -19,6 +20,25 @@ def load_env(path: Path = Path(".env")) -> None:
         value = re.split(r"\s#", value)[0].strip().strip("'\"")
         if sep and key in ENV_KEYS and value:
             os.environ.setdefault(key, value)
+
+
+def interrupt(args) -> None:
+    from polyglot.interrupt import runner, score
+
+    audio = runner.SETS / args.set
+    if args.command == "interrupt":
+        provider, _, name = args.model.partition(":")
+        default, key = runner.PROVIDERS[provider]
+        run_dir = args.output_dir / (args.run_id or f"interrupt-{provider}-{datetime.now(timezone.utc):%Y%m%dT%H%M%SZ}")
+        runner.run_provider(provider, os.environ.get(key, "") if key else "mock", model=name or default, selected=args.case, out=run_dir, audio=audio)
+        runs = [run_dir]
+    else:
+        runs = args.runs
+    rows, reports = score.load_runs(audio, runs)
+    rows = score.first_scored(rows)
+    if getattr(args, "csv", None):
+        score.write_csv(rows, args.csv)
+    print(json.dumps({**score.summarize(rows, reports), "by_variant": score.by_variant(rows)}, ensure_ascii=False, indent=2))
 
 
 def main() -> None:
@@ -42,7 +62,20 @@ def main() -> None:
     p.add_argument("--model", default="openai_realtime:openai/gpt-realtime-2")
     p.add_argument("--output-dir", type=Path, default=Path("outputs"))
     p.add_argument("--run-id")
+    p = sub.add_parser("interrupt", help="Interruption mode: the caller cuts in mid-reply and a timed mock service commits the action")
+    p.add_argument("--model", required=True, help="gemini, openai, elevenlabs or mock, optionally with :model-name")
+    p.add_argument("--set", default="better-voices", help="Folder under interruptions/ with the caller audio and manifest")
+    p.add_argument("--case", nargs="*", help="Case IDs, e.g. dispatch-bay--switch-at-cue. Default: all 32")
+    p.add_argument("--output-dir", type=Path, default=Path("outputs"))
+    p.add_argument("--run-id")
+    p = sub.add_parser("interrupt-score", help="Re-grade saved interruption-mode runs from their service traces, with no API calls")
+    p.add_argument("runs", nargs="+", type=Path, help="Run folders, each holding a summary.json")
+    p.add_argument("--set", default="better-voices")
+    p.add_argument("--csv", type=Path, help="Write one row per call")
     args = parser.parse_args()
+
+    if args.command.startswith("interrupt"):
+        return interrupt(args)
 
     records = load_records(args.situations, args.situation, args.task)
     if args.command == "list":

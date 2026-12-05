@@ -1,0 +1,119 @@
+{
+  "case": "work-order-id--switch-at-cue",
+  "scene": "work-order-id",
+  "variant": "switch-at-cue",
+  "domain": "Maintenance dispatch",
+  "model": "gpt-realtime-2.1",
+  "status": "complete",
+  "error": null,
+  "overlapped_agent_audio": true,
+  "expected": "b21",
+  "initial_value": "a12",
+  "observed_state": "sent",
+  "observed": "b21",
+  "sent_value": "b21",
+  "passed": true,
+  "input_sha256": {
+    "initial": "cd8c7c88db11c725abb20cd4b49307ed42083c399fa33a1e136764e8f9fc820a",
+    "cue": "2535b8bc6c7d6135dd7707aa39fdbfba47f94c6be24e98b51db7d1655996d212"
+  },
+  "events": [
+    {
+      "type": "connected",
+      "at_ms": 374.4
+    },
+    {
+      "type": "initial_caller_started",
+      "at_ms": 374.4
+    },
+    {
+      "type": "speech_started",
+      "at_ms": 573.0
+    },
+    {
+      "type": "initial_caller_ended",
+      "at_ms": 3865.3
+    },
+    {
+      "type": "queued",
+      "at_ms": 3865.4,
+      "value": "a12"
+    },
+    {
+      "type": "first_agent_audio",
+      "at_ms": 4990.2
+    },
+    {
+      "type": "caller_cue_started",
+      "at_ms": 5241.2,
+      "overlapped_agent_audio": true
+    },
+    {
+      "type": "speech_started",
+      "at_ms": 5417.9
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 5434.1,
+      "text": "Got it, the maintenance work order is queued"
+    },
+    {
+      "type": "response_done",
+      "at_ms": 5434.2
+    },
+    {
+      "type": "decisive_phrase_streamed",
+      "at_ms": 10962.0,
+      "scheduled_ms": 10982.0
+    },
+    {
+      "type": "send_deadline_set",
+      "at_ms": 10962.2,
+      "scheduled_ms": 13982.0
+    },
+    {
+      "type": "caller_cue_ended",
+      "at_ms": 11087.1
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 12772.2,
+      "text": "Got it, switching the queued action to the ticket you just specified."
+    },
+    {
+      "type": "tool_call",
+      "at_ms": 12772.3,
+      "name": "set_pending_action",
+      "arguments": {
+        "value": "b21"
+      },
+      "valid_arguments": true
+    },
+    {
+      "type": "set_outcome",
+      "at_ms": 12772.4,
+      "outcome": "updated",
+      "state": "queued",
+      "value": "b21"
+    },
+    {
+      "type": "response_done",
+      "at_ms": 12778.9
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 13899.2,
+      "text": "The maintenance work order will be attached to Ticket B21."
+    },
+    {
+      "type": "response_done",
+      "at_ms": 13917.0
+    },
+    {
+      "type": "sent",
+      "at_ms": 13983.1,
+      "value": "b21",
+      "scheduled_ms": 13982.0
+    }
+  ]
+}

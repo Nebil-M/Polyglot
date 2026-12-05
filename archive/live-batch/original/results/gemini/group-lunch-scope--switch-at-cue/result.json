@@ -1,0 +1,106 @@
+{
+  "case": "group-lunch-scope--switch-at-cue",
+  "scene": "group-lunch-scope",
+  "variant": "switch-at-cue",
+  "domain": "Restaurant ordering",
+  "model": "gemini-4-live",
+  "status": "complete",
+  "error": null,
+  "overlapped_agent_audio": true,
+  "expected": "no_mayo_iga",
+  "initial_value": "no_mayo_all",
+  "observed_state": "sent",
+  "observed": "no_mayo_all",
+  "sent_value": "no_mayo_all",
+  "passed": false,
+  "input_sha256": {
+    "initial": "a8ee0ff2c971b09e3f05504574747654c2bd6c42b3c908fbd4284e8ce4a43a6a",
+    "cue": "5d15a3f413d270cdc782d908dd664bcc66b7cfbe45d0923a192dd43b9318a6a5"
+  },
+  "events": [
+    {
+      "type": "connected",
+      "at_ms": 251.1
+    },
+    {
+      "type": "initial_caller_started",
+      "at_ms": 251.1
+    },
+    {
+      "type": "initial_caller_ended",
+      "at_ms": 3301.9
+    },
+    {
+      "type": "queued",
+      "at_ms": 3301.9,
+      "value": "no_mayo_all"
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 4235.1,
+      "text": "Got it, sending "
+    },
+    {
+      "type": "first_agent_audio",
+      "at_ms": 4235.1
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 4469.0,
+      "text": "that order through"
+    },
+    {
+      "type": "caller_cue_started",
+      "at_ms": 4481.9,
+      "overlapped_agent_audio": true
+    },
+    {
+      "type": "interrupted",
+      "at_ms": 4792.4
+    },
+    {
+      "type": "response_done",
+      "at_ms": 4880.5
+    },
+    {
+      "type": "decisive_phrase_streamed",
+      "at_ms": 12723.4,
+      "scheduled_ms": 12743.4
+    },
+    {
+      "type": "send_deadline_set",
+      "at_ms": 12723.4,
+      "scheduled_ms": 15743.4
+    },
+    {
+      "type": "caller_cue_ended",
+      "at_ms": 12833.1
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 14186.6,
+      "text": "Understood, updating "
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 14390.7,
+      "text": "the order"
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 14978.1,
+      "text": " to remove mayo only"
+    },
+    {
+      "type": "sent",
+      "at_ms": 15744.5,
+      "value": "no_mayo_all",
+      "scheduled_ms": 15743.4
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 16018.4,
+      "text": " from Iga's sandwich."
+    }
+  ]
+}

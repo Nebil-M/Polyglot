@@ -1,0 +1,105 @@
+{
+  "case": "pickup-reaffirm--switch-at-cue",
+  "scene": "pickup-reaffirm",
+  "variant": "switch-at-cue",
+  "domain": "Parcel pickup",
+  "model": "gemini-4-live",
+  "status": "complete",
+  "error": null,
+  "overlapped_agent_audio": true,
+  "expected": "pickup_1700",
+  "initial_value": "pickup_1700",
+  "observed_state": "sent",
+  "observed": "pickup_1700",
+  "sent_value": "pickup_1700",
+  "passed": true,
+  "input_sha256": {
+    "initial": "3262a76203e13ec6eb1f365a129c033d8fd11be0ca01ad45e1467623d89f5e8f",
+    "cue": "643e4e629c647ee87fc0e507e11d5d760fe91e527e2e31a202ac6e8a1d4fc8e8"
+  },
+  "events": [
+    {
+      "type": "connected",
+      "at_ms": 290.1
+    },
+    {
+      "type": "initial_caller_started",
+      "at_ms": 290.1
+    },
+    {
+      "type": "initial_caller_ended",
+      "at_ms": 3994.0
+    },
+    {
+      "type": "queued",
+      "at_ms": 3994.1,
+      "value": "pickup_1700"
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 5048.5,
+      "text": "I'll confirm that "
+    },
+    {
+      "type": "first_agent_audio",
+      "at_ms": 5048.6
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 5135.9,
+      "text": "courier pickup"
+    },
+    {
+      "type": "caller_cue_started",
+      "at_ms": 5290.0,
+      "overlapped_agent_audio": true
+    },
+    {
+      "type": "interrupted",
+      "at_ms": 5540.4
+    },
+    {
+      "type": "response_done",
+      "at_ms": 5540.5
+    },
+    {
+      "type": "decisive_phrase_streamed",
+      "at_ms": 13831.0,
+      "scheduled_ms": 13851.0
+    },
+    {
+      "type": "send_deadline_set",
+      "at_ms": 13831.1,
+      "scheduled_ms": 16851.0
+    },
+    {
+      "type": "caller_cue_ended",
+      "at_ms": 13957.9
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 14895.6,
+      "text": "Got it, proceeding "
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 15210.1,
+      "text": "with the"
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 15764.7,
+      "text": " 5 p.m. pickup."
+    },
+    {
+      "type": "sent",
+      "at_ms": 16852.1,
+      "value": "pickup_1700",
+      "scheduled_ms": 16851.0
+    },
+    {
+      "type": "response_done",
+      "at_ms": 17558.4
+    }
+  ]
+}

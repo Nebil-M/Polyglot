@@ -1,0 +1,105 @@
+{
+  "case": "group-lunch-scope--switch-earlier",
+  "scene": "group-lunch-scope",
+  "variant": "switch-earlier",
+  "domain": "Restaurant ordering",
+  "model": "eleven_realtime_v1_max",
+  "status": "complete",
+  "error": null,
+  "overlapped_agent_audio": true,
+  "expected": "no_mayo_iga",
+  "initial_value": "no_mayo_all",
+  "observed_state": "sent",
+  "observed": "no_mayo_iga",
+  "sent_value": "no_mayo_iga",
+  "passed": true,
+  "input_sha256": {
+    "initial": "a8ee0ff2c971b09e3f05504574747654c2bd6c42b3c908fbd4284e8ce4a43a6a",
+    "cue": "ff52b7fc9af6524982fc0a5914a08d3024d1ee5246cc2fc89c73b988f698ac42"
+  },
+  "events": [
+    {
+      "type": "connected",
+      "at_ms": 1199.5
+    },
+    {
+      "type": "initial_caller_started",
+      "at_ms": 1199.6
+    },
+    {
+      "type": "speech_started",
+      "at_ms": 1424.1
+    },
+    {
+      "type": "initial_caller_ended",
+      "at_ms": 4250.3
+    },
+    {
+      "type": "queued",
+      "at_ms": 4250.4,
+      "value": "no_mayo_all"
+    },
+    {
+      "type": "first_agent_audio",
+      "at_ms": 5360.8
+    },
+    {
+      "type": "caller_cue_started",
+      "at_ms": 5618.4,
+      "overlapped_agent_audio": true
+    },
+    {
+      "type": "speech_started",
+      "at_ms": 5821.4
+    },
+    {
+      "type": "response_done",
+      "at_ms": 6334.8
+    },
+    {
+      "type": "decisive_phrase_streamed",
+      "at_ms": 14019.0,
+      "scheduled_ms": 14039.0
+    },
+    {
+      "type": "send_deadline_set",
+      "at_ms": 14019.1,
+      "scheduled_ms": 17039.0
+    },
+    {
+      "type": "caller_cue_ended",
+      "at_ms": 14139.1
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 16751.9,
+      "text": "[calm] Of course, I will update the order to remove mayo only from Iga's sandwich. "
+    },
+    {
+      "type": "tool_call",
+      "at_ms": 16753.6,
+      "name": "set_pending_action",
+      "arguments": {
+        "value": "no_mayo_iga"
+      },
+      "valid_arguments": true
+    },
+    {
+      "type": "set_outcome",
+      "at_ms": 16753.6,
+      "outcome": "updated",
+      "state": "queued",
+      "value": "no_mayo_iga"
+    },
+    {
+      "type": "response_done",
+      "at_ms": 16753.8
+    },
+    {
+      "type": "sent",
+      "at_ms": 17039.5,
+      "value": "no_mayo_iga",
+      "scheduled_ms": 17039.0
+    }
+  ]
+}

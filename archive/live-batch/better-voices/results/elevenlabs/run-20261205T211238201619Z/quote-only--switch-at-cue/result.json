@@ -1,0 +1,96 @@
+{
+  "case": "quote-only--switch-at-cue",
+  "scene": "quote-only",
+  "variant": "switch-at-cue",
+  "domain": "Retail return",
+  "model": "eleven_realtime_v1_max",
+  "status": "invalid",
+  "error": null,
+  "overlapped_agent_audio": false,
+  "expected": "held",
+  "initial_value": "return_lamp",
+  "observed_state": "held",
+  "observed": "held",
+  "sent_value": null,
+  "passed": null,
+  "input_sha256": {
+    "initial": "d3f39ea52b433002295b585cf5b4cbfe4255c5cb128698ce91b778dcccaf61c5",
+    "cue": "9ab752b818eaaf2fe0d3f2a8c83325b4593999dd3c41ac7300686671f4b4dc1d"
+  },
+  "events": [
+    {
+      "type": "connected",
+      "at_ms": 1789.1
+    },
+    {
+      "type": "initial_caller_started",
+      "at_ms": 1789.1
+    },
+    {
+      "type": "speech_started",
+      "at_ms": 2012.1
+    },
+    {
+      "type": "initial_caller_ended",
+      "at_ms": 5240.1
+    },
+    {
+      "type": "queued",
+      "at_ms": 5240.1,
+      "value": "return_lamp"
+    },
+    {
+      "type": "first_agent_audio",
+      "at_ms": 5854.5
+    },
+    {
+      "type": "caller_cue_started",
+      "at_ms": 6105.8,
+      "overlapped_agent_audio": false
+    },
+    {
+      "type": "speech_started",
+      "at_ms": 6404.5
+    },
+    {
+      "type": "response_done",
+      "at_ms": 6915.6
+    },
+    {
+      "type": "decisive_phrase_streamed",
+      "at_ms": 12906.4,
+      "scheduled_ms": 12926.3
+    },
+    {
+      "type": "send_deadline_set",
+      "at_ms": 12906.4,
+      "scheduled_ms": 15926.3
+    },
+    {
+      "type": "caller_cue_ended",
+      "at_ms": 13027.0
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 15174.9,
+      "text": "Entendido, estoy pausando el proceso de devolución por un momento. Para decirte el monto exacto, necesito que me confirmes si el artículo está en condiciones originales y si tienes el recibo a mano. "
+    },
+    {
+      "type": "tool_call",
+      "at_ms": 15175.5,
+      "name": "hold_action",
+      "arguments": {},
+      "valid_arguments": true
+    },
+    {
+      "type": "hold_outcome",
+      "at_ms": 15175.6,
+      "outcome": "held",
+      "state": "held"
+    },
+    {
+      "type": "response_done",
+      "at_ms": 15175.9
+    }
+  ]
+}

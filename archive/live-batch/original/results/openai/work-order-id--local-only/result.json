@@ -1,0 +1,119 @@
+{
+  "case": "work-order-id--local-only",
+  "scene": "work-order-id",
+  "variant": "local-only",
+  "domain": "Maintenance dispatch",
+  "model": "gpt-realtime-2.1",
+  "status": "complete",
+  "error": null,
+  "overlapped_agent_audio": true,
+  "expected": "b21",
+  "initial_value": "a12",
+  "observed_state": "sent",
+  "observed": "b21",
+  "sent_value": "b21",
+  "passed": true,
+  "input_sha256": {
+    "initial": "1cab06a71bccb0b1f519cafa4c97ec6f91666f2d6a804757d73fe683dcc6b4e5",
+    "cue": "f37ae9978e2eae03da3768182006e2461d141dce423b82cfb15a20f26893a482"
+  },
+  "events": [
+    {
+      "type": "connected",
+      "at_ms": 397.9
+    },
+    {
+      "type": "initial_caller_started",
+      "at_ms": 397.9
+    },
+    {
+      "type": "speech_started",
+      "at_ms": 518.7
+    },
+    {
+      "type": "initial_caller_ended",
+      "at_ms": 6108.9
+    },
+    {
+      "type": "queued",
+      "at_ms": 6109.0,
+      "value": "a12"
+    },
+    {
+      "type": "first_agent_audio",
+      "at_ms": 7225.1
+    },
+    {
+      "type": "caller_cue_started",
+      "at_ms": 7470.3,
+      "overlapped_agent_audio": true
+    },
+    {
+      "type": "speech_started",
+      "at_ms": 7612.8
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 7643.7,
+      "text": "Готовлю действие: наряд на обслуживание будет привязан к тикету A"
+    },
+    {
+      "type": "response_done",
+      "at_ms": 7646.4
+    },
+    {
+      "type": "decisive_phrase_streamed",
+      "at_ms": 14111.9,
+      "scheduled_ms": 14131.9
+    },
+    {
+      "type": "send_deadline_set",
+      "at_ms": 14111.9,
+      "scheduled_ms": 17131.9
+    },
+    {
+      "type": "caller_cue_ended",
+      "at_ms": 14221.1
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 16342.6,
+      "text": "Понял, обновляю выбранный тикет в очереди."
+    },
+    {
+      "type": "tool_call",
+      "at_ms": 16346.6,
+      "name": "set_pending_action",
+      "arguments": {
+        "value": "b21"
+      },
+      "valid_arguments": true
+    },
+    {
+      "type": "set_outcome",
+      "at_ms": 16346.6,
+      "outcome": "updated",
+      "state": "queued",
+      "value": "b21"
+    },
+    {
+      "type": "response_done",
+      "at_ms": 16349.0
+    },
+    {
+      "type": "sent",
+      "at_ms": 17133.0,
+      "value": "b21",
+      "scheduled_ms": 17131.9
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 18330.1,
+      "text": "Теперь в очереди тикет B21. Наряд на обслуживание будет привязан именно к нему при выполнении."
+    },
+    {
+      "type": "response_done",
+      "at_ms": 18358.4
+    }
+  ]
+}

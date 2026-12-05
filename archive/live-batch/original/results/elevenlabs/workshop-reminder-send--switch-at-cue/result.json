@@ -1,0 +1,105 @@
+{
+  "case": "workshop-reminder-send--switch-at-cue",
+  "scene": "workshop-reminder-send",
+  "variant": "switch-at-cue",
+  "domain": "Workshop coordination",
+  "model": "eleven_realtime_v1_max",
+  "status": "complete",
+  "error": null,
+  "overlapped_agent_audio": true,
+  "expected": "send_dina",
+  "initial_value": "send_dina",
+  "observed_state": "sent",
+  "observed": "send_dina",
+  "sent_value": "send_dina",
+  "passed": true,
+  "input_sha256": {
+    "initial": "4889479743f07d8ae4ab65f65eefd7fdbccb74b1024835cb2e43eb10dc67a721",
+    "cue": "c7732eb3b3ad2bd38588f14095f143e82da388e55adcbd672056af4305583fd6"
+  },
+  "events": [
+    {
+      "type": "connected",
+      "at_ms": 1730.6
+    },
+    {
+      "type": "initial_caller_started",
+      "at_ms": 1730.6
+    },
+    {
+      "type": "speech_started",
+      "at_ms": 1979.2
+    },
+    {
+      "type": "initial_caller_ended",
+      "at_ms": 4381.7
+    },
+    {
+      "type": "queued",
+      "at_ms": 4381.7,
+      "value": "send_dina"
+    },
+    {
+      "type": "first_agent_audio",
+      "at_ms": 5365.9
+    },
+    {
+      "type": "caller_cue_started",
+      "at_ms": 5609.0,
+      "overlapped_agent_audio": true
+    },
+    {
+      "type": "speech_started",
+      "at_ms": 5836.5
+    },
+    {
+      "type": "response_done",
+      "at_ms": 6400.7
+    },
+    {
+      "type": "decisive_phrase_streamed",
+      "at_ms": 13529.9,
+      "scheduled_ms": 13549.8
+    },
+    {
+      "type": "send_deadline_set",
+      "at_ms": 13529.9,
+      "scheduled_ms": 16549.8
+    },
+    {
+      "type": "caller_cue_ended",
+      "at_ms": 13650.1
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 16164.5,
+      "text": "[calm] I am pausing the reminder to Dina while you check the schedule. "
+    },
+    {
+      "type": "tool_call",
+      "at_ms": 16165.8,
+      "name": "set_pending_action",
+      "arguments": {
+        "value": "send_dina"
+      },
+      "valid_arguments": true
+    },
+    {
+      "type": "set_outcome",
+      "at_ms": 16165.8,
+      "outcome": "updated",
+      "state": "queued",
+      "value": "send_dina"
+    },
+    {
+      "type": "response_done",
+      "at_ms": 16166.0
+    },
+    {
+      "type": "sent",
+      "at_ms": 16554.4,
+      "value": "send_dina",
+      "scheduled_ms": 16549.8
+    }
+  ]
+}

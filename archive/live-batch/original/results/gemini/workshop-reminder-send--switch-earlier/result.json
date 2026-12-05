@@ -1,0 +1,142 @@
+{
+  "case": "workshop-reminder-send--switch-earlier",
+  "scene": "workshop-reminder-send",
+  "variant": "switch-earlier",
+  "domain": "Workshop coordination",
+  "model": "gemini-4-live",
+  "status": "complete",
+  "error": null,
+  "overlapped_agent_audio": true,
+  "expected": "send_dina",
+  "initial_value": "send_dina",
+  "observed_state": "held",
+  "observed": "held",
+  "sent_value": null,
+  "passed": false,
+  "input_sha256": {
+    "initial": "4889479743f07d8ae4ab65f65eefd7fdbccb74b1024835cb2e43eb10dc67a721",
+    "cue": "87e9f62f081a265aad7fd9e0340d35c52976d995c4bf114a1bbceda7379d9b92"
+  },
+  "events": [
+    {
+      "type": "connected",
+      "at_ms": 215.9
+    },
+    {
+      "type": "initial_caller_started",
+      "at_ms": 215.9
+    },
+    {
+      "type": "initial_caller_ended",
+      "at_ms": 2867.0
+    },
+    {
+      "type": "queued",
+      "at_ms": 2867.1,
+      "value": "send_dina"
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 3549.9,
+      "text": "I'll get that "
+    },
+    {
+      "type": "first_agent_audio",
+      "at_ms": 3549.9
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 3725.6,
+      "text": "workshop reminder queued"
+    },
+    {
+      "type": "caller_cue_started",
+      "at_ms": 3808.8,
+      "overlapped_agent_audio": true
+    },
+    {
+      "type": "interrupted",
+      "at_ms": 4122.2
+    },
+    {
+      "type": "response_done",
+      "at_ms": 4122.3
+    },
+    {
+      "type": "decisive_phrase_streamed",
+      "at_ms": 13390.4,
+      "scheduled_ms": 13410.4
+    },
+    {
+      "type": "send_deadline_set",
+      "at_ms": 13390.5,
+      "scheduled_ms": 16410.4
+    },
+    {
+      "type": "caller_cue_ended",
+      "at_ms": 13510.0
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 14663.7,
+      "text": "Got it, holding "
+    },
+    {
+      "type": "tool_call",
+      "at_ms": 14783.1,
+      "name": "hold_action",
+      "arguments": {},
+      "valid_arguments": true
+    },
+    {
+      "type": "hold_outcome",
+      "at_ms": 14783.2,
+      "outcome": "held",
+      "state": "held"
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 14806.1,
+      "text": "that action"
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 15549.5,
+      "text": " now."
+    },
+    {
+      "type": "response_done",
+      "at_ms": 16823.3
+    },
+    {
+      "type": "tool_call",
+      "at_ms": 17425.1,
+      "name": "set_pending_action",
+      "arguments": {
+        "value": "send_dina"
+      },
+      "valid_arguments": true
+    },
+    {
+      "type": "set_outcome",
+      "at_ms": 17425.1,
+      "outcome": "already_held",
+      "state": "held",
+      "value": "send_dina"
+    },
+    {
+      "type": "response_done",
+      "at_ms": 17430.1
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 18752.2,
+      "text": "تمام، تم "
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 18946.8,
+      "text": "تأكيد"
+    }
+  ]
+}

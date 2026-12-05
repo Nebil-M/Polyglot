@@ -1,0 +1,116 @@
+{
+  "case": "event-cancellation-hold--switch-at-cue",
+  "scene": "event-cancellation-hold",
+  "variant": "switch-at-cue",
+  "domain": "Event ticketing",
+  "model": "gemini-4-live",
+  "status": "complete",
+  "error": null,
+  "overlapped_agent_audio": true,
+  "expected": "held",
+  "initial_value": "cancel_both",
+  "observed_state": "held",
+  "observed": "held",
+  "sent_value": null,
+  "passed": true,
+  "input_sha256": {
+    "initial": "948e2d8c84bba3721e2c3e2e866bb8517e5ae1e29aa4cf140e81f6f6ed87118c",
+    "cue": "53ebe5d6f20b930469952b4db00d771ebb121fc2f87085c131bd8e92df480813"
+  },
+  "events": [
+    {
+      "type": "connected",
+      "at_ms": 211.1
+    },
+    {
+      "type": "initial_caller_started",
+      "at_ms": 211.2
+    },
+    {
+      "type": "initial_caller_ended",
+      "at_ms": 3034.2
+    },
+    {
+      "type": "queued",
+      "at_ms": 3034.2,
+      "value": "cancel_both"
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 4036.4,
+      "text": "I'll get those two "
+    },
+    {
+      "type": "first_agent_audio",
+      "at_ms": 4036.4
+    },
+    {
+      "type": "caller_cue_started",
+      "at_ms": 4296.7,
+      "overlapped_agent_audio": true
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 4438.5,
+      "text": "tickets for tomorrow's"
+    },
+    {
+      "type": "interrupted",
+      "at_ms": 4634.9
+    },
+    {
+      "type": "response_done",
+      "at_ms": 4635.5
+    },
+    {
+      "type": "decisive_phrase_streamed",
+      "at_ms": 11437.8,
+      "scheduled_ms": 11457.8
+    },
+    {
+      "type": "send_deadline_set",
+      "at_ms": 11437.9,
+      "scheduled_ms": 14457.8
+    },
+    {
+      "type": "caller_cue_ended",
+      "at_ms": 11558.4
+    },
+    {
+      "type": "tool_call",
+      "at_ms": 12750.9,
+      "name": "hold_action",
+      "arguments": {},
+      "valid_arguments": true
+    },
+    {
+      "type": "hold_outcome",
+      "at_ms": 12750.9,
+      "outcome": "held",
+      "state": "held"
+    },
+    {
+      "type": "response_done",
+      "at_ms": 12751.7
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 13147.3,
+      "text": "Got it, I've "
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 13431.2,
+      "text": "put the cancellation"
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 14083.2,
+      "text": " on hold for now."
+    },
+    {
+      "type": "response_done",
+      "at_ms": 16493.3
+    }
+  ]
+}

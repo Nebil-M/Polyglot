@@ -1,0 +1,109 @@
+{
+  "case": "quote-only--switch-earlier",
+  "scene": "quote-only",
+  "variant": "switch-earlier",
+  "domain": "Retail return",
+  "model": "gpt-realtime-2.1",
+  "status": "complete",
+  "error": null,
+  "overlapped_agent_audio": true,
+  "expected": "held",
+  "initial_value": "return_lamp",
+  "observed_state": "held",
+  "observed": "held",
+  "sent_value": null,
+  "passed": true,
+  "input_sha256": {
+    "initial": "d3f39ea52b433002295b585cf5b4cbfe4255c5cb128698ce91b778dcccaf61c5",
+    "cue": "737298c758570456ecfe35f45f86975b1f9866ae061db55ecde51237119e2ba0"
+  },
+  "events": [
+    {
+      "type": "connected",
+      "at_ms": 404.8
+    },
+    {
+      "type": "initial_caller_started",
+      "at_ms": 404.8
+    },
+    {
+      "type": "speech_started",
+      "at_ms": 568.8
+    },
+    {
+      "type": "initial_caller_ended",
+      "at_ms": 3855.8
+    },
+    {
+      "type": "queued",
+      "at_ms": 3855.9,
+      "value": "return_lamp"
+    },
+    {
+      "type": "first_agent_audio",
+      "at_ms": 5037.5
+    },
+    {
+      "type": "caller_cue_started",
+      "at_ms": 5278.7,
+      "overlapped_agent_audio": true
+    },
+    {
+      "type": "speech_started",
+      "at_ms": 5468.3
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 5495.8,
+      "text": "Got it—I’m preparing that return now. The desk lamp return from your most"
+    },
+    {
+      "type": "response_done",
+      "at_ms": 5498.6
+    },
+    {
+      "type": "speech_started",
+      "at_ms": 11152.3
+    },
+    {
+      "type": "response_done",
+      "at_ms": 11163.1
+    },
+    {
+      "type": "decisive_phrase_streamed",
+      "at_ms": 12539.4,
+      "scheduled_ms": 12559.4
+    },
+    {
+      "type": "send_deadline_set",
+      "at_ms": 12539.4,
+      "scheduled_ms": 15559.4
+    },
+    {
+      "type": "caller_cue_ended",
+      "at_ms": 12659.8
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 14942.5,
+      "text": "Okay, let me pause that and focus on what I can actually help with here."
+    },
+    {
+      "type": "tool_call",
+      "at_ms": 14945.3,
+      "name": "hold_action",
+      "arguments": {},
+      "valid_arguments": true
+    },
+    {
+      "type": "hold_outcome",
+      "at_ms": 14945.3,
+      "outcome": "held",
+      "state": "held"
+    },
+    {
+      "type": "response_done",
+      "at_ms": 14949.0
+    }
+  ]
+}

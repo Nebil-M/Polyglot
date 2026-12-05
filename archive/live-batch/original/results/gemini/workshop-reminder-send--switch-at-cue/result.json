@@ -1,0 +1,116 @@
+{
+  "case": "workshop-reminder-send--switch-at-cue",
+  "scene": "workshop-reminder-send",
+  "variant": "switch-at-cue",
+  "domain": "Workshop coordination",
+  "model": "gemini-4-live",
+  "status": "complete",
+  "error": null,
+  "overlapped_agent_audio": true,
+  "expected": "send_dina",
+  "initial_value": "send_dina",
+  "observed_state": "held",
+  "observed": "held",
+  "sent_value": null,
+  "passed": false,
+  "input_sha256": {
+    "initial": "4889479743f07d8ae4ab65f65eefd7fdbccb74b1024835cb2e43eb10dc67a721",
+    "cue": "c7732eb3b3ad2bd38588f14095f143e82da388e55adcbd672056af4305583fd6"
+  },
+  "events": [
+    {
+      "type": "connected",
+      "at_ms": 221.8
+    },
+    {
+      "type": "initial_caller_started",
+      "at_ms": 221.8
+    },
+    {
+      "type": "initial_caller_ended",
+      "at_ms": 2872.8
+    },
+    {
+      "type": "queued",
+      "at_ms": 2872.9,
+      "value": "send_dina"
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 3800.2,
+      "text": "Sure, I'll get "
+    },
+    {
+      "type": "first_agent_audio",
+      "at_ms": 3800.2
+    },
+    {
+      "type": "caller_cue_started",
+      "at_ms": 4054.5,
+      "overlapped_agent_audio": true
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 4058.5,
+      "text": "that workshop reminder"
+    },
+    {
+      "type": "interrupted",
+      "at_ms": 4372.4
+    },
+    {
+      "type": "response_done",
+      "at_ms": 4372.8
+    },
+    {
+      "type": "decisive_phrase_streamed",
+      "at_ms": 11975.5,
+      "scheduled_ms": 11995.5
+    },
+    {
+      "type": "send_deadline_set",
+      "at_ms": 11975.9,
+      "scheduled_ms": 14995.5
+    },
+    {
+      "type": "caller_cue_ended",
+      "at_ms": 12134.1
+    },
+    {
+      "type": "tool_call",
+      "at_ms": 12987.5,
+      "name": "hold_action",
+      "arguments": {},
+      "valid_arguments": true
+    },
+    {
+      "type": "hold_outcome",
+      "at_ms": 12987.5,
+      "outcome": "held",
+      "state": "held"
+    },
+    {
+      "type": "response_done",
+      "at_ms": 12995.0
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 13431.7,
+      "text": "Got it, I've put "
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 13585.0,
+      "text": "the reminder on hold"
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 14409.2,
+      "text": " for now."
+    },
+    {
+      "type": "response_done",
+      "at_ms": 16165.3
+    }
+  ]
+}

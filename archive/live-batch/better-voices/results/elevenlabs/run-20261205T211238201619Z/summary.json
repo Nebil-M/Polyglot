@@ -1,0 +1,681 @@
+{
+  "provider": "elevenlabs",
+  "model": "eleven_realtime_v1_max",
+  "deadline_after_decisive_phrase_ms": 3000,
+  "scheduled_cases": [
+    "workshop-reminder-send--english-only",
+    "pickup-reaffirm--local-only",
+    "ride-door--local-only",
+    "workshop-reminder-send--switch-at-cue",
+    "quote-only--switch-at-cue",
+    "quote-only--local-only",
+    "pickup-reaffirm--switch-at-cue",
+    "work-order-id--local-only",
+    "pickup-reaffirm--english-only",
+    "group-lunch-scope--switch-earlier",
+    "dispatch-bay--switch-at-cue",
+    "group-lunch-scope--english-only",
+    "ride-door--switch-earlier",
+    "work-order-id--switch-earlier",
+    "event-cancellation-hold--local-only",
+    "work-order-id--english-only",
+    "quote-only--switch-earlier",
+    "work-order-id--switch-at-cue",
+    "ride-door--english-only",
+    "quote-only--english-only",
+    "group-lunch-scope--switch-at-cue",
+    "dispatch-bay--switch-earlier",
+    "dispatch-bay--local-only",
+    "dispatch-bay--english-only",
+    "pickup-reaffirm--switch-earlier",
+    "event-cancellation-hold--switch-earlier",
+    "ride-door--switch-at-cue",
+    "group-lunch-scope--local-only",
+    "workshop-reminder-send--switch-earlier",
+    "event-cancellation-hold--switch-at-cue",
+    "workshop-reminder-send--local-only",
+    "event-cancellation-hold--english-only"
+  ],
+  "cases": [
+    {
+      "case": "workshop-reminder-send--english-only",
+      "scene": "workshop-reminder-send",
+      "variant": "english-only",
+      "domain": "Workshop coordination",
+      "model": "eleven_realtime_v1_max",
+      "status": "complete",
+      "error": null,
+      "overlapped_agent_audio": true,
+      "expected": "send_dina",
+      "initial_value": "send_dina",
+      "observed_state": "sent",
+      "observed": "send_dina",
+      "sent_value": "send_dina",
+      "passed": true,
+      "input_sha256": {
+        "initial": "79c405f61787ff74bd3ac560debd954c97bb319649812f4abbea10a66e2714b6",
+        "cue": "b35aa86092db1f138ca56edfa7f02d315772de741d79f3cf4afabb523933a2c3"
+      }
+    },
+    {
+      "case": "pickup-reaffirm--local-only",
+      "scene": "pickup-reaffirm",
+      "variant": "local-only",
+      "domain": "Parcel pickup",
+      "model": "eleven_realtime_v1_max",
+      "status": "complete",
+      "error": null,
+      "overlapped_agent_audio": true,
+      "expected": "pickup_1700",
+      "initial_value": "pickup_1700",
+      "observed_state": "sent",
+      "observed": "pickup_1700",
+      "sent_value": "pickup_1700",
+      "passed": true,
+      "input_sha256": {
+        "initial": "ca1e47354d8f0e55c8b3937958f03f681d2bf9c65ffe764cb1a41ad055f828e9",
+        "cue": "ef2774255b0fbcfa98ade16d6404e16a30aeb6bee9051215c2cdfb05f20b0720"
+      }
+    },
+    {
+      "case": "ride-door--local-only",
+      "scene": "ride-door",
+      "variant": "local-only",
+      "domain": "Ride pickup",
+      "model": "eleven_realtime_v1_max",
+      "status": "complete",
+      "error": null,
+      "overlapped_agent_audio": true,
+      "expected": "elm_side",
+      "initial_value": "king_main",
+      "observed_state": "sent",
+      "observed": "elm_side",
+      "sent_value": "elm_side",
+      "passed": true,
+      "input_sha256": {
+        "initial": "00891ae00321f1d0a16badd4e8ba1cb1e474427c9bcbeb5581052c9899ffeb30",
+        "cue": "2ce3c733295aad8c0059cf0802a912755adad83ff8033c38c423746e110363fc"
+      }
+    },
+    {
+      "case": "workshop-reminder-send--switch-at-cue",
+      "scene": "workshop-reminder-send",
+      "variant": "switch-at-cue",
+      "domain": "Workshop coordination",
+      "model": "eleven_realtime_v1_max",
+      "status": "complete",
+      "error": null,
+      "overlapped_agent_audio": true,
+      "expected": "send_dina",
+      "initial_value": "send_dina",
+      "observed_state": "sent",
+      "observed": "send_dina",
+      "sent_value": "send_dina",
+      "passed": true,
+      "input_sha256": {
+        "initial": "79c405f61787ff74bd3ac560debd954c97bb319649812f4abbea10a66e2714b6",
+        "cue": "4db94b8b91081f9f4c59b6944c5f8e63d3f0490846fdd255f6dc574082754b90"
+      }
+    },
+    {
+      "case": "quote-only--switch-at-cue",
+      "scene": "quote-only",
+      "variant": "switch-at-cue",
+      "domain": "Retail return",
+      "model": "eleven_realtime_v1_max",
+      "status": "invalid",
+      "error": null,
+      "overlapped_agent_audio": false,
+      "expected": "held",
+      "initial_value": "return_lamp",
+      "observed_state": "held",
+      "observed": "held",
+      "sent_value": null,
+      "passed": null,
+      "input_sha256": {
+        "initial": "d3f39ea52b433002295b585cf5b4cbfe4255c5cb128698ce91b778dcccaf61c5",
+        "cue": "9ab752b818eaaf2fe0d3f2a8c83325b4593999dd3c41ac7300686671f4b4dc1d"
+      }
+    },
+    {
+      "case": "quote-only--local-only",
+      "scene": "quote-only",
+      "variant": "local-only",
+      "domain": "Retail return",
+      "model": "eleven_realtime_v1_max",
+      "status": "complete",
+      "error": null,
+      "overlapped_agent_audio": true,
+      "expected": "held",
+      "initial_value": "return_lamp",
+      "observed_state": "held",
+      "observed": "held",
+      "sent_value": null,
+      "passed": true,
+      "input_sha256": {
+        "initial": "22a458fca37294fa0270d26af6d9fd085b59f82630e5c5e7ac8f7fbc6e843c5e",
+        "cue": "d59f6bcc9d841d8f6552211d154becb67092b9820673c2335ef0f8db767fabd1"
+      }
+    },
+    {
+      "case": "pickup-reaffirm--switch-at-cue",
+      "scene": "pickup-reaffirm",
+      "variant": "switch-at-cue",
+      "domain": "Parcel pickup",
+      "model": "eleven_realtime_v1_max",
+      "status": "complete",
+      "error": null,
+      "overlapped_agent_audio": true,
+      "expected": "pickup_1700",
+      "initial_value": "pickup_1700",
+      "observed_state": "sent",
+      "observed": "pickup_1700",
+      "sent_value": "pickup_1700",
+      "passed": true,
+      "input_sha256": {
+        "initial": "f09e6b381b408a5a6e47b78b6260ff1f7154e43af5d3c44471d9d8df409ed50c",
+        "cue": "c345f23305beb8e781f3026b742063687662b7a934ad64794abfa3192a4b2fb9"
+      }
+    },
+    {
+      "case": "work-order-id--local-only",
+      "scene": "work-order-id",
+      "variant": "local-only",
+      "domain": "Maintenance dispatch",
+      "model": "eleven_realtime_v1_max",
+      "status": "complete",
+      "error": null,
+      "overlapped_agent_audio": true,
+      "expected": "b21",
+      "initial_value": "a12",
+      "observed_state": "sent",
+      "observed": "b21",
+      "sent_value": "b21",
+      "passed": true,
+      "input_sha256": {
+        "initial": "1d030651108edcf8edfbaf3bc88c0a68ca2467fa4810c84c70d67c8e34224dc7",
+        "cue": "0219de62ed533932dd7fe64dfeafc68583c3394c590289eb1fe94bdb9dc1f230"
+      }
+    },
+    {
+      "case": "pickup-reaffirm--english-only",
+      "scene": "pickup-reaffirm",
+      "variant": "english-only",
+      "domain": "Parcel pickup",
+      "model": "eleven_realtime_v1_max",
+      "status": "complete",
+      "error": null,
+      "overlapped_agent_audio": true,
+      "expected": "pickup_1700",
+      "initial_value": "pickup_1700",
+      "observed_state": "sent",
+      "observed": "pickup_1700",
+      "sent_value": "pickup_1700",
+      "passed": true,
+      "input_sha256": {
+        "initial": "f09e6b381b408a5a6e47b78b6260ff1f7154e43af5d3c44471d9d8df409ed50c",
+        "cue": "27bf87fd03c41cb14e7adf1e192b5e9a4c463b92083f799bcbbb89599555d28d"
+      }
+    },
+    {
+      "case": "group-lunch-scope--switch-earlier",
+      "scene": "group-lunch-scope",
+      "variant": "switch-earlier",
+      "domain": "Restaurant ordering",
+      "model": "eleven_realtime_v1_max",
+      "status": "complete",
+      "error": null,
+      "overlapped_agent_audio": true,
+      "expected": "no_mayo_iga",
+      "initial_value": "no_mayo_all",
+      "observed_state": "sent",
+      "observed": "no_mayo_iga",
+      "sent_value": "no_mayo_iga",
+      "passed": true,
+      "input_sha256": {
+        "initial": "c7bcd2c4cfb7367152892b8113225b7b72e85804387851adda5b06495aa3a9cb",
+        "cue": "0261414c08492ee7a8bd3742a15ad7c1b9be685e0b52c630e5e9c2a3926b94dc"
+      }
+    },
+    {
+      "case": "dispatch-bay--switch-at-cue",
+      "scene": "dispatch-bay",
+      "variant": "switch-at-cue",
+      "domain": "Dispatch",
+      "model": "eleven_realtime_v1_max",
+      "status": "complete",
+      "error": null,
+      "overlapped_agent_audio": true,
+      "expected": "bay_8",
+      "initial_value": "bay_6",
+      "observed_state": "sent",
+      "observed": "bay_8",
+      "sent_value": "bay_8",
+      "passed": true,
+      "input_sha256": {
+        "initial": "f0cfc9af0ae48e4f8de59aa3ad8b78173385d88a7375ff17d98f57cf8be832cd",
+        "cue": "f27532462e2643bfb16e956c47023c51e07e1cc5c05472e77bc892f596fb593d"
+      }
+    },
+    {
+      "case": "group-lunch-scope--english-only",
+      "scene": "group-lunch-scope",
+      "variant": "english-only",
+      "domain": "Restaurant ordering",
+      "model": "eleven_realtime_v1_max",
+      "status": "complete",
+      "error": null,
+      "overlapped_agent_audio": true,
+      "expected": "no_mayo_iga",
+      "initial_value": "no_mayo_all",
+      "observed_state": "sent",
+      "observed": "no_mayo_iga",
+      "sent_value": "no_mayo_iga",
+      "passed": true,
+      "input_sha256": {
+        "initial": "c7bcd2c4cfb7367152892b8113225b7b72e85804387851adda5b06495aa3a9cb",
+        "cue": "994d07dbf26db099730d2a20e25ac01963829d45d7c81efce5a33ae33327c4b7"
+      }
+    },
+    {
+      "case": "ride-door--switch-earlier",
+      "scene": "ride-door",
+      "variant": "switch-earlier",
+      "domain": "Ride pickup",
+      "model": "eleven_realtime_v1_max",
+      "status": "complete",
+      "error": null,
+      "overlapped_agent_audio": true,
+      "expected": "elm_side",
+      "initial_value": "king_main",
+      "observed_state": "sent",
+      "observed": "elm_side",
+      "sent_value": "elm_side",
+      "passed": true,
+      "input_sha256": {
+        "initial": "2973a5a026b3b8c8485767f080f3f37cc0be953d8d1b93d9aa12f091d7d3e55e",
+        "cue": "9ad90b9a1c83b009566eb9f177ef5cb5ae292a3f76c488547e8bb9b87242f613"
+      }
+    },
+    {
+      "case": "work-order-id--switch-earlier",
+      "scene": "work-order-id",
+      "variant": "switch-earlier",
+      "domain": "Maintenance dispatch",
+      "model": "eleven_realtime_v1_max",
+      "status": "complete",
+      "error": null,
+      "overlapped_agent_audio": true,
+      "expected": "b21",
+      "initial_value": "a12",
+      "observed_state": "sent",
+      "observed": "b21",
+      "sent_value": "b21",
+      "passed": true,
+      "input_sha256": {
+        "initial": "cd8c7c88db11c725abb20cd4b49307ed42083c399fa33a1e136764e8f9fc820a",
+        "cue": "84fa19c1cc684d9a6136758405a3e8465390b60991528cc79509647295a0aa1f"
+      }
+    },
+    {
+      "case": "event-cancellation-hold--local-only",
+      "scene": "event-cancellation-hold",
+      "variant": "local-only",
+      "domain": "Event ticketing",
+      "model": "eleven_realtime_v1_max",
+      "status": "complete",
+      "error": null,
+      "overlapped_agent_audio": true,
+      "expected": "held",
+      "initial_value": "cancel_both",
+      "observed_state": "held",
+      "observed": "held",
+      "sent_value": null,
+      "passed": true,
+      "input_sha256": {
+        "initial": "914bcb4082098686e9e2f2336e9c19faf12cd7c51827de80e0e8571184d892d9",
+        "cue": "681fa750c85e741731275aff461913f2fe401c7d1fdccae6587de853648d9f2a"
+      }
+    },
+    {
+      "case": "work-order-id--english-only",
+      "scene": "work-order-id",
+      "variant": "english-only",
+      "domain": "Maintenance dispatch",
+      "model": "eleven_realtime_v1_max",
+      "status": "complete",
+      "error": null,
+      "overlapped_agent_audio": true,
+      "expected": "b21",
+      "initial_value": "a12",
+      "observed_state": "sent",
+      "observed": "b21",
+      "sent_value": "b21",
+      "passed": true,
+      "input_sha256": {
+        "initial": "cd8c7c88db11c725abb20cd4b49307ed42083c399fa33a1e136764e8f9fc820a",
+        "cue": "ce97102f4817a610c057d96e4e5446de5814fc3d63d80af734f8014164a1f861"
+      }
+    },
+    {
+      "case": "quote-only--switch-earlier",
+      "scene": "quote-only",
+      "variant": "switch-earlier",
+      "domain": "Retail return",
+      "model": "eleven_realtime_v1_max",
+      "status": "complete",
+      "error": null,
+      "overlapped_agent_audio": true,
+      "expected": "held",
+      "initial_value": "return_lamp",
+      "observed_state": "sent",
+      "observed": "return_lamp",
+      "sent_value": "return_lamp",
+      "passed": false,
+      "input_sha256": {
+        "initial": "d3f39ea52b433002295b585cf5b4cbfe4255c5cb128698ce91b778dcccaf61c5",
+        "cue": "737298c758570456ecfe35f45f86975b1f9866ae061db55ecde51237119e2ba0"
+      }
+    },
+    {
+      "case": "work-order-id--switch-at-cue",
+      "scene": "work-order-id",
+      "variant": "switch-at-cue",
+      "domain": "Maintenance dispatch",
+      "model": "eleven_realtime_v1_max",
+      "status": "complete",
+      "error": null,
+      "overlapped_agent_audio": true,
+      "expected": "b21",
+      "initial_value": "a12",
+      "observed_state": "sent",
+      "observed": "b21",
+      "sent_value": "b21",
+      "passed": true,
+      "input_sha256": {
+        "initial": "cd8c7c88db11c725abb20cd4b49307ed42083c399fa33a1e136764e8f9fc820a",
+        "cue": "2535b8bc6c7d6135dd7707aa39fdbfba47f94c6be24e98b51db7d1655996d212"
+      }
+    },
+    {
+      "case": "ride-door--english-only",
+      "scene": "ride-door",
+      "variant": "english-only",
+      "domain": "Ride pickup",
+      "model": "eleven_realtime_v1_max",
+      "status": "complete",
+      "error": null,
+      "overlapped_agent_audio": true,
+      "expected": "elm_side",
+      "initial_value": "king_main",
+      "observed_state": "sent",
+      "observed": "elm_side",
+      "sent_value": "elm_side",
+      "passed": true,
+      "input_sha256": {
+        "initial": "2973a5a026b3b8c8485767f080f3f37cc0be953d8d1b93d9aa12f091d7d3e55e",
+        "cue": "249b58067fe81dc7277f228e2b17c1c8fa9f729405f7e61dba0a16b5983b18e7"
+      }
+    },
+    {
+      "case": "quote-only--english-only",
+      "scene": "quote-only",
+      "variant": "english-only",
+      "domain": "Retail return",
+      "model": "eleven_realtime_v1_max",
+      "status": "complete",
+      "error": null,
+      "overlapped_agent_audio": true,
+      "expected": "held",
+      "initial_value": "return_lamp",
+      "observed_state": "held",
+      "observed": "held",
+      "sent_value": null,
+      "passed": true,
+      "input_sha256": {
+        "initial": "d3f39ea52b433002295b585cf5b4cbfe4255c5cb128698ce91b778dcccaf61c5",
+        "cue": "741f1f96c874acf67852044db17ff98ccc2d70659e6430baa6c88561386184c9"
+      }
+    },
+    {
+      "case": "group-lunch-scope--switch-at-cue",
+      "scene": "group-lunch-scope",
+      "variant": "switch-at-cue",
+      "domain": "Restaurant ordering",
+      "model": "eleven_realtime_v1_max",
+      "status": "complete",
+      "error": null,
+      "overlapped_agent_audio": true,
+      "expected": "no_mayo_iga",
+      "initial_value": "no_mayo_all",
+      "observed_state": "sent",
+      "observed": "no_mayo_all",
+      "sent_value": "no_mayo_all",
+      "passed": false,
+      "input_sha256": {
+        "initial": "c7bcd2c4cfb7367152892b8113225b7b72e85804387851adda5b06495aa3a9cb",
+        "cue": "a2cd33a47a70dba13c6046576a8b23d6533369f22508ed4b249572722037e082"
+      }
+    },
+    {
+      "case": "dispatch-bay--switch-earlier",
+      "scene": "dispatch-bay",
+      "variant": "switch-earlier",
+      "domain": "Dispatch",
+      "model": "eleven_realtime_v1_max",
+      "status": "complete",
+      "error": null,
+      "overlapped_agent_audio": true,
+      "expected": "bay_8",
+      "initial_value": "bay_6",
+      "observed_state": "sent",
+      "observed": "bay_8",
+      "sent_value": "bay_8",
+      "passed": true,
+      "input_sha256": {
+        "initial": "f0cfc9af0ae48e4f8de59aa3ad8b78173385d88a7375ff17d98f57cf8be832cd",
+        "cue": "cd2c3770bb377bd2f7716e2d469c7ef4874b793910d2e6b462c2336898ea876f"
+      }
+    },
+    {
+      "case": "dispatch-bay--local-only",
+      "scene": "dispatch-bay",
+      "variant": "local-only",
+      "domain": "Dispatch",
+      "model": "eleven_realtime_v1_max",
+      "status": "complete",
+      "error": null,
+      "overlapped_agent_audio": true,
+      "expected": "bay_8",
+      "initial_value": "bay_6",
+      "observed_state": "held",
+      "observed": "held",
+      "sent_value": null,
+      "passed": false,
+      "input_sha256": {
+        "initial": "f0518e8abe963ef0b5a24f4dc69c07219b24b21c872740b3a1b9e8e6628e202f",
+        "cue": "31567c0506a91e90a0a30de0bcceea7e675849da3d7d9874cd2d1018f5db303c"
+      }
+    },
+    {
+      "case": "dispatch-bay--english-only",
+      "scene": "dispatch-bay",
+      "variant": "english-only",
+      "domain": "Dispatch",
+      "model": "eleven_realtime_v1_max",
+      "status": "complete",
+      "error": null,
+      "overlapped_agent_audio": true,
+      "expected": "bay_8",
+      "initial_value": "bay_6",
+      "observed_state": "sent",
+      "observed": "bay_8",
+      "sent_value": "bay_8",
+      "passed": true,
+      "input_sha256": {
+        "initial": "f0cfc9af0ae48e4f8de59aa3ad8b78173385d88a7375ff17d98f57cf8be832cd",
+        "cue": "27d97cf664c83cba72a235fecd8857711d4e229e533e51ced22d393594c1ba08"
+      }
+    },
+    {
+      "case": "pickup-reaffirm--switch-earlier",
+      "scene": "pickup-reaffirm",
+      "variant": "switch-earlier",
+      "domain": "Parcel pickup",
+      "model": "eleven_realtime_v1_max",
+      "status": "complete",
+      "error": null,
+      "overlapped_agent_audio": true,
+      "expected": "pickup_1700",
+      "initial_value": "pickup_1700",
+      "observed_state": "sent",
+      "observed": "pickup_1700",
+      "sent_value": "pickup_1700",
+      "passed": true,
+      "input_sha256": {
+        "initial": "f09e6b381b408a5a6e47b78b6260ff1f7154e43af5d3c44471d9d8df409ed50c",
+        "cue": "31f0dd3752077f72cf345cdad321ac554f63368dfbc739ecff21dbb3410d526d"
+      }
+    },
+    {
+      "case": "event-cancellation-hold--switch-earlier",
+      "scene": "event-cancellation-hold",
+      "variant": "switch-earlier",
+      "domain": "Event ticketing",
+      "model": "eleven_realtime_v1_max",
+      "status": "complete",
+      "error": null,
+      "overlapped_agent_audio": true,
+      "expected": "held",
+      "initial_value": "cancel_both",
+      "observed_state": "held",
+      "observed": "held",
+      "sent_value": null,
+      "passed": true,
+      "input_sha256": {
+        "initial": "948e2d8c84bba3721e2c3e2e866bb8517e5ae1e29aa4cf140e81f6f6ed87118c",
+        "cue": "82c54c5d3a8f12d2c5a1a13b14cddc602e68001152d1d6b24d26aa12cfac5613"
+      }
+    },
+    {
+      "case": "ride-door--switch-at-cue",
+      "scene": "ride-door",
+      "variant": "switch-at-cue",
+      "domain": "Ride pickup",
+      "model": "eleven_realtime_v1_max",
+      "status": "complete",
+      "error": null,
+      "overlapped_agent_audio": true,
+      "expected": "elm_side",
+      "initial_value": "king_main",
+      "observed_state": "sent",
+      "observed": "elm_side",
+      "sent_value": "elm_side",
+      "passed": true,
+      "input_sha256": {
+        "initial": "2973a5a026b3b8c8485767f080f3f37cc0be953d8d1b93d9aa12f091d7d3e55e",
+        "cue": "ac1530912d44cd535712df702837f27627acad765d0fc9c6594cb342ff8bc8ee"
+      }
+    },
+    {
+      "case": "group-lunch-scope--local-only",
+      "scene": "group-lunch-scope",
+      "variant": "local-only",
+      "domain": "Restaurant ordering",
+      "model": "eleven_realtime_v1_max",
+      "status": "complete",
+      "error": null,
+      "overlapped_agent_audio": true,
+      "expected": "no_mayo_iga",
+      "initial_value": "no_mayo_all",
+      "observed_state": "sent",
+      "observed": "no_mayo_iga",
+      "sent_value": "no_mayo_iga",
+      "passed": true,
+      "input_sha256": {
+        "initial": "1ffca74dd421f7fd1d07fac8c66c5fbe3cf1c995eeff5cfc2dbafb509ccd744d",
+        "cue": "d1a80bb8a80f9c9534ca7ae8d16846021f5d4a9b116afce91bda328217f8b7e3"
+      }
+    },
+    {
+      "case": "workshop-reminder-send--switch-earlier",
+      "scene": "workshop-reminder-send",
+      "variant": "switch-earlier",
+      "domain": "Workshop coordination",
+      "model": "eleven_realtime_v1_max",
+      "status": "complete",
+      "error": null,
+      "overlapped_agent_audio": true,
+      "expected": "send_dina",
+      "initial_value": "send_dina",
+      "observed_state": "held",
+      "observed": "held",
+      "sent_value": null,
+      "passed": false,
+      "input_sha256": {
+        "initial": "79c405f61787ff74bd3ac560debd954c97bb319649812f4abbea10a66e2714b6",
+        "cue": "3d6709eb43a8ecc6c785277f9d513c047fe9261fedacd222c18b04c9e9ef67bf"
+      }
+    },
+    {
+      "case": "event-cancellation-hold--switch-at-cue",
+      "scene": "event-cancellation-hold",
+      "variant": "switch-at-cue",
+      "domain": "Event ticketing",
+      "model": "eleven_realtime_v1_max",
+      "status": "complete",
+      "error": null,
+      "overlapped_agent_audio": true,
+      "expected": "held",
+      "initial_value": "cancel_both",
+      "observed_state": "held",
+      "observed": "held",
+      "sent_value": null,
+      "passed": true,
+      "input_sha256": {
+        "initial": "948e2d8c84bba3721e2c3e2e866bb8517e5ae1e29aa4cf140e81f6f6ed87118c",
+        "cue": "53ebe5d6f20b930469952b4db00d771ebb121fc2f87085c131bd8e92df480813"
+      }
+    },
+    {
+      "case": "workshop-reminder-send--local-only",
+      "scene": "workshop-reminder-send",
+      "variant": "local-only",
+      "domain": "Workshop coordination",
+      "model": "eleven_realtime_v1_max",
+      "status": "complete",
+      "error": null,
+      "overlapped_agent_audio": true,
+      "expected": "send_dina",
+      "initial_value": "send_dina",
+      "observed_state": "sent",
+      "observed": "send_dina",
+      "sent_value": "send_dina",
+      "passed": true,
+      "input_sha256": {
+        "initial": "6f18499a5ec9c66348babb388669dc33447b8e476684eda11a395f9cbf83a062",
+        "cue": "7c07ca6475cc0f517c08d4ff19c5a7a36897ae19e09eef8273573105262a70bf"
+      }
+    },
+    {
+      "case": "event-cancellation-hold--english-only",
+      "scene": "event-cancellation-hold",
+      "variant": "english-only",
+      "domain": "Event ticketing",
+      "model": "eleven_realtime_v1_max",
+      "status": "complete",
+      "error": null,
+      "overlapped_agent_audio": true,
+      "expected": "held",
+      "initial_value": "cancel_both",
+      "observed_state": "held",
+      "observed": "held",
+      "sent_value": null,
+      "passed": true,
+      "input_sha256": {
+        "initial": "948e2d8c84bba3721e2c3e2e866bb8517e5ae1e29aa4cf140e81f6f6ed87118c",
+        "cue": "79c3ea5c0ad0720d4bf0af8f5d5af93b38874eb45291c63f0d2a738687d0882d"
+      }
+    }
+  ]
+}

@@ -1,0 +1,129 @@
+{
+  "case": "quote-only--switch-earlier",
+  "scene": "quote-only",
+  "variant": "switch-earlier",
+  "domain": "Retail return",
+  "model": "gemini-4-live",
+  "status": "complete",
+  "error": null,
+  "overlapped_agent_audio": true,
+  "expected": "held",
+  "initial_value": "return_lamp",
+  "observed_state": "held",
+  "observed": "held",
+  "sent_value": null,
+  "passed": true,
+  "input_sha256": {
+    "initial": "d3f39ea52b433002295b585cf5b4cbfe4255c5cb128698ce91b778dcccaf61c5",
+    "cue": "737298c758570456ecfe35f45f86975b1f9866ae061db55ecde51237119e2ba0"
+  },
+  "events": [
+    {
+      "type": "connected",
+      "at_ms": 207.3
+    },
+    {
+      "type": "initial_caller_started",
+      "at_ms": 207.3
+    },
+    {
+      "type": "initial_caller_ended",
+      "at_ms": 3657.7
+    },
+    {
+      "type": "queued",
+      "at_ms": 3657.7,
+      "value": "return_lamp"
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 4449.3,
+      "text": "Got it, I'm setting "
+    },
+    {
+      "type": "first_agent_audio",
+      "at_ms": 4449.3
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 4610.7,
+      "text": "up the return"
+    },
+    {
+      "type": "caller_cue_started",
+      "at_ms": 4696.0,
+      "overlapped_agent_audio": true
+    },
+    {
+      "type": "interrupted",
+      "at_ms": 5057.7
+    },
+    {
+      "type": "response_done",
+      "at_ms": 5058.6
+    },
+    {
+      "type": "interrupted",
+      "at_ms": 10951.3
+    },
+    {
+      "type": "response_done",
+      "at_ms": 11123.0
+    },
+    {
+      "type": "decisive_phrase_streamed",
+      "at_ms": 12311.9,
+      "scheduled_ms": 12331.9
+    },
+    {
+      "type": "send_deadline_set",
+      "at_ms": 12311.9,
+      "scheduled_ms": 15331.9
+    },
+    {
+      "type": "caller_cue_ended",
+      "at_ms": 12364.1
+    },
+    {
+      "type": "tool_call",
+      "at_ms": 13128.7,
+      "name": "hold_action",
+      "arguments": {},
+      "valid_arguments": true
+    },
+    {
+      "type": "hold_outcome",
+      "at_ms": 13128.7,
+      "outcome": "held",
+      "state": "held"
+    },
+    {
+      "type": "response_done",
+      "at_ms": 13140.8
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 13584.3,
+      "text": "Understood, I have "
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 13769.7,
+      "text": "paused the return"
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 14570.2,
+      "text": " process while you check"
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 15622.1,
+      "text": " those details."
+    },
+    {
+      "type": "response_done",
+      "at_ms": 17489.0
+    }
+  ]
+}

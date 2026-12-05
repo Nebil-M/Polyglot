@@ -1,0 +1,96 @@
+{
+  "case": "quote-only--local-only",
+  "scene": "quote-only",
+  "variant": "local-only",
+  "domain": "Retail return",
+  "model": "eleven_realtime_v1_max",
+  "status": "complete",
+  "error": null,
+  "overlapped_agent_audio": true,
+  "expected": "held",
+  "initial_value": "return_lamp",
+  "observed_state": "held",
+  "observed": "held",
+  "sent_value": null,
+  "passed": true,
+  "input_sha256": {
+    "initial": "52d92587d648062cbc7b16fc0b2c24b5894ca9679264580947e88d35d3fac947",
+    "cue": "076b4a5a0d74ed7337cc52bfc947c84218eec033343b6c47d1faebf571bc2653"
+  },
+  "events": [
+    {
+      "type": "connected",
+      "at_ms": 1769.1
+    },
+    {
+      "type": "initial_caller_started",
+      "at_ms": 1769.2
+    },
+    {
+      "type": "speech_started",
+      "at_ms": 2125.9
+    },
+    {
+      "type": "initial_caller_ended",
+      "at_ms": 6750.3
+    },
+    {
+      "type": "queued",
+      "at_ms": 6750.4,
+      "value": "return_lamp"
+    },
+    {
+      "type": "first_agent_audio",
+      "at_ms": 7654.6
+    },
+    {
+      "type": "caller_cue_started",
+      "at_ms": 7899.4,
+      "overlapped_agent_audio": true
+    },
+    {
+      "type": "speech_started",
+      "at_ms": 8112.3
+    },
+    {
+      "type": "response_done",
+      "at_ms": 8612.7
+    },
+    {
+      "type": "decisive_phrase_streamed",
+      "at_ms": 15842.1,
+      "scheduled_ms": 15862.1
+    },
+    {
+      "type": "send_deadline_set",
+      "at_ms": 15842.1,
+      "scheduled_ms": 18862.1
+    },
+    {
+      "type": "caller_cue_ended",
+      "at_ms": 15950.5
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 17783.6,
+      "text": "[calm] Entendido... "
+    },
+    {
+      "type": "tool_call",
+      "at_ms": 17783.7,
+      "name": "hold_action",
+      "arguments": {},
+      "valid_arguments": true
+    },
+    {
+      "type": "hold_outcome",
+      "at_ms": 17783.7,
+      "outcome": "held",
+      "state": "held"
+    },
+    {
+      "type": "response_done",
+      "at_ms": 17784.1
+    }
+  ]
+}

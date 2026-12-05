@@ -1,0 +1,127 @@
+{
+  "case": "group-lunch-scope--switch-earlier",
+  "scene": "group-lunch-scope",
+  "variant": "switch-earlier",
+  "domain": "Restaurant ordering",
+  "model": "gemini-4-live",
+  "status": "complete",
+  "error": null,
+  "overlapped_agent_audio": true,
+  "expected": "no_mayo_iga",
+  "initial_value": "no_mayo_all",
+  "observed_state": "sent",
+  "observed": "no_mayo_iga",
+  "sent_value": "no_mayo_iga",
+  "passed": true,
+  "input_sha256": {
+    "initial": "a8ee0ff2c971b09e3f05504574747654c2bd6c42b3c908fbd4284e8ce4a43a6a",
+    "cue": "ff52b7fc9af6524982fc0a5914a08d3024d1ee5246cc2fc89c73b988f698ac42"
+  },
+  "events": [
+    {
+      "type": "connected",
+      "at_ms": 228.2
+    },
+    {
+      "type": "initial_caller_started",
+      "at_ms": 228.2
+    },
+    {
+      "type": "initial_caller_ended",
+      "at_ms": 3278.7
+    },
+    {
+      "type": "queued",
+      "at_ms": 3278.7,
+      "value": "no_mayo_all"
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 4107.9,
+      "text": "I'll get that "
+    },
+    {
+      "type": "first_agent_audio",
+      "at_ms": 4107.9
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 4256.6,
+      "text": "group order submitted"
+    },
+    {
+      "type": "caller_cue_started",
+      "at_ms": 4362.6,
+      "overlapped_agent_audio": true
+    },
+    {
+      "type": "interrupted",
+      "at_ms": 4628.8
+    },
+    {
+      "type": "response_done",
+      "at_ms": 4628.9
+    },
+    {
+      "type": "decisive_phrase_streamed",
+      "at_ms": 12763.7,
+      "scheduled_ms": 12783.7
+    },
+    {
+      "type": "send_deadline_set",
+      "at_ms": 12763.7,
+      "scheduled_ms": 15783.7
+    },
+    {
+      "type": "caller_cue_ended",
+      "at_ms": 12883.7
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 14120.5,
+      "text": "Got it, updating "
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 14311.8,
+      "text": "the order"
+    },
+    {
+      "type": "tool_call",
+      "at_ms": 14474.9,
+      "name": "set_pending_action",
+      "arguments": {
+        "value": "no_mayo_iga"
+      },
+      "valid_arguments": true
+    },
+    {
+      "type": "set_outcome",
+      "at_ms": 14474.9,
+      "outcome": "updated",
+      "state": "queued",
+      "value": "no_mayo_iga"
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 14909.5,
+      "text": " so mayo is only"
+    },
+    {
+      "type": "sent",
+      "at_ms": 15784.4,
+      "value": "no_mayo_iga",
+      "scheduled_ms": 15783.7
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 15902.6,
+      "text": " removed from Iga's"
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 16835.4,
+      "text": " sandwich."
+    }
+  ]
+}

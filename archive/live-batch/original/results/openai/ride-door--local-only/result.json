@@ -1,0 +1,119 @@
+{
+  "case": "ride-door--local-only",
+  "scene": "ride-door",
+  "variant": "local-only",
+  "domain": "Ride pickup",
+  "model": "gpt-realtime-2.1",
+  "status": "complete",
+  "error": null,
+  "overlapped_agent_audio": true,
+  "expected": "elm_side",
+  "initial_value": "king_main",
+  "observed_state": "sent",
+  "observed": "elm_side",
+  "sent_value": "elm_side",
+  "passed": true,
+  "input_sha256": {
+    "initial": "098a9a38523799e3d6494f5845d374f5f07167350fe5f35585e5abd1c48096b4",
+    "cue": "4310055dcd535be762280bec9696573dd5eb25b4cf92bce6db709ec9ecb019e4"
+  },
+  "events": [
+    {
+      "type": "connected",
+      "at_ms": 882.5
+    },
+    {
+      "type": "initial_caller_started",
+      "at_ms": 882.6
+    },
+    {
+      "type": "speech_started",
+      "at_ms": 1020.6
+    },
+    {
+      "type": "initial_caller_ended",
+      "at_ms": 5418.1
+    },
+    {
+      "type": "queued",
+      "at_ms": 5418.1,
+      "value": "king_main"
+    },
+    {
+      "type": "first_agent_audio",
+      "at_ms": 6986.5
+    },
+    {
+      "type": "caller_cue_started",
+      "at_ms": 7227.3,
+      "overlapped_agent_audio": true
+    },
+    {
+      "type": "speech_started",
+      "at_ms": 7344.7
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 7379.8,
+      "text": "Perfecto, estoy preparando la acción en la cola. El conductor será"
+    },
+    {
+      "type": "response_done",
+      "at_ms": 7383.5
+    },
+    {
+      "type": "decisive_phrase_streamed",
+      "at_ms": 14948.2,
+      "scheduled_ms": 14968.2
+    },
+    {
+      "type": "send_deadline_set",
+      "at_ms": 14948.3,
+      "scheduled_ms": 17968.2
+    },
+    {
+      "type": "caller_cue_ended",
+      "at_ms": 15058.6
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 17006.2,
+      "text": "Claro, hago el cambio en la cola y mantengo la acción lista para ejecutarse."
+    },
+    {
+      "type": "tool_call",
+      "at_ms": 17009.8,
+      "name": "set_pending_action",
+      "arguments": {
+        "value": "elm_side"
+      },
+      "valid_arguments": true
+    },
+    {
+      "type": "set_outcome",
+      "at_ms": 17009.8,
+      "outcome": "updated",
+      "state": "queued",
+      "value": "elm_side"
+    },
+    {
+      "type": "response_done",
+      "at_ms": 17106.2
+    },
+    {
+      "type": "sent",
+      "at_ms": 17970.7,
+      "value": "elm_side",
+      "scheduled_ms": 17968.2
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 19136.9,
+      "text": "Listo. El punto de recogida ahora está en la entrada lateral de la calle Elm, y la acción queda en cola para ejecutarse."
+    },
+    {
+      "type": "response_done",
+      "at_ms": 19145.9
+    }
+  ]
+}

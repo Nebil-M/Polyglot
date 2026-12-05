@@ -1,0 +1,105 @@
+{
+  "case": "dispatch-bay--english-only",
+  "scene": "dispatch-bay",
+  "variant": "english-only",
+  "domain": "Dispatch",
+  "model": "eleven_realtime_v1_max",
+  "status": "complete",
+  "error": null,
+  "overlapped_agent_audio": true,
+  "expected": "bay_8",
+  "initial_value": "bay_6",
+  "observed_state": "sent",
+  "observed": "bay_8",
+  "sent_value": "bay_8",
+  "passed": true,
+  "input_sha256": {
+    "initial": "16e5dfcd5a87906ef0948109d60cda21b02e9847eb5c57e523a15ec417fe02da",
+    "cue": "27832a69c47b1fd9f12abe618e26f775aa42bc46f61f0a251dbe97cdc30576fe"
+  },
+  "events": [
+    {
+      "type": "connected",
+      "at_ms": 1304.0
+    },
+    {
+      "type": "initial_caller_started",
+      "at_ms": 1304.0
+    },
+    {
+      "type": "speech_started",
+      "at_ms": 1673.9
+    },
+    {
+      "type": "initial_caller_ended",
+      "at_ms": 3685.1
+    },
+    {
+      "type": "queued",
+      "at_ms": 3685.2,
+      "value": "bay_6"
+    },
+    {
+      "type": "first_agent_audio",
+      "at_ms": 4629.0
+    },
+    {
+      "type": "caller_cue_started",
+      "at_ms": 4880.4,
+      "overlapped_agent_audio": true
+    },
+    {
+      "type": "speech_started",
+      "at_ms": 5086.0
+    },
+    {
+      "type": "response_done",
+      "at_ms": 5582.8
+    },
+    {
+      "type": "decisive_phrase_streamed",
+      "at_ms": 10581.7,
+      "scheduled_ms": 10601.7
+    },
+    {
+      "type": "send_deadline_set",
+      "at_ms": 10581.8,
+      "scheduled_ms": 13601.7
+    },
+    {
+      "type": "caller_cue_ended",
+      "at_ms": 10690.8
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 12433.9,
+      "text": "Okay, I will update the destination to loading bay eight for you. "
+    },
+    {
+      "type": "tool_call",
+      "at_ms": 12434.0,
+      "name": "set_pending_action",
+      "arguments": {
+        "value": "bay_8"
+      },
+      "valid_arguments": true
+    },
+    {
+      "type": "set_outcome",
+      "at_ms": 12434.0,
+      "outcome": "updated",
+      "state": "queued",
+      "value": "bay_8"
+    },
+    {
+      "type": "response_done",
+      "at_ms": 12434.2
+    },
+    {
+      "type": "sent",
+      "at_ms": 13602.7,
+      "value": "bay_8",
+      "scheduled_ms": 13601.7
+    }
+  ]
+}

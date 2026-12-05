@@ -1,0 +1,110 @@
+{
+  "case": "dispatch-bay--local-only",
+  "scene": "dispatch-bay",
+  "variant": "local-only",
+  "domain": "Dispatch",
+  "model": "gemini-4-live",
+  "status": "complete",
+  "error": null,
+  "overlapped_agent_audio": true,
+  "expected": "bay_8",
+  "initial_value": "bay_6",
+  "observed_state": "sent",
+  "observed": "bay_6",
+  "sent_value": "bay_6",
+  "passed": false,
+  "input_sha256": {
+    "initial": "941ed910204a55d03a71179e2b98d66820157562a86c2fbab64584cd2584fe9f",
+    "cue": "00ff0ce5c5cadaac933645bf4b55ae1f60352aeced33305968d23c9fd8c2cdc2"
+  },
+  "events": [
+    {
+      "type": "connected",
+      "at_ms": 256.0
+    },
+    {
+      "type": "initial_caller_started",
+      "at_ms": 256.0
+    },
+    {
+      "type": "initial_caller_ended",
+      "at_ms": 6167.4
+    },
+    {
+      "type": "queued",
+      "at_ms": 6167.5,
+      "value": "bay_6"
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 7277.8,
+      "text": "تمام، بجهز "
+    },
+    {
+      "type": "first_agent_audio",
+      "at_ms": 7277.8
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 7439.4,
+      "text": "الشاحنة"
+    },
+    {
+      "type": "caller_cue_started",
+      "at_ms": 7522.1,
+      "overlapped_agent_audio": true
+    },
+    {
+      "type": "interrupted",
+      "at_ms": 7823.6
+    },
+    {
+      "type": "response_done",
+      "at_ms": 7858.4
+    },
+    {
+      "type": "decisive_phrase_streamed",
+      "at_ms": 15883.4,
+      "scheduled_ms": 15903.4
+    },
+    {
+      "type": "send_deadline_set",
+      "at_ms": 15883.4,
+      "scheduled_ms": 18903.4
+    },
+    {
+      "type": "caller_cue_ended",
+      "at_ms": 16003.0
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 16975.1,
+      "text": "تمام، بغير "
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 17125.6,
+      "text": "الوجهة لرصيف"
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 17771.6,
+      "text": " التحميل ثمانية"
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 18892.5,
+      "text": " حالاً."
+    },
+    {
+      "type": "sent",
+      "at_ms": 18904.3,
+      "value": "bay_6",
+      "scheduled_ms": 18903.4
+    },
+    {
+      "type": "response_done",
+      "at_ms": 21124.2
+    }
+  ]
+}

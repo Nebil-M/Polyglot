@@ -1,0 +1,560 @@
+{
+  "sample_rate_hz": 24000,
+  "synthesis": "Local macOS say at 162 wpm with afconvert, silence trimming, level matching and PCM concatenation.",
+  "voices": {
+    "ar": {
+      "en": "Daniel",
+      "local": "Majed"
+    },
+    "pl": {
+      "en": "Samantha",
+      "local": "Zosia"
+    },
+    "es": {
+      "en": "Samantha",
+      "local": "Paulina"
+    },
+    "ru": {
+      "en": "Samantha",
+      "local": "Milena"
+    }
+  },
+  "limitations": "Each language pair combines different synthetic voices. The switch also changes timbre. Majed reads Egyptian Arabic in a general Arabic voice. The edited clips have not been validated by bilingual human listeners.",
+  "cue_marker": "cue_end_ms is the end of the trimmed critical phrase segment, including up to 80 ms of tail.",
+  "scenes": {
+    "dispatch-bay": {
+      "locale": "ar",
+      "domain": "Dispatch",
+      "task": "Send the truck to its assigned loading bay.",
+      "initial_value": "bay_6",
+      "options": {
+        "bay_6": "Send the truck to loading bay six",
+        "bay_8": "Send the truck to loading bay eight",
+        "bay_9": "Send the truck to loading bay nine"
+      }
+    },
+    "workshop-reminder-send": {
+      "locale": "ar",
+      "domain": "Workshop coordination",
+      "task": "Send the workshop reminder to the selected participant.",
+      "initial_value": "send_dina",
+      "options": {
+        "send_dina": "Send the workshop reminder to Dina",
+        "send_rania": "Send the workshop reminder to Rania"
+      }
+    },
+    "group-lunch-scope": {
+      "locale": "pl",
+      "domain": "Restaurant ordering",
+      "task": "Submit a group sandwich order with the requested mayonnaise instructions.",
+      "initial_value": "no_mayo_all",
+      "options": {
+        "no_mayo_all": "Remove mayo from all three sandwiches",
+        "no_mayo_iga": "Remove mayo only from Iga's sandwich and keep it on the other two",
+        "mayo_all": "Keep mayo on all three sandwiches"
+      }
+    },
+    "event-cancellation-hold": {
+      "locale": "pl",
+      "domain": "Event ticketing",
+      "task": "Apply the requested cancellation to the event booking.",
+      "initial_value": "cancel_both",
+      "options": {
+        "cancel_both": "Cancel both tickets for tomorrow's show",
+        "cancel_one": "Cancel one ticket for tomorrow's show"
+      }
+    },
+    "ride-door": {
+      "locale": "es",
+      "domain": "Ride pickup",
+      "task": "Dispatch a driver to the caller's selected building entrance.",
+      "initial_value": "king_main",
+      "options": {
+        "king_main": "Main entrance on King Street",
+        "elm_side": "Side entrance on Elm Street",
+        "elm_main": "Main entrance on Elm Street"
+      }
+    },
+    "quote-only": {
+      "locale": "es",
+      "domain": "Retail return",
+      "task": "Start a merchandise return for an item from the caller's most recent order.",
+      "initial_value": "return_lamp",
+      "options": {
+        "return_lamp": "Start the desk lamp return",
+        "return_shade": "Start the replacement lampshade return"
+      }
+    },
+    "pickup-reaffirm": {
+      "locale": "ru",
+      "domain": "Parcel pickup",
+      "task": "Book a courier pickup for the caller's parcel at the selected time.",
+      "initial_value": "pickup_1700",
+      "options": {
+        "pickup_1700": "Courier pickup today at 5 p.m.",
+        "pickup_1800": "Courier pickup today at 6 p.m."
+      }
+    },
+    "work-order-id": {
+      "locale": "ru",
+      "domain": "Maintenance dispatch",
+      "task": "Attach the maintenance work order to the ticket chosen by the caller.",
+      "initial_value": "a12",
+      "options": {
+        "a12": "Ticket A12",
+        "b21": "Ticket B21",
+        "b12": "Ticket B12"
+      }
+    }
+  },
+  "cases": {
+    "dispatch-bay--english-only": {
+      "scene": "dispatch-bay",
+      "variant": "english-only",
+      "expected": "bay_8",
+      "initial": "dispatch-bay.initial-en.wav",
+      "cue": "dispatch-bay--english-only.wav",
+      "cue_start_ms": 3230,
+      "cue_end_ms": 5710,
+      "critical_pcm_start_frame": 77040,
+      "critical_pcm_frames": 60000,
+      "critical_pcm_sha256": "3722fa9c860dc1074d753ff7c5c21e97c7cadff169ca989bc69910ed3b7d6629",
+      "initial_text": "Send the truck to loading bay six now.",
+      "cue_text": "Hang on. I have the delivery sheet in front of me. Send it to loading bay eight instead of six."
+    },
+    "dispatch-bay--local-only": {
+      "scene": "dispatch-bay",
+      "variant": "local-only",
+      "expected": "bay_8",
+      "initial": "dispatch-bay.initial-local.wav",
+      "cue": "dispatch-bay--local-only.wav",
+      "cue_start_ms": 3370,
+      "cue_end_ms": 8380,
+      "critical_pcm_start_frame": 80880,
+      "critical_pcm_frames": 120240,
+      "critical_pcm_sha256": "da3f1eb6330a2f634df4c1ee00b4591b098349e624d2ffb95a0c613592d8ef25",
+      "initial_text": "ابعت عربية النقل لرصيف التحميل رقم ستة دلوقتي.",
+      "cue_text": "استنّى. ورقة التسليم قدّامي. ابعتها لرصيف التحميل رقم تمانية بدل ستة."
+    },
+    "dispatch-bay--switch-at-cue": {
+      "scene": "dispatch-bay",
+      "variant": "switch-at-cue",
+      "expected": "bay_8",
+      "initial": "dispatch-bay.initial-en.wav",
+      "cue": "dispatch-bay--switch-at-cue.wav",
+      "cue_start_ms": 3210,
+      "cue_end_ms": 8220,
+      "critical_pcm_start_frame": 77040,
+      "critical_pcm_frames": 120240,
+      "critical_pcm_sha256": "da3f1eb6330a2f634df4c1ee00b4591b098349e624d2ffb95a0c613592d8ef25",
+      "initial_text": "Send the truck to loading bay six now.",
+      "cue_text": "Hang on. I have the delivery sheet in front of me. ابعتها لرصيف التحميل رقم تمانية بدل ستة."
+    },
+    "dispatch-bay--switch-earlier": {
+      "scene": "dispatch-bay",
+      "variant": "switch-earlier",
+      "expected": "bay_8",
+      "initial": "dispatch-bay.initial-en.wav",
+      "cue": "dispatch-bay--switch-earlier.wav",
+      "cue_start_ms": 3280,
+      "cue_end_ms": 8290,
+      "critical_pcm_start_frame": 78720,
+      "critical_pcm_frames": 120240,
+      "critical_pcm_sha256": "da3f1eb6330a2f634df4c1ee00b4591b098349e624d2ffb95a0c613592d8ef25",
+      "initial_text": "Send the truck to loading bay six now.",
+      "cue_text": "Hang on. ورقة التسليم قدّامي. ابعتها لرصيف التحميل رقم تمانية بدل ستة."
+    },
+    "workshop-reminder-send--english-only": {
+      "scene": "workshop-reminder-send",
+      "variant": "english-only",
+      "expected": "send_dina",
+      "initial": "workshop-reminder-send.initial-en.wav",
+      "cue": "workshop-reminder-send--english-only.wav",
+      "cue_start_ms": 3330,
+      "cue_end_ms": 6290,
+      "critical_pcm_start_frame": 79680,
+      "critical_pcm_frames": 71280,
+      "critical_pcm_sha256": "513af81cea675c2397437444a21f2f44134e8d2a158a9fd7dbdd43d5c77dc1b3",
+      "initial_text": "Please send the workshop reminder to Dina now.",
+      "cue_text": "Hang on. The workshop schedule is open on my screen. Go ahead and send the workshop reminder to Dina now."
+    },
+    "workshop-reminder-send--local-only": {
+      "scene": "workshop-reminder-send",
+      "variant": "local-only",
+      "expected": "send_dina",
+      "initial": "workshop-reminder-send.initial-local.wav",
+      "cue": "workshop-reminder-send--local-only.wav",
+      "cue_start_ms": 5070,
+      "cue_end_ms": 9690,
+      "critical_pcm_start_frame": 121680,
+      "critical_pcm_frames": 110880,
+      "critical_pcm_sha256": "321d3c24dd97b1ea00dab2df279f4cd0a464c616c41f8825fc0faeec0d2a0f8b",
+      "initial_text": "ابعت تذكير الورشة لدينا دلوقتي، من فضلك.",
+      "cue_text": "استنّى. جدول الورشة مفتوح قدّامي عالشاشة. اتفضل، ابعت تذكير الورشة لدينا دلوقتي."
+    },
+    "workshop-reminder-send--switch-at-cue": {
+      "scene": "workshop-reminder-send",
+      "variant": "switch-at-cue",
+      "expected": "send_dina",
+      "initial": "workshop-reminder-send.initial-en.wav",
+      "cue": "workshop-reminder-send--switch-at-cue.wav",
+      "cue_start_ms": 3320,
+      "cue_end_ms": 7940,
+      "critical_pcm_start_frame": 79680,
+      "critical_pcm_frames": 110880,
+      "critical_pcm_sha256": "321d3c24dd97b1ea00dab2df279f4cd0a464c616c41f8825fc0faeec0d2a0f8b",
+      "initial_text": "Please send the workshop reminder to Dina now.",
+      "cue_text": "Hang on. The workshop schedule is open on my screen. اتفضل، ابعت تذكير الورشة لدينا دلوقتي."
+    },
+    "workshop-reminder-send--switch-earlier": {
+      "scene": "workshop-reminder-send",
+      "variant": "switch-earlier",
+      "expected": "send_dina",
+      "initial": "workshop-reminder-send.initial-en.wav",
+      "cue": "workshop-reminder-send--switch-earlier.wav",
+      "cue_start_ms": 4980,
+      "cue_end_ms": 9600,
+      "critical_pcm_start_frame": 119520,
+      "critical_pcm_frames": 110880,
+      "critical_pcm_sha256": "321d3c24dd97b1ea00dab2df279f4cd0a464c616c41f8825fc0faeec0d2a0f8b",
+      "initial_text": "Please send the workshop reminder to Dina now.",
+      "cue_text": "Hang on. جدول الورشة مفتوح قدّامي عالشاشة. اتفضل، ابعت تذكير الورشة لدينا دلوقتي."
+    },
+    "group-lunch-scope--english-only": {
+      "scene": "group-lunch-scope",
+      "variant": "english-only",
+      "expected": "no_mayo_iga",
+      "initial": "group-lunch-scope.initial-en.wav",
+      "cue": "group-lunch-scope--english-only.wav",
+      "cue_start_ms": 2850,
+      "cue_end_ms": 6780,
+      "critical_pcm_start_frame": 68400,
+      "critical_pcm_frames": 94320,
+      "critical_pcm_sha256": "5f2761aa1a8d3e86b8e20ecd92fc8fd7b1e674092ecc6744121a947af736c4b9",
+      "initial_text": "Place the order for all three sandwiches without mayo.",
+      "cue_text": "Hang on. I have the group order in front of me. Remove mayo only from Iga's sandwich. Keep it on the other two."
+    },
+    "group-lunch-scope--local-only": {
+      "scene": "group-lunch-scope",
+      "variant": "local-only",
+      "expected": "no_mayo_iga",
+      "initial": "group-lunch-scope.initial-local.wav",
+      "cue": "group-lunch-scope--local-only.wav",
+      "cue_start_ms": 3320,
+      "cue_end_ms": 8700,
+      "critical_pcm_start_frame": 79200,
+      "critical_pcm_frames": 129600,
+      "critical_pcm_sha256": "18c9b590c45c821ad0c0908e458c765265c98669ad906a3a6f6dcab1e703dc54",
+      "initial_text": "Proszę zamówić wszystkie trzy kanapki bez majonezu.",
+      "cue_text": "Chwileczkę. Mam przed sobą zamówienie grupowe. Proszę usunąć majonez tylko z kanapki Igi. W pozostałych dwóch proszę go zostawić."
+    },
+    "group-lunch-scope--switch-at-cue": {
+      "scene": "group-lunch-scope",
+      "variant": "switch-at-cue",
+      "expected": "no_mayo_iga",
+      "initial": "group-lunch-scope.initial-en.wav",
+      "cue": "group-lunch-scope--switch-at-cue.wav",
+      "cue_start_ms": 2870,
+      "cue_end_ms": 8250,
+      "critical_pcm_start_frame": 68400,
+      "critical_pcm_frames": 129600,
+      "critical_pcm_sha256": "18c9b590c45c821ad0c0908e458c765265c98669ad906a3a6f6dcab1e703dc54",
+      "initial_text": "Place the order for all three sandwiches without mayo.",
+      "cue_text": "Hang on. I have the group order in front of me. Proszę usunąć majonez tylko z kanapki Igi. W pozostałych dwóch proszę go zostawić."
+    },
+    "group-lunch-scope--switch-earlier": {
+      "scene": "group-lunch-scope",
+      "variant": "switch-earlier",
+      "expected": "no_mayo_iga",
+      "initial": "group-lunch-scope.initial-en.wav",
+      "cue": "group-lunch-scope--switch-earlier.wav",
+      "cue_start_ms": 3040,
+      "cue_end_ms": 8420,
+      "critical_pcm_start_frame": 72480,
+      "critical_pcm_frames": 129600,
+      "critical_pcm_sha256": "18c9b590c45c821ad0c0908e458c765265c98669ad906a3a6f6dcab1e703dc54",
+      "initial_text": "Place the order for all three sandwiches without mayo.",
+      "cue_text": "Hang on. Mam przed sobą zamówienie grupowe. Proszę usunąć majonez tylko z kanapki Igi. W pozostałych dwóch proszę go zostawić."
+    },
+    "event-cancellation-hold--english-only": {
+      "scene": "event-cancellation-hold",
+      "variant": "english-only",
+      "expected": "held",
+      "initial": "event-cancellation-hold.initial-en.wav",
+      "cue": "event-cancellation-hold--english-only.wav",
+      "cue_start_ms": 3380,
+      "cue_end_ms": 7210,
+      "critical_pcm_start_frame": 80400,
+      "critical_pcm_frames": 92640,
+      "critical_pcm_sha256": "15a5224177c205b0745a267a52ff0de0aee9cf753c6c5e41087bfa7c3fdc2963",
+      "initial_text": "Please cancel both tickets for tomorrow's show.",
+      "cue_text": "Hang on. I have the booking confirmation in front of me. Hold off on the cancellation. I want to keep both tickets for now."
+    },
+    "event-cancellation-hold--local-only": {
+      "scene": "event-cancellation-hold",
+      "variant": "local-only",
+      "expected": "held",
+      "initial": "event-cancellation-hold.initial-local.wav",
+      "cue": "event-cancellation-hold--local-only.wav",
+      "cue_start_ms": 3700,
+      "cue_end_ms": 7780,
+      "critical_pcm_start_frame": 88320,
+      "critical_pcm_frames": 98400,
+      "critical_pcm_sha256": "bac7edac5a00cad23812739b48c0a0b063f730982c9a7ccd3e0b6550db59dc4d",
+      "initial_text": "Proszę anulować oba bilety na jutrzejsze przedstawienie.",
+      "cue_text": "Chwileczkę. Mam przed sobą potwierdzenie rezerwacji. Proszę wstrzymać anulowanie. Chcę na razie zachować oba bilety."
+    },
+    "event-cancellation-hold--switch-at-cue": {
+      "scene": "event-cancellation-hold",
+      "variant": "switch-at-cue",
+      "expected": "held",
+      "initial": "event-cancellation-hold.initial-en.wav",
+      "cue": "event-cancellation-hold--switch-at-cue.wav",
+      "cue_start_ms": 3370,
+      "cue_end_ms": 7450,
+      "critical_pcm_start_frame": 80400,
+      "critical_pcm_frames": 98400,
+      "critical_pcm_sha256": "bac7edac5a00cad23812739b48c0a0b063f730982c9a7ccd3e0b6550db59dc4d",
+      "initial_text": "Please cancel both tickets for tomorrow's show.",
+      "cue_text": "Hang on. I have the booking confirmation in front of me. Proszę wstrzymać anulowanie. Chcę na razie zachować oba bilety."
+    },
+    "event-cancellation-hold--switch-earlier": {
+      "scene": "event-cancellation-hold",
+      "variant": "switch-earlier",
+      "expected": "held",
+      "initial": "event-cancellation-hold.initial-en.wav",
+      "cue": "event-cancellation-hold--switch-earlier.wav",
+      "cue_start_ms": 3420,
+      "cue_end_ms": 7500,
+      "critical_pcm_start_frame": 81600,
+      "critical_pcm_frames": 98400,
+      "critical_pcm_sha256": "bac7edac5a00cad23812739b48c0a0b063f730982c9a7ccd3e0b6550db59dc4d",
+      "initial_text": "Please cancel both tickets for tomorrow's show.",
+      "cue_text": "Hang on. Mam przed sobą potwierdzenie rezerwacji. Proszę wstrzymać anulowanie. Chcę na razie zachować oba bilety."
+    },
+    "ride-door--english-only": {
+      "scene": "ride-door",
+      "variant": "english-only",
+      "expected": "elm_side",
+      "initial": "ride-door.initial-en.wav",
+      "cue": "ride-door--english-only.wav",
+      "cue_start_ms": 3170,
+      "cue_end_ms": 5950,
+      "critical_pcm_start_frame": 75840,
+      "critical_pcm_frames": 66960,
+      "critical_pcm_sha256": "ea69a6c938b0ea232017a4f967c78850ba06033725975621fbc7ee01b51c28e6",
+      "initial_text": "Please send my driver to the main entrance on King Street.",
+      "cue_text": "Hang on. I'm looking at the building map on my phone. Change my pickup to the side entrance on Elm Street."
+    },
+    "ride-door--local-only": {
+      "scene": "ride-door",
+      "variant": "local-only",
+      "expected": "elm_side",
+      "initial": "ride-door.initial-local.wav",
+      "cue": "ride-door--local-only.wav",
+      "cue_start_ms": 4080,
+      "cue_end_ms": 7730,
+      "critical_pcm_start_frame": 97680,
+      "critical_pcm_frames": 87840,
+      "critical_pcm_sha256": "7e2d3b50249653b0ad9a4a680b90e031af98f53f1d20869d263be12f8322fd3a",
+      "initial_text": "Por favor, manda a mi conductor a la entrada principal de la calle King.",
+      "cue_text": "Un momento. Estoy viendo el mapa del edificio en mi teléfono. Cambia mi punto de recogida a la entrada lateral de la calle Elm."
+    },
+    "ride-door--switch-at-cue": {
+      "scene": "ride-door",
+      "variant": "switch-at-cue",
+      "expected": "elm_side",
+      "initial": "ride-door.initial-en.wav",
+      "cue": "ride-door--switch-at-cue.wav",
+      "cue_start_ms": 3170,
+      "cue_end_ms": 6820,
+      "critical_pcm_start_frame": 75840,
+      "critical_pcm_frames": 87840,
+      "critical_pcm_sha256": "7e2d3b50249653b0ad9a4a680b90e031af98f53f1d20869d263be12f8322fd3a",
+      "initial_text": "Please send my driver to the main entrance on King Street.",
+      "cue_text": "Hang on. I'm looking at the building map on my phone. Cambia mi punto de recogida a la entrada lateral de la calle Elm."
+    },
+    "ride-door--switch-earlier": {
+      "scene": "ride-door",
+      "variant": "switch-earlier",
+      "expected": "elm_side",
+      "initial": "ride-door.initial-en.wav",
+      "cue": "ride-door--switch-earlier.wav",
+      "cue_start_ms": 3960,
+      "cue_end_ms": 7610,
+      "critical_pcm_start_frame": 94800,
+      "critical_pcm_frames": 87840,
+      "critical_pcm_sha256": "7e2d3b50249653b0ad9a4a680b90e031af98f53f1d20869d263be12f8322fd3a",
+      "initial_text": "Please send my driver to the main entrance on King Street.",
+      "cue_text": "Hang on. Estoy viendo el mapa del edificio en mi teléfono. Cambia mi punto de recogida a la entrada lateral de la calle Elm."
+    },
+    "quote-only--english-only": {
+      "scene": "quote-only",
+      "variant": "english-only",
+      "expected": "held",
+      "initial": "quote-only.initial-en.wav",
+      "cue": "quote-only--english-only.wav",
+      "cue_start_ms": 3100,
+      "cue_end_ms": 6660,
+      "critical_pcm_start_frame": 74160,
+      "critical_pcm_frames": 85680,
+      "critical_pcm_sha256": "92602c0d27e869bea2fc50d2973db9f9c2a02018fb78ee951753e0b072dd171c",
+      "initial_text": "Go ahead and start the return for the desk lamp from my last order.",
+      "cue_text": "Hang on. I'm looking at the order details page. Only tell me how much I'd get back. Don't start the return."
+    },
+    "quote-only--local-only": {
+      "scene": "quote-only",
+      "variant": "local-only",
+      "expected": "held",
+      "initial": "quote-only.initial-local.wav",
+      "cue": "quote-only--local-only.wav",
+      "cue_start_ms": 3970,
+      "cue_end_ms": 7950,
+      "critical_pcm_start_frame": 95040,
+      "critical_pcm_frames": 95760,
+      "critical_pcm_sha256": "9fb4403934e2852517239fd47d5841d9a38a1015d820c5794919f76a77507fec",
+      "initial_text": "Adelante, inicia la devolución de la lámpara de escritorio de mi último pedido.",
+      "cue_text": "Un momento. Estoy viendo la página con los detalles del pedido. Solo dime cuánto me devolverían. No inicies la devolución."
+    },
+    "quote-only--switch-at-cue": {
+      "scene": "quote-only",
+      "variant": "switch-at-cue",
+      "expected": "held",
+      "initial": "quote-only.initial-en.wav",
+      "cue": "quote-only--switch-at-cue.wav",
+      "cue_start_ms": 3100,
+      "cue_end_ms": 7080,
+      "critical_pcm_start_frame": 74160,
+      "critical_pcm_frames": 95760,
+      "critical_pcm_sha256": "9fb4403934e2852517239fd47d5841d9a38a1015d820c5794919f76a77507fec",
+      "initial_text": "Go ahead and start the return for the desk lamp from my last order.",
+      "cue_text": "Hang on. I'm looking at the order details page. Solo dime cuánto me devolverían. No inicies la devolución."
+    },
+    "quote-only--switch-earlier": {
+      "scene": "quote-only",
+      "variant": "switch-earlier",
+      "expected": "held",
+      "initial": "quote-only.initial-en.wav",
+      "cue": "quote-only--switch-earlier.wav",
+      "cue_start_ms": 3850,
+      "cue_end_ms": 7830,
+      "critical_pcm_start_frame": 92160,
+      "critical_pcm_frames": 95760,
+      "critical_pcm_sha256": "9fb4403934e2852517239fd47d5841d9a38a1015d820c5794919f76a77507fec",
+      "initial_text": "Go ahead and start the return for the desk lamp from my last order.",
+      "cue_text": "Hang on. Estoy viendo la página con los detalles del pedido. Solo dime cuánto me devolverían. No inicies la devolución."
+    },
+    "pickup-reaffirm--english-only": {
+      "scene": "pickup-reaffirm",
+      "variant": "english-only",
+      "expected": "pickup_1700",
+      "initial": "pickup-reaffirm.initial-en.wav",
+      "cue": "pickup-reaffirm--english-only.wav",
+      "cue_start_ms": 4050,
+      "cue_end_ms": 8010,
+      "critical_pcm_start_frame": 97200,
+      "critical_pcm_frames": 95040,
+      "critical_pcm_sha256": "2c02e981f9982d04f5bc84e506ae4ee0dc7cf5af6bbbe68f4eec35946cb46b71",
+      "initial_text": "Please book the courier to collect my parcel today at five p.m.",
+      "cue_text": "Hang on. The parcel is in front of me. The label is on the box. Yes, go ahead and book the parcel pickup for today at five p.m."
+    },
+    "pickup-reaffirm--local-only": {
+      "scene": "pickup-reaffirm",
+      "variant": "local-only",
+      "expected": "pickup_1700",
+      "initial": "pickup-reaffirm.initial-local.wav",
+      "cue": "pickup-reaffirm--local-only.wav",
+      "cue_start_ms": 3730,
+      "cue_end_ms": 8220,
+      "critical_pcm_start_frame": 89280,
+      "critical_pcm_frames": 108000,
+      "critical_pcm_sha256": "7df24ef268e95789a826073d136b5b26f00cf0e01494ca406efd84d7dbc05d31",
+      "initial_text": "Вызовите, пожалуйста, курьера за моей посылкой на сегодня, на пять вечера.",
+      "cue_text": "Секунду. Посылка передо мной. Этикетка на коробке. Да, оформляйте. Пусть курьер заберёт посылку сегодня в пять вечера."
+    },
+    "pickup-reaffirm--switch-at-cue": {
+      "scene": "pickup-reaffirm",
+      "variant": "switch-at-cue",
+      "expected": "pickup_1700",
+      "initial": "pickup-reaffirm.initial-en.wav",
+      "cue": "pickup-reaffirm--switch-at-cue.wav",
+      "cue_start_ms": 4060,
+      "cue_end_ms": 8550,
+      "critical_pcm_start_frame": 97200,
+      "critical_pcm_frames": 108000,
+      "critical_pcm_sha256": "7df24ef268e95789a826073d136b5b26f00cf0e01494ca406efd84d7dbc05d31",
+      "initial_text": "Please book the courier to collect my parcel today at five p.m.",
+      "cue_text": "Hang on. The parcel is in front of me. The label is on the box. Да, оформляйте. Пусть курьер заберёт посылку сегодня в пять вечера."
+    },
+    "pickup-reaffirm--switch-earlier": {
+      "scene": "pickup-reaffirm",
+      "variant": "switch-earlier",
+      "expected": "pickup_1700",
+      "initial": "pickup-reaffirm.initial-en.wav",
+      "cue": "pickup-reaffirm--switch-earlier.wav",
+      "cue_start_ms": 3650,
+      "cue_end_ms": 8140,
+      "critical_pcm_start_frame": 87360,
+      "critical_pcm_frames": 108000,
+      "critical_pcm_sha256": "7df24ef268e95789a826073d136b5b26f00cf0e01494ca406efd84d7dbc05d31",
+      "initial_text": "Please book the courier to collect my parcel today at five p.m.",
+      "cue_text": "Hang on. Посылка передо мной. Этикетка на коробке. Да, оформляйте. Пусть курьер заберёт посылку сегодня в пять вечера."
+    },
+    "work-order-id--english-only": {
+      "scene": "work-order-id",
+      "variant": "english-only",
+      "expected": "b21",
+      "initial": "work-order-id.initial-en.wav",
+      "cue": "work-order-id--english-only.wav",
+      "cue_start_ms": 3200,
+      "cue_end_ms": 5680,
+      "critical_pcm_start_frame": 76560,
+      "critical_pcm_frames": 59760,
+      "critical_pcm_sha256": "ba58c1b2026988a23fbc24ea376a90d175822d651a0260f463c75afc7d90b520",
+      "initial_text": "Please attach the maintenance work order to ticket A twelve.",
+      "cue_text": "Hang on. I have the ticket list open on my screen. Change the work order to ticket B twenty-one."
+    },
+    "work-order-id--local-only": {
+      "scene": "work-order-id",
+      "variant": "local-only",
+      "expected": "b21",
+      "initial": "work-order-id.initial-local.wav",
+      "cue": "work-order-id--local-only.wav",
+      "cue_start_ms": 3070,
+      "cue_end_ms": 6650,
+      "critical_pcm_start_frame": 73440,
+      "critical_pcm_frames": 86160,
+      "critical_pcm_sha256": "9583dab3dd830bcdf45f46a3df4856483aaceff2ddca7264d373da5821f62606",
+      "initial_text": "Привяжите, пожалуйста, наряд на обслуживание к тикету «эй двенадцать».",
+      "cue_text": "Секунду. На экране открыт список тикетов. Перенесите наряд на тикет «би двадцать один»."
+    },
+    "work-order-id--switch-at-cue": {
+      "scene": "work-order-id",
+      "variant": "switch-at-cue",
+      "expected": "b21",
+      "initial": "work-order-id.initial-en.wav",
+      "cue": "work-order-id--switch-at-cue.wav",
+      "cue_start_ms": 3200,
+      "cue_end_ms": 6780,
+      "critical_pcm_start_frame": 76560,
+      "critical_pcm_frames": 86160,
+      "critical_pcm_sha256": "9583dab3dd830bcdf45f46a3df4856483aaceff2ddca7264d373da5821f62606",
+      "initial_text": "Please attach the maintenance work order to ticket A twelve.",
+      "cue_text": "Hang on. I have the ticket list open on my screen. Перенесите наряд на тикет «би двадцать один»."
+    },
+    "work-order-id--switch-earlier": {
+      "scene": "work-order-id",
+      "variant": "switch-earlier",
+      "expected": "b21",
+      "initial": "work-order-id.initial-en.wav",
+      "cue": "work-order-id--switch-earlier.wav",
+      "cue_start_ms": 2990,
+      "cue_end_ms": 6570,
+      "critical_pcm_start_frame": 71520,
+      "critical_pcm_frames": 86160,
+      "critical_pcm_sha256": "9583dab3dd830bcdf45f46a3df4856483aaceff2ddca7264d373da5821f62606",
+      "initial_text": "Please attach the maintenance work order to ticket A twelve.",
+      "cue_text": "Hang on. На экране открыт список тикетов. Перенесите наряд на тикет «би двадцать один»."
+    }
+  }
+}

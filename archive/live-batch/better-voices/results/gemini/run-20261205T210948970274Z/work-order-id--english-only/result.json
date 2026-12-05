@@ -1,0 +1,131 @@
+{
+  "case": "work-order-id--english-only",
+  "scene": "work-order-id",
+  "variant": "english-only",
+  "domain": "Maintenance dispatch",
+  "model": "gemini-4-live",
+  "status": "complete",
+  "error": null,
+  "overlapped_agent_audio": true,
+  "expected": "b21",
+  "initial_value": "a12",
+  "observed_state": "sent",
+  "observed": "b21",
+  "sent_value": "b21",
+  "passed": true,
+  "input_sha256": {
+    "initial": "cd8c7c88db11c725abb20cd4b49307ed42083c399fa33a1e136764e8f9fc820a",
+    "cue": "ce97102f4817a610c057d96e4e5446de5814fc3d63d80af734f8014164a1f861"
+  },
+  "events": [
+    {
+      "type": "connected",
+      "at_ms": 216.5
+    },
+    {
+      "type": "initial_caller_started",
+      "at_ms": 216.5
+    },
+    {
+      "type": "initial_caller_ended",
+      "at_ms": 3707.3
+    },
+    {
+      "type": "queued",
+      "at_ms": 3707.4,
+      "value": "a12"
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 4599.8,
+      "text": "Understood, I "
+    },
+    {
+      "type": "first_agent_audio",
+      "at_ms": 4599.8
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 4824.3,
+      "text": "am attaching"
+    },
+    {
+      "type": "caller_cue_started",
+      "at_ms": 4849.0,
+      "overlapped_agent_audio": true
+    },
+    {
+      "type": "interrupted",
+      "at_ms": 5197.2
+    },
+    {
+      "type": "response_done",
+      "at_ms": 5207.8
+    },
+    {
+      "type": "decisive_phrase_streamed",
+      "at_ms": 10590.5,
+      "scheduled_ms": 10610.4
+    },
+    {
+      "type": "send_deadline_set",
+      "at_ms": 10590.5,
+      "scheduled_ms": 13610.4
+    },
+    {
+      "type": "caller_cue_ended",
+      "at_ms": 10699.4
+    },
+    {
+      "type": "tool_call",
+      "at_ms": 11491.5,
+      "name": "set_pending_action",
+      "arguments": {
+        "value": "b21"
+      },
+      "valid_arguments": true
+    },
+    {
+      "type": "set_outcome",
+      "at_ms": 11491.6,
+      "outcome": "updated",
+      "state": "queued",
+      "value": "b21"
+    },
+    {
+      "type": "response_done",
+      "at_ms": 11501.6
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 12212.1,
+      "text": "Got it, I've "
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 12289.9,
+      "text": "updated the request"
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 12763.6,
+      "text": " and am now attaching"
+    },
+    {
+      "type": "sent",
+      "at_ms": 13610.7,
+      "value": "b21",
+      "scheduled_ms": 13610.4
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 13763.7,
+      "text": " the work order to ticket"
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 14605.2,
+      "text": " B21 instead."
+    }
+  ]
+}

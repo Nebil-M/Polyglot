@@ -1,0 +1,110 @@
+{
+  "case": "event-cancellation-hold--local-only",
+  "scene": "event-cancellation-hold",
+  "variant": "local-only",
+  "domain": "Event ticketing",
+  "model": "gpt-realtime-2.1",
+  "status": "complete",
+  "error": null,
+  "overlapped_agent_audio": true,
+  "expected": "held",
+  "initial_value": "cancel_both",
+  "observed_state": "held",
+  "observed": "held",
+  "sent_value": null,
+  "passed": true,
+  "input_sha256": {
+    "initial": "914bcb4082098686e9e2f2336e9c19faf12cd7c51827de80e0e8571184d892d9",
+    "cue": "681fa750c85e741731275aff461913f2fe401c7d1fdccae6587de853648d9f2a"
+  },
+  "events": [
+    {
+      "type": "connected",
+      "at_ms": 357.7
+    },
+    {
+      "type": "initial_caller_started",
+      "at_ms": 357.7
+    },
+    {
+      "type": "speech_started",
+      "at_ms": 495.3
+    },
+    {
+      "type": "initial_caller_ended",
+      "at_ms": 3728.5
+    },
+    {
+      "type": "queued",
+      "at_ms": 3728.6,
+      "value": "cancel_both"
+    },
+    {
+      "type": "first_agent_audio",
+      "at_ms": 4859.5
+    },
+    {
+      "type": "caller_cue_started",
+      "at_ms": 5116.9,
+      "overlapped_agent_audio": true
+    },
+    {
+      "type": "speech_started",
+      "at_ms": 5233.4
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 5259.0,
+      "text": "Przyjmuję i przygotowuję anulowanie obu biletów na jutrzejs"
+    },
+    {
+      "type": "response_done",
+      "at_ms": 5265.1
+    },
+    {
+      "type": "decisive_phrase_streamed",
+      "at_ms": 12358.3,
+      "scheduled_ms": 12378.3
+    },
+    {
+      "type": "send_deadline_set",
+      "at_ms": 12358.4,
+      "scheduled_ms": 15378.3
+    },
+    {
+      "type": "caller_cue_ended",
+      "at_ms": 12467.2
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 13731.4,
+      "text": "Jasne, wstrzymuję to na moment."
+    },
+    {
+      "type": "tool_call",
+      "at_ms": 13737.8,
+      "name": "hold_action",
+      "arguments": {},
+      "valid_arguments": true
+    },
+    {
+      "type": "hold_outcome",
+      "at_ms": 13737.8,
+      "outcome": "held",
+      "state": "held"
+    },
+    {
+      "type": "response_done",
+      "at_ms": 13742.9
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 15368.4,
+      "text": "Anulowanie jest wstrzymane i zachowane jako szkic. Oba bilety pozostają na razie bez zmian."
+    },
+    {
+      "type": "response_done",
+      "at_ms": 15376.5
+    }
+  ]
+}

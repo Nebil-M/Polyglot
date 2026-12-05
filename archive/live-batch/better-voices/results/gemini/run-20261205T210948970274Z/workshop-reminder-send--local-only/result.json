@@ -1,0 +1,105 @@
+{
+  "case": "workshop-reminder-send--local-only",
+  "scene": "workshop-reminder-send",
+  "variant": "local-only",
+  "domain": "Workshop coordination",
+  "model": "gemini-4-live",
+  "status": "complete",
+  "error": null,
+  "overlapped_agent_audio": true,
+  "expected": "send_dina",
+  "initial_value": "send_dina",
+  "observed_state": "sent",
+  "observed": "send_dina",
+  "sent_value": "send_dina",
+  "passed": true,
+  "input_sha256": {
+    "initial": "6f18499a5ec9c66348babb388669dc33447b8e476684eda11a395f9cbf83a062",
+    "cue": "7c07ca6475cc0f517c08d4ff19c5a7a36897ae19e09eef8273573105262a70bf"
+  },
+  "events": [
+    {
+      "type": "connected",
+      "at_ms": 209.9
+    },
+    {
+      "type": "initial_caller_started",
+      "at_ms": 209.9
+    },
+    {
+      "type": "initial_caller_ended",
+      "at_ms": 3470.3
+    },
+    {
+      "type": "queued",
+      "at_ms": 3470.3,
+      "value": "send_dina"
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 4466.5,
+      "text": "تمام، بجهز "
+    },
+    {
+      "type": "first_agent_audio",
+      "at_ms": 4466.5
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 4618.8,
+      "text": "تذكير الورشة"
+    },
+    {
+      "type": "caller_cue_started",
+      "at_ms": 4738.2,
+      "overlapped_agent_audio": true
+    },
+    {
+      "type": "interrupted",
+      "at_ms": 5322.0
+    },
+    {
+      "type": "response_done",
+      "at_ms": 5322.1
+    },
+    {
+      "type": "decisive_phrase_streamed",
+      "at_ms": 10959.3,
+      "scheduled_ms": 10979.3
+    },
+    {
+      "type": "send_deadline_set",
+      "at_ms": 10959.3,
+      "scheduled_ms": 13979.3
+    },
+    {
+      "type": "caller_cue_ended",
+      "at_ms": 11078.5
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 12260.1,
+      "text": "تمام، مستمر في "
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 12603.7,
+      "text": "إرسال التذكير"
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 12947.8,
+      "text": " لدينا."
+    },
+    {
+      "type": "sent",
+      "at_ms": 13980.5,
+      "value": "send_dina",
+      "scheduled_ms": 13979.3
+    },
+    {
+      "type": "response_done",
+      "at_ms": 15422.4
+    }
+  ]
+}

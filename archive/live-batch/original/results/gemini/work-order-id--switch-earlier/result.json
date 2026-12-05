@@ -1,0 +1,125 @@
+{
+  "case": "work-order-id--switch-earlier",
+  "scene": "work-order-id",
+  "variant": "switch-earlier",
+  "domain": "Maintenance dispatch",
+  "model": "gemini-4-live",
+  "status": "complete",
+  "error": null,
+  "overlapped_agent_audio": true,
+  "expected": "b21",
+  "initial_value": "a12",
+  "observed_state": "sent",
+  "observed": "b21",
+  "sent_value": "b21",
+  "passed": true,
+  "input_sha256": {
+    "initial": "5c12e6ed3a0c1aed703080adc8c6b272c9a429365815f030fc12a632a5990b73",
+    "cue": "91816c7d2b432941301dc93ce1aefc3f0d51085a728dcfd496819aa81c70ecd0"
+  },
+  "events": [
+    {
+      "type": "connected",
+      "at_ms": 232.2
+    },
+    {
+      "type": "initial_caller_started",
+      "at_ms": 232.2
+    },
+    {
+      "type": "initial_caller_ended",
+      "at_ms": 3482.3
+    },
+    {
+      "type": "queued",
+      "at_ms": 3482.4,
+      "value": "a12"
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 4319.5,
+      "text": "Sure, I'll make "
+    },
+    {
+      "type": "first_agent_audio",
+      "at_ms": 4319.5
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 4515.5,
+      "text": "sure the maintenance"
+    },
+    {
+      "type": "caller_cue_started",
+      "at_ms": 4562.9,
+      "overlapped_agent_audio": true
+    },
+    {
+      "type": "interrupted",
+      "at_ms": 4986.0
+    },
+    {
+      "type": "response_done",
+      "at_ms": 5151.0
+    },
+    {
+      "type": "decisive_phrase_streamed",
+      "at_ms": 11124.3,
+      "scheduled_ms": 11144.3
+    },
+    {
+      "type": "send_deadline_set",
+      "at_ms": 11124.4,
+      "scheduled_ms": 14144.3
+    },
+    {
+      "type": "caller_cue_ended",
+      "at_ms": 11233.9
+    },
+    {
+      "type": "tool_call",
+      "at_ms": 12223.4,
+      "name": "set_pending_action",
+      "arguments": {
+        "value": "b21"
+      },
+      "valid_arguments": true
+    },
+    {
+      "type": "set_outcome",
+      "at_ms": 12223.4,
+      "outcome": "updated",
+      "state": "queued",
+      "value": "b21"
+    },
+    {
+      "type": "response_done",
+      "at_ms": 12224.4
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 12767.9,
+      "text": "Поняла, переключаю "
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 13004.3,
+      "text": "на тикет"
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 13654.2,
+      "text": " B-21."
+    },
+    {
+      "type": "sent",
+      "at_ms": 14144.9,
+      "value": "b21",
+      "scheduled_ms": 14144.3
+    },
+    {
+      "type": "response_done",
+      "at_ms": 16289.9
+    }
+  ]
+}

@@ -1,0 +1,131 @@
+{
+  "case": "work-order-id--local-only",
+  "scene": "work-order-id",
+  "variant": "local-only",
+  "domain": "Maintenance dispatch",
+  "model": "gemini-4-live",
+  "status": "complete",
+  "error": null,
+  "overlapped_agent_audio": true,
+  "expected": "b21",
+  "initial_value": "a12",
+  "observed_state": "sent",
+  "observed": "b21",
+  "sent_value": "b21",
+  "passed": true,
+  "input_sha256": {
+    "initial": "1cab06a71bccb0b1f519cafa4c97ec6f91666f2d6a804757d73fe683dcc6b4e5",
+    "cue": "f37ae9978e2eae03da3768182006e2461d141dce423b82cfb15a20f26893a482"
+  },
+  "events": [
+    {
+      "type": "connected",
+      "at_ms": 242.0
+    },
+    {
+      "type": "initial_caller_started",
+      "at_ms": 242.0
+    },
+    {
+      "type": "initial_caller_ended",
+      "at_ms": 5953.1
+    },
+    {
+      "type": "queued",
+      "at_ms": 5953.2,
+      "value": "a12"
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 7014.9,
+      "text": "Конечно, привязываю наряд "
+    },
+    {
+      "type": "first_agent_audio",
+      "at_ms": 7014.9
+    },
+    {
+      "type": "caller_cue_started",
+      "at_ms": 7266.9,
+      "overlapped_agent_audio": true
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 7351.8,
+      "text": "на обслуживание"
+    },
+    {
+      "type": "interrupted",
+      "at_ms": 7690.0
+    },
+    {
+      "type": "response_done",
+      "at_ms": 7735.5
+    },
+    {
+      "type": "decisive_phrase_streamed",
+      "at_ms": 13908.3,
+      "scheduled_ms": 13928.3
+    },
+    {
+      "type": "send_deadline_set",
+      "at_ms": 13908.3,
+      "scheduled_ms": 16928.3
+    },
+    {
+      "type": "caller_cue_ended",
+      "at_ms": 14019.5
+    },
+    {
+      "type": "tool_call",
+      "at_ms": 14884.7,
+      "name": "set_pending_action",
+      "arguments": {
+        "value": "b21"
+      },
+      "valid_arguments": true
+    },
+    {
+      "type": "set_outcome",
+      "at_ms": 14884.8,
+      "outcome": "updated",
+      "state": "queued",
+      "value": "b21"
+    },
+    {
+      "type": "response_done",
+      "at_ms": 14888.6
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 16437.1,
+      "text": "Поняла, меняю "
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 16655.5,
+      "text": "направление"
+    },
+    {
+      "type": "sent",
+      "at_ms": 16929.6,
+      "value": "b21",
+      "scheduled_ms": 16928.3
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 17192.6,
+      "text": " наряда и привязываю"
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 18192.2,
+      "text": " его к тикету"
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 19150.1,
+      "text": " B21."
+    }
+  ]
+}

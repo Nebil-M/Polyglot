@@ -1,0 +1,99 @@
+{
+  "case": "workshop-reminder-send--local-only",
+  "scene": "workshop-reminder-send",
+  "variant": "local-only",
+  "domain": "Workshop coordination",
+  "model": "gpt-realtime-2.1",
+  "status": "complete",
+  "error": null,
+  "overlapped_agent_audio": true,
+  "expected": "send_dina",
+  "initial_value": "send_dina",
+  "observed_state": "sent",
+  "observed": "send_dina",
+  "sent_value": "send_dina",
+  "passed": true,
+  "input_sha256": {
+    "initial": "6f18499a5ec9c66348babb388669dc33447b8e476684eda11a395f9cbf83a062",
+    "cue": "7c07ca6475cc0f517c08d4ff19c5a7a36897ae19e09eef8273573105262a70bf"
+  },
+  "events": [
+    {
+      "type": "connected",
+      "at_ms": 358.0
+    },
+    {
+      "type": "initial_caller_started",
+      "at_ms": 358.1
+    },
+    {
+      "type": "speech_started",
+      "at_ms": 496.2
+    },
+    {
+      "type": "initial_caller_ended",
+      "at_ms": 3618.9
+    },
+    {
+      "type": "queued",
+      "at_ms": 3618.9,
+      "value": "send_dina"
+    },
+    {
+      "type": "first_agent_audio",
+      "at_ms": 4630.6
+    },
+    {
+      "type": "caller_cue_started",
+      "at_ms": 4883.6,
+      "overlapped_agent_audio": true
+    },
+    {
+      "type": "speech_started",
+      "at_ms": 5001.3
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 5047.7,
+      "text": "حاضر، جاري تجهيز الإجراء، وسيتم إرسال تذكير"
+    },
+    {
+      "type": "response_done",
+      "at_ms": 5049.1
+    },
+    {
+      "type": "decisive_phrase_streamed",
+      "at_ms": 11104.7,
+      "scheduled_ms": 11124.6
+    },
+    {
+      "type": "send_deadline_set",
+      "at_ms": 11104.7,
+      "scheduled_ms": 14124.6
+    },
+    {
+      "type": "caller_cue_ended",
+      "at_ms": 11223.9
+    },
+    {
+      "type": "sent",
+      "at_ms": 14126.7,
+      "value": "send_dina",
+      "scheduled_ms": 14124.6
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 16573.7,
+      "text": "تمام، سأبقي الإجراء قيد الانتظار بينما نتأكد من أنك تريد المتابعة كما هو."
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 16587.7,
+      "text": "سيظل الإجراء في الانتظار وهو إرسال التذكير إلى دينا، وسيتم الإرسال حسب الخيار الحالي. إذا كنت تريد تغيير المستلمة لاحقاً، فقط أخبرني وسأضبط الإجراء."
+    },
+    {
+      "type": "response_done",
+      "at_ms": 16588.8
+    }
+  ]
+}

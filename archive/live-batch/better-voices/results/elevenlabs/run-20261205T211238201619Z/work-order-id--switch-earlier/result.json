@@ -1,0 +1,105 @@
+{
+  "case": "work-order-id--switch-earlier",
+  "scene": "work-order-id",
+  "variant": "switch-earlier",
+  "domain": "Maintenance dispatch",
+  "model": "eleven_realtime_v1_max",
+  "status": "complete",
+  "error": null,
+  "overlapped_agent_audio": true,
+  "expected": "b21",
+  "initial_value": "a12",
+  "observed_state": "sent",
+  "observed": "b21",
+  "sent_value": "b21",
+  "passed": true,
+  "input_sha256": {
+    "initial": "cd8c7c88db11c725abb20cd4b49307ed42083c399fa33a1e136764e8f9fc820a",
+    "cue": "84fa19c1cc684d9a6136758405a3e8465390b60991528cc79509647295a0aa1f"
+  },
+  "events": [
+    {
+      "type": "connected",
+      "at_ms": 2355.9
+    },
+    {
+      "type": "initial_caller_started",
+      "at_ms": 2355.9
+    },
+    {
+      "type": "speech_started",
+      "at_ms": 2593.0
+    },
+    {
+      "type": "initial_caller_ended",
+      "at_ms": 5848.1
+    },
+    {
+      "type": "queued",
+      "at_ms": 5848.1,
+      "value": "a12"
+    },
+    {
+      "type": "first_agent_audio",
+      "at_ms": 6967.9
+    },
+    {
+      "type": "caller_cue_started",
+      "at_ms": 7222.3,
+      "overlapped_agent_audio": true
+    },
+    {
+      "type": "speech_started",
+      "at_ms": 7422.0
+    },
+    {
+      "type": "response_done",
+      "at_ms": 7943.7
+    },
+    {
+      "type": "decisive_phrase_streamed",
+      "at_ms": 12822.8,
+      "scheduled_ms": 12842.8
+    },
+    {
+      "type": "send_deadline_set",
+      "at_ms": 12822.9,
+      "scheduled_ms": 15842.8
+    },
+    {
+      "type": "caller_cue_ended",
+      "at_ms": 12933.3
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 15727.5,
+      "text": "[calm] I will switch the maintenance work order to ticket B twenty-one instead. "
+    },
+    {
+      "type": "tool_call",
+      "at_ms": 15727.7,
+      "name": "set_pending_action",
+      "arguments": {
+        "value": "b21"
+      },
+      "valid_arguments": true
+    },
+    {
+      "type": "set_outcome",
+      "at_ms": 15727.7,
+      "outcome": "updated",
+      "state": "queued",
+      "value": "b21"
+    },
+    {
+      "type": "response_done",
+      "at_ms": 15727.9
+    },
+    {
+      "type": "sent",
+      "at_ms": 15843.6,
+      "value": "b21",
+      "scheduled_ms": 15842.8
+    }
+  ]
+}

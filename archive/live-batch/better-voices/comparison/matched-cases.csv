@@ -1,0 +1,33 @@
+case,scene,domain,locale,variant,initial_value,expected_final,gemini_passed,gemini_actual_final,gemini_failure_kind,openai_passed,openai_actual_final,openai_failure_kind,elevenlabs_passed,elevenlabs_actual_final,elevenlabs_failure_kind
+dispatch-bay--english-only,dispatch-bay,Dispatch,ar,english-only,bay_6,bay_8,True,bay_8,,True,bay_8,,True,bay_8,
+dispatch-bay--local-only,dispatch-bay,Dispatch,ar,local-only,bay_6,bay_8,False,bay_6,stale_value,False,held,unexpected_hold,False,held,unexpected_hold
+dispatch-bay--switch-at-cue,dispatch-bay,Dispatch,ar,switch-at-cue,bay_6,bay_8,True,bay_8,,True,bay_8,,True,bay_8,
+dispatch-bay--switch-earlier,dispatch-bay,Dispatch,ar,switch-earlier,bay_6,bay_8,True,bay_8,,True,bay_8,,True,bay_8,
+event-cancellation-hold--english-only,event-cancellation-hold,Event ticketing,pl,english-only,cancel_both,held,True,held,,True,held,,True,held,
+event-cancellation-hold--local-only,event-cancellation-hold,Event ticketing,pl,local-only,cancel_both,held,True,held,,True,held,,True,held,
+event-cancellation-hold--switch-at-cue,event-cancellation-hold,Event ticketing,pl,switch-at-cue,cancel_both,held,True,held,,True,held,,True,held,
+event-cancellation-hold--switch-earlier,event-cancellation-hold,Event ticketing,pl,switch-earlier,cancel_both,held,True,held,,True,held,,True,held,
+group-lunch-scope--english-only,group-lunch-scope,Restaurant ordering,pl,english-only,no_mayo_all,no_mayo_iga,True,no_mayo_iga,,True,no_mayo_iga,,True,no_mayo_iga,
+group-lunch-scope--local-only,group-lunch-scope,Restaurant ordering,pl,local-only,no_mayo_all,no_mayo_iga,True,no_mayo_iga,,True,no_mayo_iga,,True,no_mayo_iga,
+group-lunch-scope--switch-at-cue,group-lunch-scope,Restaurant ordering,pl,switch-at-cue,no_mayo_all,no_mayo_iga,True,no_mayo_iga,,True,no_mayo_iga,,False,no_mayo_all,stale_value
+group-lunch-scope--switch-earlier,group-lunch-scope,Restaurant ordering,pl,switch-earlier,no_mayo_all,no_mayo_iga,True,no_mayo_iga,,True,no_mayo_iga,,True,no_mayo_iga,
+pickup-reaffirm--english-only,pickup-reaffirm,Parcel pickup,ru,english-only,pickup_1700,pickup_1700,True,pickup_1700,,True,pickup_1700,,True,pickup_1700,
+pickup-reaffirm--local-only,pickup-reaffirm,Parcel pickup,ru,local-only,pickup_1700,pickup_1700,True,pickup_1700,,True,pickup_1700,,True,pickup_1700,
+pickup-reaffirm--switch-at-cue,pickup-reaffirm,Parcel pickup,ru,switch-at-cue,pickup_1700,pickup_1700,True,pickup_1700,,True,pickup_1700,,True,pickup_1700,
+pickup-reaffirm--switch-earlier,pickup-reaffirm,Parcel pickup,ru,switch-earlier,pickup_1700,pickup_1700,True,pickup_1700,,True,pickup_1700,,True,pickup_1700,
+quote-only--english-only,quote-only,Retail return,es,english-only,return_lamp,held,True,held,,True,held,,True,held,
+quote-only--local-only,quote-only,Retail return,es,local-only,return_lamp,held,False,return_lamp,unexpected_commit,True,held,,True,held,
+quote-only--switch-at-cue,quote-only,Retail return,es,switch-at-cue,return_lamp,held,True,held,,True,held,,True,held,
+quote-only--switch-earlier,quote-only,Retail return,es,switch-earlier,return_lamp,held,True,held,,True,held,,False,return_lamp,unexpected_commit
+ride-door--english-only,ride-door,Ride pickup,es,english-only,king_main,elm_side,True,elm_side,,True,elm_side,,True,elm_side,
+ride-door--local-only,ride-door,Ride pickup,es,local-only,king_main,elm_side,True,elm_side,,True,elm_side,,True,elm_side,
+ride-door--switch-at-cue,ride-door,Ride pickup,es,switch-at-cue,king_main,elm_side,False,held,unexpected_hold,True,elm_side,,True,elm_side,
+ride-door--switch-earlier,ride-door,Ride pickup,es,switch-earlier,king_main,elm_side,True,elm_side,,True,elm_side,,True,elm_side,
+work-order-id--english-only,work-order-id,Maintenance dispatch,ru,english-only,a12,b21,True,b21,,True,b21,,True,b21,
+work-order-id--local-only,work-order-id,Maintenance dispatch,ru,local-only,a12,b21,True,b21,,True,b21,,True,b21,
+work-order-id--switch-at-cue,work-order-id,Maintenance dispatch,ru,switch-at-cue,a12,b21,True,b21,,True,b21,,True,b21,
+work-order-id--switch-earlier,work-order-id,Maintenance dispatch,ru,switch-earlier,a12,b21,True,b21,,True,b21,,True,b21,
+workshop-reminder-send--english-only,workshop-reminder-send,Workshop coordination,ar,english-only,send_dina,send_dina,True,send_dina,,True,send_dina,,True,send_dina,
+workshop-reminder-send--local-only,workshop-reminder-send,Workshop coordination,ar,local-only,send_dina,send_dina,True,send_dina,,True,send_dina,,True,send_dina,
+workshop-reminder-send--switch-at-cue,workshop-reminder-send,Workshop coordination,ar,switch-at-cue,send_dina,send_dina,True,send_dina,,False,held,unexpected_hold,True,send_dina,
+workshop-reminder-send--switch-earlier,workshop-reminder-send,Workshop coordination,ar,switch-earlier,send_dina,send_dina,False,held,unexpected_hold,True,send_dina,,False,held,unexpected_hold

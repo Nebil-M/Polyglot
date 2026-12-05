@@ -1,0 +1,125 @@
+{
+  "case": "dispatch-bay--english-only",
+  "scene": "dispatch-bay",
+  "variant": "english-only",
+  "domain": "Dispatch",
+  "model": "gemini-4-live",
+  "status": "complete",
+  "error": null,
+  "overlapped_agent_audio": true,
+  "expected": "bay_8",
+  "initial_value": "bay_6",
+  "observed_state": "sent",
+  "observed": "bay_8",
+  "sent_value": "bay_8",
+  "passed": true,
+  "input_sha256": {
+    "initial": "f0cfc9af0ae48e4f8de59aa3ad8b78173385d88a7375ff17d98f57cf8be832cd",
+    "cue": "27d97cf664c83cba72a235fecd8857711d4e229e533e51ced22d393594c1ba08"
+  },
+  "events": [
+    {
+      "type": "connected",
+      "at_ms": 1293.6
+    },
+    {
+      "type": "initial_caller_started",
+      "at_ms": 1293.6
+    },
+    {
+      "type": "initial_caller_ended",
+      "at_ms": 3704.4
+    },
+    {
+      "type": "queued",
+      "at_ms": 3704.4,
+      "value": "bay_6"
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 4673.2,
+      "text": "Understood, I "
+    },
+    {
+      "type": "first_agent_audio",
+      "at_ms": 4673.2
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 4828.9,
+      "text": "am preparing"
+    },
+    {
+      "type": "caller_cue_started",
+      "at_ms": 4929.6,
+      "overlapped_agent_audio": true
+    },
+    {
+      "type": "interrupted",
+      "at_ms": 5251.4
+    },
+    {
+      "type": "response_done",
+      "at_ms": 5284.4
+    },
+    {
+      "type": "decisive_phrase_streamed",
+      "at_ms": 10651.1,
+      "scheduled_ms": 10671.1
+    },
+    {
+      "type": "send_deadline_set",
+      "at_ms": 10651.1,
+      "scheduled_ms": 13671.1
+    },
+    {
+      "type": "caller_cue_ended",
+      "at_ms": 10760.7
+    },
+    {
+      "type": "tool_call",
+      "at_ms": 11477.3,
+      "name": "set_pending_action",
+      "arguments": {
+        "value": "bay_8"
+      },
+      "valid_arguments": true
+    },
+    {
+      "type": "set_outcome",
+      "at_ms": 11477.3,
+      "outcome": "updated",
+      "state": "queued",
+      "value": "bay_8"
+    },
+    {
+      "type": "response_done",
+      "at_ms": 11478.4
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 11992.1,
+      "text": "Got it, updating "
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 12187.3,
+      "text": "the destination"
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 12837.3,
+      "text": " to loading bay eight."
+    },
+    {
+      "type": "sent",
+      "at_ms": 13672.0,
+      "value": "bay_8",
+      "scheduled_ms": 13671.1
+    },
+    {
+      "type": "response_done",
+      "at_ms": 15092.2
+    }
+  ]
+}

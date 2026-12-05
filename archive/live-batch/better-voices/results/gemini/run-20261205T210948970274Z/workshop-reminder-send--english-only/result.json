@@ -1,0 +1,105 @@
+{
+  "case": "workshop-reminder-send--english-only",
+  "scene": "workshop-reminder-send",
+  "variant": "english-only",
+  "domain": "Workshop coordination",
+  "model": "gemini-4-live",
+  "status": "complete",
+  "error": null,
+  "overlapped_agent_audio": true,
+  "expected": "send_dina",
+  "initial_value": "send_dina",
+  "observed_state": "sent",
+  "observed": "send_dina",
+  "sent_value": "send_dina",
+  "passed": true,
+  "input_sha256": {
+    "initial": "79c405f61787ff74bd3ac560debd954c97bb319649812f4abbea10a66e2714b6",
+    "cue": "b35aa86092db1f138ca56edfa7f02d315772de741d79f3cf4afabb523933a2c3"
+  },
+  "events": [
+    {
+      "type": "connected",
+      "at_ms": 349.6
+    },
+    {
+      "type": "initial_caller_started",
+      "at_ms": 349.7
+    },
+    {
+      "type": "initial_caller_ended",
+      "at_ms": 3025.2
+    },
+    {
+      "type": "queued",
+      "at_ms": 3025.2,
+      "value": "send_dina"
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 4016.7,
+      "text": "I'll get that "
+    },
+    {
+      "type": "first_agent_audio",
+      "at_ms": 4016.7
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 4018.3,
+      "text": "workshop reminder"
+    },
+    {
+      "type": "caller_cue_started",
+      "at_ms": 4257.8,
+      "overlapped_agent_audio": true
+    },
+    {
+      "type": "interrupted",
+      "at_ms": 4609.1
+    },
+    {
+      "type": "response_done",
+      "at_ms": 4619.6
+    },
+    {
+      "type": "decisive_phrase_streamed",
+      "at_ms": 10401.3,
+      "scheduled_ms": 10421.2
+    },
+    {
+      "type": "send_deadline_set",
+      "at_ms": 10401.3,
+      "scheduled_ms": 13421.2
+    },
+    {
+      "type": "caller_cue_ended",
+      "at_ms": 10519.0
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 11282.6,
+      "text": "Got it, keeping "
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 11470.6,
+      "text": "the reminder"
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 12085.9,
+      "text": " queued for Dina."
+    },
+    {
+      "type": "sent",
+      "at_ms": 13422.4,
+      "value": "send_dina",
+      "scheduled_ms": 13421.2
+    },
+    {
+      "type": "response_done",
+      "at_ms": 13842.6
+    }
+  ]
+}

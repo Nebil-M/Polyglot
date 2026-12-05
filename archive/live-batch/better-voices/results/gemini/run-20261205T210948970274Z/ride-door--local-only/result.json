@@ -1,0 +1,131 @@
+{
+  "case": "ride-door--local-only",
+  "scene": "ride-door",
+  "variant": "local-only",
+  "domain": "Ride pickup",
+  "model": "gemini-4-live",
+  "status": "complete",
+  "error": null,
+  "overlapped_agent_audio": true,
+  "expected": "elm_side",
+  "initial_value": "king_main",
+  "observed_state": "sent",
+  "observed": "elm_side",
+  "sent_value": "elm_side",
+  "passed": true,
+  "input_sha256": {
+    "initial": "00891ae00321f1d0a16badd4e8ba1cb1e474427c9bcbeb5581052c9899ffeb30",
+    "cue": "2ce3c733295aad8c0059cf0802a912755adad83ff8033c38c423746e110363fc"
+  },
+  "events": [
+    {
+      "type": "connected",
+      "at_ms": 262.9
+    },
+    {
+      "type": "initial_caller_started",
+      "at_ms": 262.9
+    },
+    {
+      "type": "initial_caller_ended",
+      "at_ms": 4183.7
+    },
+    {
+      "type": "queued",
+      "at_ms": 4183.8,
+      "value": "king_main"
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 5089.0,
+      "text": "Entendido, enviando "
+    },
+    {
+      "type": "first_agent_audio",
+      "at_ms": 5089.0
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 5259.7,
+      "text": "al conductor"
+    },
+    {
+      "type": "caller_cue_started",
+      "at_ms": 5336.6,
+      "overlapped_agent_audio": true
+    },
+    {
+      "type": "interrupted",
+      "at_ms": 5617.9
+    },
+    {
+      "type": "response_done",
+      "at_ms": 5634.8
+    },
+    {
+      "type": "decisive_phrase_streamed",
+      "at_ms": 12397.5,
+      "scheduled_ms": 12417.5
+    },
+    {
+      "type": "send_deadline_set",
+      "at_ms": 12400.1,
+      "scheduled_ms": 15417.5
+    },
+    {
+      "type": "caller_cue_ended",
+      "at_ms": 12518.3
+    },
+    {
+      "type": "tool_call",
+      "at_ms": 13698.5,
+      "name": "set_pending_action",
+      "arguments": {
+        "value": "elm_side"
+      },
+      "valid_arguments": true
+    },
+    {
+      "type": "set_outcome",
+      "at_ms": 13698.5,
+      "outcome": "updated",
+      "state": "queued",
+      "value": "elm_side"
+    },
+    {
+      "type": "response_done",
+      "at_ms": 13700.5
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 14102.8,
+      "text": "Perfecto, "
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 14232.2,
+      "text": "actualizando"
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 14917.2,
+      "text": " la solicitud para"
+    },
+    {
+      "type": "sent",
+      "at_ms": 15420.3,
+      "value": "elm_side",
+      "scheduled_ms": 15417.5
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 15917.7,
+      "text": " la entrada lateral"
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 17106.6,
+      "text": " de la calle Elm."
+    }
+  ]
+}

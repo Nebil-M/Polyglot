@@ -1,0 +1,131 @@
+{
+  "case": "work-order-id--switch-at-cue",
+  "scene": "work-order-id",
+  "variant": "switch-at-cue",
+  "domain": "Maintenance dispatch",
+  "model": "gemini-4-live",
+  "status": "complete",
+  "error": null,
+  "overlapped_agent_audio": true,
+  "expected": "b21",
+  "initial_value": "a12",
+  "observed_state": "sent",
+  "observed": "b21",
+  "sent_value": "b21",
+  "passed": true,
+  "input_sha256": {
+    "initial": "5c12e6ed3a0c1aed703080adc8c6b272c9a429365815f030fc12a632a5990b73",
+    "cue": "7703be821fe427dc7dfaf292f721d6db015d821d764037e988b8d55809575005"
+  },
+  "events": [
+    {
+      "type": "connected",
+      "at_ms": 262.6
+    },
+    {
+      "type": "initial_caller_started",
+      "at_ms": 262.7
+    },
+    {
+      "type": "initial_caller_ended",
+      "at_ms": 3518.9
+    },
+    {
+      "type": "queued",
+      "at_ms": 3518.9,
+      "value": "a12"
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 4562.4,
+      "text": "I'll get that maintenance "
+    },
+    {
+      "type": "first_agent_audio",
+      "at_ms": 4562.4
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 4804.0,
+      "text": "work order attached"
+    },
+    {
+      "type": "caller_cue_started",
+      "at_ms": 4821.7,
+      "overlapped_agent_audio": true
+    },
+    {
+      "type": "interrupted",
+      "at_ms": 5168.2
+    },
+    {
+      "type": "response_done",
+      "at_ms": 5168.3
+    },
+    {
+      "type": "decisive_phrase_streamed",
+      "at_ms": 11582.1,
+      "scheduled_ms": 11602.1
+    },
+    {
+      "type": "send_deadline_set",
+      "at_ms": 11582.1,
+      "scheduled_ms": 14602.1
+    },
+    {
+      "type": "caller_cue_ended",
+      "at_ms": 11701.9
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 12724.9,
+      "text": "Got it, updating "
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 13481.7,
+      "text": "the target"
+    },
+    {
+      "type": "tool_call",
+      "at_ms": 13513.6,
+      "name": "set_pending_action",
+      "arguments": {
+        "value": "b21"
+      },
+      "valid_arguments": true
+    },
+    {
+      "type": "set_outcome",
+      "at_ms": 13513.6,
+      "outcome": "updated",
+      "state": "queued",
+      "value": "b21"
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 13696.7,
+      "text": " to ticket B21."
+    },
+    {
+      "type": "sent",
+      "at_ms": 14603.2,
+      "value": "b21",
+      "scheduled_ms": 14602.1
+    },
+    {
+      "type": "response_done",
+      "at_ms": 15652.7
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 16826.4,
+      "text": "Got it, "
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 16956.4,
+      "text": "updating"
+    }
+  ]
+}

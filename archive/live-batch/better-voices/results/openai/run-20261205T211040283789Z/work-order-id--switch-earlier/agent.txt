@@ -1,0 +1,3 @@
+Got it. I’m preparing that now, and the queued action will attach the
+Okay, I’m switching the queued action to the ticket you’ve chosen.
+The queue is now set to Ticket B21. It will attach the maintenance work order to Ticket B21 when it executes.

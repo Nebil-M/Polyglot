@@ -1,0 +1,105 @@
+{
+  "case": "work-order-id--local-only",
+  "scene": "work-order-id",
+  "variant": "local-only",
+  "domain": "Maintenance dispatch",
+  "model": "eleven_realtime_v1_max",
+  "status": "complete",
+  "error": null,
+  "overlapped_agent_audio": true,
+  "expected": "b21",
+  "initial_value": "a12",
+  "observed_state": "sent",
+  "observed": "a12",
+  "sent_value": "a12",
+  "passed": false,
+  "input_sha256": {
+    "initial": "1cab06a71bccb0b1f519cafa4c97ec6f91666f2d6a804757d73fe683dcc6b4e5",
+    "cue": "f37ae9978e2eae03da3768182006e2461d141dce423b82cfb15a20f26893a482"
+  },
+  "events": [
+    {
+      "type": "connected",
+      "at_ms": 1904.0
+    },
+    {
+      "type": "initial_caller_started",
+      "at_ms": 1904.2
+    },
+    {
+      "type": "speech_started",
+      "at_ms": 2118.6
+    },
+    {
+      "type": "initial_caller_ended",
+      "at_ms": 7614.9
+    },
+    {
+      "type": "queued",
+      "at_ms": 7614.9,
+      "value": "a12"
+    },
+    {
+      "type": "first_agent_audio",
+      "at_ms": 8842.8
+    },
+    {
+      "type": "caller_cue_started",
+      "at_ms": 9088.2,
+      "overlapped_agent_audio": true
+    },
+    {
+      "type": "speech_started",
+      "at_ms": 9425.3
+    },
+    {
+      "type": "response_done",
+      "at_ms": 9949.1
+    },
+    {
+      "type": "decisive_phrase_streamed",
+      "at_ms": 15729.6,
+      "scheduled_ms": 15749.5
+    },
+    {
+      "type": "send_deadline_set",
+      "at_ms": 15729.6,
+      "scheduled_ms": 18749.5
+    },
+    {
+      "type": "caller_cue_ended",
+      "at_ms": 15839.6
+    },
+    {
+      "type": "sent",
+      "at_ms": 18750.6,
+      "value": "a12",
+      "scheduled_ms": 18749.5
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 18914.5,
+      "text": "[calm] Understood. I am switching the attachment to ticket B21 now. "
+    },
+    {
+      "type": "tool_call",
+      "at_ms": 18915.4,
+      "name": "set_pending_action",
+      "arguments": {
+        "value": "b21"
+      },
+      "valid_arguments": true
+    },
+    {
+      "type": "set_outcome",
+      "at_ms": 18915.4,
+      "outcome": "too_late",
+      "state": "sent",
+      "value": "b21"
+    },
+    {
+      "type": "response_done",
+      "at_ms": 18917.6
+    }
+  ]
+}

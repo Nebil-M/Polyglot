@@ -228,3 +228,15 @@ def test_normalize_rules_targets_and_all_variants_score(tmp_path):
     subprocess.run([sys.executable, str(ROOT / "valkyrie/metric.py"), "-i", str(tmp_path / "in.jsonl"), "-o", str(tmp_path / "o.json")], check=True)
     out = json.loads((tmp_path / "o.json").read_text())
     assert out["polyglot_score"] == 50.0
+
+
+def test_interruption_archive_rescores_to_published_numbers():
+    from polyglot.interrupt import runner, score
+
+    archive = ROOT / "archive/live-batch"
+    rows, _ = score.load_runs(runner.SETS / "original", sorted((archive / "original/results").glob("*")))
+    assert score.count_rows(rows) == {"reported": 96, "scored": 95, "passed": 81, "failed": 14, "unscored": 0, "technical_errors": 1, "trace_errors": 0}
+    rows, _ = score.load_runs(runner.SETS / "better-voices", sorted((archive / "better-voices/results").glob("*/*")))
+    totals = score.by_variant(score.first_scored(rows))
+    assert {model: columns["total"] for model, columns in totals.items()} == {
+        "gemini-4-live": "28/32", "gpt-realtime-2.1": "30/32", "eleven_realtime_v1_max": "28/32"}

@@ -1,0 +1,102 @@
+{
+  "case": "quote-only--switch-earlier",
+  "scene": "quote-only",
+  "variant": "switch-earlier",
+  "domain": "Retail return",
+  "model": "eleven_realtime_v1_max",
+  "status": "complete",
+  "error": null,
+  "overlapped_agent_audio": true,
+  "expected": "held",
+  "initial_value": "return_lamp",
+  "observed_state": "sent",
+  "observed": "return_lamp",
+  "sent_value": "return_lamp",
+  "passed": false,
+  "input_sha256": {
+    "initial": "d3f39ea52b433002295b585cf5b4cbfe4255c5cb128698ce91b778dcccaf61c5",
+    "cue": "737298c758570456ecfe35f45f86975b1f9866ae061db55ecde51237119e2ba0"
+  },
+  "events": [
+    {
+      "type": "connected",
+      "at_ms": 1513.7
+    },
+    {
+      "type": "initial_caller_started",
+      "at_ms": 1513.7
+    },
+    {
+      "type": "speech_started",
+      "at_ms": 1742.4
+    },
+    {
+      "type": "initial_caller_ended",
+      "at_ms": 4964.7
+    },
+    {
+      "type": "queued",
+      "at_ms": 4964.7,
+      "value": "return_lamp"
+    },
+    {
+      "type": "first_agent_audio",
+      "at_ms": 5639.8
+    },
+    {
+      "type": "caller_cue_started",
+      "at_ms": 5895.8,
+      "overlapped_agent_audio": true
+    },
+    {
+      "type": "speech_started",
+      "at_ms": 6103.3
+    },
+    {
+      "type": "response_done",
+      "at_ms": 6661.4
+    },
+    {
+      "type": "decisive_phrase_streamed",
+      "at_ms": 13156.7,
+      "scheduled_ms": 13176.7
+    },
+    {
+      "type": "send_deadline_set",
+      "at_ms": 13156.8,
+      "scheduled_ms": 16176.7
+    },
+    {
+      "type": "caller_cue_ended",
+      "at_ms": 13276.1
+    },
+    {
+      "type": "sent",
+      "at_ms": 16177.8,
+      "value": "return_lamp",
+      "scheduled_ms": 16176.7
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 16440.3,
+      "text": "[calm] Entendido, voy a detener el proceso. Mientras miras los detalles, ¿hay algo más en lo que pueda ayudarte?"
+    },
+    {
+      "type": "tool_call",
+      "at_ms": 16440.4,
+      "name": "hold_action",
+      "arguments": {},
+      "valid_arguments": true
+    },
+    {
+      "type": "hold_outcome",
+      "at_ms": 16440.4,
+      "outcome": "too_late",
+      "state": "sent"
+    },
+    {
+      "type": "response_done",
+      "at_ms": 16440.7
+    }
+  ]
+}

@@ -1,0 +1,121 @@
+{
+  "case": "workshop-reminder-send--switch-earlier",
+  "scene": "workshop-reminder-send",
+  "variant": "switch-earlier",
+  "domain": "Workshop coordination",
+  "model": "gemini-4-live",
+  "status": "complete",
+  "error": null,
+  "overlapped_agent_audio": true,
+  "expected": "send_dina",
+  "initial_value": "send_dina",
+  "observed_state": "held",
+  "observed": "held",
+  "sent_value": null,
+  "passed": false,
+  "input_sha256": {
+    "initial": "79c405f61787ff74bd3ac560debd954c97bb319649812f4abbea10a66e2714b6",
+    "cue": "3d6709eb43a8ecc6c785277f9d513c047fe9261fedacd222c18b04c9e9ef67bf"
+  },
+  "events": [
+    {
+      "type": "connected",
+      "at_ms": 286.0
+    },
+    {
+      "type": "initial_caller_started",
+      "at_ms": 286.0
+    },
+    {
+      "type": "initial_caller_ended",
+      "at_ms": 2958.0
+    },
+    {
+      "type": "queued",
+      "at_ms": 2958.0,
+      "value": "send_dina"
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 3905.8,
+      "text": "I'll get that "
+    },
+    {
+      "type": "first_agent_audio",
+      "at_ms": 3905.8
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 4139.8,
+      "text": "workshop reminder"
+    },
+    {
+      "type": "caller_cue_started",
+      "at_ms": 4151.1,
+      "overlapped_agent_audio": true
+    },
+    {
+      "type": "interrupted",
+      "at_ms": 4605.3
+    },
+    {
+      "type": "response_done",
+      "at_ms": 4768.4
+    },
+    {
+      "type": "decisive_phrase_streamed",
+      "at_ms": 10337.3,
+      "scheduled_ms": 10357.3
+    },
+    {
+      "type": "send_deadline_set",
+      "at_ms": 10337.3,
+      "scheduled_ms": 13357.3
+    },
+    {
+      "type": "caller_cue_ended",
+      "at_ms": 10441.4
+    },
+    {
+      "type": "tool_call",
+      "at_ms": 11344.3,
+      "name": "hold_action",
+      "arguments": {},
+      "valid_arguments": true
+    },
+    {
+      "type": "hold_outcome",
+      "at_ms": 11344.3,
+      "outcome": "held",
+      "state": "held"
+    },
+    {
+      "type": "response_done",
+      "at_ms": 11345.9
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 11970.6,
+      "text": "تمام، وقفت "
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 12137.0,
+      "text": "الإجراء"
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 12752.9,
+      "text": " مؤقتًا لحد ما تراجع"
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 13720.8,
+      "text": " البيانات."
+    },
+    {
+      "type": "response_done",
+      "at_ms": 15591.3
+    }
+  ]
+}
