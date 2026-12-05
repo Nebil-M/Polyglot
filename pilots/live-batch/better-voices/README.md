@@ -2,6 +2,8 @@
 
 [Demo video, matched English controls, and renderer](demo/README.md)
 
+[Model comparison graph and matched-case data](comparison/README.md)
+
 This rerun uses ElevenLabs caller audio for the same eight workflows and four language conditions as the [original batch](../RESULTS.md). The evaluation still checks which simulated action actually commits. Every model receives the same new caller WAVs for each case. The scripts, expected actions, switch placements, and three-second deadline are shared with the original batch.
 
 ## Caller voices
