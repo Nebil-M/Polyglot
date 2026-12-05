@@ -3,6 +3,7 @@
     python scripts/build_valkyrie.py
     valk dataset push polyglot/hospital-smoke build/valkyrie/dataset
     valk agent push build/valkyrie/agent
+    valk run start ... -s AI_GATEWAY_API_KEY vercel-ai-gateway   # the agent declares no secrets; map the key per run
 """
 
 import argparse
@@ -128,7 +129,6 @@ def build_agent(out: Path) -> None:
             {"path": "artifacts/answer.json", "source": "/logs/artifacts/answer.json"},
             {"path": "artifacts/answer.wav", "source": "/logs/artifacts/answer.wav", "required": False},
         ],
-        "secrets": {SECRET: SECRET},
         "defaults": {
             "model": {
                 "type": "str",
