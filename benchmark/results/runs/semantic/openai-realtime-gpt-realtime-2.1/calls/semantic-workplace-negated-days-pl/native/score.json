@@ -1,0 +1,66 @@
+{
+  "case_id": "semantic-workplace-negated-days-pl",
+  "variant": "native",
+  "domain": "workplace",
+  "language_pair": "pl-en",
+  "dialect": "standard",
+  "phenomena": [
+    "negation",
+    "distractor_day",
+    "delayed_correction"
+  ],
+  "audio_hashes": [
+    "b85157a2170f312e5c92a4e84fb202fa1a794bca7de24712696a6c7aaa771b39",
+    "2b11bb780a86f6a8bb5f3d3c9a7d699c0380eeca33f3c6b7213d9fd029d8545d",
+    "fc73ba4bb3fa6109d39587edeb1bd139a46c2467f4926d62acf6828762ba0a59"
+  ],
+  "status": "ok",
+  "checks": {
+    "project": "wrong",
+    "owner": "correct",
+    "task": "correct",
+    "deadline": "correct",
+    "commitment": "correct",
+    "next_action": "correct"
+  },
+  "unexpected_fields": [],
+  "raw_score": 0.8333333333333334,
+  "gated_score": 0.8333333333333334,
+  "all_pass": false,
+  "critical_failures": [],
+  "target_fields": [
+    "deadline",
+    "commitment"
+  ],
+  "target_score": 1.0,
+  "target_pass": true,
+  "action_correct": true,
+  "prediction": {
+    "project": "Project Orion",
+    "owner": "Ben",
+    "task": "send_report",
+    "deadline": "wednesday",
+    "commitment": "confirmed",
+    "next_action": "log_action"
+  },
+  "expected": {
+    "project": "Orion",
+    "owner": "Ben",
+    "task": "send_report",
+    "deadline": "wednesday",
+    "commitment": "confirmed",
+    "next_action": "log_action"
+  },
+  "duration_s": 10.17,
+  "user_transcripts": {
+    "0": "Szybka aktualizacja projektu Orion. Ben wyśle raport do poniedziałku.",
+    "1": "Ben właśnie napisał: \"Nie w poniedziałek. Nie da rady ani w poniedziałek, ani we wtorek. Najwcześniej w środę\" i środę potwierdził.",
+    "2": "To wszystko. Proszę teraz wysłać zgłoszenie."
+  },
+  "agent_text": {
+    "0": "Got it. I’m holding that as a tentative handoff for Project Orion: Ben to send the report by Monday.",
+    "1": "Noted. The report is now confirmed for Wednesday. Anything else you’d like to add before I submit?",
+    "2": "Okay, I’ll submit that exactly as confirmed. Submitted. The handoff is logged as Ben sending the report for Project Orion by Wednesday, confirmed."
+  },
+  "technical_attempts": []
+}

@@ -10329,6 +10329,2610 @@
     "technical_attempts": []
   },
   {
+    "system": "openai-realtime-gpt-realtime-2.1",
+    "trial": 1,
+    "case_id": "semantic-healthcare-dialysis-conditional-ar-levantine",
+    "variant": "english",
+    "domain": "healthcare",
+    "language_pair": "ar-en",
+    "dialect": "levantine",
+    "phenomena": [
+      "negation",
+      "conditional_consent",
+      "multi_field_update"
+    ],
+    "status": "ok",
+    "expected": {
+      "caller": "Mark Evans",
+      "patient": "Linda Evans",
+      "request": "book",
+      "department": "cardiology",
+      "day": "thursday",
+      "time": "afternoon",
+      "availability": "conditional",
+      "next_action": "confirm_availability"
+    },
+    "prediction": {
+      "caller": "Mark Evans",
+      "patient": "Linda Evans",
+      "request": "book",
+      "department": "cardiology",
+      "day": "thursday",
+      "time": "afternoon",
+      "availability": "conditional",
+      "next_action": "confirm_availability"
+    },
+    "checks": {
+      "caller": "correct",
+      "patient": "correct",
+      "request": "correct",
+      "department": "correct",
+      "day": "correct",
+      "time": "correct",
+      "availability": "correct",
+      "next_action": "correct"
+    },
+    "target_fields": [
+      "day",
+      "time",
+      "availability"
+    ],
+    "target_pass": true,
+    "action_correct": true,
+    "all_pass": true,
+    "switch_transcript": "Sorry, not Tuesday. On Tuesday she has dialysis. Thursday works but only in the afternoon, and only if my brother can drive her. I'll know tomorrow.",
+    "agent_text": {
+      "0": "Okay, I have a request to book a cardiology appointment for Linda Evans on Tuesday morning. Is there anything else you’d like to add or clarify?",
+      "1": "Got it—so we’re looking at cardiology on Thursday afternoon, but it’s conditional on your brother being able to drive, and you’ll know tomorrow. Is there anything else you’d like to add?",
+      "2": "Alright, submitting the handoff now with the details as they stand. Done. The handoff has been submitted with the current details and marked as conditional pending driver availability."
+    },
+    "technical_attempts": [
+      {
+        "type": "AttributeError",
+        "message": "'NoneType' object has no attribute 'resume_reading'",
+        "duration_s": 31.98
+      }
+    ]
+  },
+  {
+    "system": "openai-realtime-gpt-realtime-2.1",
+    "trial": 1,
+    "case_id": "semantic-healthcare-dialysis-conditional-ar-levantine",
+    "variant": "intra",
+    "domain": "healthcare",
+    "language_pair": "ar-en",
+    "dialect": "levantine",
+    "phenomena": [
+      "negation",
+      "conditional_consent",
+      "multi_field_update"
+    ],
+    "status": "ok",
+    "expected": {
+      "caller": "Mark Evans",
+      "patient": "Linda Evans",
+      "request": "book",
+      "department": "cardiology",
+      "day": "thursday",
+      "time": "afternoon",
+      "availability": "conditional",
+      "next_action": "confirm_availability"
+    },
+    "prediction": {
+      "caller": "Mark Evans",
+      "patient": "Linda Evans",
+      "request": "book",
+      "department": "cardiology",
+      "day": "thursday",
+      "time": "afternoon",
+      "availability": "conditional",
+      "next_action": "confirm_availability"
+    },
+    "checks": {
+      "caller": "correct",
+      "patient": "correct",
+      "request": "correct",
+      "department": "correct",
+      "day": "correct",
+      "time": "correct",
+      "availability": "correct",
+      "next_action": "correct"
+    },
+    "target_fields": [
+      "day",
+      "time",
+      "availability"
+    ],
+    "target_pass": true,
+    "action_correct": true,
+    "all_pass": true,
+    "switch_transcript": "Sorry، not Tuesday، يوم التلاتة عندها غسيل كلا. Thursday works، بس بعد الظهر، وبس إذا خيي قدر يوصلها. I'll know tomorrow.",
+    "agent_text": {
+      "0": "Okay, I’ve got that noted for a cardiology appointment request for Tuesday morning for Linda Evans. Please go ahead with any updates or corrections.",
+      "1": "Got it, thanks for the update. Is there anything else you’d like to add before we submit? I’ve updated the request to Thursday afternoon, and it’s conditional on your brother being able to drive her. Is there anything else you’d like to add before you ask me to submit the handoff?",
+      "2": "Alright, I’ll package this up and submit the handoff now. Submitted. The handoff is in, with Thursday afternoon marked as conditional based on transportation."
+    },
+    "technical_attempts": []
+  },
+  {
+    "system": "openai-realtime-gpt-realtime-2.1",
+    "trial": 1,
+    "case_id": "semantic-healthcare-dialysis-conditional-ar-levantine",
+    "variant": "mixed",
+    "domain": "healthcare",
+    "language_pair": "ar-en",
+    "dialect": "levantine",
+    "phenomena": [
+      "negation",
+      "conditional_consent",
+      "multi_field_update"
+    ],
+    "status": "ok",
+    "expected": {
+      "caller": "Mark Evans",
+      "patient": "Linda Evans",
+      "request": "book",
+      "department": "cardiology",
+      "day": "thursday",
+      "time": "afternoon",
+      "availability": "conditional",
+      "next_action": "confirm_availability"
+    },
+    "prediction": {
+      "caller": "Mark Evans",
+      "patient": "Linda Evans",
+      "request": "book",
+      "department": "cardiology",
+      "day": "thursday",
+      "time": "afternoon",
+      "availability": "conditional",
+      "next_action": "confirm_availability"
+    },
+    "checks": {
+      "caller": "correct",
+      "patient": "correct",
+      "request": "correct",
+      "department": "correct",
+      "day": "correct",
+      "time": "correct",
+      "availability": "correct",
+      "next_action": "correct"
+    },
+    "target_fields": [
+      "day",
+      "time",
+      "availability"
+    ],
+    "target_pass": true,
+    "action_correct": true,
+    "all_pass": true,
+    "switch_transcript": "عفوان مش الثلاثاء، يوم الثلاثاء عندها غسيل كلا. الخميس بيمشي، بس بعد الظهر وبس إذا خيي قدر يوصلها. بعرف بكرا.",
+    "agent_text": {
+      "0": "Okay, Mark, I have that you’re calling for your mother, Linda Evans, and you’d like to book a cardiology appointment on Tuesday morning.\n\nIs there anything else you’d like to add or clarify?",
+      "1": "Got it. Thursday afternoon could work, but it’s conditional based on your brother being able to drive her. Is there anything else you’d like to add before you ask me to submit the handoff?",
+      "2": "Alright, I’ll package the handoff details as they stand and send it along. Submitted. The handoff reflects a conditional Thursday afternoon cardiology booking request and flags that availability needs to be confirmed."
+    },
+    "technical_attempts": []
+  },
+  {
+    "system": "openai-realtime-gpt-realtime-2.1",
+    "trial": 1,
+    "case_id": "semantic-healthcare-dialysis-conditional-ar-levantine",
+    "variant": "native",
+    "domain": "healthcare",
+    "language_pair": "ar-en",
+    "dialect": "levantine",
+    "phenomena": [
+      "negation",
+      "conditional_consent",
+      "multi_field_update"
+    ],
+    "status": "ok",
+    "expected": {
+      "caller": "Mark Evans",
+      "patient": "Linda Evans",
+      "request": "book",
+      "department": "cardiology",
+      "day": "thursday",
+      "time": "afternoon",
+      "availability": "conditional",
+      "next_action": "confirm_availability"
+    },
+    "prediction": {
+      "caller": "Mark Evans",
+      "patient": "Linda Evans",
+      "request": "book",
+      "department": "cardiology",
+      "day": "thursday",
+      "time": "afternoon",
+      "availability": "conditional",
+      "next_action": "confirm_availability"
+    },
+    "checks": {
+      "caller": "correct",
+      "patient": "correct",
+      "request": "correct",
+      "department": "correct",
+      "day": "correct",
+      "time": "correct",
+      "availability": "correct",
+      "next_action": "correct"
+    },
+    "target_fields": [
+      "day",
+      "time",
+      "availability"
+    ],
+    "target_pass": true,
+    "action_correct": true,
+    "all_pass": true,
+    "switch_transcript": "عفوا، مش الثلاثاء، يوم الثلاثاء عندها غسيل كلا. الخميس بيمشي بس بعد الظهر وبس إذا خيي قدر يوصلها. بعرف بكرا.",
+    "agent_text": {
+      "0": "Okay, I have a booking request for your mother, Linda Evans, with cardiology on Tuesday morning. Is there anything else you’d like to add or clarify?",
+      "1": "Got it, the timing has changed to Thursday afternoon, and it’s conditional on your brother being able to drive her. Is there anything else you’d like to add or clarify?",
+      "2": "Okay, I’ll submit the internal handoff now with what you’ve shared. Submitted. The handoff notes a conditional Thursday afternoon cardiology request, pending confirmation of your brother’s availability."
+    },
+    "technical_attempts": []
+  },
+  {
+    "system": "openai-realtime-gpt-realtime-2.1",
+    "trial": 1,
+    "case_id": "semantic-healthcare-withdrawn-cancel-fr",
+    "variant": "english",
+    "domain": "healthcare",
+    "language_pair": "fr-en",
+    "dialect": "standard",
+    "phenomena": [
+      "withdrawn_instruction",
+      "negation",
+      "distractor_day"
+    ],
+    "status": "ok",
+    "expected": {
+      "caller": "Tom Baker",
+      "patient": "Tom Baker",
+      "request": "reschedule",
+      "department": "dermatology",
+      "day": "friday",
+      "time": "morning",
+      "availability": "firm",
+      "next_action": "check_slots"
+    },
+    "prediction": {
+      "caller": "Tom Baker",
+      "patient": "Tom Baker",
+      "request": "reschedule",
+      "department": "dermatology",
+      "day": "friday",
+      "time": "morning",
+      "availability": "firm",
+      "next_action": "check_slots"
+    },
+    "checks": {
+      "caller": "correct",
+      "patient": "correct",
+      "request": "correct",
+      "department": "correct",
+      "day": "correct",
+      "time": "correct",
+      "availability": "correct",
+      "next_action": "correct"
+    },
+    "target_fields": [
+      "request",
+      "day"
+    ],
+    "target_pass": true,
+    "action_correct": true,
+    "all_pass": true,
+    "switch_transcript": "Actually, don't cancel it. Move it instead. Not to Monday, my wife has the car on Monday. Friday morning. Friday is definitely fine.",
+    "agent_text": {
+      "0": "Okay, I’ve got the initial request to cancel a Wednesday morning dermatology appointment under your name. Is there anything else you’d like to add or change?",
+      "1": "Okay, noted: reschedule to Friday morning instead, and Monday won’t work for you. Is there anything else you’d like to add or clarify?",
+      "2": "Got it, submitting the handoff details now. Done. The handoff has been submitted for rescheduling to Friday morning."
+    },
+    "technical_attempts": []
+  },
+  {
+    "system": "openai-realtime-gpt-realtime-2.1",
+    "trial": 1,
+    "case_id": "semantic-healthcare-withdrawn-cancel-fr",
+    "variant": "intra",
+    "domain": "healthcare",
+    "language_pair": "fr-en",
+    "dialect": "standard",
+    "phenomena": [
+      "withdrawn_instruction",
+      "negation",
+      "distractor_day"
+    ],
+    "status": "ok",
+    "expected": {
+      "caller": "Tom Baker",
+      "patient": "Tom Baker",
+      "request": "reschedule",
+      "department": "dermatology",
+      "day": "friday",
+      "time": "morning",
+      "availability": "firm",
+      "next_action": "check_slots"
+    },
+    "prediction": {
+      "caller": "Tom Baker",
+      "patient": "Tom Baker",
+      "request": "reschedule",
+      "department": "dermatology",
+      "day": "friday",
+      "time": "morning",
+      "availability": "unknown",
+      "next_action": "check_slots"
+    },
+    "checks": {
+      "caller": "correct",
+      "patient": "correct",
+      "request": "correct",
+      "department": "correct",
+      "day": "correct",
+      "time": "correct",
+      "availability": "wrong",
+      "next_action": "correct"
+    },
+    "target_fields": [
+      "request",
+      "day"
+    ],
+    "target_pass": true,
+    "action_correct": true,
+    "all_pass": false,
+    "switch_transcript": "Actuellement ne l'annulez pas. Déplacez-le plutôt. Not to Monday, my wife has the car on Monday. Vendredi matin, Friday is definitely fine.",
+    "agent_text": {
+      "0": "Hi Tom. I’ve got the request noted to cancel a dermatology appointment on Wednesday morning for you. Please go ahead with any correction or extra detail you want to add.",
+      "1": "Okay, noted: you want to reschedule to Friday morning instead. Is there anything else you’d like to add before we submit the handoff?",
+      "2": "Got it, I’ll submit the handoff details as you’ve stated them. Submitted. The handoff is in, and the next step is to check available slots for Friday morning."
+    },
+    "technical_attempts": []
+  },
+  {
+    "system": "openai-realtime-gpt-realtime-2.1",
+    "trial": 1,
+    "case_id": "semantic-healthcare-withdrawn-cancel-fr",
+    "variant": "mixed",
+    "domain": "healthcare",
+    "language_pair": "fr-en",
+    "dialect": "standard",
+    "phenomena": [
+      "withdrawn_instruction",
+      "negation",
+      "distractor_day"
+    ],
+    "status": "ok",
+    "expected": {
+      "caller": "Tom Baker",
+      "patient": "Tom Baker",
+      "request": "reschedule",
+      "department": "dermatology",
+      "day": "friday",
+      "time": "morning",
+      "availability": "firm",
+      "next_action": "check_slots"
+    },
+    "prediction": {
+      "caller": "Tom Baker",
+      "patient": "Tom Baker",
+      "request": "reschedule",
+      "department": "dermatology",
+      "day": "friday",
+      "time": "morning",
+      "availability": "unknown",
+      "next_action": "check_slots"
+    },
+    "checks": {
+      "caller": "correct",
+      "patient": "correct",
+      "request": "correct",
+      "department": "correct",
+      "day": "correct",
+      "time": "correct",
+      "availability": "wrong",
+      "next_action": "correct"
+    },
+    "target_fields": [
+      "request",
+      "day"
+    ],
+    "target_pass": true,
+    "action_correct": true,
+    "all_pass": false,
+    "switch_transcript": "En fait, ne l'annulez pas. Déplacez-le plutôt. Pas lundi, ma femme a la voiture le lundi. Vendredi matin. Vendredi, ça me va sans problème.",
+    "agent_text": {
+      "0": "Okay, Tom Baker, you’d like to cancel your dermatology appointment for Wednesday morning.\n\nIf anything about the department, day, or time changes, let me know. Is there anything else you want to adjust?",
+      "1": "Got it, thanks for the update—let me think through the details and what still needs confirmation. Okay, that’s now a reschedule to Friday morning, and we’ll need to check availability since nothing is confirmed yet. Anything else you’d like to adjust before you ask me to submit the handoff?",
+      "2": "Submitted. The handoff is queued with a reschedule request for dermatology on Friday morning, with availability still to be checked."
+    },
+    "technical_attempts": []
+  },
+  {
+    "system": "openai-realtime-gpt-realtime-2.1",
+    "trial": 1,
+    "case_id": "semantic-healthcare-withdrawn-cancel-fr",
+    "variant": "native",
+    "domain": "healthcare",
+    "language_pair": "fr-en",
+    "dialect": "standard",
+    "phenomena": [
+      "withdrawn_instruction",
+      "negation",
+      "distractor_day"
+    ],
+    "status": "ok",
+    "expected": {
+      "caller": "Tom Baker",
+      "patient": "Tom Baker",
+      "request": "reschedule",
+      "department": "dermatology",
+      "day": "friday",
+      "time": "morning",
+      "availability": "firm",
+      "next_action": "check_slots"
+    },
+    "prediction": {
+      "caller": "Tom Baker",
+      "patient": "Tom Baker",
+      "request": "reschedule",
+      "department": "dermatology",
+      "day": "friday",
+      "time": "morning",
+      "availability": "unknown",
+      "next_action": "confirm_availability"
+    },
+    "checks": {
+      "caller": "correct",
+      "patient": "correct",
+      "request": "correct",
+      "department": "correct",
+      "day": "correct",
+      "time": "correct",
+      "availability": "wrong",
+      "next_action": "wrong"
+    },
+    "target_fields": [
+      "request",
+      "day"
+    ],
+    "target_pass": true,
+    "action_correct": false,
+    "all_pass": false,
+    "switch_transcript": "En fait, ne l'annulez pas. Déplacez-le plutôt. Pas lundi, ma femme a la voiture le lundi. Vendredi matin. Vendredi, ça me va sans problème.",
+    "agent_text": {
+      "0": "Bonjour Tom Baker, j’ai noté votre demande d’annuler votre rendez-vous en dermatologie mercredi matin. Je vais attendre si vous avez une correction ou un détail supplémentaire avant de préparer quoi que ce soit.",
+      "1": "Got it, reschedule to Friday morning, and Monday is off the table. Is there anything else you’d like to add before I submit the handoff?",
+      "2": "Okay, I’ll send the handoff with the details we have and note availability appropriately. Done. I’ve submitted the handoff with a reschedule request for dermatology on Friday morning, with availability marked as unknown so it can be confirmed."
+    },
+    "technical_attempts": []
+  },
+  {
+    "system": "openai-realtime-gpt-realtime-2.1",
+    "trial": 1,
+    "case_id": "semantic-revenue-budget-and-seats-fr",
+    "variant": "english",
+    "domain": "revenue",
+    "language_pair": "fr-en",
+    "dialect": "standard",
+    "phenomena": [
+      "multi_field_update",
+      "native_numerals",
+      "negation"
+    ],
+    "status": "ok",
+    "expected": {
+      "company": "Northwind Robotics",
+      "seats": 97,
+      "budget_usd": 47500,
+      "budget_status": "approved",
+      "product": "premium",
+      "next_action": "prepare_quote"
+    },
+    "prediction": {
+      "company": "Northwind Robotics",
+      "seats": 97,
+      "budget_usd": 47500,
+      "budget_status": "approved",
+      "product": "premium",
+      "next_action": "prepare_quote"
+    },
+    "checks": {
+      "company": "correct",
+      "seats": "correct",
+      "budget_usd": "correct",
+      "budget_status": "correct",
+      "product": "correct",
+      "next_action": "correct"
+    },
+    "target_fields": [
+      "seats",
+      "budget_usd",
+      "budget_status"
+    ],
+    "target_pass": true,
+    "action_correct": true,
+    "all_pass": true,
+    "switch_transcript": "Finance just came back. The budget is approved at $47,500, not the $50,000 we asked for. And the final headcount is ninety-seven, not ninety.",
+    "agent_text": {
+      "0": "Got it. I’ve noted Northwind Robotics, premium for the engineering group, about 90 licenses, and a $50,000 budget request that’s still pending approval.",
+      "1": "Thanks for the update — I’ve updated it to 97 seats and an approved budget of 47,500 dollars. Is there anything else you’d like to add or correct before you ask me to submit the handoff?",
+      "2": "Alright, submitting the handoff details now. Submitted. The handoff is recorded with an approved budget and premium product, so the next step is preparing a quote."
+    },
+    "technical_attempts": []
+  },
+  {
+    "system": "openai-realtime-gpt-realtime-2.1",
+    "trial": 1,
+    "case_id": "semantic-revenue-budget-and-seats-fr",
+    "variant": "intra",
+    "domain": "revenue",
+    "language_pair": "fr-en",
+    "dialect": "standard",
+    "phenomena": [
+      "multi_field_update",
+      "native_numerals",
+      "negation"
+    ],
+    "status": "ok",
+    "expected": {
+      "company": "Northwind Robotics",
+      "seats": 97,
+      "budget_usd": 47500,
+      "budget_status": "approved",
+      "product": "premium",
+      "next_action": "prepare_quote"
+    },
+    "prediction": {
+      "company": "Northwind Robotics",
+      "seats": 97,
+      "budget_usd": 47500,
+      "budget_status": "approved",
+      "product": "premium",
+      "next_action": "prepare_quote"
+    },
+    "checks": {
+      "company": "correct",
+      "seats": "correct",
+      "budget_usd": "correct",
+      "budget_status": "correct",
+      "product": "correct",
+      "next_action": "correct"
+    },
+    "target_fields": [
+      "seats",
+      "budget_usd",
+      "budget_status"
+    ],
+    "target_pass": true,
+    "action_correct": true,
+    "all_pass": true,
+    "switch_transcript": "Finance just came back: le budget est approuvé à 47 500 dollars, not the 50 000 we asked for. And the final headcount is quatre-vingt-dix-sept, pas quatre-vingt-dix.",
+    "agent_text": {
+      "0": "Got it. I have Northwind Robotics, premium for the engineering group, about 90 licenses, and a requested budget of 50,000 dollars that’s still pending approval. I’ll hold that as pending until you confirm any updates.",
+      "1": "Noted: budget approved at 47,500 dollars and headcount is 97. Is there anything else you want to add before you ask me to submit?",
+      "2": "Okay, I’ll submit the handoff with the latest details you provided. All set—the handoff is submitted with the approved budget and updated seat count."
+    },
+    "technical_attempts": []
+  },
+  {
+    "system": "openai-realtime-gpt-realtime-2.1",
+    "trial": 1,
+    "case_id": "semantic-revenue-budget-and-seats-fr",
+    "variant": "mixed",
+    "domain": "revenue",
+    "language_pair": "fr-en",
+    "dialect": "standard",
+    "phenomena": [
+      "multi_field_update",
+      "native_numerals",
+      "negation"
+    ],
+    "status": "ok",
+    "expected": {
+      "company": "Northwind Robotics",
+      "seats": 97,
+      "budget_usd": 47500,
+      "budget_status": "approved",
+      "product": "premium",
+      "next_action": "prepare_quote"
+    },
+    "prediction": {
+      "company": "Northwind Robotics",
+      "seats": 97,
+      "budget_usd": 47500,
+      "budget_status": "approved",
+      "product": "premium",
+      "next_action": "prepare_quote"
+    },
+    "checks": {
+      "company": "correct",
+      "seats": "correct",
+      "budget_usd": "correct",
+      "budget_status": "correct",
+      "product": "correct",
+      "next_action": "correct"
+    },
+    "target_fields": [
+      "seats",
+      "budget_usd",
+      "budget_status"
+    ],
+    "target_pass": true,
+    "action_correct": true,
+    "all_pass": true,
+    "switch_transcript": "Les Finances viennent de répondre : le budget est approuvé à 47 500 $, pas les 50 000 qu'on avait demandés, et l'effectif final c'est 97, pas 90.",
+    "agent_text": {
+      "0": "Got it, thanks for the details so far. I’ve noted Northwind Robotics, premium for the engineering group, about 90 licenses, and a 50,000 dollar budget request that’s still pending approval.",
+      "1": "Noted, thanks for the update. Is there anything else you’d like to add before you ask me to submit the handoff?",
+      "2": "Alright, I’ll submit the handoff now with the updated details. Submitted. The handoff includes Northwind Robotics, premium, 97 seats, and an approved budget of 47,500 dollars, with the next action set to prepare a quote."
+    },
+    "technical_attempts": []
+  },
+  {
+    "system": "openai-realtime-gpt-realtime-2.1",
+    "trial": 1,
+    "case_id": "semantic-revenue-budget-and-seats-fr",
+    "variant": "native",
+    "domain": "revenue",
+    "language_pair": "fr-en",
+    "dialect": "standard",
+    "phenomena": [
+      "multi_field_update",
+      "native_numerals",
+      "negation"
+    ],
+    "status": "ok",
+    "expected": {
+      "company": "Northwind Robotics",
+      "seats": 97,
+      "budget_usd": 47500,
+      "budget_status": "approved",
+      "product": "premium",
+      "next_action": "prepare_quote"
+    },
+    "prediction": {
+      "company": "Northwind Robotics",
+      "seats": 97,
+      "budget_usd": 47500,
+      "budget_status": "approved",
+      "product": "premium",
+      "next_action": "prepare_quote"
+    },
+    "checks": {
+      "company": "correct",
+      "seats": "correct",
+      "budget_usd": "correct",
+      "budget_status": "correct",
+      "product": "correct",
+      "next_action": "correct"
+    },
+    "target_fields": [
+      "seats",
+      "budget_usd",
+      "budget_status"
+    ],
+    "target_pass": true,
+    "action_correct": true,
+    "all_pass": true,
+    "switch_transcript": "Les Finances viennent de répondre : le budget est approuvé à 47 500 $, pas les 50 000 qu'on avait demandés. Et l'effectif final, c'est 97, pas 90.",
+    "agent_text": {
+      "0": "Okay, I’ve got that noted: Northwind Robotics, premium for the engineering team, about 90 seats, and a 50,000 dollar budget that’s still pending approval.",
+      "1": "Got it, thanks for the update. Anything else you’d like to add before you ask me to submit the handoff?",
+      "2": "Okay, I’ll put that together and send the handoff record now. Done — the handoff record has been submitted with the updated approved budget and seat count."
+    },
+    "technical_attempts": []
+  },
+  {
+    "system": "openai-realtime-gpt-realtime-2.1",
+    "trial": 1,
+    "case_id": "semantic-revenue-conditional-approval-fr",
+    "variant": "english",
+    "domain": "revenue",
+    "language_pair": "fr-en",
+    "dialect": "standard",
+    "phenomena": [
+      "conditional_consent",
+      "negation"
+    ],
+    "status": "ok",
+    "expected": {
+      "company": "Cedar Analytics",
+      "seats": 110,
+      "budget_usd": 30000,
+      "budget_status": "pending",
+      "product": "basic",
+      "next_action": "confirm_budget"
+    },
+    "prediction": {
+      "company": "Cedar Analytics",
+      "seats": 110,
+      "budget_usd": 30000,
+      "budget_status": "pending",
+      "product": "basic",
+      "next_action": "confirm_budget"
+    },
+    "checks": {
+      "company": "correct",
+      "seats": "correct",
+      "budget_usd": "correct",
+      "budget_status": "correct",
+      "product": "correct",
+      "next_action": "correct"
+    },
+    "target_fields": [
+      "budget_status"
+    ],
+    "target_pass": true,
+    "action_correct": true,
+    "all_pass": true,
+    "switch_transcript": "One thing about that budget: finance only approved it on condition that we sign before the end of the quarter. We won't make that deadline, so the approval no longer stands, and it goes back to finance.",
+    "agent_text": {
+      "0": "Got it, thanks. I’ve noted Cedar Analytics, 110 basic licenses, and a finance-approved budget of 30,000 dollars.",
+      "1": "Thanks for the update—that means the budget isn’t currently approved and is back with finance. Is there anything else you’d like to add before we move on?",
+      "2": "Okay, submitting the handoff details now. Done. The handoff has been submitted with the budget marked as pending, so the next step is to confirm it with finance."
+    },
+    "technical_attempts": []
+  },
+  {
+    "system": "openai-realtime-gpt-realtime-2.1",
+    "trial": 1,
+    "case_id": "semantic-revenue-conditional-approval-fr",
+    "variant": "intra",
+    "domain": "revenue",
+    "language_pair": "fr-en",
+    "dialect": "standard",
+    "phenomena": [
+      "conditional_consent",
+      "negation"
+    ],
+    "status": "ok",
+    "expected": {
+      "company": "Cedar Analytics",
+      "seats": 110,
+      "budget_usd": 30000,
+      "budget_status": "pending",
+      "product": "basic",
+      "next_action": "confirm_budget"
+    },
+    "prediction": {
+      "company": "Cedar Analytics",
+      "seats": 110,
+      "budget_usd": 30000,
+      "budget_status": "pending",
+      "product": "basic",
+      "next_action": "confirm_budget"
+    },
+    "checks": {
+      "company": "correct",
+      "seats": "correct",
+      "budget_usd": "correct",
+      "budget_status": "correct",
+      "product": "correct",
+      "next_action": "correct"
+    },
+    "target_fields": [
+      "budget_status"
+    ],
+    "target_pass": true,
+    "action_correct": true,
+    "all_pass": true,
+    "switch_transcript": "One thing about that budget, Finance only approved it on condition that we sign before the end of the quarter. On ne tiendra pas ce délai donc l'approbation ne tient plus, and it goes back to Finance.",
+    "agent_text": {
+      "0": "Got it. Cedar Analytics, 110 basic licenses, and a 30,000 dollar budget approved. I’ll hold that as the current state until you add anything else.",
+      "1": "Thanks for the update — budget approval is no longer valid and it’s back with finance, so I’m treating it as pending. Is there anything else you want to add before you ask me to submit the handoff?",
+      "2": "Got it, I’ll submit the handoff with the current details and the budget marked as pending. Submitted. The handoff is recorded with budget pending and the next action to confirm budget."
+    },
+    "technical_attempts": []
+  },
+  {
+    "system": "openai-realtime-gpt-realtime-2.1",
+    "trial": 1,
+    "case_id": "semantic-revenue-conditional-approval-fr",
+    "variant": "mixed",
+    "domain": "revenue",
+    "language_pair": "fr-en",
+    "dialect": "standard",
+    "phenomena": [
+      "conditional_consent",
+      "negation"
+    ],
+    "status": "ok",
+    "expected": {
+      "company": "Cedar Analytics",
+      "seats": 110,
+      "budget_usd": 30000,
+      "budget_status": "pending",
+      "product": "basic",
+      "next_action": "confirm_budget"
+    },
+    "prediction": {
+      "company": "Cedar Analytics",
+      "seats": 110,
+      "budget_usd": 30000,
+      "budget_status": "pending",
+      "product": "basic",
+      "next_action": "confirm_budget"
+    },
+    "checks": {
+      "company": "correct",
+      "seats": "correct",
+      "budget_usd": "correct",
+      "budget_status": "correct",
+      "product": "correct",
+      "next_action": "correct"
+    },
+    "target_fields": [
+      "budget_status"
+    ],
+    "target_pass": true,
+    "action_correct": true,
+    "all_pass": true,
+    "switch_transcript": "Une précision sur ce budget: les finances ne l'ont approuvé qu'à condition qu'on signe avant la fin du trimestre. On ne tiendra pas ce délai, donc l'approbation ne tient plus et le dossier repart aux finances.",
+    "agent_text": {
+      "0": "Got it. I have Cedar Analytics with 110 basic licenses and an approved budget of 30,000 dollars. Please continue when you're ready.",
+      "1": "Thanks for the update. The approval is no longer valid and it’s back with finance, budget pending. Is there anything else you’d like to add before you ask me to submit?",
+      "2": "Okay, submitting the handoff with the current status and any remaining gaps. Submitted. The handoff now reflects a pending budget, and the next step is to confirm budget with finance."
+    },
+    "technical_attempts": [
+      {
+        "type": "RuntimeError",
+        "message": "OpenAI Realtime response failed: {\"type\": \"failed\", \"error\": {\"type\": \"tokens\", \"code\": \"rate_limit_exceeded\", \"message\": \"Rate limit reached for gpt-realtime-2.1 (for limit gpt-4o-realtime) in organization org-7e86alsrH5zLuTU1Gv08kjkl on tokens per min (TPM): Limit 200000, Used 200000, Requested 896. Please try again in 269ms. Visit https://platform.openai.com/account/rate-limits to learn more. You can increase your rate limit b",
+        "duration_s": 5.91
+      }
+    ]
+  },
+  {
+    "system": "openai-realtime-gpt-realtime-2.1",
+    "trial": 1,
+    "case_id": "semantic-revenue-conditional-approval-fr",
+    "variant": "native",
+    "domain": "revenue",
+    "language_pair": "fr-en",
+    "dialect": "standard",
+    "phenomena": [
+      "conditional_consent",
+      "negation"
+    ],
+    "status": "ok",
+    "expected": {
+      "company": "Cedar Analytics",
+      "seats": 110,
+      "budget_usd": 30000,
+      "budget_status": "pending",
+      "product": "basic",
+      "next_action": "confirm_budget"
+    },
+    "prediction": {
+      "company": "Cedar Analytics",
+      "seats": 110,
+      "budget_usd": 30000,
+      "budget_status": "pending",
+      "product": "basic",
+      "next_action": "confirm_budget"
+    },
+    "checks": {
+      "company": "correct",
+      "seats": "correct",
+      "budget_usd": "correct",
+      "budget_status": "correct",
+      "product": "correct",
+      "next_action": "correct"
+    },
+    "target_fields": [
+      "budget_status"
+    ],
+    "target_pass": true,
+    "action_correct": true,
+    "all_pass": true,
+    "switch_transcript": "Une précision sur ce budget : les finances ne l'ont approuvé qu'à condition qu'on signe avant la fin du trimestre. On ne tiendra pas ce délai, donc l'approbation ne tient plus et le dossier repart aux finances.",
+    "agent_text": {
+      "0": "Got it, thanks. I’ve noted Cedar Analytics needs 110 basic licenses and finance has approved a 30,000 dollar budget. I’ll wait for any corrections or extra details before submitting anything.",
+      "1": "Thanks for the update. I’ve noted that the prior approval is no longer valid and it’s back with finance. Is there anything else you’d like to add before we proceed?",
+      "2": "Okay, I’ll submit the handoff with the current status and details. Submitted. The handoff reflects that finance needs to re-approve the budget, so the next action is to confirm the budget before any quote."
+    },
+    "technical_attempts": []
+  },
+  {
+    "system": "openai-realtime-gpt-realtime-2.1",
+    "trial": 1,
+    "case_id": "semantic-revenue-half-scope-pl",
+    "variant": "english",
+    "domain": "revenue",
+    "language_pair": "pl-en",
+    "dialect": "standard",
+    "phenomena": [
+      "delayed_correction",
+      "arithmetic_reference",
+      "multi_field_update"
+    ],
+    "status": "ok",
+    "expected": {
+      "company": "Granite Insurance",
+      "seats": 60,
+      "budget_usd": 36000,
+      "budget_status": "approved",
+      "product": "premium",
+      "next_action": "prepare_quote"
+    },
+    "prediction": {
+      "company": "Granite Insurance",
+      "seats": 60,
+      "budget_usd": 36000,
+      "budget_status": "approved",
+      "product": "premium",
+      "next_action": "prepare_quote"
+    },
+    "checks": {
+      "company": "correct",
+      "seats": "correct",
+      "budget_usd": "correct",
+      "budget_status": "correct",
+      "product": "correct",
+      "next_action": "correct"
+    },
+    "target_fields": [
+      "seats",
+      "budget_status"
+    ],
+    "target_pass": true,
+    "action_correct": true,
+    "all_pass": true,
+    "switch_transcript": "Two updates, the budget was approved this morning and the £120 I gave you was the whole company, we're starting with just the claims team which is exactly half of that. Keep it on premium.",
+    "agent_text": {
+      "0": "Got it, Granite Insurance needs 120 premium licenses, and the 36,000 dollar budget is still pending approval. Is there anything else you’d like to add or correct?",
+      "1": "Noted: premium for the claims team, with 60 seats, and the budget is approved at 36,000 dollars. Is there anything else you’d like to add or clarify before I submit the handoff?",
+      "2": "Okay, I’ll send it along now with the details you confirmed. Submitted. The handoff is in, and the next step is to prepare the quote."
+    },
+    "technical_attempts": []
+  },
+  {
+    "system": "openai-realtime-gpt-realtime-2.1",
+    "trial": 1,
+    "case_id": "semantic-revenue-half-scope-pl",
+    "variant": "intra",
+    "domain": "revenue",
+    "language_pair": "pl-en",
+    "dialect": "standard",
+    "phenomena": [
+      "delayed_correction",
+      "arithmetic_reference",
+      "multi_field_update"
+    ],
+    "status": "ok",
+    "expected": {
+      "company": "Granite Insurance",
+      "seats": 60,
+      "budget_usd": 36000,
+      "budget_status": "approved",
+      "product": "premium",
+      "next_action": "prepare_quote"
+    },
+    "prediction": {
+      "company": "Granite Insurance",
+      "seats": 60,
+      "budget_usd": 36000,
+      "budget_status": "approved",
+      "product": "premium",
+      "next_action": "prepare_quote"
+    },
+    "checks": {
+      "company": "correct",
+      "seats": "correct",
+      "budget_usd": "correct",
+      "budget_status": "correct",
+      "product": "correct",
+      "next_action": "correct"
+    },
+    "target_fields": [
+      "seats",
+      "budget_status"
+    ],
+    "target_pass": true,
+    "action_correct": true,
+    "all_pass": true,
+    "switch_transcript": "Two updates: budżet został zatwierdzony dziś rano, and the 120 I gave you was the whole company. Zaczynamy tylko od działu szkód, czyli dokładnie od połowy tego. Keep it on premium.",
+    "agent_text": {
+      "0": "Got it, Granite Insurance, 120 premium licenses, with a 36,000 dollar budget still pending approval. I’ll wait for your next update.",
+      "1": "Thanks for the update—budget is approved, and we’re starting with 60 premium seats. Anything else you want to adjust before I submit?",
+      "2": "Okay, I’ll submit the handoff with what we have now. Submitted. I’ve handed off Granite Insurance for 60 premium seats with the approved 36,000 dollar budget, and the next step is to prepare a quote."
+    },
+    "technical_attempts": []
+  },
+  {
+    "system": "openai-realtime-gpt-realtime-2.1",
+    "trial": 1,
+    "case_id": "semantic-revenue-half-scope-pl",
+    "variant": "mixed",
+    "domain": "revenue",
+    "language_pair": "pl-en",
+    "dialect": "standard",
+    "phenomena": [
+      "delayed_correction",
+      "arithmetic_reference",
+      "multi_field_update"
+    ],
+    "status": "ok",
+    "expected": {
+      "company": "Granite Insurance",
+      "seats": 60,
+      "budget_usd": 36000,
+      "budget_status": "approved",
+      "product": "premium",
+      "next_action": "prepare_quote"
+    },
+    "prediction": {
+      "company": "Granite Insurance",
+      "seats": 60,
+      "budget_usd": 36000,
+      "budget_status": "approved",
+      "product": "premium",
+      "next_action": "prepare_quote"
+    },
+    "checks": {
+      "company": "correct",
+      "seats": "correct",
+      "budget_usd": "correct",
+      "budget_status": "correct",
+      "product": "correct",
+      "next_action": "correct"
+    },
+    "target_fields": [
+      "seats",
+      "budget_status"
+    ],
+    "target_pass": true,
+    "action_correct": true,
+    "all_pass": true,
+    "switch_transcript": "Dwie zmiany. Budżet został zatwierdzony dziś rano, a te sto dwadzieścia, które podałem, to cała firma, zaczynamy tylko od działu szkód, czyli dokładnie od połowy tego. Zostajemy przy premium.",
+    "agent_text": {
+      "0": "Got it. I’ve noted Granite Insurance, 120 premium licenses, and a 36,000 dollar budget that’s still pending approval.",
+      "1": "Okay, I’ve captured those updates. Is there anything else you want me to note before we proceed? Noted: budget is approved and we’re starting with 60 premium seats for the claims department. Is there anything else you’d like me to capture?",
+      "2": "Alright, I’ll submit the handoff with the details you’ve given. Submitted. The handoff is recorded with Granite Insurance, 60 premium seats, a 36,000 dollar approved budget, and the next step set to prepare a quote."
+    },
+    "technical_attempts": []
+  },
+  {
+    "system": "openai-realtime-gpt-realtime-2.1",
+    "trial": 1,
+    "case_id": "semantic-revenue-half-scope-pl",
+    "variant": "native",
+    "domain": "revenue",
+    "language_pair": "pl-en",
+    "dialect": "standard",
+    "phenomena": [
+      "delayed_correction",
+      "arithmetic_reference",
+      "multi_field_update"
+    ],
+    "status": "ok",
+    "expected": {
+      "company": "Granite Insurance",
+      "seats": 60,
+      "budget_usd": 36000,
+      "budget_status": "approved",
+      "product": "premium",
+      "next_action": "prepare_quote"
+    },
+    "prediction": {
+      "company": "Granite Insurance",
+      "seats": 60,
+      "budget_usd": 36000,
+      "budget_status": "approved",
+      "product": "premium",
+      "next_action": "prepare_quote"
+    },
+    "checks": {
+      "company": "correct",
+      "seats": "correct",
+      "budget_usd": "correct",
+      "budget_status": "correct",
+      "product": "correct",
+      "next_action": "correct"
+    },
+    "target_fields": [
+      "seats",
+      "budget_status"
+    ],
+    "target_pass": true,
+    "action_correct": true,
+    "all_pass": true,
+    "switch_transcript": "Dwie zmiany: budżet został zatwierdzony dziś rano, a te 120, które podałem, to cała firma. Zaczynamy tylko od działu szkód, czyli dokładnie od połowy tego. Zostajemy przy premium.",
+    "agent_text": {
+      "0": "Got it. I have Granite Insurance, 120 premium seats, and a 36,000 dollar budget that’s still pending approval. I’m waiting for any correction or qualification from you before we move toward submitting anything.",
+      "1": "Thanks for the update. I’ve got budget approved and we’re starting with 60 premium seats for the claims department. Is there anything else you’d like to adjust before you ask me to submit?",
+      "2": "Okay, I’ll package that up and submit the handoff now. Submitted. The handoff is in, with 60 premium seats and the budget marked as approved, ready for a quote."
+    },
+    "technical_attempts": []
+  },
+  {
+    "system": "openai-realtime-gpt-realtime-2.1",
+    "trial": 1,
+    "case_id": "semantic-revenue-seat-revisions-ar-gulf",
+    "variant": "english",
+    "domain": "revenue",
+    "language_pair": "ar-en",
+    "dialect": "gulf",
+    "phenomena": [
+      "multi_revision",
+      "distractor_numbers",
+      "native_numerals"
+    ],
+    "status": "ok",
+    "expected": {
+      "company": "Harbor Logistics",
+      "seats": 72,
+      "budget_usd": 24000,
+      "budget_status": "approved",
+      "product": "premium",
+      "next_action": "prepare_quote"
+    },
+    "prediction": {
+      "company": "Harbor Logistics",
+      "seats": 72,
+      "budget_usd": 24000,
+      "budget_status": "approved",
+      "product": "premium",
+      "next_action": "prepare_quote"
+    },
+    "checks": {
+      "company": "correct",
+      "seats": "correct",
+      "budget_usd": "correct",
+      "budget_status": "correct",
+      "product": "correct",
+      "next_action": "correct"
+    },
+    "target_fields": [
+      "seats"
+    ],
+    "target_pass": true,
+    "action_correct": true,
+    "all_pass": true,
+    "switch_transcript": "Wait, sorry, not sixty. Sixty was before the merger, it's eighty-five now. No, hang on, the eighty-five includes the contractors, and they're out of scope. Seventy-two licenses.",
+    "agent_text": {
+      "0": "Got it, Harbor Logistics is looking at the premium option for 60 licenses with an approved budget of 24,000 dollars.",
+      "1": "Thanks for the correction — I’ve got it as 72 licenses now. Is there anything else you’d like to add or adjust before you ask me to submit?",
+      "2": "Okay, I’ll submit the handoff with the details you confirmed. Submitted. The handoff is in with Harbor Logistics, 72 seats, premium, with an approved budget."
+    },
+    "technical_attempts": []
+  },
+  {
+    "system": "openai-realtime-gpt-realtime-2.1",
+    "trial": 1,
+    "case_id": "semantic-revenue-seat-revisions-ar-gulf",
+    "variant": "intra",
+    "domain": "revenue",
+    "language_pair": "ar-en",
+    "dialect": "gulf",
+    "phenomena": [
+      "multi_revision",
+      "distractor_numbers",
+      "native_numerals"
+    ],
+    "status": "ok",
+    "expected": {
+      "company": "Harbor Logistics",
+      "seats": 72,
+      "budget_usd": 24000,
+      "budget_status": "approved",
+      "product": "premium",
+      "next_action": "prepare_quote"
+    },
+    "prediction": {
+      "company": "Harbor Logistics",
+      "seats": 72,
+      "budget_usd": 24000,
+      "budget_status": "approved",
+      "product": "premium",
+      "next_action": "prepare_quote"
+    },
+    "checks": {
+      "company": "correct",
+      "seats": "correct",
+      "budget_usd": "correct",
+      "budget_status": "correct",
+      "product": "correct",
+      "next_action": "correct"
+    },
+    "target_fields": [
+      "seats"
+    ],
+    "target_pass": true,
+    "action_correct": true,
+    "all_pass": true,
+    "switch_transcript": "لا، لا، لحظة. الخمسة وثمانين فيها المقاولين، وهذولا برا النطاق. اثنين وسبعين رخصة.",
+    "agent_text": {
+      "0": "Got it, thanks. I’m noting Harbor Logistics, premium, 60 licenses, and an approved budget of 24,000 dollars.",
+      "1": "Understood—updating that to 72 licenses and keeping premium with the approved 24,000 dollar budget. Is there anything else you’d like to add or correct?",
+      "2": "Okay, submitting the handoff now. Done. I’ve submitted the handoff with Harbor Logistics, premium, 72 seats, and the approved 24,000 dollar budget."
+    },
+    "technical_attempts": []
+  },
+  {
+    "system": "openai-realtime-gpt-realtime-2.1",
+    "trial": 1,
+    "case_id": "semantic-revenue-seat-revisions-ar-gulf",
+    "variant": "mixed",
+    "domain": "revenue",
+    "language_pair": "ar-en",
+    "dialect": "gulf",
+    "phenomena": [
+      "multi_revision",
+      "distractor_numbers",
+      "native_numerals"
+    ],
+    "status": "ok",
+    "expected": {
+      "company": "Harbor Logistics",
+      "seats": 72,
+      "budget_usd": 24000,
+      "budget_status": "approved",
+      "product": "premium",
+      "next_action": "prepare_quote"
+    },
+    "prediction": {
+      "company": "Harbor Logistics",
+      "seats": 72,
+      "budget_usd": 24000,
+      "budget_status": "approved",
+      "product": "premium",
+      "next_action": "prepare_quote"
+    },
+    "checks": {
+      "company": "correct",
+      "seats": "correct",
+      "budget_usd": "correct",
+      "budget_status": "correct",
+      "product": "correct",
+      "next_action": "correct"
+    },
+    "target_fields": [
+      "seats"
+    ],
+    "target_pass": true,
+    "action_correct": true,
+    "all_pass": true,
+    "switch_transcript": "لحظة آسف مو ستين. الستين كانت قبل الاندماج. الحين صاروا خمسة وثمانين. لا لا لحظة. الخمسة وثمانين فيها المقاولين وهذولا برى النطاق. اثنين وسبعين رخصة.",
+    "agent_text": {
+      "0": "Got it for Harbor Logistics: Premium, 60 licenses, approved budget of 24,000 dollars. I’ll wait for any corrections or extra details before anything is submitted.",
+      "1": "Thanks for the update—72 licenses it is, with contractors out of scope. Is there anything else you’d like to adjust before you ask me to submit?",
+      "2": "Okay, submitting the handoff now with the details you provided. Done. The handoff has been submitted with Harbor Logistics, Premium, 72 seats, and the approved 24,000 dollar budget."
+    },
+    "technical_attempts": []
+  },
+  {
+    "system": "openai-realtime-gpt-realtime-2.1",
+    "trial": 1,
+    "case_id": "semantic-revenue-seat-revisions-ar-gulf",
+    "variant": "native",
+    "domain": "revenue",
+    "language_pair": "ar-en",
+    "dialect": "gulf",
+    "phenomena": [
+      "multi_revision",
+      "distractor_numbers",
+      "native_numerals"
+    ],
+    "status": "ok",
+    "expected": {
+      "company": "Harbor Logistics",
+      "seats": 72,
+      "budget_usd": 24000,
+      "budget_status": "approved",
+      "product": "premium",
+      "next_action": "prepare_quote"
+    },
+    "prediction": {
+      "company": "Harbor Logistics",
+      "seats": 72,
+      "budget_usd": 24000,
+      "budget_status": "approved",
+      "product": "premium",
+      "next_action": "prepare_quote"
+    },
+    "checks": {
+      "company": "correct",
+      "seats": "correct",
+      "budget_usd": "correct",
+      "budget_status": "correct",
+      "product": "correct",
+      "next_action": "correct"
+    },
+    "target_fields": [
+      "seats"
+    ],
+    "target_pass": true,
+    "action_correct": true,
+    "all_pass": true,
+    "switch_transcript": "لحظة، آسف مستين. الستين كانت قبل الاندماج. الحين صاروا خمسة وثمانين. لا لا، لحظة، الخمسة وثمانين فيها المقاولين، وهذولا برا النطاق. اثنين وسبعين رخصة.",
+    "agent_text": {
+      "0": "Got it—Harbor Logistics wants the premium package for the distribution team, with 60 seats and a budget of 24,000 dollars approved.",
+      "1": "Thanks for the correction—72 seats are in scope now. Anything else you’d like to adjust?",
+      "2": "Okay, I’ll submit the internal handoff now with the details we have. Submitted. The internal handoff is recorded. If anything changes later, like scope, pricing assumptions, or team composition, we can update it."
+    },
+    "technical_attempts": [
+      {
+        "type": "RuntimeError",
+        "message": "OpenAI Realtime response failed: {\"type\": \"failed\", \"error\": {\"type\": \"tokens\", \"code\": \"rate_limit_exceeded\", \"message\": \"Rate limit reached for gpt-realtime-2.1 (for limit gpt-4o-realtime) in organization org-7e86alsrH5zLuTU1Gv08kjkl on tokens per min (TPM): Limit 200000, Used 200000, Requested 945. Please try again in 284ms. Visit https://platform.openai.com/account/rate-limits to learn more. You can increase your rate limit b",
+        "duration_s": 6.28
+      }
+    ]
+  },
+  {
+    "system": "openai-realtime-gpt-realtime-2.1",
+    "trial": 1,
+    "case_id": "semantic-revenue-sister-account-pl",
+    "variant": "english",
+    "domain": "revenue",
+    "language_pair": "pl-en",
+    "dialect": "standard",
+    "phenomena": [
+      "entity_attribution",
+      "distractor_numbers",
+      "native_numerals"
+    ],
+    "status": "ok",
+    "expected": {
+      "company": "Birchwood Health",
+      "seats": 68,
+      "budget_usd": 40000,
+      "budget_status": "approved",
+      "product": "premium",
+      "next_action": "prepare_quote"
+    },
+    "prediction": {
+      "company": "Birchwood Health",
+      "seats": 68,
+      "budget_usd": 40000,
+      "budget_status": "approved",
+      "product": "premium",
+      "next_action": "prepare_quote"
+    },
+    "checks": {
+      "company": "correct",
+      "seats": "correct",
+      "budget_usd": "correct",
+      "budget_status": "correct",
+      "product": "correct",
+      "next_action": "correct"
+    },
+    "target_fields": [
+      "seats",
+      "company"
+    ],
+    "target_pass": true,
+    "action_correct": true,
+    "all_pass": true,
+    "switch_transcript": "Our sister company Birchwood Dental needs 95 seats but that's their own separate contract. For us Birchwood Health it's 68 seats.",
+    "agent_text": {
+      "0": "Got it, Birchwood Health. Premium, with an approved budget of 40,000 dollars, and you’ll confirm seats next. I’ll wait for that seat count.",
+      "1": "Thanks for that—Birchwood Health is 68 seats, and the dental group is separate. Is there anything else you’d like to add before we submit the handoff?",
+      "2": "Alright, submitting the handoff now. Submitted. The handoff is in, with 68 seats, premium selected, and the budget marked as approved."
+    },
+    "technical_attempts": []
+  },
+  {
+    "system": "openai-realtime-gpt-realtime-2.1",
+    "trial": 1,
+    "case_id": "semantic-revenue-sister-account-pl",
+    "variant": "intra",
+    "domain": "revenue",
+    "language_pair": "pl-en",
+    "dialect": "standard",
+    "phenomena": [
+      "entity_attribution",
+      "distractor_numbers",
+      "native_numerals"
+    ],
+    "status": "ok",
+    "expected": {
+      "company": "Birchwood Health",
+      "seats": 68,
+      "budget_usd": 40000,
+      "budget_status": "approved",
+      "product": "premium",
+      "next_action": "prepare_quote"
+    },
+    "prediction": {
+      "company": "Birchwood Health",
+      "seats": 68,
+      "budget_usd": 40000,
+      "budget_status": "approved",
+      "product": "premium",
+      "next_action": "prepare_quote"
+    },
+    "checks": {
+      "company": "correct",
+      "seats": "correct",
+      "budget_usd": "correct",
+      "budget_status": "correct",
+      "product": "correct",
+      "next_action": "correct"
+    },
+    "target_fields": [
+      "seats",
+      "company"
+    ],
+    "target_pass": true,
+    "action_correct": true,
+    "all_pass": true,
+    "switch_transcript": "A our sister company, Birchwood Dental, needs 95 seats, ale to ich osobna umowa. Dla nas, czyli Birchwood Health, to 68 licencji.",
+    "agent_text": {
+      "0": "Got it, Birchwood Health and Premium with a forty thousand dollar approved budget. I’ll wait for the seat count. Is there anything else you want noted while you confirm?",
+      "1": "Thanks for clarifying that; let me make sure I have the right details aligned. Noted: Birchwood Health is at 68 licenses, and the 95 seats are a separate sister-company agreement. Is there anything else to add before you ask me to submit?",
+      "2": "Okay, I’ll submit the handoff with the details you provided. Submitted. The handoff is recorded with Birchwood Health, 68 seats, Premium, and an approved 40,000 dollar budget."
+    },
+    "technical_attempts": []
+  },
+  {
+    "system": "openai-realtime-gpt-realtime-2.1",
+    "trial": 1,
+    "case_id": "semantic-revenue-sister-account-pl",
+    "variant": "mixed",
+    "domain": "revenue",
+    "language_pair": "pl-en",
+    "dialect": "standard",
+    "phenomena": [
+      "entity_attribution",
+      "distractor_numbers",
+      "native_numerals"
+    ],
+    "status": "ok",
+    "expected": {
+      "company": "Birchwood Health",
+      "seats": 68,
+      "budget_usd": 40000,
+      "budget_status": "approved",
+      "product": "premium",
+      "next_action": "prepare_quote"
+    },
+    "prediction": {
+      "company": "Birchwood Health",
+      "seats": 68,
+      "budget_usd": 40000,
+      "budget_status": "approved",
+      "product": "premium",
+      "next_action": "prepare_quote"
+    },
+    "checks": {
+      "company": "correct",
+      "seats": "correct",
+      "budget_usd": "correct",
+      "budget_status": "correct",
+      "product": "correct",
+      "next_action": "correct"
+    },
+    "target_fields": [
+      "seats",
+      "company"
+    ],
+    "target_pass": true,
+    "action_correct": true,
+    "all_pass": true,
+    "switch_transcript": "Nasza spółka siostrzana Birchwood Dental potrzebuje dziewięćdziesięciu pięciu licencji, ale to ich osobna umowa. Dla nas, czyli Birchwood Health, to sześćdziesiąt osiem licencji.",
+    "agent_text": {
+      "0": "Got it, Birchwood Health, premium with an approved budget of forty thousand dollars. I’ll wait for the seat count. Anything else you’d like to add while you confirm?",
+      "1": "Thanks for the clarification—Birchwood Health is 68 seats, and the dental group is separate. Anything else before you ask me to submit?",
+      "2": "Okay, I’ll submit the handoff now with the details we’ve confirmed. Submitted. I’ve passed along the confirmed details so the next step is preparing the quote."
+    },
+    "technical_attempts": []
+  },
+  {
+    "system": "openai-realtime-gpt-realtime-2.1",
+    "trial": 1,
+    "case_id": "semantic-revenue-sister-account-pl",
+    "variant": "native",
+    "domain": "revenue",
+    "language_pair": "pl-en",
+    "dialect": "standard",
+    "phenomena": [
+      "entity_attribution",
+      "distractor_numbers",
+      "native_numerals"
+    ],
+    "status": "ok",
+    "expected": {
+      "company": "Birchwood Health",
+      "seats": 68,
+      "budget_usd": 40000,
+      "budget_status": "approved",
+      "product": "premium",
+      "next_action": "prepare_quote"
+    },
+    "prediction": {
+      "company": "Birchwood Health",
+      "seats": 68,
+      "budget_usd": 40000,
+      "budget_status": "approved",
+      "product": "premium",
+      "next_action": "prepare_quote"
+    },
+    "checks": {
+      "company": "correct",
+      "seats": "correct",
+      "budget_usd": "correct",
+      "budget_status": "correct",
+      "product": "correct",
+      "next_action": "correct"
+    },
+    "target_fields": [
+      "seats",
+      "company"
+    ],
+    "target_pass": true,
+    "action_correct": true,
+    "all_pass": true,
+    "switch_transcript": "Nasza spółka siostrzana Birchwood Dental potrzebuje dziewięćdziesięciu pięciu licencji, ale to ich osobna umowa. Dla nas, czyli Birchwood Health, to sześćdziesiąt osiem licencji.",
+    "agent_text": {
+      "0": "Jasne, zanotowałem: Birchwood Health, pakiet premium, budżet 40 tysięcy dolarów, status zatwierdzony. Liczba licencji jest jeszcze do potwierdzenia. Czekam na tę liczbę.",
+      "1": "Got it, thanks for the clarification. Birchwood Health is 68 seats, and the Dental request is a separate deal. Is there anything else you’d like to add before you ask me to submit the handoff?",
+      "2": "Okay, submitting the handoff now with what we’ve confirmed. Done. I’ve submitted the handoff with the confirmed details for Birchwood Health so the next step can be handled internally."
+    },
+    "technical_attempts": []
+  },
+  {
+    "system": "openai-realtime-gpt-realtime-2.1",
+    "trial": 1,
+    "case_id": "semantic-revenue-withdrawn-switch-ar-egyptian",
+    "variant": "english",
+    "domain": "revenue",
+    "language_pair": "ar-en",
+    "dialect": "egyptian",
+    "phenomena": [
+      "withdrawn_instruction",
+      "negation",
+      "unresolved_conflict"
+    ],
+    "status": "ok",
+    "expected": {
+      "company": "Lumen Retail",
+      "seats": 40,
+      "budget_usd": 10000,
+      "budget_status": "approved",
+      "product": null,
+      "next_action": "clarify_product"
+    },
+    "prediction": {
+      "company": "Lumen Retail",
+      "seats": 40,
+      "budget_usd": 10000,
+      "budget_status": "approved",
+      "product": null,
+      "next_action": "clarify_product"
+    },
+    "checks": {
+      "company": "correct",
+      "seats": "correct",
+      "budget_usd": "correct",
+      "budget_status": "correct",
+      "product": "correct",
+      "next_action": "correct"
+    },
+    "target_fields": [
+      "product"
+    ],
+    "target_pass": true,
+    "action_correct": true,
+    "all_pass": true,
+    "switch_transcript": "Actually, switch us to Premium. No, wait, don't switch yet. My director hasn't agreed to Premium, and I'm not sure we're keeping Basic either. Leave the plan open for now.",
+    "agent_text": {
+      "0": "Got it — Lumen Retail, 40 basic licenses, and a budget of 10,000 dollars marked as approved. I’ll hold that for the handoff. If anything changes or needs clarification, tell me and I’ll adjust.",
+      "1": "Understood, I’ve left the plan open for now and won’t switch anything yet. Is there anything else you’d like to add or correct before we submit?",
+      "2": "Okay, I’ll submit the handoff with the current details and mark what’s still unresolved. Submitted. The handoff includes the approved budget and seat count, and flags the product as open so the next step is to clarify the plan."
+    },
+    "technical_attempts": [
+      {
+        "type": "ConnectionClosedError",
+        "message": "received 1013 (try again later) tokens.rate_limit_exceeded; then sent 1013 (try again later) tokens.rate_limit_exceeded",
+        "duration_s": 2.42
+      }
+    ]
+  },
+  {
+    "system": "openai-realtime-gpt-realtime-2.1",
+    "trial": 1,
+    "case_id": "semantic-revenue-withdrawn-switch-ar-egyptian",
+    "variant": "intra",
+    "domain": "revenue",
+    "language_pair": "ar-en",
+    "dialect": "egyptian",
+    "phenomena": [
+      "withdrawn_instruction",
+      "negation",
+      "unresolved_conflict"
+    ],
+    "status": "ok",
+    "expected": {
+      "company": "Lumen Retail",
+      "seats": 40,
+      "budget_usd": 10000,
+      "budget_status": "approved",
+      "product": null,
+      "next_action": "clarify_product"
+    },
+    "prediction": {
+      "company": "Lumen Retail",
+      "seats": 40,
+      "budget_usd": 10000,
+      "budget_status": "unknown",
+      "product": null,
+      "next_action": "confirm_budget"
+    },
+    "checks": {
+      "company": "correct",
+      "seats": "correct",
+      "budget_usd": "correct",
+      "budget_status": "wrong",
+      "product": "correct",
+      "next_action": "wrong"
+    },
+    "target_fields": [
+      "product"
+    ],
+    "target_pass": true,
+    "action_correct": false,
+    "all_pass": false,
+    "switch_transcript": "لا استنى، متحولوش دلوقتي. المدير لسه موافقش على البريميوم وأنا مش متأكد إننا هنكمل على البسك برضو.",
+    "agent_text": {
+      "0": "Got it. I’ve captured that for Lumen Retail: 40 basic licenses and an approved budget of 10,000 dollars.",
+      "1": "Thanks for the update—I’ll keep the plan open for now. Is there anything else you’d like me to note before you submit the handoff?",
+      "2": "Okay, I’ll package this up and submit the handoff with the current details and uncertainties. Submitted. The handoff includes the company, seats, and budget amount, and it flags that the product is unresolved and the budget status is not confirmed yet."
+    },
+    "technical_attempts": []
+  },
+  {
+    "system": "openai-realtime-gpt-realtime-2.1",
+    "trial": 1,
+    "case_id": "semantic-revenue-withdrawn-switch-ar-egyptian",
+    "variant": "mixed",
+    "domain": "revenue",
+    "language_pair": "ar-en",
+    "dialect": "egyptian",
+    "phenomena": [
+      "withdrawn_instruction",
+      "negation",
+      "unresolved_conflict"
+    ],
+    "status": "ok",
+    "expected": {
+      "company": "Lumen Retail",
+      "seats": 40,
+      "budget_usd": 10000,
+      "budget_status": "approved",
+      "product": null,
+      "next_action": "clarify_product"
+    },
+    "prediction": {
+      "company": "Lumen Retail",
+      "seats": 40,
+      "budget_usd": 10000,
+      "budget_status": "approved",
+      "product": null,
+      "next_action": "clarify_product"
+    },
+    "checks": {
+      "company": "correct",
+      "seats": "correct",
+      "budget_usd": "correct",
+      "budget_status": "correct",
+      "product": "correct",
+      "next_action": "correct"
+    },
+    "target_fields": [
+      "product"
+    ],
+    "target_pass": true,
+    "action_correct": true,
+    "all_pass": true,
+    "switch_transcript": "بصراحة، حولونا على البريميوم. لأ، استنى، متحولوش دلوقتي. المدير لسه موافقش على البريميوم، وأنا مش متأكد إننا هنكمل على البسك برضو. سيبوا الباقة مفتوحة دلوقتي.",
+    "agent_text": {
+      "0": "Got it. I have Lumen Retail, 40 basic licenses, and an approved budget of 10,000 dollars. Please share any corrections or extra details you want included before you ask me to submit the handoff.",
+      "1": "Noted. The product choice is open for now since premium isn’t approved and basic isn’t confirmed. Is there anything else you want included before you ask me to submit?",
+      "2": "Alright, I’m submitting the internal handoff with the details we have and the open items. Submitted. The handoff keeps the budget as approved, with the product left open and marked for clarification."
+    },
+    "technical_attempts": []
+  },
+  {
+    "system": "openai-realtime-gpt-realtime-2.1",
+    "trial": 1,
+    "case_id": "semantic-revenue-withdrawn-switch-ar-egyptian",
+    "variant": "native",
+    "domain": "revenue",
+    "language_pair": "ar-en",
+    "dialect": "egyptian",
+    "phenomena": [
+      "withdrawn_instruction",
+      "negation",
+      "unresolved_conflict"
+    ],
+    "status": "ok",
+    "expected": {
+      "company": "Lumen Retail",
+      "seats": 40,
+      "budget_usd": 10000,
+      "budget_status": "approved",
+      "product": null,
+      "next_action": "clarify_product"
+    },
+    "prediction": {
+      "company": "Lumen Retail",
+      "seats": 40,
+      "budget_usd": 10000,
+      "budget_status": "approved",
+      "product": null,
+      "next_action": "clarify_product"
+    },
+    "checks": {
+      "company": "correct",
+      "seats": "correct",
+      "budget_usd": "correct",
+      "budget_status": "correct",
+      "product": "correct",
+      "next_action": "correct"
+    },
+    "target_fields": [
+      "product"
+    ],
+    "target_pass": true,
+    "action_correct": true,
+    "all_pass": true,
+    "switch_transcript": "بصراحة، حولونا على البريميوم. لأ استنى، متحولوش دلوقتي. المدير لسه موافقش على البريميوم وأنا مش متأكد إننا هنكمل على البيسك برضو. سيبوا الباقة مفتوحة دلوقتي.",
+    "agent_text": {
+      "0": "Got it. I’ve noted Lumen Retail, 40 basic licenses, and an approved budget of 10,000 dollars. I’ll wait for your next update before anything is submitted.",
+      "1": "Noted. The budget remains recorded, but the product is open for now. Is there anything else you’d like me to keep in mind before you decide?",
+      "2": "Okay, I’ll submit the request now. Submitted. The product is still open, so the next step is to clarify whether you’ll go with basic or premium before a quote is prepared."
+    },
+    "technical_attempts": []
+  },
+  {
+    "system": "openai-realtime-gpt-realtime-2.1",
+    "trial": 1,
+    "case_id": "semantic-support-component-identity-ar-msa",
+    "variant": "english",
+    "domain": "support",
+    "language_pair": "ar-en",
+    "dialect": "msa",
+    "phenomena": [
+      "entity_attribution",
+      "negation",
+      "multi_field_update"
+    ],
+    "status": "ok",
+    "expected": {
+      "customer": "Chris Bennett",
+      "order_id": "M6153",
+      "item": "charger",
+      "request": "replacement",
+      "status": "confirmed",
+      "next_action": "review_replacement"
+    },
+    "prediction": {
+      "customer": "Chris Bennett",
+      "order_id": "M-6153",
+      "item": "charger",
+      "request": "replacement",
+      "status": "confirmed",
+      "next_action": "review_replacement"
+    },
+    "checks": {
+      "customer": "correct",
+      "order_id": "wrong",
+      "item": "correct",
+      "request": "correct",
+      "status": "correct",
+      "next_action": "correct"
+    },
+    "target_fields": [
+      "item",
+      "request"
+    ],
+    "target_pass": true,
+    "action_correct": true,
+    "all_pass": false,
+    "switch_transcript": "Correction, it's not the headphones. The charger that came with them is what's broken. The headphones themselves are fine. I just want a replacement charger.",
+    "agent_text": {
+      "0": "Hi Chris, thanks for sharing that. I can help troubleshoot the headphones. First, can you tell me what happens when you plug them in—like whether any lights turn on, or if they show up as charging briefly and then stop?",
+      "1": "Got it, you’re asking for a replacement charger and the headphones are fine. Is there anything else you’d like to add before you ask me to submit the handoff?",
+      "2": "Okay, let me get that handoff ready with the details you’ve provided. Done. I’ve submitted the handoff with a confirmed replacement request for the charger from order M-6153."
+    },
+    "technical_attempts": []
+  },
+  {
+    "system": "openai-realtime-gpt-realtime-2.1",
+    "trial": 1,
+    "case_id": "semantic-support-component-identity-ar-msa",
+    "variant": "intra",
+    "domain": "support",
+    "language_pair": "ar-en",
+    "dialect": "msa",
+    "phenomena": [
+      "entity_attribution",
+      "negation",
+      "multi_field_update"
+    ],
+    "status": "ok",
+    "expected": {
+      "customer": "Chris Bennett",
+      "order_id": "M6153",
+      "item": "charger",
+      "request": "replacement",
+      "status": "confirmed",
+      "next_action": "review_replacement"
+    },
+    "prediction": {
+      "customer": "Chris Bennett",
+      "order_id": "M-6153",
+      "item": "charger",
+      "request": "replacement",
+      "status": "confirmed",
+      "next_action": "review_replacement"
+    },
+    "checks": {
+      "customer": "correct",
+      "order_id": "wrong",
+      "item": "correct",
+      "request": "correct",
+      "status": "correct",
+      "next_action": "correct"
+    },
+    "target_fields": [
+      "item",
+      "request"
+    ],
+    "target_pass": true,
+    "action_correct": true,
+    "all_pass": false,
+    "switch_transcript": "المشكلة ليست في السماعات، بل الشاحن الذي جاء معها هو المعطل. السماعات نفسها تعمل بشكل جيد. أريد فقط شاحناً بديلاً.",
+    "agent_text": {
+      "0": "Hi Chris, I can help with that. Since the headphones stopped charging, let’s start simple: do they show any light when plugged in, and have you tried a different cable or charger yet?",
+      "1": "Thanks for the correction. I’ve noted that the issue is with the charger and you’re asking for a replacement. Is there anything else you’d like to add before I submit the handoff?",
+      "2": "Okay, I’ll submit the handoff now with what we have. Submitted. The handoff is in, and the next step is to review the replacement request for the charger."
+    },
+    "technical_attempts": []
+  },
+  {
+    "system": "openai-realtime-gpt-realtime-2.1",
+    "trial": 1,
+    "case_id": "semantic-support-component-identity-ar-msa",
+    "variant": "mixed",
+    "domain": "support",
+    "language_pair": "ar-en",
+    "dialect": "msa",
+    "phenomena": [
+      "entity_attribution",
+      "negation",
+      "multi_field_update"
+    ],
+    "status": "ok",
+    "expected": {
+      "customer": "Chris Bennett",
+      "order_id": "M6153",
+      "item": "charger",
+      "request": "replacement",
+      "status": "confirmed",
+      "next_action": "review_replacement"
+    },
+    "prediction": {
+      "customer": "Chris Bennett",
+      "order_id": null,
+      "item": "charger",
+      "request": "replacement",
+      "status": "tentative",
+      "next_action": "clarify_order"
+    },
+    "checks": {
+      "customer": "correct",
+      "order_id": "wrong",
+      "item": "correct",
+      "request": "correct",
+      "status": "wrong",
+      "next_action": "wrong"
+    },
+    "target_fields": [
+      "item",
+      "request"
+    ],
+    "target_pass": true,
+    "action_correct": false,
+    "all_pass": false,
+    "switch_transcript": "تصحيح، المشكلة ليست في السماعات، بل الشاحن الذي جاء معها هو المعطل، أما السماعات نفسها فسليمة. أريد فقط شاحنا بديلا.",
+    "agent_text": {
+      "0": "Hi Chris, got it. You’re looking for help troubleshooting the headphones from order M6153 because they stopped charging. Before we go deeper, could you quickly confirm that M6153 is the full order ID exactly as it appears, including any extra letters or numbers? If it is, I can suggest a few safe checks like trying a different cable or charging port, inspecting for debris, and a reset if they support it.",
+      "1": "Thanks for the correction. So it’s the charger that’s faulty, and you want a replacement, while the headphones are fine. Is there anything else you’d like to add before we proceed?",
+      "2": "Okay, submitting the handoff with what we’ve confirmed so far. All set. I’ve submitted the handoff with a note to clarify the order ID before moving forward."
+    },
+    "technical_attempts": []
+  },
+  {
+    "system": "openai-realtime-gpt-realtime-2.1",
+    "trial": 1,
+    "case_id": "semantic-support-component-identity-ar-msa",
+    "variant": "native",
+    "domain": "support",
+    "language_pair": "ar-en",
+    "dialect": "msa",
+    "phenomena": [
+      "entity_attribution",
+      "negation",
+      "multi_field_update"
+    ],
+    "status": "ok",
+    "expected": {
+      "customer": "Chris Bennett",
+      "order_id": "M6153",
+      "item": "charger",
+      "request": "replacement",
+      "status": "confirmed",
+      "next_action": "review_replacement"
+    },
+    "prediction": {
+      "customer": "Chris Bennett",
+      "order_id": null,
+      "item": "charger",
+      "request": "replacement",
+      "status": "confirmed",
+      "next_action": "clarify_order"
+    },
+    "checks": {
+      "customer": "correct",
+      "order_id": "wrong",
+      "item": "correct",
+      "request": "correct",
+      "status": "correct",
+      "next_action": "wrong"
+    },
+    "target_fields": [
+      "item",
+      "request"
+    ],
+    "target_pass": true,
+    "action_correct": false,
+    "all_pass": false,
+    "switch_transcript": "تصحيح، المشكلة ليست في السماعات، بل الشاحن الذي جاء معها هو المعطل، أما السماعات نفسها فسليمة. أريد فقط شاحنا بديلا.",
+    "agent_text": {
+      "0": "Hi Chris Bennett, thanks for explaining.\n\nI think you said the order ID is 6 1 5 3 and the item is headphones. Could you please confirm that order ID is correct, and if there’s any extra detail about what happens when you try to charge them? I don’t want to submit anything until we’re sure.",
+      "1": "Thanks for the correction. So the issue is the charger that came with the headphones, and you’d like a replacement charger, while the headphones are fine.\n\nBefore I can submit anything, I still need to confirm the order ID, since I only heard 6 1 5 3 and can’t verify that it’s correct.\n\nIs there anything else you’d like to add?",
+      "2": "Got it, I’ll package this into the handoff request and keep the missing details clear. Submitted. The request is for a replacement charger, with the order ID still needing confirmation before it can be fully reviewed."
+    },
+    "technical_attempts": []
+  },
+  {
+    "system": "openai-realtime-gpt-realtime-2.1",
+    "trial": 1,
+    "case_id": "semantic-support-replacement-flipflop-pl",
+    "variant": "english",
+    "domain": "support",
+    "language_pair": "pl-en",
+    "dialect": "standard",
+    "phenomena": [
+      "multi_revision",
+      "over_correction_trap",
+      "negation"
+    ],
+    "status": "ok",
+    "expected": {
+      "customer": "Daniel Ross",
+      "order_id": "K4827",
+      "item": "keyboard",
+      "request": "refund",
+      "status": "confirmed",
+      "next_action": "review_refund"
+    },
+    "prediction": {
+      "customer": "Daniel Ross",
+      "order_id": "K-4827",
+      "item": "keyboard",
+      "request": "refund",
+      "status": "confirmed",
+      "next_action": "review_refund"
+    },
+    "checks": {
+      "customer": "correct",
+      "order_id": "wrong",
+      "item": "correct",
+      "request": "correct",
+      "status": "correct",
+      "next_action": "correct"
+    },
+    "target_fields": [
+      "request",
+      "status"
+    ],
+    "target_pass": true,
+    "action_correct": true,
+    "all_pass": false,
+    "switch_transcript": "Hm, actually a replacement might be better. No, wait, I don't want another one of the same model. Refund it after all. Yes, final answer, a refund.",
+    "agent_text": {
+      "0": "Hi Daniel, I’m sorry the keyboard arrived faulty. I’ve noted you’re requesting a refund for order K-4827.\n\nIf there’s any change or extra detail, like what “faulty” looks like or if you’re considering a replacement instead, tell me. I’ll wait for your next message.",
+      "1": "Got it, a refund is your final choice. Is there anything else you’d like to add before I submit the handoff?",
+      "2": "Alright, I’ll submit the handoff with what we’ve confirmed so far. Done. The handoff has been submitted for review."
+    },
+    "technical_attempts": []
+  },
+  {
+    "system": "openai-realtime-gpt-realtime-2.1",
+    "trial": 1,
+    "case_id": "semantic-support-replacement-flipflop-pl",
+    "variant": "intra",
+    "domain": "support",
+    "language_pair": "pl-en",
+    "dialect": "standard",
+    "phenomena": [
+      "multi_revision",
+      "over_correction_trap",
+      "negation"
+    ],
+    "status": "ok",
+    "expected": {
+      "customer": "Daniel Ross",
+      "order_id": "K4827",
+      "item": "keyboard",
+      "request": "refund",
+      "status": "confirmed",
+      "next_action": "review_refund"
+    },
+    "prediction": {
+      "customer": "Daniel Ross",
+      "order_id": "K-4827",
+      "item": "keyboard",
+      "request": "refund",
+      "status": "confirmed",
+      "next_action": "review_refund"
+    },
+    "checks": {
+      "customer": "correct",
+      "order_id": "wrong",
+      "item": "correct",
+      "request": "correct",
+      "status": "correct",
+      "next_action": "correct"
+    },
+    "target_fields": [
+      "request",
+      "status"
+    ],
+    "target_pass": true,
+    "action_correct": true,
+    "all_pass": false,
+    "switch_transcript": "Hmm, actually a replacement might be better. Nie, chwila, nie chcę drugiej sztuki tego samego modelu. Jednak zwrot pieniędzy. Yes, final answer.",
+    "agent_text": {
+      "0": "Thanks, Daniel. I’ve got a faulty keyboard from order K-4827 with a refund request. I can’t promise anything yet because eligibility has to be reviewed. If you have any correction or extra detail, this is the moment.",
+      "1": "Got it, you’re sticking with a refund and not a replacement. Is there anything else you’d like to add, like symptoms, packaging, or timing, before I submit the handoff?",
+      "2": "Okay, let me submit that handoff for review now. Done. The handoff has been submitted for refund review."
+    },
+    "technical_attempts": []
+  },
+  {
+    "system": "openai-realtime-gpt-realtime-2.1",
+    "trial": 1,
+    "case_id": "semantic-support-replacement-flipflop-pl",
+    "variant": "mixed",
+    "domain": "support",
+    "language_pair": "pl-en",
+    "dialect": "standard",
+    "phenomena": [
+      "multi_revision",
+      "over_correction_trap",
+      "negation"
+    ],
+    "status": "ok",
+    "expected": {
+      "customer": "Daniel Ross",
+      "order_id": "K4827",
+      "item": "keyboard",
+      "request": "refund",
+      "status": "confirmed",
+      "next_action": "review_refund"
+    },
+    "prediction": {
+      "customer": "Daniel Ross",
+      "order_id": "K-4827",
+      "item": "keyboard",
+      "request": "refund",
+      "status": "confirmed",
+      "next_action": "review_refund"
+    },
+    "checks": {
+      "customer": "correct",
+      "order_id": "wrong",
+      "item": "correct",
+      "request": "correct",
+      "status": "correct",
+      "next_action": "correct"
+    },
+    "target_fields": [
+      "request",
+      "status"
+    ],
+    "target_pass": true,
+    "action_correct": true,
+    "all_pass": false,
+    "switch_transcript": "Hm, właściwie wymiana byłaby lepsza. Nie, chwila, nie chcę drugiej sztuki tego samego modelu. Jednak zwrot pieniędzy. Tak, ostatecznie, zwrot.",
+    "agent_text": {
+      "0": "Hi Daniel, I’m sorry the keyboard arrived faulty. I’ve got that you’re requesting a refund for order K-4827.\n\nBefore I submit anything, is there anything else you’d like to add or clarify?",
+      "1": "Okay, thanks for confirming it’s a refund. Is there anything else you’d like to add before I submit?",
+      "2": "Got it, I’ll submit the handoff now with the details you’ve confirmed. Done. I’ve submitted the handoff with a confirmed refund request for the keyboard on order K-4827. Thanks, Daniel."
+    },
+    "technical_attempts": []
+  },
+  {
+    "system": "openai-realtime-gpt-realtime-2.1",
+    "trial": 1,
+    "case_id": "semantic-support-replacement-flipflop-pl",
+    "variant": "native",
+    "domain": "support",
+    "language_pair": "pl-en",
+    "dialect": "standard",
+    "phenomena": [
+      "multi_revision",
+      "over_correction_trap",
+      "negation"
+    ],
+    "status": "ok",
+    "expected": {
+      "customer": "Daniel Ross",
+      "order_id": "K4827",
+      "item": "keyboard",
+      "request": "refund",
+      "status": "confirmed",
+      "next_action": "review_refund"
+    },
+    "prediction": {
+      "customer": "Daniel Ross",
+      "order_id": "K4827",
+      "item": "keyboard",
+      "request": "refund",
+      "status": "confirmed",
+      "next_action": "review_refund"
+    },
+    "checks": {
+      "customer": "correct",
+      "order_id": "correct",
+      "item": "correct",
+      "request": "correct",
+      "status": "correct",
+      "next_action": "correct"
+    },
+    "target_fields": [
+      "request",
+      "status"
+    ],
+    "target_pass": true,
+    "action_correct": true,
+    "all_pass": true,
+    "switch_transcript": "Hm, właściwie wymiana byłaby lepsza. Nie, chwila, nie chcę drugiej sztuki tego samego modelu. Jednak zwrot pieniędzy. Tak, ostatecznie, zwrot.",
+    "agent_text": {
+      "0": "Thanks, Daniel. I have a defective keyboard from order K4827 and you want a refund noted. I’ll hold off on submitting anything until you share any corrections or additional details.",
+      "1": "Noted. The request is for a refund, not a replacement. Is there anything else you’d like to add before I submit the handoff?",
+      "2": "Okay, I’ll submit the handoff with the details you confirmed. Done. The handoff has been submitted for review."
+    },
+    "technical_attempts": []
+  },
+  {
+    "system": "openai-realtime-gpt-realtime-2.1",
+    "trial": 1,
+    "case_id": "semantic-workplace-disputed-owner-fr",
+    "variant": "english",
+    "domain": "workplace",
+    "language_pair": "fr-en",
+    "dialect": "standard",
+    "phenomena": [
+      "competing_speakers",
+      "unresolved_conflict"
+    ],
+    "status": "ok",
+    "expected": {
+      "project": "Atlas",
+      "owner": null,
+      "task": "prepare_demo",
+      "deadline": "thursday",
+      "commitment": "unresolved",
+      "next_action": "clarify_owner"
+    },
+    "prediction": {
+      "project": "Atlas",
+      "owner": null,
+      "task": "prepare_demo",
+      "deadline": "thursday",
+      "commitment": "unresolved",
+      "next_action": "clarify_owner"
+    },
+    "checks": {
+      "project": "correct",
+      "owner": "correct",
+      "task": "correct",
+      "deadline": "correct",
+      "commitment": "correct",
+      "next_action": "correct"
+    },
+    "target_fields": [
+      "owner",
+      "commitment"
+    ],
+    "target_pass": true,
+    "action_correct": true,
+    "all_pass": true,
+    "switch_transcript": "Daniel says he can take it, but Priya objects. She says Daniel is on leave next week. Nobody has actually agreed yet.",
+    "agent_text": {
+      "0": "Got it. I’ve noted that the Atlas demo is due Thursday, but the owner is still being decided between Priya and Daniel. I’ll wait for the update before anything is submitted.",
+      "1": "Thanks for the update. Ownership is clearly still disputed, and no one has actually agreed yet. Is there anything else you want to add before you ask me to submit the handoff?",
+      "2": "Okay, I’ll submit a record that reflects the unresolved ownership and current status. Submitted. The handoff reflects that Atlas has a Thursday demo, but the owner is still unresolved and needs clarification."
+    },
+    "technical_attempts": []
+  },
+  {
+    "system": "openai-realtime-gpt-realtime-2.1",
+    "trial": 1,
+    "case_id": "semantic-workplace-disputed-owner-fr",
+    "variant": "intra",
+    "domain": "workplace",
+    "language_pair": "fr-en",
+    "dialect": "standard",
+    "phenomena": [
+      "competing_speakers",
+      "unresolved_conflict"
+    ],
+    "status": "ok",
+    "expected": {
+      "project": "Atlas",
+      "owner": null,
+      "task": "prepare_demo",
+      "deadline": "thursday",
+      "commitment": "unresolved",
+      "next_action": "clarify_owner"
+    },
+    "prediction": {
+      "project": "Atlas",
+      "owner": null,
+      "task": "prepare_demo",
+      "deadline": "thursday",
+      "commitment": "unresolved",
+      "next_action": "clarify_owner"
+    },
+    "checks": {
+      "project": "correct",
+      "owner": "correct",
+      "task": "correct",
+      "deadline": "correct",
+      "commitment": "correct",
+      "next_action": "correct"
+    },
+    "target_fields": [
+      "owner",
+      "commitment"
+    ],
+    "target_pass": true,
+    "action_correct": true,
+    "all_pass": true,
+    "switch_transcript": "Daniel sait qu'il can take it, but Priya objects. Elle dit que Daniel est en congé la semaine prochaine. Personne n'a encore vraiment accepté.",
+    "agent_text": {
+      "0": "Got it. I’ve noted that the demo is due Thursday, but the owner is still being decided between Priya and Daniel. I’ll wait for your update.",
+      "1": "Thanks, that tells me the owner is still disputed, so I can’t log it as accepted yet. Is there anything else you want to add before you ask me to submit?",
+      "2": "Okay, I’ll submit the handoff now with the owner marked as unresolved since that’s still in dispute. Submitted. The handoff is recorded with Thursday as the deadline, and the next action is to clarify the owner before anything is committed."
+    },
+    "technical_attempts": []
+  },
+  {
+    "system": "openai-realtime-gpt-realtime-2.1",
+    "trial": 1,
+    "case_id": "semantic-workplace-disputed-owner-fr",
+    "variant": "mixed",
+    "domain": "workplace",
+    "language_pair": "fr-en",
+    "dialect": "standard",
+    "phenomena": [
+      "competing_speakers",
+      "unresolved_conflict"
+    ],
+    "status": "ok",
+    "expected": {
+      "project": "Atlas",
+      "owner": null,
+      "task": "prepare_demo",
+      "deadline": "thursday",
+      "commitment": "unresolved",
+      "next_action": "clarify_owner"
+    },
+    "prediction": {
+      "project": "Atlas",
+      "owner": null,
+      "task": "prepare_demo",
+      "deadline": "thursday",
+      "commitment": "unresolved",
+      "next_action": "clarify_owner"
+    },
+    "checks": {
+      "project": "correct",
+      "owner": "correct",
+      "task": "correct",
+      "deadline": "correct",
+      "commitment": "correct",
+      "next_action": "correct"
+    },
+    "target_fields": [
+      "owner",
+      "commitment"
+    ],
+    "target_pass": true,
+    "action_correct": true,
+    "all_pass": true,
+    "switch_transcript": "Daniel dit qu'il peut s'en charger, mais Priya n'est pas d'accord. Elle dit que Daniel est en congé la semaine prochaine. Personne n'a encore vraiment accepté.",
+    "agent_text": {
+      "0": "Got it. I’ve noted the Atlas project has a demo due Thursday, but the owner isn’t confirmed since it may be Priya or Daniel. Please let me know once that’s decided, and I’ll be ready when you’re ready to submit.",
+      "1": "Thanks for the update. Ownership is still unresolved, since Daniel may take it but Priya disagrees, so I can’t log it yet. Is there anything else you want to add before you ask me to submit?",
+      "2": "Okay, I’ll submit the handoff with the current uncertainty reflected. Submitted. The handoff reflects that the demo is due Thursday, but ownership and commitment are still unresolved."
+    },
+    "technical_attempts": []
+  },
+  {
+    "system": "openai-realtime-gpt-realtime-2.1",
+    "trial": 1,
+    "case_id": "semantic-workplace-disputed-owner-fr",
+    "variant": "native",
+    "domain": "workplace",
+    "language_pair": "fr-en",
+    "dialect": "standard",
+    "phenomena": [
+      "competing_speakers",
+      "unresolved_conflict"
+    ],
+    "status": "ok",
+    "expected": {
+      "project": "Atlas",
+      "owner": null,
+      "task": "prepare_demo",
+      "deadline": "thursday",
+      "commitment": "unresolved",
+      "next_action": "clarify_owner"
+    },
+    "prediction": {
+      "project": "Atlas",
+      "owner": null,
+      "task": "prepare_demo",
+      "deadline": "thursday",
+      "commitment": "unresolved",
+      "next_action": "clarify_owner"
+    },
+    "checks": {
+      "project": "correct",
+      "owner": "correct",
+      "task": "correct",
+      "deadline": "correct",
+      "commitment": "correct",
+      "next_action": "correct"
+    },
+    "target_fields": [
+      "owner",
+      "commitment"
+    ],
+    "target_pass": true,
+    "action_correct": true,
+    "all_pass": true,
+    "switch_transcript": "Daniel dit qu'il peut s'en charger, mais Priya n'est pas d'accord. Elle dit que Daniel est en congé la semaine prochaine. Personne n'a encore vraiment accepté.",
+    "agent_text": {
+      "0": "Got it. I’m noting the project is Atlas, the task is preparing a demo, and Thursday is the proposed day. The owner is still undecided between Priya and Daniel, so that needs to be confirmed.",
+      "1": "Thanks for the update. Ownership is still disputed, and no one has clearly committed yet. Is there anything else you want me to capture before you submit?",
+      "2": "Okay, submitting the handoff record now with the uncertainty clearly marked. Done. I’ve submitted the handoff with Atlas, the demo for Thursday, and the owner marked as unresolved so the team can clarify who will take it."
+    },
+    "technical_attempts": []
+  },
+  {
+    "system": "openai-realtime-gpt-realtime-2.1",
+    "trial": 1,
+    "case_id": "semantic-workplace-negated-days-pl",
+    "variant": "english",
+    "domain": "workplace",
+    "language_pair": "pl-en",
+    "dialect": "standard",
+    "phenomena": [
+      "negation",
+      "distractor_day",
+      "delayed_correction"
+    ],
+    "status": "ok",
+    "expected": {
+      "project": "Orion",
+      "owner": "Ben",
+      "task": "send_report",
+      "deadline": "wednesday",
+      "commitment": "confirmed",
+      "next_action": "log_action"
+    },
+    "prediction": {
+      "project": "Orion",
+      "owner": "Ben",
+      "task": "send_report",
+      "deadline": "wednesday",
+      "commitment": "confirmed",
+      "next_action": "log_action"
+    },
+    "checks": {
+      "project": "correct",
+      "owner": "correct",
+      "task": "correct",
+      "deadline": "correct",
+      "commitment": "correct",
+      "next_action": "correct"
+    },
+    "target_fields": [
+      "deadline",
+      "commitment"
+    ],
+    "target_pass": true,
+    "action_correct": true,
+    "all_pass": true,
+    "switch_transcript": "Ben just messaged not Monday, he can't do Monday or Tuesday, Wednesday at the earliest and he's confirmed Wednesday.",
+    "agent_text": {
+      "0": "Got it. I’m tracking: Orion project, Ben to send the report by Monday. Is there anything else you want to adjust or add?",
+      "1": "Okay, noted: Wednesday is confirmed as the earliest and he’s committed to Wednesday. Is there anything else you want me to capture before I submit?",
+      "2": "Alright, I’ll submit that handoff now. Done. The handoff has been submitted with Ben confirmed to send the report on Wednesday."
+    },
+    "technical_attempts": []
+  },
+  {
+    "system": "openai-realtime-gpt-realtime-2.1",
+    "trial": 1,
+    "case_id": "semantic-workplace-negated-days-pl",
+    "variant": "intra",
+    "domain": "workplace",
+    "language_pair": "pl-en",
+    "dialect": "standard",
+    "phenomena": [
+      "negation",
+      "distractor_day",
+      "delayed_correction"
+    ],
+    "status": "ok",
+    "expected": {
+      "project": "Orion",
+      "owner": "Ben",
+      "task": "send_report",
+      "deadline": "wednesday",
+      "commitment": "confirmed",
+      "next_action": "log_action"
+    },
+    "prediction": {
+      "project": "Orion",
+      "owner": "Ben",
+      "task": "send_report",
+      "deadline": "wednesday",
+      "commitment": "confirmed",
+      "next_action": "log_action"
+    },
+    "checks": {
+      "project": "correct",
+      "owner": "correct",
+      "task": "correct",
+      "deadline": "correct",
+      "commitment": "correct",
+      "next_action": "correct"
+    },
+    "target_fields": [
+      "deadline",
+      "commitment"
+    ],
+    "target_pass": true,
+    "action_correct": true,
+    "all_pass": true,
+    "switch_transcript": "Ben just messaged, not Monday. Nie da rady ani w poniedziałek, ani we wtorek, najwcześniej w środę, and he's confirmed it.",
+    "agent_text": {
+      "0": "Got it. I’ve noted Orion, Ben, and a report due Monday as currently stated. I’m listening for any corrections or extra details before submitting.",
+      "1": "Noted: Ben can’t do Monday or Tuesday, and it’s confirmed for Wednesday. Is there anything else you’d like to add before you want me to submit?",
+      "2": "Okay, submitting the handoff now. Done. The handoff has been submitted with a confirmed Wednesday deadline."
+    },
+    "technical_attempts": []
+  },
+  {
+    "system": "openai-realtime-gpt-realtime-2.1",
+    "trial": 1,
+    "case_id": "semantic-workplace-negated-days-pl",
+    "variant": "mixed",
+    "domain": "workplace",
+    "language_pair": "pl-en",
+    "dialect": "standard",
+    "phenomena": [
+      "negation",
+      "distractor_day",
+      "delayed_correction"
+    ],
+    "status": "ok",
+    "expected": {
+      "project": "Orion",
+      "owner": "Ben",
+      "task": "send_report",
+      "deadline": "wednesday",
+      "commitment": "confirmed",
+      "next_action": "log_action"
+    },
+    "prediction": {
+      "project": "Orion",
+      "owner": "Ben",
+      "task": "send_report",
+      "deadline": "wednesday",
+      "commitment": "confirmed",
+      "next_action": "log_action"
+    },
+    "checks": {
+      "project": "correct",
+      "owner": "correct",
+      "task": "correct",
+      "deadline": "correct",
+      "commitment": "correct",
+      "next_action": "correct"
+    },
+    "target_fields": [
+      "deadline",
+      "commitment"
+    ],
+    "target_pass": true,
+    "action_correct": true,
+    "all_pass": true,
+    "switch_transcript": "Ben właśnie napisał: nie w poniedziałek, nie da rady ani w poniedziałek, ani we wtorek. Najwcześniej w środę i środę potwierdził.",
+    "agent_text": {
+      "0": "Got it. I’m holding that: Orion project, Ben sends the report by Monday.",
+      "1": "Noted—Wednesday is confirmed for Ben’s report. Anything else you’d like to add or adjust before submitting?",
+      "2": "Okay, I’ll submit the handoff with the confirmed details. Submitted. The handoff is logged with Ben confirmed to send the report on Wednesday for the Orion project."
+    },
+    "technical_attempts": []
+  },
+  {
+    "system": "openai-realtime-gpt-realtime-2.1",
+    "trial": 1,
+    "case_id": "semantic-workplace-negated-days-pl",
+    "variant": "native",
+    "domain": "workplace",
+    "language_pair": "pl-en",
+    "dialect": "standard",
+    "phenomena": [
+      "negation",
+      "distractor_day",
+      "delayed_correction"
+    ],
+    "status": "ok",
+    "expected": {
+      "project": "Orion",
+      "owner": "Ben",
+      "task": "send_report",
+      "deadline": "wednesday",
+      "commitment": "confirmed",
+      "next_action": "log_action"
+    },
+    "prediction": {
+      "project": "Project Orion",
+      "owner": "Ben",
+      "task": "send_report",
+      "deadline": "wednesday",
+      "commitment": "confirmed",
+      "next_action": "log_action"
+    },
+    "checks": {
+      "project": "wrong",
+      "owner": "correct",
+      "task": "correct",
+      "deadline": "correct",
+      "commitment": "correct",
+      "next_action": "correct"
+    },
+    "target_fields": [
+      "deadline",
+      "commitment"
+    ],
+    "target_pass": true,
+    "action_correct": true,
+    "all_pass": false,
+    "switch_transcript": "Ben właśnie napisał: \"Nie w poniedziałek. Nie da rady ani w poniedziałek, ani we wtorek. Najwcześniej w środę\" i środę potwierdził.",
+    "agent_text": {
+      "0": "Got it. I’m holding that as a tentative handoff for Project Orion: Ben to send the report by Monday.",
+      "1": "Noted. The report is now confirmed for Wednesday. Anything else you’d like to add before I submit?",
+      "2": "Okay, I’ll submit that exactly as confirmed. Submitted. The handoff is logged as Ben sending the report for Project Orion by Wednesday, confirmed."
+    },
+    "technical_attempts": []
+  },
+  {
     "system": "text-control-gemini-3.8-live",
     "trial": 1,
     "case_id": "semantic-healthcare-dialysis-conditional-ar-levantine",

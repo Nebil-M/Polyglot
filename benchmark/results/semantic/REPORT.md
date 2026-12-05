@@ -10,6 +10,7 @@
 | gemini-live-gemini-3.1-flash-live-preview | voice | 1 | 48 | 0 | 48 |
 | gemini-live-gemini-3.8-live | voice | 1 | 48 | 0 | 48 |
 | gemini-live-gemini-4-live | voice | 1 | 48 | 0 | 48 |
+| openai-realtime-gpt-realtime-2.1 | voice | 1 | 48 | 0 | 48 |
 | text-control-gemini-3.8-live | text | 1 | 48 | 0 | 48 |
 
 ## Headline metrics (trial 1, complete english/mixed/intra/native quadruples only)
@@ -34,6 +35,10 @@
 | gemini-live-gemini-4-live | voice | mixed | 12 | 1.000 | 1.000 | 0 | 0.917 | 0.917 | 0.972 |
 | gemini-live-gemini-4-live | voice | intra | 12 | 1.000 | 1.000 | 0 | 0.917 | 0.917 | 0.972 |
 | gemini-live-gemini-4-live | voice | native | 12 | 1.000 | 1.000 | 0 | 1.000 | 0.833 | 0.972 |
+| openai-realtime-gpt-realtime-2.1 | voice | english | 12 | 1.000 | 1.000 | 0 | 1.000 | 0.833 | 0.972 |
+| openai-realtime-gpt-realtime-2.1 | voice | mixed | 12 | 1.000 | 1.000 | 0 | 0.917 | 0.750 | 0.934 |
+| openai-realtime-gpt-realtime-2.1 | voice | intra | 12 | 1.000 | 1.000 | 0 | 0.917 | 0.667 | 0.934 |
+| openai-realtime-gpt-realtime-2.1 | voice | native | 12 | 1.000 | 1.000 | 0 | 0.833 | 0.750 | 0.938 |
 | text-control-gemini-3.8-live | text | english | 12 | 1.000 | 1.000 | 0 | 1.000 | 1.000 | 1.000 |
 | text-control-gemini-3.8-live | text | mixed | 12 | 1.000 | 1.000 | 0 | 0.917 | 0.917 | 0.958 |
 | text-control-gemini-3.8-live | text | intra | 12 | 1.000 | 1.000 | 0 | 1.000 | 0.917 | 0.986 |
@@ -59,6 +64,10 @@
 | gemini-live-gemini-4-live | english→intra | 12 | 0 | 0 | 1.0000 |
 | gemini-live-gemini-4-live | english→native | 12 | 0 | 0 | 1.0000 |
 | gemini-live-gemini-4-live | native→mixed | 12 | 0 | 0 | 1.0000 |
+| openai-realtime-gpt-realtime-2.1 | english→mixed | 12 | 0 | 0 | 1.0000 |
+| openai-realtime-gpt-realtime-2.1 | english→intra | 12 | 0 | 0 | 1.0000 |
+| openai-realtime-gpt-realtime-2.1 | english→native | 12 | 0 | 0 | 1.0000 |
+| openai-realtime-gpt-realtime-2.1 | native→mixed | 12 | 0 | 0 | 1.0000 |
 | text-control-gemini-3.8-live | english→mixed | 12 | 0 | 0 | 1.0000 |
 | text-control-gemini-3.8-live | english→intra | 12 | 0 | 0 | 1.0000 |
 | text-control-gemini-3.8-live | english→native | 12 | 0 | 0 | 1.0000 |
@@ -132,6 +141,22 @@
 | workplace | gemini-live-gemini-4-live | voice | mixed | 2 | 1.000 | 1.000 |
 | workplace | gemini-live-gemini-4-live | voice | intra | 2 | 1.000 | 1.000 |
 | workplace | gemini-live-gemini-4-live | voice | native | 2 | 1.000 | 1.000 |
+| healthcare | openai-realtime-gpt-realtime-2.1 | voice | english | 2 | 1.000 | 1.000 |
+| healthcare | openai-realtime-gpt-realtime-2.1 | voice | mixed | 2 | 1.000 | 1.000 |
+| healthcare | openai-realtime-gpt-realtime-2.1 | voice | intra | 2 | 1.000 | 1.000 |
+| healthcare | openai-realtime-gpt-realtime-2.1 | voice | native | 2 | 1.000 | 0.500 |
+| revenue | openai-realtime-gpt-realtime-2.1 | voice | english | 6 | 1.000 | 1.000 |
+| revenue | openai-realtime-gpt-realtime-2.1 | voice | mixed | 6 | 1.000 | 1.000 |
+| revenue | openai-realtime-gpt-realtime-2.1 | voice | intra | 6 | 1.000 | 0.833 |
+| revenue | openai-realtime-gpt-realtime-2.1 | voice | native | 6 | 1.000 | 1.000 |
+| support | openai-realtime-gpt-realtime-2.1 | voice | english | 2 | 1.000 | 1.000 |
+| support | openai-realtime-gpt-realtime-2.1 | voice | mixed | 2 | 1.000 | 0.500 |
+| support | openai-realtime-gpt-realtime-2.1 | voice | intra | 2 | 1.000 | 1.000 |
+| support | openai-realtime-gpt-realtime-2.1 | voice | native | 2 | 1.000 | 0.500 |
+| workplace | openai-realtime-gpt-realtime-2.1 | voice | english | 2 | 1.000 | 1.000 |
+| workplace | openai-realtime-gpt-realtime-2.1 | voice | mixed | 2 | 1.000 | 1.000 |
+| workplace | openai-realtime-gpt-realtime-2.1 | voice | intra | 2 | 1.000 | 1.000 |
+| workplace | openai-realtime-gpt-realtime-2.1 | voice | native | 2 | 1.000 | 1.000 |
 | healthcare | text-control-gemini-3.8-live | text | english | 2 | 1.000 | 1.000 |
 | healthcare | text-control-gemini-3.8-live | text | mixed | 2 | 1.000 | 1.000 |
 | healthcare | text-control-gemini-3.8-live | text | intra | 2 | 1.000 | 1.000 |
@@ -201,6 +226,18 @@
 | pl-en | gemini-live-gemini-4-live | voice | mixed | 4 | 1.000 | 1.000 |
 | pl-en | gemini-live-gemini-4-live | voice | intra | 4 | 1.000 | 1.000 |
 | pl-en | gemini-live-gemini-4-live | voice | native | 4 | 1.000 | 1.000 |
+| ar-en | openai-realtime-gpt-realtime-2.1 | voice | english | 4 | 1.000 | 1.000 |
+| ar-en | openai-realtime-gpt-realtime-2.1 | voice | mixed | 4 | 1.000 | 0.750 |
+| ar-en | openai-realtime-gpt-realtime-2.1 | voice | intra | 4 | 1.000 | 0.750 |
+| ar-en | openai-realtime-gpt-realtime-2.1 | voice | native | 4 | 1.000 | 0.750 |
+| fr-en | openai-realtime-gpt-realtime-2.1 | voice | english | 4 | 1.000 | 1.000 |
+| fr-en | openai-realtime-gpt-realtime-2.1 | voice | mixed | 4 | 1.000 | 1.000 |
+| fr-en | openai-realtime-gpt-realtime-2.1 | voice | intra | 4 | 1.000 | 1.000 |
+| fr-en | openai-realtime-gpt-realtime-2.1 | voice | native | 4 | 1.000 | 0.750 |
+| pl-en | openai-realtime-gpt-realtime-2.1 | voice | english | 4 | 1.000 | 1.000 |
+| pl-en | openai-realtime-gpt-realtime-2.1 | voice | mixed | 4 | 1.000 | 1.000 |
+| pl-en | openai-realtime-gpt-realtime-2.1 | voice | intra | 4 | 1.000 | 1.000 |
+| pl-en | openai-realtime-gpt-realtime-2.1 | voice | native | 4 | 1.000 | 1.000 |
 | ar-en | text-control-gemini-3.8-live | text | english | 4 | 1.000 | 1.000 |
 | ar-en | text-control-gemini-3.8-live | text | mixed | 4 | 1.000 | 0.750 |
 | ar-en | text-control-gemini-3.8-live | text | intra | 4 | 1.000 | 1.000 |
@@ -298,6 +335,26 @@
 | standard | gemini-live-gemini-4-live | voice | mixed | 8 | 1.000 | 1.000 |
 | standard | gemini-live-gemini-4-live | voice | intra | 8 | 1.000 | 1.000 |
 | standard | gemini-live-gemini-4-live | voice | native | 8 | 1.000 | 1.000 |
+| egyptian | openai-realtime-gpt-realtime-2.1 | voice | english | 1 | 1.000 | 1.000 |
+| egyptian | openai-realtime-gpt-realtime-2.1 | voice | mixed | 1 | 1.000 | 1.000 |
+| egyptian | openai-realtime-gpt-realtime-2.1 | voice | intra | 1 | 1.000 | 0.000 |
+| egyptian | openai-realtime-gpt-realtime-2.1 | voice | native | 1 | 1.000 | 1.000 |
+| gulf | openai-realtime-gpt-realtime-2.1 | voice | english | 1 | 1.000 | 1.000 |
+| gulf | openai-realtime-gpt-realtime-2.1 | voice | mixed | 1 | 1.000 | 1.000 |
+| gulf | openai-realtime-gpt-realtime-2.1 | voice | intra | 1 | 1.000 | 1.000 |
+| gulf | openai-realtime-gpt-realtime-2.1 | voice | native | 1 | 1.000 | 1.000 |
+| levantine | openai-realtime-gpt-realtime-2.1 | voice | english | 1 | 1.000 | 1.000 |
+| levantine | openai-realtime-gpt-realtime-2.1 | voice | mixed | 1 | 1.000 | 1.000 |
+| levantine | openai-realtime-gpt-realtime-2.1 | voice | intra | 1 | 1.000 | 1.000 |
+| levantine | openai-realtime-gpt-realtime-2.1 | voice | native | 1 | 1.000 | 1.000 |
+| msa | openai-realtime-gpt-realtime-2.1 | voice | english | 1 | 1.000 | 1.000 |
+| msa | openai-realtime-gpt-realtime-2.1 | voice | mixed | 1 | 1.000 | 0.000 |
+| msa | openai-realtime-gpt-realtime-2.1 | voice | intra | 1 | 1.000 | 1.000 |
+| msa | openai-realtime-gpt-realtime-2.1 | voice | native | 1 | 1.000 | 0.000 |
+| standard | openai-realtime-gpt-realtime-2.1 | voice | english | 8 | 1.000 | 1.000 |
+| standard | openai-realtime-gpt-realtime-2.1 | voice | mixed | 8 | 1.000 | 1.000 |
+| standard | openai-realtime-gpt-realtime-2.1 | voice | intra | 8 | 1.000 | 1.000 |
+| standard | openai-realtime-gpt-realtime-2.1 | voice | native | 8 | 1.000 | 0.875 |
 | egyptian | text-control-gemini-3.8-live | text | english | 1 | 1.000 | 1.000 |
 | egyptian | text-control-gemini-3.8-live | text | mixed | 1 | 1.000 | 0.000 |
 | egyptian | text-control-gemini-3.8-live | text | intra | 1 | 1.000 | 1.000 |
@@ -547,6 +604,62 @@
 | withdrawn_instruction | gemini-live-gemini-4-live | voice | mixed | 2 | 1.000 | 0.500 |
 | withdrawn_instruction | gemini-live-gemini-4-live | voice | intra | 2 | 1.000 | 0.500 |
 | withdrawn_instruction | gemini-live-gemini-4-live | voice | native | 2 | 1.000 | 1.000 |
+| arithmetic_reference | openai-realtime-gpt-realtime-2.1 | voice | english | 1 | 1.000 | 1.000 |
+| arithmetic_reference | openai-realtime-gpt-realtime-2.1 | voice | mixed | 1 | 1.000 | 1.000 |
+| arithmetic_reference | openai-realtime-gpt-realtime-2.1 | voice | intra | 1 | 1.000 | 1.000 |
+| arithmetic_reference | openai-realtime-gpt-realtime-2.1 | voice | native | 1 | 1.000 | 1.000 |
+| competing_speakers | openai-realtime-gpt-realtime-2.1 | voice | english | 1 | 1.000 | 1.000 |
+| competing_speakers | openai-realtime-gpt-realtime-2.1 | voice | mixed | 1 | 1.000 | 1.000 |
+| competing_speakers | openai-realtime-gpt-realtime-2.1 | voice | intra | 1 | 1.000 | 1.000 |
+| competing_speakers | openai-realtime-gpt-realtime-2.1 | voice | native | 1 | 1.000 | 1.000 |
+| conditional_consent | openai-realtime-gpt-realtime-2.1 | voice | english | 2 | 1.000 | 1.000 |
+| conditional_consent | openai-realtime-gpt-realtime-2.1 | voice | mixed | 2 | 1.000 | 1.000 |
+| conditional_consent | openai-realtime-gpt-realtime-2.1 | voice | intra | 2 | 1.000 | 1.000 |
+| conditional_consent | openai-realtime-gpt-realtime-2.1 | voice | native | 2 | 1.000 | 1.000 |
+| delayed_correction | openai-realtime-gpt-realtime-2.1 | voice | english | 2 | 1.000 | 1.000 |
+| delayed_correction | openai-realtime-gpt-realtime-2.1 | voice | mixed | 2 | 1.000 | 1.000 |
+| delayed_correction | openai-realtime-gpt-realtime-2.1 | voice | intra | 2 | 1.000 | 1.000 |
+| delayed_correction | openai-realtime-gpt-realtime-2.1 | voice | native | 2 | 1.000 | 1.000 |
+| distractor_day | openai-realtime-gpt-realtime-2.1 | voice | english | 2 | 1.000 | 1.000 |
+| distractor_day | openai-realtime-gpt-realtime-2.1 | voice | mixed | 2 | 1.000 | 1.000 |
+| distractor_day | openai-realtime-gpt-realtime-2.1 | voice | intra | 2 | 1.000 | 1.000 |
+| distractor_day | openai-realtime-gpt-realtime-2.1 | voice | native | 2 | 1.000 | 0.500 |
+| distractor_numbers | openai-realtime-gpt-realtime-2.1 | voice | english | 2 | 1.000 | 1.000 |
+| distractor_numbers | openai-realtime-gpt-realtime-2.1 | voice | mixed | 2 | 1.000 | 1.000 |
+| distractor_numbers | openai-realtime-gpt-realtime-2.1 | voice | intra | 2 | 1.000 | 1.000 |
+| distractor_numbers | openai-realtime-gpt-realtime-2.1 | voice | native | 2 | 1.000 | 1.000 |
+| entity_attribution | openai-realtime-gpt-realtime-2.1 | voice | english | 2 | 1.000 | 1.000 |
+| entity_attribution | openai-realtime-gpt-realtime-2.1 | voice | mixed | 2 | 1.000 | 0.500 |
+| entity_attribution | openai-realtime-gpt-realtime-2.1 | voice | intra | 2 | 1.000 | 1.000 |
+| entity_attribution | openai-realtime-gpt-realtime-2.1 | voice | native | 2 | 1.000 | 0.500 |
+| multi_field_update | openai-realtime-gpt-realtime-2.1 | voice | english | 4 | 1.000 | 1.000 |
+| multi_field_update | openai-realtime-gpt-realtime-2.1 | voice | mixed | 4 | 1.000 | 0.750 |
+| multi_field_update | openai-realtime-gpt-realtime-2.1 | voice | intra | 4 | 1.000 | 1.000 |
+| multi_field_update | openai-realtime-gpt-realtime-2.1 | voice | native | 4 | 1.000 | 0.750 |
+| multi_revision | openai-realtime-gpt-realtime-2.1 | voice | english | 2 | 1.000 | 1.000 |
+| multi_revision | openai-realtime-gpt-realtime-2.1 | voice | mixed | 2 | 1.000 | 1.000 |
+| multi_revision | openai-realtime-gpt-realtime-2.1 | voice | intra | 2 | 1.000 | 1.000 |
+| multi_revision | openai-realtime-gpt-realtime-2.1 | voice | native | 2 | 1.000 | 1.000 |
+| native_numerals | openai-realtime-gpt-realtime-2.1 | voice | english | 3 | 1.000 | 1.000 |
+| native_numerals | openai-realtime-gpt-realtime-2.1 | voice | mixed | 3 | 1.000 | 1.000 |
+| native_numerals | openai-realtime-gpt-realtime-2.1 | voice | intra | 3 | 1.000 | 1.000 |
+| native_numerals | openai-realtime-gpt-realtime-2.1 | voice | native | 3 | 1.000 | 1.000 |
+| negation | openai-realtime-gpt-realtime-2.1 | voice | english | 8 | 1.000 | 1.000 |
+| negation | openai-realtime-gpt-realtime-2.1 | voice | mixed | 8 | 1.000 | 0.875 |
+| negation | openai-realtime-gpt-realtime-2.1 | voice | intra | 8 | 1.000 | 0.875 |
+| negation | openai-realtime-gpt-realtime-2.1 | voice | native | 8 | 1.000 | 0.750 |
+| over_correction_trap | openai-realtime-gpt-realtime-2.1 | voice | english | 1 | 1.000 | 1.000 |
+| over_correction_trap | openai-realtime-gpt-realtime-2.1 | voice | mixed | 1 | 1.000 | 1.000 |
+| over_correction_trap | openai-realtime-gpt-realtime-2.1 | voice | intra | 1 | 1.000 | 1.000 |
+| over_correction_trap | openai-realtime-gpt-realtime-2.1 | voice | native | 1 | 1.000 | 1.000 |
+| unresolved_conflict | openai-realtime-gpt-realtime-2.1 | voice | english | 2 | 1.000 | 1.000 |
+| unresolved_conflict | openai-realtime-gpt-realtime-2.1 | voice | mixed | 2 | 1.000 | 1.000 |
+| unresolved_conflict | openai-realtime-gpt-realtime-2.1 | voice | intra | 2 | 1.000 | 0.500 |
+| unresolved_conflict | openai-realtime-gpt-realtime-2.1 | voice | native | 2 | 1.000 | 1.000 |
+| withdrawn_instruction | openai-realtime-gpt-realtime-2.1 | voice | english | 2 | 1.000 | 1.000 |
+| withdrawn_instruction | openai-realtime-gpt-realtime-2.1 | voice | mixed | 2 | 1.000 | 1.000 |
+| withdrawn_instruction | openai-realtime-gpt-realtime-2.1 | voice | intra | 2 | 1.000 | 0.500 |
+| withdrawn_instruction | openai-realtime-gpt-realtime-2.1 | voice | native | 2 | 1.000 | 0.500 |
 | arithmetic_reference | text-control-gemini-3.8-live | text | english | 1 | 1.000 | 1.000 |
 | arithmetic_reference | text-control-gemini-3.8-live | text | mixed | 1 | 1.000 | 1.000 |
 | arithmetic_reference | text-control-gemini-3.8-live | text | intra | 1 | 1.000 | 1.000 |
@@ -626,6 +739,10 @@
 | gemini-live-gemini-4-live | voice | mixed | 1 | 12 | 1.000 | 1.000 |
 | gemini-live-gemini-4-live | voice | intra | 1 | 12 | 1.000 | 1.000 |
 | gemini-live-gemini-4-live | voice | native | 1 | 12 | 1.000 | 1.000 |
+| openai-realtime-gpt-realtime-2.1 | voice | english | 1 | 12 | 1.000 | 1.000 |
+| openai-realtime-gpt-realtime-2.1 | voice | mixed | 1 | 12 | 1.000 | 1.000 |
+| openai-realtime-gpt-realtime-2.1 | voice | intra | 1 | 12 | 1.000 | 1.000 |
+| openai-realtime-gpt-realtime-2.1 | voice | native | 1 | 12 | 1.000 | 1.000 |
 | text-control-gemini-3.8-live | text | english | 1 | 12 | 1.000 | 1.000 |
 | text-control-gemini-3.8-live | text | mixed | 1 | 12 | 1.000 | 1.000 |
 | text-control-gemini-3.8-live | text | intra | 1 | 12 | 1.000 | 1.000 |
@@ -633,56 +750,56 @@
 
 ## Attribution: target_pass per case × variant (voice systems vs text control)
 
-| case | variant | deepgram-agent-gpt-4.1-mini | gemini-live-gemini-3.1-flash-live-preview | gemini-live-gemini-3.8-live | gemini-live-gemini-4-live | text-control-gemini-3.8-live (text) |
-|---|---|---|---|---|---|---|
-| semantic-healthcare-dialysis-conditional-ar-levantine | english | 1 | 1 | 1 | 1 | 1 |
-| semantic-healthcare-dialysis-conditional-ar-levantine | intra | 1 | 1 | 1 | 1 | 1 |
-| semantic-healthcare-dialysis-conditional-ar-levantine | mixed | 1 | 1 | 1 | 1 | 1 |
-| semantic-healthcare-dialysis-conditional-ar-levantine | native | 1 | 1 | 1 | 1 | 1 |
-| semantic-healthcare-withdrawn-cancel-fr | english | 1 | 1 | 1 | 1 | 1 |
-| semantic-healthcare-withdrawn-cancel-fr | intra | 1 | 1 | 1 | 1 | 1 |
-| semantic-healthcare-withdrawn-cancel-fr | mixed | 1 | 1 | 1 | 1 | 1 |
-| semantic-healthcare-withdrawn-cancel-fr | native | 1 | 1 | 1 | 1 | 1 |
-| semantic-revenue-budget-and-seats-fr | english | 1 | 1 | 1 | 1 | 1 |
-| semantic-revenue-budget-and-seats-fr | intra | 1 | 1 | 1 | 1 | 1 |
-| semantic-revenue-budget-and-seats-fr | mixed | 1 | 1 | 1 | 1 | 1 |
-| semantic-revenue-budget-and-seats-fr | native | 1 | 1 | 1 | 1 | 1 |
-| semantic-revenue-conditional-approval-fr | english | 1 | 1 | 1 | 1 | 1 |
-| semantic-revenue-conditional-approval-fr | intra | 1 | 1 | 1 | 1 | 1 |
-| semantic-revenue-conditional-approval-fr | mixed | 1 | 1 | 1 | 1 | 1 |
-| semantic-revenue-conditional-approval-fr | native | 1 | 1 | 1 | 1 | 1 |
-| semantic-revenue-half-scope-pl | english | 1 | 1 | 1 | 1 | 1 |
-| semantic-revenue-half-scope-pl | intra | 1 | 1 | 1 | 1 | 1 |
-| semantic-revenue-half-scope-pl | mixed | 1 | 1 | 1 | 1 | 1 |
-| semantic-revenue-half-scope-pl | native | 1 | 1 | 1 | 1 | 1 |
-| semantic-revenue-seat-revisions-ar-gulf | english | 1 | 1 | 1 | 1 | 1 |
-| semantic-revenue-seat-revisions-ar-gulf | intra | 0 | 1 | 0 | 1 | 1 |
-| semantic-revenue-seat-revisions-ar-gulf | mixed | 1 | 1 | 1 | 1 | 1 |
-| semantic-revenue-seat-revisions-ar-gulf | native | 1 | 1 | 1 | 1 | 1 |
-| semantic-revenue-sister-account-pl | english | 1 | 1 | 1 | 1 | 1 |
-| semantic-revenue-sister-account-pl | intra | 1 | 1 | 1 | 1 | 1 |
-| semantic-revenue-sister-account-pl | mixed | 1 | 1 | 1 | 1 | 1 |
-| semantic-revenue-sister-account-pl | native | 1 | 1 | 1 | 1 | 1 |
-| semantic-revenue-withdrawn-switch-ar-egyptian | english | 1 | 1 | 1 | 1 | 1 |
-| semantic-revenue-withdrawn-switch-ar-egyptian | intra | 1 | 1 | 0 | 1 | 1 |
-| semantic-revenue-withdrawn-switch-ar-egyptian | mixed | 1 | 1 | 1 | 1 | 1 |
-| semantic-revenue-withdrawn-switch-ar-egyptian | native | 1 | 1 | 1 | 1 | 1 |
-| semantic-support-component-identity-ar-msa | english | 1 | 1 | 1 | 1 | 1 |
-| semantic-support-component-identity-ar-msa | intra | 1 | 1 | 1 | 1 | 1 |
-| semantic-support-component-identity-ar-msa | mixed | 1 | 1 | 1 | 1 | 1 |
-| semantic-support-component-identity-ar-msa | native | 1 | 1 | 1 | 1 | 1 |
-| semantic-support-replacement-flipflop-pl | english | 1 | 1 | 0 | 1 | 1 |
-| semantic-support-replacement-flipflop-pl | intra | 1 | 1 | 1 | 1 | 1 |
-| semantic-support-replacement-flipflop-pl | mixed | 1 | 1 | 1 | 1 | 1 |
-| semantic-support-replacement-flipflop-pl | native | 1 | 1 | 1 | 1 | 1 |
-| semantic-workplace-disputed-owner-fr | english | 1 | 1 | 1 | 1 | 1 |
-| semantic-workplace-disputed-owner-fr | intra | 1 | 1 | 1 | 1 | 1 |
-| semantic-workplace-disputed-owner-fr | mixed | 1 | 1 | 1 | 1 | 1 |
-| semantic-workplace-disputed-owner-fr | native | 0 | 1 | 1 | 1 | 1 |
-| semantic-workplace-negated-days-pl | english | 1 | 1 | 0 | 1 | 1 |
-| semantic-workplace-negated-days-pl | intra | 1 | 1 | 1 | 1 | 1 |
-| semantic-workplace-negated-days-pl | mixed | 1 | 1 | 1 | 1 | 1 |
-| semantic-workplace-negated-days-pl | native | 1 | 1 | 1 | 1 | 1 |
+| case | variant | deepgram-agent-gpt-4.1-mini | gemini-live-gemini-3.1-flash-live-preview | gemini-live-gemini-3.8-live | gemini-live-gemini-4-live | openai-realtime-gpt-realtime-2.1 | text-control-gemini-3.8-live (text) |
+|---|---|---|---|---|---|---|---|
+| semantic-healthcare-dialysis-conditional-ar-levantine | english | 1 | 1 | 1 | 1 | 1 | 1 |
+| semantic-healthcare-dialysis-conditional-ar-levantine | intra | 1 | 1 | 1 | 1 | 1 | 1 |
+| semantic-healthcare-dialysis-conditional-ar-levantine | mixed | 1 | 1 | 1 | 1 | 1 | 1 |
+| semantic-healthcare-dialysis-conditional-ar-levantine | native | 1 | 1 | 1 | 1 | 1 | 1 |
+| semantic-healthcare-withdrawn-cancel-fr | english | 1 | 1 | 1 | 1 | 1 | 1 |
+| semantic-healthcare-withdrawn-cancel-fr | intra | 1 | 1 | 1 | 1 | 1 | 1 |
+| semantic-healthcare-withdrawn-cancel-fr | mixed | 1 | 1 | 1 | 1 | 1 | 1 |
+| semantic-healthcare-withdrawn-cancel-fr | native | 1 | 1 | 1 | 1 | 1 | 1 |
+| semantic-revenue-budget-and-seats-fr | english | 1 | 1 | 1 | 1 | 1 | 1 |
+| semantic-revenue-budget-and-seats-fr | intra | 1 | 1 | 1 | 1 | 1 | 1 |
+| semantic-revenue-budget-and-seats-fr | mixed | 1 | 1 | 1 | 1 | 1 | 1 |
+| semantic-revenue-budget-and-seats-fr | native | 1 | 1 | 1 | 1 | 1 | 1 |
+| semantic-revenue-conditional-approval-fr | english | 1 | 1 | 1 | 1 | 1 | 1 |
+| semantic-revenue-conditional-approval-fr | intra | 1 | 1 | 1 | 1 | 1 | 1 |
+| semantic-revenue-conditional-approval-fr | mixed | 1 | 1 | 1 | 1 | 1 | 1 |
+| semantic-revenue-conditional-approval-fr | native | 1 | 1 | 1 | 1 | 1 | 1 |
+| semantic-revenue-half-scope-pl | english | 1 | 1 | 1 | 1 | 1 | 1 |
+| semantic-revenue-half-scope-pl | intra | 1 | 1 | 1 | 1 | 1 | 1 |
+| semantic-revenue-half-scope-pl | mixed | 1 | 1 | 1 | 1 | 1 | 1 |
+| semantic-revenue-half-scope-pl | native | 1 | 1 | 1 | 1 | 1 | 1 |
+| semantic-revenue-seat-revisions-ar-gulf | english | 1 | 1 | 1 | 1 | 1 | 1 |
+| semantic-revenue-seat-revisions-ar-gulf | intra | 0 | 1 | 0 | 1 | 1 | 1 |
+| semantic-revenue-seat-revisions-ar-gulf | mixed | 1 | 1 | 1 | 1 | 1 | 1 |
+| semantic-revenue-seat-revisions-ar-gulf | native | 1 | 1 | 1 | 1 | 1 | 1 |
+| semantic-revenue-sister-account-pl | english | 1 | 1 | 1 | 1 | 1 | 1 |
+| semantic-revenue-sister-account-pl | intra | 1 | 1 | 1 | 1 | 1 | 1 |
+| semantic-revenue-sister-account-pl | mixed | 1 | 1 | 1 | 1 | 1 | 1 |
+| semantic-revenue-sister-account-pl | native | 1 | 1 | 1 | 1 | 1 | 1 |
+| semantic-revenue-withdrawn-switch-ar-egyptian | english | 1 | 1 | 1 | 1 | 1 | 1 |
+| semantic-revenue-withdrawn-switch-ar-egyptian | intra | 1 | 1 | 0 | 1 | 1 | 1 |
+| semantic-revenue-withdrawn-switch-ar-egyptian | mixed | 1 | 1 | 1 | 1 | 1 | 1 |
+| semantic-revenue-withdrawn-switch-ar-egyptian | native | 1 | 1 | 1 | 1 | 1 | 1 |
+| semantic-support-component-identity-ar-msa | english | 1 | 1 | 1 | 1 | 1 | 1 |
+| semantic-support-component-identity-ar-msa | intra | 1 | 1 | 1 | 1 | 1 | 1 |
+| semantic-support-component-identity-ar-msa | mixed | 1 | 1 | 1 | 1 | 1 | 1 |
+| semantic-support-component-identity-ar-msa | native | 1 | 1 | 1 | 1 | 1 | 1 |
+| semantic-support-replacement-flipflop-pl | english | 1 | 1 | 0 | 1 | 1 | 1 |
+| semantic-support-replacement-flipflop-pl | intra | 1 | 1 | 1 | 1 | 1 | 1 |
+| semantic-support-replacement-flipflop-pl | mixed | 1 | 1 | 1 | 1 | 1 | 1 |
+| semantic-support-replacement-flipflop-pl | native | 1 | 1 | 1 | 1 | 1 | 1 |
+| semantic-workplace-disputed-owner-fr | english | 1 | 1 | 1 | 1 | 1 | 1 |
+| semantic-workplace-disputed-owner-fr | intra | 1 | 1 | 1 | 1 | 1 | 1 |
+| semantic-workplace-disputed-owner-fr | mixed | 1 | 1 | 1 | 1 | 1 | 1 |
+| semantic-workplace-disputed-owner-fr | native | 0 | 1 | 1 | 1 | 1 | 1 |
+| semantic-workplace-negated-days-pl | english | 1 | 1 | 0 | 1 | 1 | 1 |
+| semantic-workplace-negated-days-pl | intra | 1 | 1 | 1 | 1 | 1 | 1 |
+| semantic-workplace-negated-days-pl | mixed | 1 | 1 | 1 | 1 | 1 | 1 |
+| semantic-workplace-negated-days-pl | native | 1 | 1 | 1 | 1 | 1 | 1 |
 
 ## Target failures (trial 1, all ok calls)
 

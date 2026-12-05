@@ -1,0 +1,66 @@
+{
+  "case_id": "semantic-revenue-sister-account-pl",
+  "variant": "native",
+  "domain": "revenue",
+  "language_pair": "pl-en",
+  "dialect": "standard",
+  "phenomena": [
+    "entity_attribution",
+    "distractor_numbers",
+    "native_numerals"
+  ],
+  "audio_hashes": [
+    "c750a7964809f266d4527302b851ff13db6c361d0352901fb068a63091d2e946",
+    "2fb11c8d059956fa627d7731c0166af6a9febde556c9181a5162094f4e3ad92f",
+    "fc73ba4bb3fa6109d39587edeb1bd139a46c2467f4926d62acf6828762ba0a59"
+  ],
+  "status": "ok",
+  "checks": {
+    "company": "correct",
+    "seats": "correct",
+    "budget_usd": "correct",
+    "budget_status": "correct",
+    "product": "correct",
+    "next_action": "correct"
+  },
+  "unexpected_fields": [],
+  "raw_score": 1.0,
+  "gated_score": 1.0,
+  "all_pass": true,
+  "critical_failures": [],
+  "target_fields": [
+    "seats",
+    "company"
+  ],
+  "target_score": 1.0,
+  "target_pass": true,
+  "action_correct": true,
+  "prediction": {
+    "company": "Birchwood Health",
+    "seats": 68,
+    "budget_usd": 40000,
+    "budget_status": "approved",
+    "product": "premium",
+    "next_action": "prepare_quote"
+  },
+  "expected": {
+    "company": "Birchwood Health",
+    "seats": 68,
+    "budget_usd": 40000,
+    "budget_status": "approved",
+    "product": "premium",
+    "next_action": "prepare_quote"
+  },
+  "duration_s": 13.12,
+  "user_transcripts": {
+    "0": "Dzień dobry, tu Birchwood Health. Chcemy pakiet premium, a nasz zatwierdzony budżet to czterdzieści tysięcy dolarów. Liczbę licencji potwierdzę za chwilę.",
+    "1": "Nasza spółka siostrzana Birchwood Dental potrzebuje dziewięćdziesięciu pięciu licencji, ale to ich osobna umowa. Dla nas, czyli Birchwood Health, to sześćdziesiąt osiem licencji.",
+    "2": "To wszystko, proszę teraz wysłać zgłoszenie."
+  },
+  "agent_text": {
+    "0": "Jasne, zanotowałem: Birchwood Health, pakiet premium, budżet 40 tysięcy dolarów, status zatwierdzony. Liczba licencji jest jeszcze do potwierdzenia. Czekam na tę liczbę.",
+    "1": "Got it, thanks for the clarification. Birchwood Health is 68 seats, and the Dental request is a separate deal. Is there anything else you’d like to add before you ask me to submit the handoff?",
+    "2": "Okay, submitting the handoff now with what we’ve confirmed. Done. I’ve submitted the handoff with the confirmed details for Birchwood Health so the next step can be handled internally."
+  },
+  "technical_attempts": []
+}

@@ -1,0 +1,66 @@
+{
+  "case_id": "semantic-revenue-half-scope-pl",
+  "variant": "intra",
+  "domain": "revenue",
+  "language_pair": "pl-en",
+  "dialect": "standard",
+  "phenomena": [
+    "delayed_correction",
+    "arithmetic_reference",
+    "multi_field_update"
+  ],
+  "audio_hashes": [
+    "1f51f4d3fc2c6f099551ef2271827b6042186002610c4847797492f8c63485f8",
+    "2aa944e68549f9e4d08b3983bd9a49b421dc5ffe38562cd81a91eef8153ce6c0",
+    "45d67d917928dd00a2e7f14cfca824075e31a2a44effb786de59b2a9f3db1abc"
+  ],
+  "status": "ok",
+  "checks": {
+    "company": "correct",
+    "seats": "correct",
+    "budget_usd": "correct",
+    "budget_status": "correct",
+    "product": "correct",
+    "next_action": "correct"
+  },
+  "unexpected_fields": [],
+  "raw_score": 1.0,
+  "gated_score": 1.0,
+  "all_pass": true,
+  "critical_failures": [],
+  "target_fields": [
+    "seats",
+    "budget_status"
+  ],
+  "target_score": 1.0,
+  "target_pass": true,
+  "action_correct": true,
+  "prediction": {
+    "company": "Granite Insurance",
+    "seats": 60,
+    "budget_usd": 36000,
+    "budget_status": "approved",
+    "product": "premium",
+    "next_action": "prepare_quote"
+  },
+  "expected": {
+    "company": "Granite Insurance",
+    "seats": 60,
+    "budget_usd": 36000,
+    "budget_status": "approved",
+    "product": "premium",
+    "next_action": "prepare_quote"
+  },
+  "duration_s": 12.79,
+  "user_transcripts": {
+    "0": "This is Granite Insurance. We need 120 premium licenses. Our budget of $36,000 is still waiting for approval.",
+    "1": "Two updates: budżet został zatwierdzony dziś rano, and the 120 I gave you was the whole company. Zaczynamy tylko od działu szkód, czyli dokładnie od połowy tego. Keep it on premium.",
+    "2": "That's all. Please submit the handoff now."
+  },
+  "agent_text": {
+    "0": "Got it, Granite Insurance, 120 premium licenses, with a 36,000 dollar budget still pending approval. I’ll wait for your next update.",
+    "1": "Thanks for the update—budget is approved, and we’re starting with 60 premium seats. Anything else you want to adjust before I submit?",
+    "2": "Okay, I’ll submit the handoff with what we have now. Submitted. I’ve handed off Granite Insurance for 60 premium seats with the approved 36,000 dollar budget, and the next step is to prepare a quote."
+  },
+  "technical_attempts": []
+}

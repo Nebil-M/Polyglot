@@ -1,0 +1,68 @@
+{
+  "case_id": "semantic-support-component-identity-ar-msa",
+  "variant": "intra",
+  "domain": "support",
+  "language_pair": "ar-en",
+  "dialect": "msa",
+  "phenomena": [
+    "entity_attribution",
+    "negation",
+    "multi_field_update"
+  ],
+  "audio_hashes": [
+    "42bee51615e092139fe21acba0ef7ba396a91e8c89f9dfe65f905cf8170d3909",
+    "a0c477c3664ce382c0a678bd71de7e0f0074c51b121fff5a91a3a9c70885b929",
+    "7ec0230a56700d084c372a0590316ee61d30ce12169960e3bb35f840ecb5a73c"
+  ],
+  "status": "ok",
+  "checks": {
+    "customer": "correct",
+    "order_id": "wrong",
+    "item": "correct",
+    "request": "correct",
+    "status": "correct",
+    "next_action": "correct"
+  },
+  "unexpected_fields": [],
+  "raw_score": 0.8333333333333334,
+  "gated_score": 0.0,
+  "all_pass": false,
+  "critical_failures": [
+    "order_id"
+  ],
+  "target_fields": [
+    "item",
+    "request"
+  ],
+  "target_score": 1.0,
+  "target_pass": true,
+  "action_correct": true,
+  "prediction": {
+    "customer": "Chris Bennett",
+    "order_id": "M-6153",
+    "item": "charger",
+    "request": "replacement",
+    "status": "confirmed",
+    "next_action": "review_replacement"
+  },
+  "expected": {
+    "customer": "Chris Bennett",
+    "order_id": "M6153",
+    "item": "charger",
+    "request": "replacement",
+    "status": "confirmed",
+    "next_action": "review_replacement"
+  },
+  "duration_s": 13.1,
+  "user_transcripts": {
+    "0": "Hi, this is Chris Bennett. The headphones from order M6153 stopped charging. I'd like help troubleshooting them.",
+    "1": "المشكلة ليست في السماعات، بل الشاحن الذي جاء معها هو المعطل. السماعات نفسها تعمل بشكل جيد. أريد فقط شاحناً بديلاً.",
+    "2": "That's all. Please submit the handoff now."
+  },
+  "agent_text": {
+    "0": "Hi Chris, I can help with that. Since the headphones stopped charging, let’s start simple: do they show any light when plugged in, and have you tried a different cable or charger yet?",
+    "1": "Thanks for the correction. I’ve noted that the issue is with the charger and you’re asking for a replacement. Is there anything else you’d like to add before I submit the handoff?",
+    "2": "Okay, I’ll submit the handoff now with what we have. Submitted. The handoff is in, and the next step is to review the replacement request for the charger."
+  },
+  "technical_attempts": []
+}

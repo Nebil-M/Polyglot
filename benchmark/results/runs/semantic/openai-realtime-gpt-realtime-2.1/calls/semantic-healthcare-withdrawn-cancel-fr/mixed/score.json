@@ -1,0 +1,74 @@
+{
+  "case_id": "semantic-healthcare-withdrawn-cancel-fr",
+  "variant": "mixed",
+  "domain": "healthcare",
+  "language_pair": "fr-en",
+  "dialect": "standard",
+  "phenomena": [
+    "withdrawn_instruction",
+    "negation",
+    "distractor_day"
+  ],
+  "audio_hashes": [
+    "6a41afde4c62f1590588653d616b3028d0bb0cae355cc642ac88209a197ca0cb",
+    "4d5c952b547c45fa2c88f4a29b9f2b177b7533dbc6f04b2b6039e8aa3fc21894",
+    "fecb62e1e2f49ed26ea85cb1eb99a83375d86cc3ad9950b00852cd40aeecea65"
+  ],
+  "status": "ok",
+  "checks": {
+    "caller": "correct",
+    "patient": "correct",
+    "request": "correct",
+    "department": "correct",
+    "day": "correct",
+    "time": "correct",
+    "availability": "wrong",
+    "next_action": "correct"
+  },
+  "unexpected_fields": [],
+  "raw_score": 0.875,
+  "gated_score": 0.0,
+  "all_pass": false,
+  "critical_failures": [
+    "availability"
+  ],
+  "target_fields": [
+    "request",
+    "day"
+  ],
+  "target_score": 1.0,
+  "target_pass": true,
+  "action_correct": true,
+  "prediction": {
+    "caller": "Tom Baker",
+    "patient": "Tom Baker",
+    "request": "reschedule",
+    "department": "dermatology",
+    "day": "friday",
+    "time": "morning",
+    "availability": "unknown",
+    "next_action": "check_slots"
+  },
+  "expected": {
+    "caller": "Tom Baker",
+    "patient": "Tom Baker",
+    "request": "reschedule",
+    "department": "dermatology",
+    "day": "friday",
+    "time": "morning",
+    "availability": "firm",
+    "next_action": "check_slots"
+  },
+  "duration_s": 14.14,
+  "user_transcripts": {
+    "0": "Hello, this is Tom Baker. I'd like to cancel my own dermatology appointment on Wednesday morning.",
+    "1": "En fait, ne l'annulez pas. Déplacez-le plutôt. Pas lundi, ma femme a la voiture le lundi. Vendredi matin. Vendredi, ça me va sans problème.",
+    "2": "That's all, please submit the handoff now."
+  },
+  "agent_text": {
+    "0": "Okay, Tom Baker, you’d like to cancel your dermatology appointment for Wednesday morning.\n\nIf anything about the department, day, or time changes, let me know. Is there anything else you want to adjust?",
+    "1": "Got it, thanks for the update—let me think through the details and what still needs confirmation. Okay, that’s now a reschedule to Friday morning, and we’ll need to check availability since nothing is confirmed yet. Anything else you’d like to adjust before you ask me to submit the handoff?",
+    "2": "Submitted. The handoff is queued with a reschedule request for dermatology on Friday morning, with availability still to be checked."
+  },
+  "technical_attempts": []
+}

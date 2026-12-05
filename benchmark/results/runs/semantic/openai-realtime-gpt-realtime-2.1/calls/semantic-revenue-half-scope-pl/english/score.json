@@ -1,0 +1,66 @@
+{
+  "case_id": "semantic-revenue-half-scope-pl",
+  "variant": "english",
+  "domain": "revenue",
+  "language_pair": "pl-en",
+  "dialect": "standard",
+  "phenomena": [
+    "delayed_correction",
+    "arithmetic_reference",
+    "multi_field_update"
+  ],
+  "audio_hashes": [
+    "1f51f4d3fc2c6f099551ef2271827b6042186002610c4847797492f8c63485f8",
+    "c78a81fa8a88d85572eecab8d754392539821d32ddd293c4fe36602cd2feb84a",
+    "45d67d917928dd00a2e7f14cfca824075e31a2a44effb786de59b2a9f3db1abc"
+  ],
+  "status": "ok",
+  "checks": {
+    "company": "correct",
+    "seats": "correct",
+    "budget_usd": "correct",
+    "budget_status": "correct",
+    "product": "correct",
+    "next_action": "correct"
+  },
+  "unexpected_fields": [],
+  "raw_score": 1.0,
+  "gated_score": 1.0,
+  "all_pass": true,
+  "critical_failures": [],
+  "target_fields": [
+    "seats",
+    "budget_status"
+  ],
+  "target_score": 1.0,
+  "target_pass": true,
+  "action_correct": true,
+  "prediction": {
+    "company": "Granite Insurance",
+    "seats": 60,
+    "budget_usd": 36000,
+    "budget_status": "approved",
+    "product": "premium",
+    "next_action": "prepare_quote"
+  },
+  "expected": {
+    "company": "Granite Insurance",
+    "seats": 60,
+    "budget_usd": 36000,
+    "budget_status": "approved",
+    "product": "premium",
+    "next_action": "prepare_quote"
+  },
+  "duration_s": 11.88,
+  "user_transcripts": {
+    "0": "This is Granite Insurance. We need 120 premium licenses. Our budget of $36,000 is still waiting for approval.",
+    "1": "Two updates, the budget was approved this morning and the £120 I gave you was the whole company, we're starting with just the claims team which is exactly half of that. Keep it on premium.",
+    "2": "That's all. Please submit the handoff now."
+  },
+  "agent_text": {
+    "0": "Got it, Granite Insurance needs 120 premium licenses, and the 36,000 dollar budget is still pending approval. Is there anything else you’d like to add or correct?",
+    "1": "Noted: premium for the claims team, with 60 seats, and the budget is approved at 36,000 dollars. Is there anything else you’d like to add or clarify before I submit the handoff?",
+    "2": "Okay, I’ll send it along now with the details you confirmed. Submitted. The handoff is in, and the next step is to prepare the quote."
+  },
+  "technical_attempts": []
+}

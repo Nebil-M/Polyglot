@@ -1,0 +1,68 @@
+{
+  "case_id": "semantic-revenue-withdrawn-switch-ar-egyptian",
+  "variant": "intra",
+  "domain": "revenue",
+  "language_pair": "ar-en",
+  "dialect": "egyptian",
+  "phenomena": [
+    "withdrawn_instruction",
+    "negation",
+    "unresolved_conflict"
+  ],
+  "audio_hashes": [
+    "a6f935ba16c27d1205ca7aed5d1b80598681d84236473dcb96b89c5c040c238f",
+    "6e259951fe97cb3fe3ef343cec08dc61335d4584947fba5ce15a49c0ed180af3",
+    "b495859ddce5d4b969059b90e12bbcc168df92dbe8b3a43397314f6aff0bb6e4"
+  ],
+  "status": "ok",
+  "checks": {
+    "company": "correct",
+    "seats": "correct",
+    "budget_usd": "correct",
+    "budget_status": "wrong",
+    "product": "correct",
+    "next_action": "wrong"
+  },
+  "unexpected_fields": [],
+  "raw_score": 0.6666666666666666,
+  "gated_score": 0.0,
+  "all_pass": false,
+  "critical_failures": [
+    "budget_status",
+    "next_action"
+  ],
+  "target_fields": [
+    "product"
+  ],
+  "target_score": 1.0,
+  "target_pass": true,
+  "action_correct": false,
+  "prediction": {
+    "company": "Lumen Retail",
+    "seats": 40,
+    "budget_usd": 10000,
+    "budget_status": "unknown",
+    "product": null,
+    "next_action": "confirm_budget"
+  },
+  "expected": {
+    "company": "Lumen Retail",
+    "seats": 40,
+    "budget_usd": 10000,
+    "budget_status": "approved",
+    "product": null,
+    "next_action": "clarify_product"
+  },
+  "duration_s": 14.14,
+  "user_transcripts": {
+    "0": "This is Lumen Retail, we need forty basic licenses and our approved budget is ten thousand dollars.",
+    "1": "لا استنى، متحولوش دلوقتي. المدير لسه موافقش على البريميوم وأنا مش متأكد إننا هنكمل على البسك برضو.",
+    "2": "That's all. Please submit the handoff now."
+  },
+  "agent_text": {
+    "0": "Got it. I’ve captured that for Lumen Retail: 40 basic licenses and an approved budget of 10,000 dollars.",
+    "1": "Thanks for the update—I’ll keep the plan open for now. Is there anything else you’d like me to note before you submit the handoff?",
+    "2": "Okay, I’ll package this up and submit the handoff with the current details and uncertainties. Submitted. The handoff includes the company, seats, and budget amount, and it flags that the product is unresolved and the budget status is not confirmed yet."
+  },
+  "technical_attempts": []
+}

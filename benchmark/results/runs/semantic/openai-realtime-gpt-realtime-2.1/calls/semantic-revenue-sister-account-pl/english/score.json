@@ -1,0 +1,66 @@
+{
+  "case_id": "semantic-revenue-sister-account-pl",
+  "variant": "english",
+  "domain": "revenue",
+  "language_pair": "pl-en",
+  "dialect": "standard",
+  "phenomena": [
+    "entity_attribution",
+    "distractor_numbers",
+    "native_numerals"
+  ],
+  "audio_hashes": [
+    "17a1b453d32fe62e0ce45f5805046dc86580010df25bc02080ee12ea61048069",
+    "6b9241fd197ac81e577eb69476cf8dca76cd4acebf1037cee0509c0a4799daa0",
+    "45d67d917928dd00a2e7f14cfca824075e31a2a44effb786de59b2a9f3db1abc"
+  ],
+  "status": "ok",
+  "checks": {
+    "company": "correct",
+    "seats": "correct",
+    "budget_usd": "correct",
+    "budget_status": "correct",
+    "product": "correct",
+    "next_action": "correct"
+  },
+  "unexpected_fields": [],
+  "raw_score": 1.0,
+  "gated_score": 1.0,
+  "all_pass": true,
+  "critical_failures": [],
+  "target_fields": [
+    "seats",
+    "company"
+  ],
+  "target_score": 1.0,
+  "target_pass": true,
+  "action_correct": true,
+  "prediction": {
+    "company": "Birchwood Health",
+    "seats": 68,
+    "budget_usd": 40000,
+    "budget_status": "approved",
+    "product": "premium",
+    "next_action": "prepare_quote"
+  },
+  "expected": {
+    "company": "Birchwood Health",
+    "seats": 68,
+    "budget_usd": 40000,
+    "budget_status": "approved",
+    "product": "premium",
+    "next_action": "prepare_quote"
+  },
+  "duration_s": 11.46,
+  "user_transcripts": {
+    "0": "Hi, this is Birchwood Health. We want Premium, and our approved budget is $40,000—I'll confirm the seat count in a moment.",
+    "1": "Our sister company Birchwood Dental needs 95 seats but that's their own separate contract. For us Birchwood Health it's 68 seats.",
+    "2": "That's all. Please submit the handoff now."
+  },
+  "agent_text": {
+    "0": "Got it, Birchwood Health. Premium, with an approved budget of 40,000 dollars, and you’ll confirm seats next. I’ll wait for that seat count.",
+    "1": "Thanks for that—Birchwood Health is 68 seats, and the dental group is separate. Is there anything else you’d like to add before we submit the handoff?",
+    "2": "Alright, submitting the handoff now. Submitted. The handoff is in, with 68 seats, premium selected, and the budget marked as approved."
+  },
+  "technical_attempts": []
+}

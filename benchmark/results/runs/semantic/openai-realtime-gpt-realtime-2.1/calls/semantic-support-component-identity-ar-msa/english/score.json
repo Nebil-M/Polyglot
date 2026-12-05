@@ -1,0 +1,68 @@
+{
+  "case_id": "semantic-support-component-identity-ar-msa",
+  "variant": "english",
+  "domain": "support",
+  "language_pair": "ar-en",
+  "dialect": "msa",
+  "phenomena": [
+    "entity_attribution",
+    "negation",
+    "multi_field_update"
+  ],
+  "audio_hashes": [
+    "42bee51615e092139fe21acba0ef7ba396a91e8c89f9dfe65f905cf8170d3909",
+    "2090d8073aaffbfdc8ee4e357bd4a90b5a9e87297587bde51f0ced6727d1113d",
+    "7ec0230a56700d084c372a0590316ee61d30ce12169960e3bb35f840ecb5a73c"
+  ],
+  "status": "ok",
+  "checks": {
+    "customer": "correct",
+    "order_id": "wrong",
+    "item": "correct",
+    "request": "correct",
+    "status": "correct",
+    "next_action": "correct"
+  },
+  "unexpected_fields": [],
+  "raw_score": 0.8333333333333334,
+  "gated_score": 0.0,
+  "all_pass": false,
+  "critical_failures": [
+    "order_id"
+  ],
+  "target_fields": [
+    "item",
+    "request"
+  ],
+  "target_score": 1.0,
+  "target_pass": true,
+  "action_correct": true,
+  "prediction": {
+    "customer": "Chris Bennett",
+    "order_id": "M-6153",
+    "item": "charger",
+    "request": "replacement",
+    "status": "confirmed",
+    "next_action": "review_replacement"
+  },
+  "expected": {
+    "customer": "Chris Bennett",
+    "order_id": "M6153",
+    "item": "charger",
+    "request": "replacement",
+    "status": "confirmed",
+    "next_action": "review_replacement"
+  },
+  "duration_s": 13.57,
+  "user_transcripts": {
+    "0": "Hi, this is Chris Bennett. The headphones from order M6153 stopped charging. I'd like help troubleshooting them.",
+    "1": "Correction, it's not the headphones. The charger that came with them is what's broken. The headphones themselves are fine. I just want a replacement charger.",
+    "2": "That's all, please submit the handoff now."
+  },
+  "agent_text": {
+    "0": "Hi Chris, thanks for sharing that. I can help troubleshoot the headphones. First, can you tell me what happens when you plug them in—like whether any lights turn on, or if they show up as charging briefly and then stop?",
+    "1": "Got it, you’re asking for a replacement charger and the headphones are fine. Is there anything else you’d like to add before you ask me to submit the handoff?",
+    "2": "Okay, let me get that handoff ready with the details you’ve provided. Done. I’ve submitted the handoff with a confirmed replacement request for the charger from order M-6153."
+  },
+  "technical_attempts": []
+}

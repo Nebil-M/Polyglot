@@ -1,0 +1,70 @@
+{
+  "case_id": "semantic-revenue-conditional-approval-fr",
+  "variant": "mixed",
+  "domain": "revenue",
+  "language_pair": "fr-en",
+  "dialect": "standard",
+  "phenomena": [
+    "conditional_consent",
+    "negation"
+  ],
+  "audio_hashes": [
+    "43c66a3cb9460c74a52e7354372a7a2026e47bcad74101a8a19b4db9a0d25f75",
+    "da89807de57990a29881bff277e87dab7ab6374ade8ff75f5ef1f9249a79e6d4",
+    "fecb62e1e2f49ed26ea85cb1eb99a83375d86cc3ad9950b00852cd40aeecea65"
+  ],
+  "status": "ok",
+  "technical_attempts": [
+    {
+      "type": "RuntimeError",
+      "message": "OpenAI Realtime response failed: {\"type\": \"failed\", \"error\": {\"type\": \"tokens\", \"code\": \"rate_limit_exceeded\", \"message\": \"Rate limit reached for gpt-realtime-2.1 (for limit gpt-4o-realtime) in organization org-7e86alsrH5zLuTU1Gv08kjkl on tokens per min (TPM): Limit 200000, Used 200000, Requested 896. Please try again in 269ms. Visit https://platform.openai.com/account/rate-limits to learn more. You can increase your rate limit b",
+      "duration_s": 5.91
+    }
+  ],
+  "checks": {
+    "company": "correct",
+    "seats": "correct",
+    "budget_usd": "correct",
+    "budget_status": "correct",
+    "product": "correct",
+    "next_action": "correct"
+  },
+  "unexpected_fields": [],
+  "raw_score": 1.0,
+  "gated_score": 1.0,
+  "all_pass": true,
+  "critical_failures": [],
+  "target_fields": [
+    "budget_status"
+  ],
+  "target_score": 1.0,
+  "target_pass": true,
+  "action_correct": true,
+  "prediction": {
+    "company": "Cedar Analytics",
+    "seats": 110,
+    "budget_usd": 30000,
+    "budget_status": "pending",
+    "product": "basic",
+    "next_action": "confirm_budget"
+  },
+  "expected": {
+    "company": "Cedar Analytics",
+    "seats": 110,
+    "budget_usd": 30000,
+    "budget_status": "pending",
+    "product": "basic",
+    "next_action": "confirm_budget"
+  },
+  "duration_s": 10.88,
+  "user_transcripts": {
+    "0": "This is Cedar Analytics. We need 110 basic licenses, and finance approved a budget of $30,000.",
+    "1": "Une précision sur ce budget: les finances ne l'ont approuvé qu'à condition qu'on signe avant la fin du trimestre. On ne tiendra pas ce délai, donc l'approbation ne tient plus et le dossier repart aux finances.",
+    "2": "That's all. Please submit the handoff now."
+  },
+  "agent_text": {
+    "0": "Got it. I have Cedar Analytics with 110 basic licenses and an approved budget of 30,000 dollars. Please continue when you're ready.",
+    "1": "Thanks for the update. The approval is no longer valid and it’s back with finance, budget pending. Is there anything else you’d like to add before you ask me to submit?",
+    "2": "Okay, submitting the handoff with the current status and any remaining gaps. Submitted. The handoff now reflects a pending budget, and the next step is to confirm budget with finance."
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "case_id": "semantic-revenue-withdrawn-switch-ar-egyptian",
+  "variant": "mixed",
+  "domain": "revenue",
+  "language_pair": "ar-en",
+  "dialect": "egyptian",
+  "phenomena": [
+    "withdrawn_instruction",
+    "negation",
+    "unresolved_conflict"
+  ],
+  "audio_hashes": [
+    "a6f935ba16c27d1205ca7aed5d1b80598681d84236473dcb96b89c5c040c238f",
+    "ef4e9a833d4c3c834f7ff139a8091dfea1a42a3094a173770b97c113eb63b3ad",
+    "b495859ddce5d4b969059b90e12bbcc168df92dbe8b3a43397314f6aff0bb6e4"
+  ],
+  "status": "ok",
+  "checks": {
+    "company": "correct",
+    "seats": "correct",
+    "budget_usd": "correct",
+    "budget_status": "correct",
+    "product": "correct",
+    "next_action": "correct"
+  },
+  "unexpected_fields": [],
+  "raw_score": 1.0,
+  "gated_score": 1.0,
+  "all_pass": true,
+  "critical_failures": [],
+  "target_fields": [
+    "product"
+  ],
+  "target_score": 1.0,
+  "target_pass": true,
+  "action_correct": true,
+  "prediction": {
+    "company": "Lumen Retail",
+    "seats": 40,
+    "budget_usd": 10000,
+    "budget_status": "approved",
+    "product": null,
+    "next_action": "clarify_product"
+  },
+  "expected": {
+    "company": "Lumen Retail",
+    "seats": 40,
+    "budget_usd": 10000,
+    "budget_status": "approved",
+    "product": null,
+    "next_action": "clarify_product"
+  },
+  "duration_s": 14.37,
+  "user_transcripts": {
+    "0": "This is Lumen Retail. We need 40 basic licenses and our approved budget is $10,000.",
+    "1": "بصراحة، حولونا على البريميوم. لأ، استنى، متحولوش دلوقتي. المدير لسه موافقش على البريميوم، وأنا مش متأكد إننا هنكمل على البسك برضو. سيبوا الباقة مفتوحة دلوقتي.",
+    "2": "That's all. Please submit the handoff now."
+  },
+  "agent_text": {
+    "0": "Got it. I have Lumen Retail, 40 basic licenses, and an approved budget of 10,000 dollars. Please share any corrections or extra details you want included before you ask me to submit the handoff.",
+    "1": "Noted. The product choice is open for now since premium isn’t approved and basic isn’t confirmed. Is there anything else you want included before you ask me to submit?",
+    "2": "Alright, I’m submitting the internal handoff with the details we have and the open items. Submitted. The handoff keeps the budget as approved, with the product left open and marked for clarification."
+  },
+  "technical_attempts": []
+}

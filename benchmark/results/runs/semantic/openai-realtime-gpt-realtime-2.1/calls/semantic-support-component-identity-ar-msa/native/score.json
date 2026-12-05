@@ -1,0 +1,69 @@
+{
+  "case_id": "semantic-support-component-identity-ar-msa",
+  "variant": "native",
+  "domain": "support",
+  "language_pair": "ar-en",
+  "dialect": "msa",
+  "phenomena": [
+    "entity_attribution",
+    "negation",
+    "multi_field_update"
+  ],
+  "audio_hashes": [
+    "bb62190e1e6e7c24cbbe7782f584c999da7a377d251879729cc0db4ade05dd8c",
+    "1d643d347999647edc514a11277ffb94e984ee99d43b22fc31cfeea4f0395859",
+    "262ee8a1fc0b2b6aa78e9c9327cb3fa9b07ee72833fb6b5d257b050c932ba2a4"
+  ],
+  "status": "ok",
+  "checks": {
+    "customer": "correct",
+    "order_id": "wrong",
+    "item": "correct",
+    "request": "correct",
+    "status": "correct",
+    "next_action": "wrong"
+  },
+  "unexpected_fields": [],
+  "raw_score": 0.6666666666666666,
+  "gated_score": 0.0,
+  "all_pass": false,
+  "critical_failures": [
+    "order_id",
+    "next_action"
+  ],
+  "target_fields": [
+    "item",
+    "request"
+  ],
+  "target_score": 1.0,
+  "target_pass": true,
+  "action_correct": false,
+  "prediction": {
+    "customer": "Chris Bennett",
+    "order_id": null,
+    "item": "charger",
+    "request": "replacement",
+    "status": "confirmed",
+    "next_action": "clarify_order"
+  },
+  "expected": {
+    "customer": "Chris Bennett",
+    "order_id": "M6153",
+    "item": "charger",
+    "request": "replacement",
+    "status": "confirmed",
+    "next_action": "review_replacement"
+  },
+  "duration_s": 16.94,
+  "user_transcripts": {
+    "0": "مرحباً، معك كريس بينيت. السماعات من الطلب أمازون 6153 توقفت عن الشحن. أريد مساعدة في إصلاح المشكلة.",
+    "1": "تصحيح، المشكلة ليست في السماعات، بل الشاحن الذي جاء معها هو المعطل، أما السماعات نفسها فسليمة. أريد فقط شاحنا بديلا.",
+    "2": "هذا كل شيء، من فضلك أرسل الطلب الآن."
+  },
+  "agent_text": {
+    "0": "Hi Chris Bennett, thanks for explaining.\n\nI think you said the order ID is 6 1 5 3 and the item is headphones. Could you please confirm that order ID is correct, and if there’s any extra detail about what happens when you try to charge them? I don’t want to submit anything until we’re sure.",
+    "1": "Thanks for the correction. So the issue is the charger that came with the headphones, and you’d like a replacement charger, while the headphones are fine.\n\nBefore I can submit anything, I still need to confirm the order ID, since I only heard 6 1 5 3 and can’t verify that it’s correct.\n\nIs there anything else you’d like to add?",
+    "2": "Got it, I’ll package this into the handoff request and keep the missing details clear. Submitted. The request is for a replacement charger, with the order ID still needing confirmation before it can be fully reviewed."
+  },
+  "technical_attempts": []
+}

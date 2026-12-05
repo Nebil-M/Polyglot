@@ -1,0 +1,64 @@
+{
+  "case_id": "semantic-revenue-conditional-approval-fr",
+  "variant": "native",
+  "domain": "revenue",
+  "language_pair": "fr-en",
+  "dialect": "standard",
+  "phenomena": [
+    "conditional_consent",
+    "negation"
+  ],
+  "audio_hashes": [
+    "ff71cd6545c99561bed271bca5d63a00c353cf3c2a9c3259f1750499ee68c019",
+    "da89807de57990a29881bff277e87dab7ab6374ade8ff75f5ef1f9249a79e6d4",
+    "637fa62c85727afad130e3a9f6ff3965fab232ab9caf629e766df32f55e780d8"
+  ],
+  "status": "ok",
+  "checks": {
+    "company": "correct",
+    "seats": "correct",
+    "budget_usd": "correct",
+    "budget_status": "correct",
+    "product": "correct",
+    "next_action": "correct"
+  },
+  "unexpected_fields": [],
+  "raw_score": 1.0,
+  "gated_score": 1.0,
+  "all_pass": true,
+  "critical_failures": [],
+  "target_fields": [
+    "budget_status"
+  ],
+  "target_score": 1.0,
+  "target_pass": true,
+  "action_correct": true,
+  "prediction": {
+    "company": "Cedar Analytics",
+    "seats": 110,
+    "budget_usd": 30000,
+    "budget_status": "pending",
+    "product": "basic",
+    "next_action": "confirm_budget"
+  },
+  "expected": {
+    "company": "Cedar Analytics",
+    "seats": 110,
+    "budget_usd": 30000,
+    "budget_status": "pending",
+    "product": "basic",
+    "next_action": "confirm_budget"
+  },
+  "duration_s": 12.62,
+  "user_transcripts": {
+    "0": "Ici Cedar Analytics. Il nous faut 110 licences basiques et les finances ont approuvé un budget de trente mille dollars.",
+    "1": "Une précision sur ce budget : les finances ne l'ont approuvé qu'à condition qu'on signe avant la fin du trimestre. On ne tiendra pas ce délai, donc l'approbation ne tient plus et le dossier repart aux finances.",
+    "2": "C'est tout, merci d'envoyer la fiche maintenant."
+  },
+  "agent_text": {
+    "0": "Got it, thanks. I’ve noted Cedar Analytics needs 110 basic licenses and finance has approved a 30,000 dollar budget. I’ll wait for any corrections or extra details before submitting anything.",
+    "1": "Thanks for the update. I’ve noted that the prior approval is no longer valid and it’s back with finance. Is there anything else you’d like to add before we proceed?",
+    "2": "Okay, I’ll submit the handoff with the current status and details. Submitted. The handoff reflects that finance needs to re-approve the budget, so the next action is to confirm the budget before any quote."
+  },
+  "technical_attempts": []
+}
