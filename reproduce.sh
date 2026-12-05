@@ -15,10 +15,12 @@ if [ "${1:-}" = "--live" ]; then
     openai-realtime) ARGS=(--system openai-realtime); REV=(--system openai-realtime) ;;  # needs OPENAI_API_KEY
     *) ARGS=(--system gemini-live --model "$SYS"); REV=(--system gemini-live --model "$SYS") ;;
   esac
+  W="${WORKERS:-3}"   # parallel calls per dataset; all datasets run at once (e.g. WORKERS=8 for OpenAI finishes in ~10 min)
   for ds in hard hard_v3 hard_v3b hard_v4; do
-    "$PY" -m benchmark.hard_run "${ARGS[@]}" --dataset benchmark/$ds/cases.json --workers 3
+    "$PY" -m benchmark.hard_run "${ARGS[@]}" --dataset benchmark/$ds/cases.json --workers "$W" &
   done
-  [ ${#REV[@]} -gt 0 ] && "$PY" -m benchmark.revenue_state "${REV[@]}"
+  [ ${#REV[@]} -gt 0 ] && REVENUE_WORKERS="$W" "$PY" -m benchmark.revenue_state "${REV[@]}" &
+  wait
 fi
 
 # Reports read the tracked slim copies (benchmark/runs_slim); --live refreshes them from the full local runs.

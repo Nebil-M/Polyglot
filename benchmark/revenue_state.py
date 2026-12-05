@@ -9,6 +9,7 @@ import argparse
 import asyncio
 import concurrent.futures as futures
 import json
+import os
 import re
 import time
 from copy import deepcopy
@@ -345,10 +346,10 @@ def build_system(args):
                 res = await openai_session(model, prompt, files, TOOLS, respond)
                 return {k: res[k] for k in ("events", "calls", "user_transcripts", "agent_text")}
             return go()
-        return {"label": "openai-realtime-"+model, "replay": replay, "workers": 3}
+        return {"label": "openai-realtime-"+model, "replay": replay, "workers": int(os.environ.get("REVENUE_WORKERS", 3))}
     if args.system == "deepgram":
         def replay(prompt, files, respond): return deepgram_replay(prompt, files, respond)
-        return {"label": "deepgram-agent-"+DEEPGRAM_THINK["model"], "replay": replay, "workers": 3}
+        return {"label": "deepgram-agent-"+DEEPGRAM_THINK["model"], "replay": replay, "workers": int(os.environ.get("REVENUE_WORKERS", 3))}
     def replay(prompt, files, respond): return gemini_replay(args.model, prompt, files, respond)
     return {"label": "gemini-live-"+args.model, "replay": replay, "workers": 1}
 
