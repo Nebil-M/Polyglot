@@ -22,10 +22,11 @@ Key = Tuple[str, str, str]
 
 EXTRACT_PROMPT = """A voice agent heard a phone call and then answered questions about it out loud. Below is a transcript of its spoken answer.
 
-Fill in the JSON using only what the answer says. Do not guess or add anything the answer does not say.
+Fill in the JSON using only what the answer says. Do not guess or add anything the answer does not say, and do not infer the opposite of what it says ("Friday after 2 works" does not mean "Friday before 2 is ruled out").
 - A text or choice part is {{"value": "...", "quote": "<the exact words in the answer that say it>"}}, or null if the answer does not say it.
 - A list part is a list of such objects, one per item, or [] if the answer gives none.
 - A choice part must use one of its allowed values.
+- Name people when the answer makes clear who is meant: if it says "Anna called for herself", the patient is "Anna", quoting "for herself".
 
 Fields:
 {fields}
@@ -37,7 +38,10 @@ Return only JSON with this shape:
 {shape}"""
 
 SAME_PROMPT = """For each item, decide whether the candidate means the same thing as the expected value, for the field described.
-Wording, language and format may differ ("Friday after 2 p.m." = "Fridays from 14:00"). A difference that changes the meaning (another day, person, department or condition) is not the same.
+Wording, language and format may differ ("Friday after 2 p.m." = "Fridays from 14:00"). A reference to the same person counts as the same ("herself" for the caller who is the patient). More or less wording counts as the same when it names the same thing ("find a Friday slot after two" = "the exact Friday time slot"). A difference that changes what someone would do (another day, person or department, or a condition added or dropped) is not the same.
+
+The candidates come from this answer:
+\"\"\"{answer}\"\"\"
 
 {items}
 
@@ -133,7 +137,7 @@ def comparisons(record: CallRecord, extracted: Dict[str, Dict[str, Any]]) -> Lis
     return list(dict.fromkeys(keys))
 
 
-def same_prompt(record: CallRecord, keys: List[Key]) -> str:
+def same_prompt(record: CallRecord, keys: List[Key], answer: str = "") -> str:
     def describe(context: str) -> str:
         field = context.split(".", 1)[0]
         return f"{context} ({record.fields[field].description})"
@@ -141,7 +145,7 @@ def same_prompt(record: CallRecord, keys: List[Key]) -> str:
     items = "\n".join(
         f"{i}. Field: {describe(c)}\n   Expected: {e}\n   Candidate: {x}" for i, (c, e, x) in enumerate(keys, 1)
     )
-    return SAME_PROMPT.format(items=items)
+    return SAME_PROMPT.format(items=items, answer=answer)
 
 
 def label_field(field: str, spec: FieldSpec, expected: dict, got: dict, same: Callable[[str, str, str], bool]) -> FieldScore:
@@ -187,7 +191,7 @@ async def score_once(record: CallRecord, answer: str, ask: Ask) -> ScoreResult:
     keys = comparisons(record, extracted)
     verdicts = {}
     if keys:
-        same_list = (await ask(same_prompt(record, keys))).get("same")
+        same_list = (await ask(same_prompt(record, keys, answer))).get("same")
         if not isinstance(same_list, list) or len(same_list) != len(keys):
             raise ValueError(f"Expected {len(keys)} same/not-same verdicts, got {same_list!r}")
         verdicts = {k: v is True for k, v in zip(keys, same_list)}

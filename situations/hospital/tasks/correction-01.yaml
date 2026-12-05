@@ -3,10 +3,10 @@ notes: Caller corrects cardiology to neurology. In the code-switched call the co
 # Scored fields, with the expected answer for each. Both variants share them.
 expected:
   people: {caller: Anna Kowalska, patient: Anna Kowalska}
-  request: {action: move, details: move an existing appointment}
+  request: {action: move, context: existing appointment}
   department: {value: neurology, status: settled}
   availability: {works: [Friday after 2 p.m.], ruled_out: [Monday], tentative: []}
-  open_questions: {items: [a specific Friday slot after 2 p.m.]}
+  open_questions: {items: [the exact Friday time slot]}
 variants:
   code_switched:
     languages: [en, pl]
