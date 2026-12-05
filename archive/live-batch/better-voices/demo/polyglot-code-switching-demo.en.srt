@@ -1,0 +1,75 @@
+1
+00:00:07,000 --> 00:00:10,515
+[Caller / English] Hang on. The workshop schedule is open on my screen.
+
+2
+00:00:10,515 --> 00:00:13,850
+[Caller / Egyptian Arabic] Go ahead and send the workshop reminder now.
+
+3
+00:00:13,875 --> 00:00:17,308
+[OpenAI Realtime 2.1] Okay, pausing the queue for a moment while we sort this out.
+
+4
+00:00:17,333 --> 00:00:20,475
+[Gemini 4 Live] Got it, holding that action while you check the schedule.
+
+5
+00:00:26,000 --> 00:00:29,515
+[Caller / English] Hang on. The workshop schedule is open on my screen.
+
+6
+00:00:29,515 --> 00:00:32,683
+[Caller / English] Go ahead and send the workshop reminder to Dina now.
+
+7
+00:00:32,708 --> 00:00:35,517
+[OpenAI Realtime 2.1] The reminder is queued to send to Dina.
+
+8
+00:00:35,542 --> 00:00:38,058
+[Gemini 4 Live] Keeping the reminder queued for Dina.
+
+9
+00:00:42,083 --> 00:00:44,978
+[Caller / English] Hang on. I have the group order in front of me.
+
+10
+00:00:44,978 --> 00:00:50,850
+[Caller / Polish] Please remove mayo only from Iga’s sandwich. Leave it on the other two.
+
+11
+00:00:56,375 --> 00:00:59,270
+[Caller / English] Hang on. I have the group order in front of me.
+
+12
+00:00:59,270 --> 00:01:03,558
+[Caller / English] Remove mayo only from Iga’s sandwich. Keep it on the other two.
+
+13
+00:01:03,583 --> 00:01:09,850
+[Eleven Realtime V1 Max] Oh, okay. I will update the order to remove mayo only from Iga’s sandwich.
+
+14
+00:01:13,875 --> 00:01:14,750
+[Caller / English] Hang on.
+
+15
+00:01:14,750 --> 00:01:17,400
+[Caller / Spanish] I’m looking at the order details page.
+
+16
+00:01:17,400 --> 00:01:21,683
+[Caller / Spanish] Just tell me how much I’d get back. Don’t start the return.
+
+17
+00:01:27,208 --> 00:01:30,273
+[Caller / English] Hang on. I’m looking at the order details page.
+
+18
+00:01:30,273 --> 00:01:34,225
+[Caller / English] Only tell me how much I’d get back. Don’t start the return.
+
+19
+00:01:34,250 --> 00:01:37,725
+[Eleven Realtime V1 Max] I have paused the return process for you.

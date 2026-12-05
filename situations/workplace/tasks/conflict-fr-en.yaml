@@ -1,0 +1,14 @@
+task_type: conflict_across_languages
+notes: Conflict case; the caller's second turn is in French in the code-switched call. Audio is Eleven v4. Draft, needs bilingual review.
+expected: {project: Orion, owner: null, task: send_report, deadline: thursday, commitment: unresolved, next_action: clarify_owner}
+variants:
+  code_switched:
+    languages: [en, fr]
+    caller:
+    - For Orion, the report has to go out by Thursday.
+    - Camille dit que c'est Hugo qui s'en charge, et Hugo dit que c'est Camille. Personne n'a été désigné.
+  control:
+    languages: [en]
+    caller:
+    - For Orion, the report has to go out by Thursday.
+    - Camille says Hugo owns it, Hugo says Camille owns it. Nobody has been assigned.

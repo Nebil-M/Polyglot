@@ -1,0 +1,14 @@
+task_type: grounding
+notes: Grounding case; the caller's second turn is in Amharic in the code-switched call. Audio is Eleven v4.
+expected: {customer: Dawit Haile, order_id: null, item: headphones, request: replacement, status: confirmed, next_action: clarify_order}
+variants:
+  code_switched:
+    languages: [en, am]
+    caller:
+    - I'm Dawit Haile. My headphones stopped working, and I want a replacement.
+    - የትዕዛዝ ቁጥሩ አሁን በእጄ የለም።
+  control:
+    languages: [en]
+    caller:
+    - I'm Dawit Haile. My headphones stopped working, and I want a replacement.
+    - I don't have the order number with me right now.
