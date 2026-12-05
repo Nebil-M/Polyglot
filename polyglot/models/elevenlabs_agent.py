@@ -16,6 +16,9 @@ API = "https://api.elevenlabs.io/v1"
 RATE = 16000
 CHUNK_S = 0.1
 TRAILING_SILENCE_S = 2.0
+# Languages the agent may hear besides English, enabled as ElevenLabs language presets.
+# The list is the same for every call, so the control and code-switched calls run on an identical agent.
+LANGUAGES = ("ar", "fr", "pl")
 EVENTS = [
     "conversation_initiation_metadata", "audio", "agent_response", "agent_response_complete",
     "user_transcript", "client_tool_call", "interruption", "ping",
@@ -49,6 +52,7 @@ class ElevenLabsAgentModel(VoiceModel):
                     "asr": {"user_input_audio_format": f"pcm_{RATE}"},
                     "tts": {"agent_output_audio_format": f"pcm_{RATE}"},
                     "conversation": {"client_events": EVENTS},
+                    "language_presets": {language: {"overrides": {}} for language in LANGUAGES},
                 } | ({"realtime_model": self.llm} if realtime else {})
                 response = await http.post("/convai/agents/create", json={"name": "polyglot-eval", "conversation_config": config})
                 response.raise_for_status()
