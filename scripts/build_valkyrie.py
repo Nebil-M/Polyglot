@@ -151,8 +151,9 @@ def main() -> None:
     args = parser.parse_args()
     if args.judge_via == "mock":
         args.judge_model, args.transcribe_model = "mock", "none"
-    if args.out.exists():
-        shutil.rmtree(args.out)
+    for generated in (args.out / "dataset", args.out / "agent"):
+        if generated.exists():
+            shutil.rmtree(generated)
     build_dataset(args, args.out / "dataset")
     build_agent(args.out / "agent")
     print(f"wrote {args.out}/dataset and {args.out}/agent")
