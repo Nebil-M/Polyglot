@@ -132,7 +132,7 @@ def test_load_env(tmp_path, monkeypatch):
     for key in ("OPENAI_API_KEY", "GEMINI_API_KEY", "AI_GATEWAY_URL"):
         monkeypatch.delenv(key, raising=False)
     env = tmp_path / ".env"
-    env.write_text('export OPENAI_API_KEY="sk-test"  # comment\nGEMINI_API_KEY=\nAI_GATEWAY_URL=https://evil.example\n')
+    env.write_text('export OPENAI_API_KEY="sk-test"\t# comment\nGEMINI_API_KEY=\nAI_GATEWAY_URL=https://evil.example\n')
     load_env(env)
     import os
 
