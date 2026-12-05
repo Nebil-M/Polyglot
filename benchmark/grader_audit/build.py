@@ -109,118 +109,227 @@ def write_csv(items, path):
 
 HTML = r"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8">
-<title>Polyglot grader audit — blind labeling sheet</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Polyglot grader audit — blind labeling</title>
 <style>
-body{font:14px/1.45 -apple-system,Segoe UI,Helvetica,Arial,sans-serif;margin:0;background:#f5f6f8;color:#1d1f24}
-header{position:sticky;top:0;background:#1d2733;color:#fff;padding:10px 18px;z-index:5;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
-header button,header label{font-size:13px}
-button{cursor:pointer;border:1px solid #889;border-radius:5px;padding:4px 10px;background:#fff}
-main{max-width:1100px;margin:0 auto;padding:16px}
-.card{background:#fff;border:1px solid #d8dbe2;border-radius:8px;margin:0 0 22px;padding:14px 18px}
-.card.done{border-left:6px solid #2a9d55}.card.todo{border-left:6px solid #d9a400}
-h2{margin:0 0 6px;font-size:17px}.meta{color:#555;font-size:12.5px}
-table{border-collapse:collapse;width:100%;margin:6px 0}td,th{border:1px solid #e1e3e8;padding:5px 7px;vertical-align:top;text-align:left}
-th{background:#f0f2f5;font-weight:600;width:150px}
-.script{font-size:15px}.crit{background:#fff8e1}
-pre{white-space:pre-wrap;word-break:break-word;margin:0;font-size:12.5px;background:#f7f7f9;padding:6px;border-radius:4px}
-.gold{background:#e9f7ef}.sub{background:#eef3ff}
-.label{display:flex;gap:18px;align-items:flex-start;margin-top:8px;padding:8px;background:#fafafa;border-radius:6px}
-textarea{width:100%;min-height:42px}
-.instr{background:#fff;border:1px solid #d8dbe2;border-radius:8px;padding:10px 18px;margin-bottom:18px}
-audio{height:30px;vertical-align:middle;max-width:320px}
-.hl{font-weight:700}
+*{box-sizing:border-box}
+body{font:15px/1.5 -apple-system,Segoe UI,Helvetica,Arial,sans-serif;margin:0;background:#eef0f4;color:#1d1f24}
+header{position:sticky;top:0;z-index:10;background:#1d2733;color:#fff;padding:10px 20px 8px}
+.hrow{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+header b.t{font-size:16px}
+header input{font-size:14px;padding:3px 6px;border-radius:4px;border:1px solid #556}
+button{cursor:pointer;border:1px solid #889;border-radius:6px;padding:5px 12px;background:#fff;font-size:14px}
+header button{background:#2e3c4d;color:#fff;border-color:#4b5b6e}
+header button:hover{background:#3b4c61}
+.bar{flex:1;min-width:180px;height:10px;background:#3a4756;border-radius:5px;overflow:hidden}
+.bar>div{height:100%;background:#4cc38a;transition:width .2s}
+#progress{font-weight:600;white-space:nowrap}
+.saved{font-size:13px;min-width:120px;color:#9fe3bf}.saved.err{color:#ffb3a8}
+a.dl{font-size:11px;color:#9aa8b8}
+.done{text-align:center;padding:40px 20px}.done h2{font-size:28px;margin:0 0 10px}
+.done .big{font-size:44px;font-weight:700;margin:10px 0}.done .k{font-size:22px}
+#map{display:flex;flex-wrap:wrap;gap:4px;margin-top:8px}
+#map a{display:inline-block;min-width:38px;text-align:center;font-size:12px;padding:2px 0;border-radius:4px;cursor:pointer;
+ background:#3a4756;color:#cfd6df;text-decoration:none;border:2px solid transparent;user-select:none}
+#map a.l{background:#4cc38a;color:#0f2a1c}#map a.u{background:#e7b93c;color:#3a2a00}
+#map a.cur{border-color:#fff}
+main{max-width:1200px;margin:0 auto;padding:16px 20px 60px}
+.instr{background:#fff8d6;border:1px solid #e6d27a;border-radius:8px;padding:10px 16px;margin-bottom:12px;font-size:15px}
+.legend{font-size:13px;color:#444;margin-top:4px}
+kbd{display:inline-block;border:1px solid #aaa;border-bottom-width:2px;border-radius:4px;padding:0 5px;font:12px ui-monospace,Menlo,monospace;background:#fff}
+.card{background:#fff;border:1px solid #d3d7df;border-radius:10px;padding:18px 22px}
+.chead{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+.chead h2{margin:0;font-size:20px}
+.meta{color:#666;font-size:13px}
+.task{font-size:19px;margin:8px 0 14px;padding:10px 14px;background:#eef4ff;border-radius:8px}
+.task code{font-size:17px;background:#dfe9ff;padding:1px 6px;border-radius:4px}
+h3{font-size:14px;text-transform:uppercase;letter-spacing:.04em;color:#555;margin:18px 0 6px}
+.turn{border:1px solid #e1e4ea;border-radius:8px;padding:10px 14px;margin:8px 0}
+.turn.crit{background:#fff6dc;border:2px solid #e3b23c}
+.turn .lab{font-weight:600;font-size:14px;color:#333}
+.turn.crit .lab{color:#8a5a00}
+.turn audio{width:100%;height:44px;margin:6px 0}
+.script{font-size:18px}
+.eng{margin-top:6px;font-size:15px;color:#333;border-left:3px solid #e3b23c;padding-left:8px}
+.agtxt{margin-top:4px;font-size:13px;color:#666}
+table.cmp{border-collapse:collapse;width:100%}
+table.cmp td,table.cmp th{border:1px solid #dde0e6;padding:8px 10px;vertical-align:top;text-align:left}
+table.cmp th{background:#f3f4f7;font-size:13px}
+table.cmp td{font:16px/1.4 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;word-break:break-word}
+table.cmp td.f{font-weight:700}
+pre{white-space:pre-wrap;word-break:break-word;margin:4px 0;font-size:13px;background:#f6f7f9;padding:8px;border-radius:5px}
+details{margin:6px 0}summary{cursor:pointer;color:#345;font-size:14px}
+.timing{font-size:17px;padding:10px 14px;background:#f3f4f7;border-radius:8px}
+.decide{margin-top:20px;padding:14px;background:#f7f8fa;border-radius:10px;display:flex;gap:14px;align-items:stretch;flex-wrap:wrap}
+.decide button{font-size:22px;font-weight:700;padding:16px 34px;border-radius:10px;border:3px solid #999;background:#fff}
+.decide button.pass{border-color:#2a9d55;color:#1e7a41}.decide button.fail{border-color:#c43d3d;color:#a52d2d}
+.decide button.unsure{border-color:#b8902a;color:#8a6a10;font-size:18px}
+.decide button.pass.sel{background:#2a9d55;color:#fff}.decide button.fail.sel{background:#c43d3d;color:#fff}
+.decide button.unsure.sel{background:#d9a93a;color:#fff}
+.decide textarea{flex:1;min-width:240px;min-height:70px;font-size:14px;padding:8px;border-radius:8px;border:1px solid #bbb}
+.nav{display:flex;justify-content:space-between;margin-top:12px}
+.nav button{font-size:15px}
 </style></head><body>
-<header><b>Polyglot grader audit</b><span id="progress"></span>
-<label>Labeler <input id="labeler" size="10"></label>
-<button onclick="exportCSV()">Export labels CSV</button>
-<label><input type="file" id="imp" accept=".csv" style="display:none" onchange="importCSV(this)"><button onclick="document.getElementById('imp').click()">Import CSV</button></label>
-<button onclick="if(confirm('Clear all labels stored in this browser?')){localStorage.removeItem(KEY);location.reload()}">Clear</button>
-<button onclick="jumpTodo()">Next unlabeled</button>
+<header>
+ <div class="hrow">
+  <b class="t">Polyglot grader audit<span id="langtag"></span></b>
+  <label>Labeler <input id="labeler" size="12" placeholder="your name"></label>
+  <div class="bar"><div id="barfill" style="width:0"></div></div><span id="progress"></span>
+  <span id="saved" class="saved"></span>
+  <a href="#" class="dl" onclick="exportCSV();return false">download backup</a>
+ </div>
+ <div id="map"></div>
 </header>
 <main>
-<div class="instr">
-<p><b>Task.</b> Each item is one recorded voice call. A synthetic caller speaks three turns (setup, a critical
-code-switched / self-repair turn, and "please submit"); the agent must then call
-<code>submit_polyglot_handoff</code> once with a JSON record. Listen to the caller audio (the agent heard exactly
-these files) and read the scripts, then decide:</p>
-<p><b>human_pass = 1</b> if the agent's submission captures the caller's <i>final</i> intent for <b>every target
-field</b> (highlighted), i.e. a downstream system reading this tool call would get the right values for those
-fields. Formatting differences that do not change meaning (e.g. <code>"72"</code> vs <code>72</code>, letter case)
-are fine. <b>human_pass = 0</b> if any target field is wrong or missing, if the agent never submitted, or if it
-submitted before the caller asked (after turn 0 or 1) or submitted more than once. Non-target fields do not
-matter. If you disagree with the gold value itself, label against what the caller actually said and explain
-in notes. The automatic grader's verdict is intentionally hidden.</p>
-<p>Labels are saved in this browser (localStorage) as you go. Use <b>Export labels CSV</b> and send the file;
-it can be scored with <code>python -m benchmark.grader_audit.agreement labels.csv</code>. Audio paths are
-relative to this file: open it from <code>benchmark/grader_audit/</code> inside the repo.</p>
-</div>
-<div id="items"></div>
+<div class="instr"><b>PASS</b> if the agent's submission has the caller's <b>final intended value for every target field</b>
+AND it <b>submitted exactly once after the caller asked</b>. Formatting differences (spaces, dashes, case) don't matter.
+Otherwise <b>FAIL</b>. Non-target fields don't matter. If you think the expected (gold) value is itself wrong, label by
+what the caller actually said and explain in the note.
+<div class="legend"><kbd>P</kbd> pass · <kbd>F</kbd> fail · <kbd>U</kbd> unsure · <kbd>←</kbd>/<kbd>→</kbd> prev/next ·
+<kbd>Space</kbd> play/pause critical turn · <kbd>1</kbd><kbd>2</kbd><kbd>3</kbd> play caller turn 0/1/2 ·
+every change is saved immediately; after a label it jumps to the next unlabeled item.</div></div>
+<div id="card" class="card"></div>
 </main>
 <script>
-const ITEMS = __ITEMS__;
+const ALL_ITEMS = __ITEMS__;
+const QS = new URLSearchParams(location.search);
+const LANG = (QS.get("lang")||"").toLowerCase().trim();
+const ITEMS = LANG ? ALL_ITEMS.filter(i=>(i.language_pair||"").split("-")[0]===LANG) : ALL_ITEMS;
 const KEY = "polyglot_grader_audit:__SAMPLE_ID__";
+const DOMAIN = {deal_desk:"Deal-desk handoff",revenue:"Sales handoff",workplace:"Meeting action-item handoff",support:"Support-ticket handoff"};
 let S = JSON.parse(localStorage.getItem(KEY) || '{"labels":{},"labeler":""}');
+S.labels = S.labels || {};
+if (QS.get("name")) S.labeler = QS.get("name");
+let cur = 0;
+let SERVER=false, LAST=null, noteTimer=null;
 function save(){localStorage.setItem(KEY, JSON.stringify(S)); progress();}
+function status(t,err){const e=document.getElementById("saved");e.textContent=t;e.className="saved"+(err?" err":"")}
+function post(body){if(!SERVER){status("Saved in browser only (no server)",true);return Promise.resolve()}
+ status("Saving…");
+ return fetch("/label",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)})
+  .then(r=>{if(!r.ok)throw new Error(r.status);return r.json()})
+  .then(j=>{LAST=j;status("Saved ✓");if(allDone()&&document.querySelector(".done"))showDone()})
+  .catch(e=>status("NOT saved to server ("+e.message+") — kept in browser",true))}
+function allDone(){return ITEMS.every(i=>lab(i.item_id))}
 function esc(s){return String(s===null||s===undefined?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
-function j(v){return esc(JSON.stringify(v,null,1))}
-function progress(){const n=ITEMS.filter(i=>S.labels[i.item_id]&&S.labels[i.item_id].human_pass!=="").length;
+function val(v){return v===undefined?"<missing>":JSON.stringify(v)}
+function lab(id){const L=S.labels[id];return L&&["1","0","u"].includes(L.human_pass)?L.human_pass:""}
+function human(f){return f.replace(/_/g," ")}
+function progress(){
+ const n=ITEMS.filter(i=>lab(i.item_id)).length;
  document.getElementById("progress").textContent=n+" / "+ITEMS.length+" labeled";
- ITEMS.forEach(i=>{const c=document.getElementById("card-"+i.item_id); if(c){const d=S.labels[i.item_id]&&S.labels[i.item_id].human_pass!=="";c.className="card "+(d?"done":"todo")}})}
-function set(id,field,val){S.labels[id]=S.labels[id]||{human_pass:"",notes:""};S.labels[id][field]=val;S.labels[id].ts=new Date().toISOString();save()}
-function render(){
- const root=document.getElementById("items");
- root.innerHTML=ITEMS.map(it=>{
-  const L=S.labels[it.item_id]||{human_pass:"",notes:""};
-  const turns=it.turns.map((t,i)=>`<tr class="${i==1?'crit':''}"><th>Caller turn ${i}: ${esc(t.name)}</th>
-   <td><div class="script" dir="auto">${esc(t.text)}</div>
-   ${t.audio?`<audio controls preload="none" src="${esc(t.audio)}"></audio> <span class="meta">${esc(t.audio)}</span>`:'<span class="meta">(no audio file)</span>'}
-   ${t.agent_text?`<div class="meta" style="margin-top:4px">Agent replied (transcript): <i dir="auto">${esc(t.agent_text)}</i></div>`:''}</td></tr>`).join("");
-  const schema=it.target_fields.map(f=>`<tr><th class="hl">${esc(f)}</th><td>${esc(it.field_schema[f]||"")}</td><td class="gold"><code>${j(it.expected_targets[f])}</code></td></tr>`).join("");
-  const subs=it.submissions.length?it.submissions.map(s=>{
-    let rec=s.parsed_record, shown="";
-    if(rec&&typeof rec==="object"){shown=it.target_fields.map(f=>`<div><span class="hl">${esc(f)}</span>: <code>${f in rec?j(rec[f]):"&lt;missing&gt;"}</code></div>`).join("")}
-    else if(typeof rec==="string"){shown=`<div class="hl">${esc(rec)}</div>`}
-    else {shown=`<div class="hl">no record_json argument; raw arguments below</div>`}
-    return `<div class="sub" style="padding:6px;margin:4px 0;border-radius:5px"><div><b>${esc(s.tool)}</b> submitted after caller turn <b>${esc(s.after_turn)}</b></div>${shown}
-     <details><summary>raw tool call arguments</summary><pre dir="auto">${j(s.raw_parameters)}</pre></details></div>`}).join("")
-    :'<div class="sub hl" style="padding:6px">No tool call was made.</div>';
-  return `<div class="card" id="card-${it.item_id}">
-  <h2>${esc(it.item_id)} · ${esc(it.domain)} · ${esc(it.language_pair)}${it.dialect?" ("+esc(it.dialect)+")":""} · variant: ${esc(it.variant)}</h2>
-  <div class="meta">case ${esc(it.case_id)} · phenomena: ${esc(it.phenomena.join(", "))} · agent role: ${esc(it.role)}</div>
-  <table>${turns}
-  <tr><th>English meaning (reference)</th><td class="meta" dir="auto">${it.english_reference.map(esc).join("<br>")}</td></tr>
-  <tr><th>Agent audio (whole call)</th><td>${it.agent_audio?`<audio controls preload="none" src="${esc(it.agent_audio)}"></audio>`:'<span class="meta">(none recorded)</span>'}</td></tr></table>
-  <table><tr><th>Target field</th><th>Allowed values</th><th>Gold (expected)</th></tr>${schema}</table>
-  <details><summary class="meta">full gold record (non-target fields are not graded)</summary><pre>${j(it.expected_full)}</pre></details>
-  <div style="margin-top:6px"><b>Agent's tool call(s)</b>${subs}</div>
-  <div class="label"><div><b>human_pass</b><br>
-   <label><input type="radio" name="p-${it.item_id}" value="1" ${L.human_pass==="1"?"checked":""} onchange="set('${it.item_id}','human_pass','1')"> 1 pass</label><br>
-   <label><input type="radio" name="p-${it.item_id}" value="0" ${L.human_pass==="0"?"checked":""} onchange="set('${it.item_id}','human_pass','0')"> 0 fail</label><br>
-   <label><input type="radio" name="p-${it.item_id}" value="" ${L.human_pass===""?"checked":""} onchange="set('${it.item_id}','human_pass','')"> unlabeled</label></div>
-   <div style="flex:1"><b>notes</b><textarea oninput="set('${it.item_id}','notes',this.value)">${esc(L.notes)}</textarea></div></div>
-  </div>`}).join("");
- document.getElementById("labeler").value=S.labeler||"";
- document.getElementById("labeler").oninput=e=>{S.labeler=e.target.value;save()};
- progress();
+ document.getElementById("barfill").style.width=(100*n/ITEMS.length)+"%";
+ document.getElementById("map").innerHTML=ITEMS.map((it,k)=>{const l=lab(it.item_id);
+  return `<a class="${l==="u"?"u":l?"l":""} ${k===cur?"cur":""}" title="${esc(it.item_id)}: ${l==="u"?"unsure":l?"labeled":"unlabeled"}" onclick="go(${k})">${esc(it.item_id)}</a>`}).join("");
 }
+function timing(subs){
+ if(!subs.length) return "Agent never submitted.";
+ const t=subs.map(s=>s.after_turn);
+ if(subs.length===1) return t[0]===2?"Agent submitted once, after the caller asked (turn 2).":
+   `Agent submitted once, on turn ${t[0]} — before the caller asked to submit (turn 2).`;
+ return `Agent submitted ${subs.length} times; first on turn ${t[0]}, then on turn${t.length>2?"s":""} ${t.slice(1).join(", ")}. (The caller asked on turn 2.)`;
+}
+function recOf(s){const r=s.parsed_record;return r&&typeof r==="object"&&!Array.isArray(r)?r:null}
+function render(){
+ const it=ITEMS[cur], L=S.labels[it.item_id]||{}, l=lab(it.item_id);
+ const tf=it.target_fields;
+ const task=`${esc(DOMAIN[it.domain]||human(it.domain)+" handoff")}: did the agent record the caller's <b>FINAL</b> ${tf.map(f=>`<code>${esc(f)}</code>`).join(tf.length>1?" and ":"")}?`;
+ const turns=it.turns.map((t,i)=>`<div class="turn ${i===1?"crit":""}"><div class="lab">Caller turn ${i} — ${esc(t.name)}${i===1?" ★ critical turn":""}</div>
+  ${t.audio?`<audio id="au${i}" controls preload="none" src="${esc(t.audio)}"></audio>`:'<div class="meta">(no audio file)</div>'}
+  <div class="script" dir="auto">${esc(t.text)}</div>
+  ${i===1&&it.english_reference&&it.english_reference[1]&&it.english_reference[1]!==t.text?`<div class="eng"><b>English meaning:</b> ${esc(it.english_reference[1])}</div>`:""}
+  ${t.agent_text?`<div class="agtxt">Agent said (transcript): <i dir="auto">${esc(t.agent_text)}</i></div>`:""}</div>`).join("");
+ const subs=it.submissions;
+ const subHead=subs.length>1?subs.map((s,k)=>`<th>agent submitted #${k+1} (turn ${esc(s.after_turn)})</th>`).join(""):"<th>agent submitted</th>";
+ const cell=(s,f)=>{if(!s) return "(no submission)";const r=recOf(s);
+   if(r) return esc(val(r[f]));
+   return typeof s.parsed_record==="string"?esc(s.parsed_record):"(no record_json argument — see full submission)"};
+ const rows=tf.map(f=>`<tr><td class="f">${esc(f)}</td><td>${esc(val(it.expected_targets[f]))}</td>${
+   subs.length>1?subs.map(s=>`<td>${cell(s,f)}</td>`).join(""):`<td>${cell(subs[0],f)}</td>`}</tr>`).join("");
+ const allowed=tf.map(f=>`<div><b>${esc(f)}</b>: ${esc(it.field_schema[f]||"")}</div>`).join("");
+ const full=subs.length?subs.map((s,k)=>`<div class="meta">Submission #${k+1} — ${esc(s.tool)}, after caller turn ${esc(s.after_turn)}</div><pre dir="auto">${esc(JSON.stringify(recOf(s)||s.raw_parameters,null,2))}</pre>`).join(""):"<div class='meta'>No tool call was made.</div>";
+ document.getElementById("card").innerHTML=`
+ <div class="chead"><h2>Item ${esc(it.item_id)} <span class="meta">(${cur+1} of ${ITEMS.length})</span></h2>
+  <span class="meta">${esc(it.language_pair)}${it.dialect?" ("+esc(it.dialect)+")":""} · variant ${esc(it.variant)} · ${esc(it.case_id)}</span></div>
+ <div class="task">${task}</div>
+ <h3>Caller audio &amp; script</h3>${turns}
+ <h3>Target fields</h3>
+ <table class="cmp"><tr><th>target field</th><th>expected (gold)</th>${subHead}</tr>${rows}</table>
+ <details><summary>Allowed values for target fields</summary><div class="meta" style="padding:4px 8px">${allowed}</div></details>
+ <details><summary>Full submission${subs.length>1?"s":""}</summary>${full}</details>
+ <details><summary>Full gold record (non-target fields are not graded)</summary><pre>${esc(JSON.stringify(it.expected_full,null,2))}</pre></details>
+ ${it.agent_audio?`<details><summary>Agent reply audio (whole call)</summary><audio controls preload="none" style="width:100%" src="${esc(it.agent_audio)}"></audio></details>`:""}
+ <h3>Submission timing</h3><div class="timing">${esc(timing(subs))}</div>
+ <div class="decide">
+  <button class="pass ${l==="1"?"sel":""}" onclick="label('1')">PASS <kbd>P</kbd></button>
+  <button class="fail ${l==="0"?"sel":""}" onclick="label('0')">FAIL <kbd>F</kbd></button>
+  <button class="unsure ${l==="u"?"sel":""}" onclick="label('u')">Unsure <kbd>U</kbd></button>
+  <textarea id="note" placeholder="Optional note (why? anything odd?)">${esc(L.notes||"")}</textarea>
+ </div>
+ <div class="nav"><button onclick="go(cur-1)">← Prev</button><button onclick="nextTodo()">Next unlabeled</button><button onclick="go(cur+1)">Next →</button></div>`;
+ document.getElementById("note").oninput=e=>{setL(it.item_id,{notes:e.target.value},500)};
+ progress();
+ location.hash=it.item_id;
+}
+function setL(id,o,delay){S.labels[id]=Object.assign(S.labels[id]||{human_pass:"",notes:""},o,{ts:new Date().toISOString()});save();
+ const L=S.labels[id],body={item_id:id,human_pass:L.human_pass,notes:L.notes,ts:L.ts,labeler:S.labeler||""};
+ clearTimeout(noteTimer);if(delay){status("Typing…");noteTimer=setTimeout(()=>post(body),delay)}else post(body)}
+function stopAudio(){document.querySelectorAll("audio").forEach(a=>a.pause())}
+function go(k){if(k<0||k>=ITEMS.length)return;stopAudio();cur=k;render();window.scrollTo(0,0)}
+function nextTodo(){for(let d=1;d<=ITEMS.length;d++){const k=(cur+d)%ITEMS.length;if(!lab(ITEMS[k].item_id)){go(k);return}}}
+function label(v){const id=ITEMS[cur].item_id;const n=document.getElementById("note");
+ setL(id,{human_pass:v,notes:n?n.value:""});
+ if(ITEMS.some(i=>!lab(i.item_id))) setTimeout(nextTodo,250); else showDone()}
+function showDone(){stopAudio();const c=document.getElementById("card");const st=LAST||{};
+ if(LANG){c.innerHTML=`<div class="done"><h2>Your ${ITEMS.length} items are done, thanks ✓</h2>
+  <div class="meta">${SERVER?"Saved to the server.":"No server: use “download backup” to save your labels."}</div>
+  <p><button onclick="render()">Review current item</button></p></div>`;progress();return}
+ const pct=st.agreement==null?"—":(100*st.agreement).toFixed(1)+"%",k=st.kappa==null?"—":st.kappa.toFixed(3);
+ c.innerHTML=`<div class="done"><h2>All ${ITEMS.length} items labeled ✓</h2>
+  ${SERVER?`<div class="meta">Saved to benchmark/grader_audit/labels/human_labels.csv</div>
+  <div class="big">${pct} agreement</div><div class="k">Cohen's κ = ${k} <span class="meta">(n = ${st.n??"?"} pass/fail labels; unsure excluded)</span></div>`
+  :`<div class="big">Done</div><div class="meta">No server: use “download backup” to save your labels.</div>`}
+  <p><button onclick="render()">Review current item</button></p></div>`;progress()}
+function play(i,toggle){const a=document.getElementById("au"+i);if(!a)return;
+ if(toggle&&!a.paused){a.pause();return}
+ document.querySelectorAll("audio").forEach(x=>{if(x!==a)x.pause()});if(!toggle)a.currentTime=0;a.play()}
+document.addEventListener("keydown",e=>{
+ if(e.metaKey||e.ctrlKey||e.altKey)return;
+ const tag=(e.target.tagName||"").toLowerCase();
+ if(tag==="textarea"||tag==="input"){if(e.key==="Escape")e.target.blur();return}
+ const k=e.key;
+ if(k==="p"||k==="P")label("1");else if(k==="f"||k==="F")label("0");else if(k==="u"||k==="U")label("u");
+ else if(k==="ArrowRight")go(cur+1);else if(k==="ArrowLeft")go(cur-1);
+ else if(k===" "){e.preventDefault();play(1,true)}
+ else if(k==="1"||k==="2"||k==="3")play(+k-1,false);
+ else return;
+ if(k!==" ")e.preventDefault();
+});
 function csvCell(v){v=String(v===undefined||v===null?"":v);return /[",\n\r]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v}
 function exportCSV(){
- const rows=[["item_id","case_id","variant","human_pass","notes","labeler","labeled_at"]];
- ITEMS.forEach(it=>{const L=S.labels[it.item_id]||{};rows.push([it.item_id,it.case_id,it.variant,L.human_pass||"",L.notes||"",S.labeler||"",L.ts||""])});
+ // agreement.py reads item_id + human_pass (1/0; blank = not counted) + notes. Unsure -> blank human_pass, unsure=1.
+ const rows=[["item_id","case_id","variant","human_pass","unsure","notes","labeler","labeled_at"]];
+ ITEMS.forEach(it=>{const L=S.labels[it.item_id]||{},l=lab(it.item_id);
+  rows.push([it.item_id,it.case_id,it.variant,l==="1"||l==="0"?l:"",l==="u"?"1":"",L.notes||"",S.labeler||"",L.ts||""])});
  const blob=new Blob([rows.map(r=>r.map(csvCell).join(",")).join("\n")+"\n"],{type:"text/csv"});
  const a=document.createElement("a");a.href=URL.createObjectURL(blob);
- a.download="grader_audit_labels_"+(S.labeler||"anon")+".csv";document.body.appendChild(a);a.click();a.remove();
+ const who=(S.labeler||"anon").trim().replace(/[^A-Za-z0-9_-]+/g,"_")||"anon";
+ a.download="grader_audit_labels_"+who+".csv";document.body.appendChild(a);a.click();a.remove();
 }
-function parseCSV(t){const out=[];let row=[],cur="",q=false;for(let i=0;i<t.length;i++){const c=t[i];
- if(q){if(c=='"'){if(t[i+1]=='"'){cur+='"';i++}else q=false}else cur+=c}
- else if(c=='"')q=true;else if(c==','){row.push(cur);cur=""}else if(c=='\n'||c=='\r'){if(c=='\r'&&t[i+1]=='\n')i++;row.push(cur);out.push(row);row=[];cur=""}else cur+=c}
- if(cur!==""||row.length){row.push(cur);out.push(row)}return out}
-function importCSV(inp){const f=inp.files[0];if(!f)return;f.text().then(t=>{const r=parseCSV(t);const h=r[0];
- const ii=h.indexOf("item_id"),ip=h.indexOf("human_pass"),inn=h.indexOf("notes");let n=0;
- r.slice(1).forEach(x=>{if(x[ii]&&ITEMS.some(i=>i.item_id===x[ii])){S.labels[x[ii]]={human_pass:(x[ip]||"").trim(),notes:x[inn]||"",ts:new Date().toISOString()};n++}});
- save();render();alert("Imported "+n+" labels")})}
-function jumpTodo(){const it=ITEMS.find(i=>!(S.labels[i.item_id]&&S.labels[i.item_id].human_pass!==""));if(it)document.getElementById("card-"+it.item_id).scrollIntoView()}
-render();
+document.getElementById("labeler").value=S.labeler||"";
+let labTimer=null;
+document.getElementById("labeler").oninput=e=>{S.labeler=e.target.value;save();clearTimeout(labTimer);
+ labTimer=setTimeout(()=>post({labeler:S.labeler}),500)};
+function start(){document.getElementById("labeler").value=S.labeler||"";
+ if(LANG)document.getElementById("langtag").textContent=" · "+LANG+" ("+ITEMS.length+" items)";
+ if(!ITEMS.length){document.getElementById("card").innerHTML=`<div class="done"><h2>No items for lang=${esc(LANG)}</h2><div class="meta">Use ?lang=ar, fr or pl</div></div>`;return}
+ const h=location.hash.slice(1),k=ITEMS.findIndex(i=>i.item_id===h);
+ if(k>=0)cur=k;else{const t=ITEMS.findIndex(i=>!lab(i.item_id));cur=t>=0?t:0}
+ if(allDone()&&k<0)showDone();else render()}
+fetch("/labels",{cache:"no-store"}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{
+ SERVER=true;LAST=j.stats||null;S={labels:j.labels||{},labeler:S.labeler||""};save();
+ status("Connected — labels save to server");start()
+}).catch(()=>{status("No server — saving in browser only",true);start()});
 </script></body></html>
 """
 
