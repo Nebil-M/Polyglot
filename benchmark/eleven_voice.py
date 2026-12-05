@@ -299,6 +299,7 @@ async def replay(agent_id,files,timeout=35,debug_path=None):
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("--case",action="append"); p.add_argument("--domain",action="append")
+    p.add_argument("--variant",choices=VARIANTS,action="append",help="Replay only selected conditions (e.g. recover a failed call)")
     p.add_argument("--voice",default=DEFAULT_VOICE); p.add_argument("--tts-model",default="eleven_multilingual_v2")
     p.add_argument("--audio-dir",type=Path,default=ROOT/"eleven_audio")
     p.add_argument("--agent-config",type=Path,default=ROOT/"eleven_agents.local.json")
@@ -323,12 +324,13 @@ def main():
     config=provision(args.agent_config,domains,args.voice)
     out=args.output_dir/uuid.uuid4().hex; out.mkdir(parents=True)
     (out/"manifest.json").write_text(json.dumps({"provider":"ElevenAgents","dataset_sha256":api.sha((ROOT/"dataset.json").read_bytes()),
-        "cases":[c["id"] for c in cases],"audio_provenance":provenance,
+        "cases":[c["id"] for c in cases],"variants":args.variant or list(VARIANTS),"audio_provenance":provenance,
         "audio_manifest_sha256":api.sha((args.audio_dir/"manifest.json").read_bytes()) if (args.audio_dir/"manifest.json").exists() else None,
         "voice_id":args.voice,"agent_config":config},indent=2))
     rows=[]
     for idx,c in enumerate(cases):
         for variant in VARIANTS if idx%2==0 else VARIANTS[::-1]:
+            if args.variant and variant not in args.variant: continue
             folder=out/c["id"]/variant; folder.mkdir(parents=True)
             row={"case_id":c["id"],"variant":variant,"domain":c["domain"],"language_pair":c["language_pair"],"phenomenon":c["phenomenon"],"status":"ok"}
             try:
@@ -351,7 +353,7 @@ def main():
             print(c["id"],variant,row["status"],row.get("all_pass"),row.get("error",""),flush=True)
     report=summarize(rows); (out/"summary.json").write_text(json.dumps(report,indent=2))
     print("Results:",out,flush=True)
-    return int(not report["overall"]["complete_pairs"])
+    return int(not any(r["status"]=="ok" for r in rows) if args.variant else not report["overall"]["complete_pairs"])
 
 
 if __name__=="__main__": raise SystemExit(main())
