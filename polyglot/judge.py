@@ -55,7 +55,7 @@ def parse_judge_response(text: str) -> JudgeResult:
     missing = set(FIELDS) - set(result.fields)
     if missing:
         raise ValueError(f"Judge response missing fields: {sorted(missing)}")
-    return result
+    return JudgeResult(fields={f: result.fields[f] for f in FIELDS})
 
 
 async def judge(record: CallRecord, answer: str, model: str) -> JudgeResult:

@@ -107,3 +107,11 @@ def test_build_valkyrie_writes_tasks_and_agent(tmp_path):
     contract = yaml.safe_load((out / "agent/contract.yaml").read_text())
     assert "{problem_statement_path}" in contract["run_cmd"]
     assert (out / "agent/polyglot/valkyrie_agent.py").exists()
+
+
+def test_judge_ignores_extra_fields():
+    from polyglot.judge import parse_judge_response
+
+    fields = {f: {"label": "correct", "reason": ""} for f in FIELDS}
+    fields["extra"] = {"label": "wrong", "reason": ""}
+    assert parse_judge_response(json.dumps({"fields": fields})).correct_fraction == 1.0
