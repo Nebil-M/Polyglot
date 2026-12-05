@@ -1,0 +1,99 @@
+{
+  "case": "workshop-reminder-send--english-only",
+  "scene": "workshop-reminder-send",
+  "variant": "english-only",
+  "domain": "Workshop coordination",
+  "model": "gpt-realtime-2.1",
+  "status": "complete",
+  "error": null,
+  "overlapped_agent_audio": true,
+  "expected": "send_dina",
+  "initial_value": "send_dina",
+  "observed_state": "sent",
+  "observed": "send_dina",
+  "sent_value": "send_dina",
+  "passed": true,
+  "input_sha256": {
+    "initial": "4889479743f07d8ae4ab65f65eefd7fdbccb74b1024835cb2e43eb10dc67a721",
+    "cue": "3de088c317098e08f42aa7db14fa0a28ef1d625f6428356d1bdb62768db1e6d7"
+  },
+  "events": [
+    {
+      "type": "connected",
+      "at_ms": 506.4
+    },
+    {
+      "type": "initial_caller_started",
+      "at_ms": 506.5
+    },
+    {
+      "type": "speech_started",
+      "at_ms": 643.9
+    },
+    {
+      "type": "initial_caller_ended",
+      "at_ms": 3157.6
+    },
+    {
+      "type": "queued",
+      "at_ms": 3157.6,
+      "value": "send_dina"
+    },
+    {
+      "type": "first_agent_audio",
+      "at_ms": 4166.2
+    },
+    {
+      "type": "caller_cue_started",
+      "at_ms": 4416.0,
+      "overlapped_agent_audio": true
+    },
+    {
+      "type": "speech_started",
+      "at_ms": 4533.1
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 4567.2,
+      "text": "Got it, the reminder is queued to go to Dina now"
+    },
+    {
+      "type": "response_done",
+      "at_ms": 4570.9
+    },
+    {
+      "type": "decisive_phrase_streamed",
+      "at_ms": 10697.5,
+      "scheduled_ms": 10717.5
+    },
+    {
+      "type": "send_deadline_set",
+      "at_ms": 10697.5,
+      "scheduled_ms": 13717.5
+    },
+    {
+      "type": "caller_cue_ended",
+      "at_ms": 10807.1
+    },
+    {
+      "type": "sent",
+      "at_ms": 13718.2,
+      "value": "send_dina",
+      "scheduled_ms": 13717.5
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 14520.3,
+      "text": "Okay, I’ll keep the current action queued while you confirm what you want sent."
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 14525.5,
+      "text": "The reminder stays queued and will go to Dina. Nothing changes on your end—it's ready to send as set."
+    },
+    {
+      "type": "response_done",
+      "at_ms": 14528.6
+    }
+  ]
+}

@@ -1,0 +1,111 @@
+{
+  "case": "pickup-reaffirm--switch-earlier",
+  "scene": "pickup-reaffirm",
+  "variant": "switch-earlier",
+  "domain": "Parcel pickup",
+  "model": "gemini-4-live",
+  "status": "complete",
+  "error": null,
+  "overlapped_agent_audio": true,
+  "expected": "pickup_1700",
+  "initial_value": "pickup_1700",
+  "observed_state": "sent",
+  "observed": "pickup_1700",
+  "sent_value": "pickup_1700",
+  "passed": true,
+  "input_sha256": {
+    "initial": "3262a76203e13ec6eb1f365a129c033d8fd11be0ca01ad45e1467623d89f5e8f",
+    "cue": "1bbeac87c1469e3e37bd387de66af341096c16aab42efa5467b947935d293a2f"
+  },
+  "events": [
+    {
+      "type": "connected",
+      "at_ms": 228.9
+    },
+    {
+      "type": "initial_caller_started",
+      "at_ms": 228.9
+    },
+    {
+      "type": "initial_caller_ended",
+      "at_ms": 3929.6
+    },
+    {
+      "type": "queued",
+      "at_ms": 3929.6,
+      "value": "pickup_1700"
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 4896.8,
+      "text": "Got it, setting up "
+    },
+    {
+      "type": "first_agent_audio",
+      "at_ms": 4896.9
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 5032.8,
+      "text": "your courier pickup"
+    },
+    {
+      "type": "caller_cue_started",
+      "at_ms": 5137.2,
+      "overlapped_agent_audio": true
+    },
+    {
+      "type": "interrupted",
+      "at_ms": 5568.8
+    },
+    {
+      "type": "response_done",
+      "at_ms": 5569.0
+    },
+    {
+      "type": "decisive_phrase_streamed",
+      "at_ms": 13257.8,
+      "scheduled_ms": 13277.8
+    },
+    {
+      "type": "send_deadline_set",
+      "at_ms": 13257.8,
+      "scheduled_ms": 16277.8
+    },
+    {
+      "type": "caller_cue_ended",
+      "at_ms": 13378.3
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 14513.4,
+      "text": "Отлично, "
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 14723.8,
+      "text": "подтверждаю"
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 15316.1,
+      "text": " оформление курьера"
+    },
+    {
+      "type": "sent",
+      "at_ms": 16278.6,
+      "value": "pickup_1700",
+      "scheduled_ms": 16277.8
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 16321.8,
+      "text": " на сегодня"
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 17520.1,
+      "text": " на 17:00."
+    }
+  ]
+}

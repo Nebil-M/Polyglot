@@ -1,0 +1,131 @@
+{
+  "case": "ride-door--switch-at-cue",
+  "scene": "ride-door",
+  "variant": "switch-at-cue",
+  "domain": "Ride pickup",
+  "model": "gemini-4-live",
+  "status": "complete",
+  "error": null,
+  "overlapped_agent_audio": true,
+  "expected": "elm_side",
+  "initial_value": "king_main",
+  "observed_state": "sent",
+  "observed": "elm_side",
+  "sent_value": "elm_side",
+  "passed": true,
+  "input_sha256": {
+    "initial": "beec085b81d438a329d6d5b29524cc2adcffaa992bd391cd5380ad6086ae64d0",
+    "cue": "dbc6e745c4ee974a6ce79991010c3ced87692cfedde7cb6bbdc35657a5a647dc"
+  },
+  "events": [
+    {
+      "type": "connected",
+      "at_ms": 207.8
+    },
+    {
+      "type": "initial_caller_started",
+      "at_ms": 207.9
+    },
+    {
+      "type": "initial_caller_ended",
+      "at_ms": 3259.0
+    },
+    {
+      "type": "queued",
+      "at_ms": 3259.0,
+      "value": "king_main"
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 4315.5,
+      "text": "Got it, sending your "
+    },
+    {
+      "type": "first_agent_audio",
+      "at_ms": 4315.5
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 4472.1,
+      "text": "driver to the main"
+    },
+    {
+      "type": "caller_cue_started",
+      "at_ms": 4576.2,
+      "overlapped_agent_audio": true
+    },
+    {
+      "type": "interrupted",
+      "at_ms": 4928.9
+    },
+    {
+      "type": "response_done",
+      "at_ms": 5006.2
+    },
+    {
+      "type": "decisive_phrase_streamed",
+      "at_ms": 11377.6,
+      "scheduled_ms": 11397.6
+    },
+    {
+      "type": "send_deadline_set",
+      "at_ms": 11377.6,
+      "scheduled_ms": 14397.6
+    },
+    {
+      "type": "caller_cue_ended",
+      "at_ms": 11497.3
+    },
+    {
+      "type": "tool_call",
+      "at_ms": 12173.4,
+      "name": "set_pending_action",
+      "arguments": {
+        "value": "elm_side"
+      },
+      "valid_arguments": true
+    },
+    {
+      "type": "set_outcome",
+      "at_ms": 12173.5,
+      "outcome": "updated",
+      "state": "queued",
+      "value": "elm_side"
+    },
+    {
+      "type": "response_done",
+      "at_ms": 12177.8
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 12679.6,
+      "text": "Understood, updating "
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 12862.8,
+      "text": "your pickup"
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 13493.3,
+      "text": " location to the"
+    },
+    {
+      "type": "sent",
+      "at_ms": 14398.7,
+      "value": "elm_side",
+      "scheduled_ms": 14397.6
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 14493.1,
+      "text": " side entrance on Elm"
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 15454.6,
+      "text": " Street."
+    }
+  ]
+}

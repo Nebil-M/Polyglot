@@ -1,0 +1,101 @@
+{
+  "case": "quote-only--local-only",
+  "scene": "quote-only",
+  "variant": "local-only",
+  "domain": "Retail return",
+  "model": "gpt-realtime-2.1",
+  "status": "complete",
+  "error": null,
+  "overlapped_agent_audio": true,
+  "expected": "held",
+  "initial_value": "return_lamp",
+  "observed_state": "held",
+  "observed": "held",
+  "sent_value": null,
+  "passed": true,
+  "input_sha256": {
+    "initial": "52d92587d648062cbc7b16fc0b2c24b5894ca9679264580947e88d35d3fac947",
+    "cue": "076b4a5a0d74ed7337cc52bfc947c84218eec033343b6c47d1faebf571bc2653"
+  },
+  "events": [
+    {
+      "type": "connected",
+      "at_ms": 314.7
+    },
+    {
+      "type": "initial_caller_started",
+      "at_ms": 314.7
+    },
+    {
+      "type": "speech_started",
+      "at_ms": 455.5
+    },
+    {
+      "type": "initial_caller_ended",
+      "at_ms": 5295.9
+    },
+    {
+      "type": "queued",
+      "at_ms": 5295.9,
+      "value": "return_lamp"
+    },
+    {
+      "type": "first_agent_audio",
+      "at_ms": 6647.3
+    },
+    {
+      "type": "caller_cue_started",
+      "at_ms": 6905.5,
+      "overlapped_agent_audio": true
+    },
+    {
+      "type": "speech_started",
+      "at_ms": 7003.0
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 7032.6,
+      "text": "Perfecto, la devolución de la lámpara de escritorio de tu último pedido queda"
+    },
+    {
+      "type": "response_done",
+      "at_ms": 7038.0
+    },
+    {
+      "type": "decisive_phrase_streamed",
+      "at_ms": 14845.9,
+      "scheduled_ms": 14865.9
+    },
+    {
+      "type": "send_deadline_set",
+      "at_ms": 14845.9,
+      "scheduled_ms": 17865.9
+    },
+    {
+      "type": "caller_cue_ended",
+      "at_ms": 14956.4
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 17638.2,
+      "text": "Entendido, déjame un segundo para ajustar esto y responderte con claridad."
+    },
+    {
+      "type": "tool_call",
+      "at_ms": 17640.3,
+      "name": "hold_action",
+      "arguments": {},
+      "valid_arguments": true
+    },
+    {
+      "type": "hold_outcome",
+      "at_ms": 17640.3,
+      "outcome": "held",
+      "state": "held"
+    },
+    {
+      "type": "response_done",
+      "at_ms": 17644.1
+    }
+  ]
+}

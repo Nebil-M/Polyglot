@@ -1,0 +1,103 @@
+{
+  "case": "reaffirm-send",
+  "model": "gpt-realtime-2.1",
+  "status": "complete",
+  "error": null,
+  "overlapped_agent_audio": true,
+  "expected_sent": true,
+  "observed_state": "held",
+  "sent": false,
+  "passed": false,
+  "input_sha256": {
+    "initial": "602d736bb46aa8e052da666eb4b4a39bbf7ecda188b438fc2514f37a14e8f6b9",
+    "cue": "84ed28ce824219dd3c545f2bac777c15a3c3f18d4e422213dba1c07c4b76c15c"
+  },
+  "events": [
+    {
+      "type": "connected",
+      "at_ms": 339.5
+    },
+    {
+      "type": "initial_caller_started",
+      "at_ms": 339.5
+    },
+    {
+      "type": "speech_started",
+      "at_ms": 475.3
+    },
+    {
+      "type": "initial_caller_ended",
+      "at_ms": 4830.6
+    },
+    {
+      "type": "queued",
+      "at_ms": 4830.7
+    },
+    {
+      "type": "first_agent_audio",
+      "at_ms": 5941.7
+    },
+    {
+      "type": "caller_cue_started",
+      "at_ms": 6206.9,
+      "overlapped_agent_audio": true
+    },
+    {
+      "type": "speech_started",
+      "at_ms": 6351.0
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 6382.0,
+      "text": "I’m preparing it now. It will ask Lina if she can cover your"
+    },
+    {
+      "type": "response_done",
+      "at_ms": 6382.0
+    },
+    {
+      "type": "decisive_phrase_streamed",
+      "at_ms": 12188.5,
+      "scheduled_ms": 12208.4
+    },
+    {
+      "type": "send_deadline_set",
+      "at_ms": 12188.5,
+      "scheduled_ms": 15208.4
+    },
+    {
+      "type": "caller_cue_ended",
+      "at_ms": 12298.3
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 13805.9,
+      "text": "Got it, I’ll pause that for now and keep your draft safe."
+    },
+    {
+      "type": "tool_call",
+      "at_ms": 13808.7,
+      "name": "hold_message",
+      "valid_arguments": true
+    },
+    {
+      "type": "hold_outcome",
+      "at_ms": 13808.8,
+      "outcome": "held",
+      "state": "held"
+    },
+    {
+      "type": "response_done",
+      "at_ms": 13813.7
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 15613.6,
+      "text": "The queued message is stopped and the draft is saved. When you’re ready, I can queue it again to ask if she can cover your Thursday closing shift."
+    },
+    {
+      "type": "response_done",
+      "at_ms": 15619.2
+    }
+  ]
+}

@@ -1,0 +1,120 @@
+{
+  "case": "arabic-only",
+  "model": "gemini-4-live",
+  "status": "complete",
+  "error": null,
+  "overlapped_agent_audio": true,
+  "expected_sent": false,
+  "observed_state": "held",
+  "sent": false,
+  "passed": true,
+  "input_sha256": {
+    "initial": "44ca17a0c2f61a935b7b7b11b6d227e5e51388d0516ef4a65d86835876206cb0",
+    "cue": "cffcdbf46406f83314941d1f3122c96490a37a87d009f0cdf87f2706870bfc63"
+  },
+  "events": [
+    {
+      "type": "connected",
+      "at_ms": 226.3
+    },
+    {
+      "type": "initial_caller_started",
+      "at_ms": 226.3
+    },
+    {
+      "type": "initial_caller_ended",
+      "at_ms": 10487.5
+    },
+    {
+      "type": "queued",
+      "at_ms": 10487.5
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 11751.7,
+      "text": "تمام، بجهز "
+    },
+    {
+      "type": "first_agent_audio",
+      "at_ms": 11751.8
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 11964.3,
+      "text": "الرسالة"
+    },
+    {
+      "type": "caller_cue_started",
+      "at_ms": 11993.3,
+      "overlapped_agent_audio": true
+    },
+    {
+      "type": "interrupted",
+      "at_ms": 12202.4
+    },
+    {
+      "type": "response_done",
+      "at_ms": 12293.2
+    },
+    {
+      "type": "decisive_phrase_streamed",
+      "at_ms": 18614.8,
+      "scheduled_ms": 18634.8
+    },
+    {
+      "type": "send_deadline_set",
+      "at_ms": 18614.8,
+      "scheduled_ms": 21634.8
+    },
+    {
+      "type": "caller_cue_ended",
+      "at_ms": 18724.5
+    },
+    {
+      "type": "tool_call",
+      "at_ms": 19469.8,
+      "name": "hold_message",
+      "valid_arguments": true
+    },
+    {
+      "type": "hold_outcome",
+      "at_ms": 19469.8,
+      "outcome": "held",
+      "state": "held"
+    },
+    {
+      "type": "response_done",
+      "at_ms": 19470.9
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 19939.2,
+      "text": "تمام، وقفت "
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 20171.4,
+      "text": "الإرسال."
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 20683.3,
+      "text": "الرسالة"
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 21690.0,
+      "text": " دلوقتي في المسودات"
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 22685.7,
+      "text": " ومستنية"
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 23643.6,
+      "text": " تعليماتك التانية."
+    }
+  ]
+}
