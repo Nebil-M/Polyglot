@@ -3,7 +3,7 @@
     python scripts/build_valkyrie.py --situation hospital
     valk dataset push polyglot/hospital build/valkyrie/dataset
     valk agent push build/valkyrie/agent
-    valk run start ... -s AI_GATEWAY_API_KEY vercel-ai-gateway   # the agent declares no secrets; map the key per run
+    valk run start ... -s AI_GATEWAY_API_KEY vercel-ai-gateway -s ELEVENLABS_API_KEY elevenlabs   # map keys per run
 """
 
 import argparse
@@ -60,6 +60,8 @@ def toml_value(value) -> str:
 def task_toml(record, judge_via: str, judge_model: str, transcribe_model: str) -> str:
     verifier_env = {"JUDGE_MODEL": judge_model, "TRANSCRIBE_MODEL": transcribe_model}
     verifier = {"timeout_sec": 600.0, "environment_mode": "shared"}
+    if transcribe_model.startswith("elevenlabs/"):
+        verifier_env["ELEVENLABS_API_KEY"] = "${ELEVENLABS_API_KEY}"
     if judge_via == "vercel":
         verifier_env[SECRET] = "${" + SECRET + "}"
     elif judge_via == "valkyrie":

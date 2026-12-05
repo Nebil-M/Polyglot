@@ -224,3 +224,16 @@ def test_shorten_pauses():
     loud, quiet = struct.pack("<20h", *[1000] * 20), bytes(2 * rate)
     out = shorten_pauses(loud + quiet + loud, rate)
     assert len(out) == len(loud) * 2 + int(0.25 / 0.02) * 40
+
+
+def test_verifier_gets_elevenlabs_key_for_scribe(tmp_path):
+    import importlib.util
+
+    spec = importlib.util.spec_from_file_location("build_valkyrie", ROOT / "scripts/build_valkyrie.py")
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    task_toml = module.task_toml
+
+    record = load_records(SITUATIONS, tasks=["correction-01"])[0]
+    assert 'ELEVENLABS_API_KEY = "${ELEVENLABS_API_KEY}"' in task_toml(record, "vercel", "openai/gpt-5-mini", "elevenlabs/scribe_v2")
+    assert "ELEVENLABS_API_KEY" not in task_toml(record, "mock", "mock", "none")
