@@ -55,19 +55,19 @@ const DATA = {
       { id: "revenue", label: "Revenue CRM state", sets: "revenue_state", calls: 24 }
     ],
     systems: [
-      { id: "gemini-live-gemini-3.1-flash-live-preview", label: "Gemini 3.1 Flash Live", rank: "1", score: "0.788", ci: "[0.66, 0.88]", cases: "41/52", per_call: "0.923", per_call_kn: "192/208", coverage: "208/208",
-        slices: { exact: "128/136", semantic: "42/48", revenue: "22/24" } },
-      { id: "gemini-live-gemini-4-live", label: "Gemini 4 Live", rank: "2", score: "0.654", ci: "[0.52, 0.77]", cases: "34/52", per_call: "0.856", per_call_kn: "178/208", coverage: "208/208",
-        slices: { exact: "116/136", semantic: "45/48", revenue: "17/24" } },
-      { id: "gemini-live-gemini-3.8-live", label: "Gemini 3.8 Live", rank: "3", score: "0.558", ci: "[0.42, 0.68]", cases: "29/52", per_call: "0.851", per_call_kn: "177/208", coverage: "208/208",
-        slices: { exact: "117/136", semantic: "42/48", revenue: "18/24" } },
-      { id: "deepgram-agent-gpt-4.1-mini", label: "Deepgram Voice Agent", rank: "4", score: "0.288", ci: "[0.18, 0.42]", cases: "15/52", per_call: "0.591", per_call_kn: "123/208", coverage: "208/208",
-        slices: { exact: "64/136", semantic: "40/48", revenue: "19/24" } },
-      { id: "text-control-gemini-3.8-live", label: "Text control (not voice)", rank: "-", score: "0.826", ci: "[0.69, 0.91]", cases: "38/46", per_call: "0.940", per_call_kn: "173/184", coverage: "184/184",
-        slices: { exact: "128/136", semantic: "45/48", revenue: "-" } }
+      { id: "gemini-live-gemini-3.1-flash-live-preview", label: "Gemini 3.1 Flash Live", rank: "1", score: "0.769", ci: "[0.64, 0.86]", cases: "40/52", per_call: "0.918", per_call_kn: "191/208", coverage: "208/208",
+        slices: { exact: "128/136", semantic: "41/48", revenue: "22/24" } },
+      { id: "gemini-live-gemini-4-live", label: "Gemini 4 Live", rank: "2", score: "0.635", ci: "[0.50, 0.75]", cases: "33/52", per_call: "0.851", per_call_kn: "177/208", coverage: "208/208",
+        slices: { exact: "116/136", semantic: "44/48", revenue: "17/24" } },
+      { id: "gemini-live-gemini-3.8-live", label: "Gemini 3.8 Live", rank: "3", score: "0.558", ci: "[0.42, 0.68]", cases: "29/52", per_call: "0.846", per_call_kn: "176/208", coverage: "208/208",
+        slices: { exact: "117/136", semantic: "41/48", revenue: "18/24" } },
+      { id: "deepgram-agent-gpt-4.1-mini", label: "Deepgram Voice Agent", rank: "4", score: "0.250", ci: "[0.15, 0.38]", cases: "13/52", per_call: "0.572", per_call_kn: "119/208", coverage: "208/208",
+        slices: { exact: "64/136", semantic: "36/48", revenue: "19/24" } },
+      { id: "text-control-gemini-3.8-live", label: "Text control (not voice)", rank: "-", score: "0.804", ci: "[0.67, 0.89]", cases: "37/46", per_call: "0.935", per_call_kn: "172/184", coverage: "184/184",
+        slices: { exact: "128/136", semantic: "44/48", revenue: "-" } }
     ],
     // results.json variants (per-call all-pass pooled over slices), k/n
-    cascade_drop: { system: "Deepgram Voice Agent", english: "40/52", native: "22/52" },
+    cascade_drop: { system: "Deepgram Voice Agent", english: "39/52", native: "21/52" },
     intra_dip: { system: "Gemini 3.8 Live", english: "46/52", intra: "39/52" },
     ranked: ["Gemini 3.1 Flash Live", "Gemini 4 Live", "Gemini 3.8 Live", "Deepgram Voice Agent"],
     note: "Ranked = complete coverage only. Text control = Gemini 3.8 Live given the gold caller text: non-voice diagnostic, no revenue slice."
@@ -399,7 +399,7 @@ code,.cmd{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
 
 <!-- 4. Headline: unified leaderboard -->
 <section class="slide" data-title="Leaderboard">
-  <div class="kicker">Unified leaderboard · exact value + semantic + revenue CRM · one benchmark</div>
+  <div class="kicker">Unified leaderboard · one benchmark · exact values, semantic changes, CRM actions</div>
   <h2 class="h2s" style="margin-bottom:12px!important">Does the agent get it right in every language condition?</h2>
   <div class="row" style="gap:28px;align-items:flex-start">
     <div style="flex:2.3;min-width:0"><img data-img="leaderboard.figure" alt="Polyglot leaderboard: score per system with 95% Wilson CIs, and per-condition all-pass" style="width:100%;max-height:660px;object-fit:contain;background:#fff;border-radius:12px;padding:6px"></div>
@@ -482,9 +482,9 @@ code,.cmd{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
 
 <!-- 8. Revenue -->
 <section class="slide" data-title="Revenue CRM">
-  <div class="kicker">Revenue CRM slice · same benchmark, graded on the final CRM state</div>
-  <h2 class="h2s">The revenue slice: did the agent leave the CRM right?</h2>
-  <p class="mini mute" style="margin:-8px 0 14px;font-size:21px">A slice of <span data-v="revenue.slice_of"></span>.</p>
+  <div class="kicker">Revenue CRM tasks · same benchmark, graded on the final CRM state</div>
+  <h2 class="h2s">The revenue CRM tasks: did the agent leave the CRM right?</h2>
+  <p class="mini mute" style="margin:-8px 0 14px;font-size:21px">A task type in <span data-v="revenue.slice_of"></span>.</p>
   <div class="row" style="gap:28px">
     <div class="col" style="flex:1.05;display:flex;flex-direction:column;gap:12px">
       <table id="revenue" class="lbt" style="font-size:20px"></table>

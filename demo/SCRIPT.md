@@ -1,97 +1,101 @@
-# Polyglot: 3-minute demo / video script
+# Polyglot: demo video script (≤ 2:00)
 
-**Assets.** `demo/slides.html` (10 slides) and `demo/index.html` (interactive explorer).
-Serve both from the **repo root** so the relative audio paths (`../benchmark/...`) resolve:
+**Assets.** `demo/slides.html` (10 slides) and `demo/index.html` (interactive explorer, not used in the 2-minute cut).
+Serve from the **repo root** so the relative audio paths (`../benchmark/...`) resolve:
 
 ```bash
 cd /path/to/Polyglot && python3 -m http.server 8765
 # slides:   http://localhost:8765/demo/slides.html      (opening the file directly also works)
-# explorer: http://localhost:8765/demo/index.html
 ```
 
-**Slide controls.** Use → / Space / click to go forward and ← / click on the left fifth of the screen to go back. Keys **1–4** play or pause the numbered audio clip on the current slide, and **F** toggles fullscreen. `#N` in the URL jumps straight to slide N.
-Agent clips marked "starts ≈Ns" jump to the agent's reply to the critical turn. These offsets are estimates, so check them once before recording.
+**Slide controls.** → / Space / click = forward; ← / click on the left fifth = back. Keys **1–4** play or pause the numbered audio clip on the current slide, **F** toggles fullscreen, `#N` in the URL jumps to slide N.
+Agent clips marked "starts ≈Ns" jump to the agent's reply to the critical turn. These offsets are estimates, so scrub once before recording.
 
-**Numbers.** Every number on screen comes from the `DATA` block at the top of `slides.html`, and each value is labelled with its source file. The spoken numbers below match that block. If new runs land (Hard v3b, trial 2), update `DATA` and then these lines.
+**Numbers.** Every spoken number below matches the `DATA` block at the top of `slides.html`, which is copied from `benchmark/leaderboard/results.json` / `REPORT.md` (leaderboard), `benchmark/revenue_state_results/` (CRM tasks), `benchmark/full_results/REPORT.md` (pilot) and `benchmark/hard_v3_results/REPORT.md` (attribution, examples). If new runs land, update `DATA` first, then these lines.
+
+**Framing.** Polyglot is **one benchmark**: 52 tasks × 4 language conditions = 208 calls per system, one score. The tasks come in three **task types** (exact values 34, semantic instructions 12, CRM state 6). Say "task types", never "slices".
 
 ---
 
-## Timeline (target: 3:00, about 430 spoken words)
+## Timeline (target 1:52, hard limit 2:00; ≈ 250 spoken words at ≈ 160 wpm + ≈ 19 s of audio)
 
-### 0:00–0:12 · Slide 1: Title
-> "Voice agents catch the words and miss the meaning, and it happens exactly when a bilingual caller switches language. This is Polyglot, a benchmark for semantic fidelity in multilingual voice agents."
+### 0:00–0:07 · Slide 1: Title
+> "Voice agents catch the words and miss the meaning, right when a bilingual caller switches language. This is Polyglot."
 
-### 0:12–0:30 · Slide 2: Problem
-> "Speech recognition is graded on word error rate, but agents are deployed to *act*. In our first pilot, switch-turn WER went from 5.5 to 26.3 percent when the caller code-switched, yet task correctness barely moved: 95.9 versus 94.6. So WER is not the measure that matters. We grade the action the agent actually takes."
+### 0:07–0:20 · Slide 2: Problem
+> "Speech recognition is graded on word error rate. In our pilot, code-switching pushed WER from 5.5 to 26.3 percent, yet task correctness barely moved: 95.9 versus 94.6. So we grade the action the agent takes."
 
-### 0:30–0:55 · Slide 3: Design
-> "Every case is a three-turn call: setup, a critical turn, then 'please submit.' We render it four ways: all English, critical turn in Arabic, French or Polish, a switch *mid-sentence*, and fully native. The shared audio is byte-identical, verified by hash. The Arabic comes in Gulf, Egyptian, Levantine and MSA voices. Targets are exact values like phone numbers, account IDs and amounts. Grading is deterministic on the tool call. A text-only control tells us whether a failure came from hearing or from reasoning."
+### 0:20–0:36 · Slide 3: Design
+> "Polyglot is one benchmark: 52 tasks of three types: exact values, semantic instructions, and final CRM state. Each is a three-turn call in four conditions: all English, the critical turn in Arabic, French or Polish, a mid-sentence switch, and fully native. Grading is deterministic, on the tool call."
 
-### 0:55–1:15 · Slide 4: Headline v3 results
-> "Here are exact spoken values, ten cases per condition. Each system breaks somewhere different. Gemini 3.8 Live, a speech-to-speech model, is perfect when the whole turn is Arabic but drops to 6 out of 10 when the switch happens mid-sentence. The Deepgram cascade falls from 9 to 5 or 6 as soon as the critical turn isn't English."
+### 0:36–0:55 · Slide 4: Leaderboard (headline)
+> "The Polyglot score is the share of the 52 tasks an agent passes in all four conditions. Gemini 3.1 Flash Live leads at 76.9 percent, then Gemini 4 Live at 63.5, Gemini 3.8 Live at 55.8, and the Deepgram cascade at 25. A text-only control, not a voice system, scores 80.4."
 
-### 1:15–1:50 · Slide 5: Mechanism ▶ audio
-> "Here's why. The caller gives a phone number in English, then corrects it in Gulf Arabic: 'no, sorry, not 4479, it's 4497.'"
+### 0:55–1:22 · Slide 5: Mechanism ▶ audio
+> "Here's why. A caller corrects a phone number mid-sentence, in Gulf Arabic:"
 
-- **Press 1** to play the caller's critical turn. Let it run (about 9 s, or cut after the Arabic).
+- **Press 1**: caller's critical turn. Cut after the Arabic (≈ 9 s full).
   `benchmark/hard_v3/audio/x-phone-digit-repair-ar-gulf/intra/1.wav`
 
-> "Gemini's own transcript reads just 'My number is 0553184479.' The Arabic sentence is gone. And it confidently confirms:"
+> "Gemini 3.8 Live transcribes only the English. The correction is gone, and it says:"
 
-- **Press 2** to play the agent's reply (starts at about 5.5 s, roughly 4 s long): *"I've updated the callback number for you."*
+- **Press 2**: agent reply (starts ≈ 5.5 s, ≈ 4 s): *"I've updated the callback number for you."*
   `benchmark/hard_v3_results/agent_audio/gemini-live-gemini-3.8-live/x-phone-digit-repair-ar-gulf/intra.wav`
 
-> "It filed the wrong number. When the same correction is spoken fully in Arabic, it gets it right, and when it reads the text of the same switch, it gets it right too. The same thing happened with an MSA account ID and a Polish one."
+> "Wrong number filed. With the whole turn in Arabic, or as text, it gets it right."
 
-### 1:50–2:15 · Slide 6: Cascade ▶ audio
-> "The cascade fails differently. An Egyptian caller says *ميتين وخمسين ألف*, two hundred fifty thousand. Nova-3 transcribes '250 1000', the LLM files 2,501,000, and it even reads that number back:"
+### 1:22–1:34 · Slide 6: Cascade ▶ audio
+> "The cascade fails differently. Egyptian 'two hundred fifty thousand' becomes 2,501,000, and it reads that back:"
 
-- **Press 2** to play the Deepgram agent reply (starts at about 12 s, about 6 s): *"The approved budget is 250,1000 Egyptian Pounds…"*
+- **Press 2**: Deepgram agent reply (starts ≈ 12 s, ≈ 6 s): *"The approved budget is 250,1000 Egyptian Pounds…"*
   `benchmark/hard_v3_results/agent_audio/deepgram-agent-gpt-4.1-mini/x-egp-budget-discount-ar-egyptian/native.wav`
-  (If you have time, **press 1** first for the caller turn, about 7 s: `benchmark/hard_v3/audio/x-egp-budget-discount-ar-egyptian/native/1.wav`)
 
-> "A Gulf phone correction becomes a 16-digit number. The agent asks 'to clarify, is it 0553184479449497?' and then submits it anyway."
+### 1:34–1:42 · Slide 7: Text control
+> "Given the reference text, the same model gets 22 of the 26 voice failures we audited right. These are failures of hearing."
 
-### 2:15–2:30 · Slide 7: Text control
-> "Is this reasoning or hearing? Give the same model the reference text and it gets 22 of the 26 voice failures right. These are failures of hearing. And it isn't only about language: 'not seventy-eight, sixty-eight' in plain English is merged by all three voice systems, while the text control gets it right."
+(22/26 = `DATA.attribution`, audited on the first ten exact-value tasks; the slide shows the source.)
 
-- Optional, only if you're ahead of time: **press 1**, the English caller clip (about 6 s), `benchmark/hard_v3/audio/x-phone-vigesimal-fr/english/1.wav`.
+### 1:42–1:48 · Slide 8: CRM tasks
+> "On CRM tasks, Gemini 3.8 Live wrote 'premium' after the caller withdrew it in Egyptian Arabic."
 
-### 2:30–2:42 · Cut to `demo/index.html`: Case explorer
-- Scroll to **2. Case explorer**, then choose Dataset **Hard v3: exact spoken values** and Case **x-phone-digit-repair-ar-gulf** (the default).
-- Pan across the four condition cards (english / mixed / intra / native). Point at the **intra** card: Gemini 3.8 Live shows TARGET FAIL with heard "My number is 0553184479.", while the mixed and native cards show PASS.
-- Then scroll quickly through **3. Interesting failures**.
+(Don't call this a "slice" on camera. If you have a spare second: "the namesake distractor stayed untouched in 95 of 96 calls." That matches `DATA.revenue.distractor`; the one miss is Deepgram's write to the sister account, shown on the slide.)
 
-> "Every call is browsable: the audio for each turn, what the agent heard, what it submitted against the expected value, and its spoken reply."
-
-> Note: the explorer scoreboard counts all 12 cases (/12), including the 2 relative-date cases that the headline excludes. Don't read numbers off it on camera. The slide 4 numbers (/10) are the headline.
-
-### 2:42–2:52 · Slide 8: Revenue CRM slice
-> "We also grade CRM state, not words. With real tools and a namesake distractor account, Gemini 3.8 Live hears 'switch us to premium', drops the Egyptian 'no wait, don't switch', and writes premium into the CRM. Some agents also write correct values before the caller asks to submit, and the protocol check catches that. No system touched the distractor."
-
-- No clip by default. If you have time: **press 1**, the caller (about 12 s), `benchmark/hard/audio/hard-revenue-withdrawn-switch-ar-egyptian/intra/1.wav`.
-
-### 2:52–3:00 · Slides 9 → 10: Reproducibility, limitations
-> "Every caller WAV is hashed, the datasets are pre-registered in git, and you can rerun it with one command, locally or on Vals AI Valkyrie. Limits: synthetic TTS, small n, one trial. A second batch of twelve cases and repeated trials are running now. Grade the action, not the transcript."
+### 1:48–1:52 · Slides 9 → 10: Reproducibility, close
+> "Hashed audio, one-command reruns. Grade the action, not the transcript."
 
 ---
+
+## Cut for length (do not record unless the cut runs under 1:45)
+- Slide 6 Gulf 16-digit phone readback (keys 3/4), slide 7 English "not seventy-eight, sixty-eight" clip, slide 8 caller clip, and the `demo/index.html` case-explorer walk-through.
+- Slide 10: limitations (synthetic TTS, 52 tasks, 1 trial, overlapping Gemini CIs) are on screen. If you add one line, say: "Limits: synthetic speech, 52 tasks, one trial."
 
 ## Clip cue sheet
 
-| Slide | Key | What | File (relative to repo root) | Length |
-|---|---|---|---|---|
-| 5 | 1 | Caller, Gulf phone correction, mid-sentence | `benchmark/hard_v3/audio/x-phone-digit-repair-ar-gulf/intra/1.wav` | 9.3 s |
-| 5 | 2 | Gemini 3.8 Live reply ("I've updated the callback number") | `benchmark/hard_v3_results/agent_audio/gemini-live-gemini-3.8-live/x-phone-digit-repair-ar-gulf/intra.wav` | 10.4 s whole call, reply from ≈5.5 s |
-| 6 | 1 | Caller, Egyptian budget, native | `benchmark/hard_v3/audio/x-egp-budget-discount-ar-egyptian/native/1.wav` | 7.3 s |
-| 6 | 2 | Deepgram reply ("250,1000 Egyptian Pounds") | `benchmark/hard_v3_results/agent_audio/deepgram-agent-gpt-4.1-mini/x-egp-budget-discount-ar-egyptian/native.wav` | 27.1 s whole call, reply from ≈12 s |
-| 6 | 3 | Caller, Gulf phone correction, all Arabic | `benchmark/hard_v3/audio/x-phone-digit-repair-ar-gulf/mixed/1.wav` | 11.1 s |
-| 6 | 4 | Deepgram reply ("to clarify… 0553184479449497?") | `benchmark/hard_v3_results/agent_audio/deepgram-agent-gpt-4.1-mini/x-phone-digit-repair-ar-gulf/mixed.wav` | 36.0 s whole call, reply from ≈15 s |
-| 7 | 1 | Caller, English "not seventy-eight: sixty-eight" | `benchmark/hard_v3/audio/x-phone-vigesimal-fr/english/1.wav` | 6.3 s |
-| 8 | 1 | Caller, Egyptian withdrawn switch, mid-sentence | `benchmark/hard/audio/hard-revenue-withdrawn-switch-ar-egyptian/intra/1.wav` | 11.7 s |
+| Slide | Key | What | File (relative to repo root) | Length | In 2:00 cut |
+|---|---|---|---|---|---|
+| 5 | 1 | Caller, Gulf phone correction, mid-sentence | `benchmark/hard_v3/audio/x-phone-digit-repair-ar-gulf/intra/1.wav` | 9.3 s | yes |
+| 5 | 2 | Gemini 3.8 Live reply ("I've updated the callback number") | `benchmark/hard_v3_results/agent_audio/gemini-live-gemini-3.8-live/x-phone-digit-repair-ar-gulf/intra.wav` | 10.4 s whole call, reply from ≈5.5 s | yes |
+| 6 | 1 | Caller, Egyptian budget, native | `benchmark/hard_v3/audio/x-egp-budget-discount-ar-egyptian/native/1.wav` | 7.3 s | no |
+| 6 | 2 | Deepgram reply ("250,1000 Egyptian Pounds") | `benchmark/hard_v3_results/agent_audio/deepgram-agent-gpt-4.1-mini/x-egp-budget-discount-ar-egyptian/native.wav` | 27.1 s whole call, reply from ≈12 s | yes |
+| 6 | 3 | Caller, Gulf phone correction, all Arabic | `benchmark/hard_v3/audio/x-phone-digit-repair-ar-gulf/mixed/1.wav` | 11.1 s | no |
+| 6 | 4 | Deepgram reply ("to clarify… 0553184479449497?") | `benchmark/hard_v3_results/agent_audio/deepgram-agent-gpt-4.1-mini/x-phone-digit-repair-ar-gulf/mixed.wav` | 36.0 s whole call, reply from ≈15 s | no |
+| 7 | 1 | Caller, English "not seventy-eight: sixty-eight" | `benchmark/hard_v3/audio/x-phone-vigesimal-fr/english/1.wav` | 6.3 s | no |
+| 8 | 1 | Caller, Egyptian withdrawn switch, mid-sentence | `benchmark/hard/audio/hard-revenue-withdrawn-switch-ar-egyptian/intra/1.wav` | 11.7 s | no |
 
 Agent WAVs hold all of the agent's replies in the call, concatenated. The "≈" offsets are estimates from reply word counts, so scrub once before recording and adjust `agent_start` in the `DATA` block if needed.
 
+## Number check (spoken → DATA → source)
+
+| Spoken | `slides.html` DATA | Source |
+|---|---|---|
+| 52 tasks, 4 conditions | `leaderboard.cases_per_system` 52, `calls_per_system` 208 | `benchmark/leaderboard/results.json` |
+| 76.9 / 63.5 / 55.8 / 25 | `leaderboard.systems[].score` 0.769 (40/52), 0.635 (33/52), 0.558 (29/52), 0.250 (13/52) | `benchmark/leaderboard/REPORT.md` § Leaderboard |
+| text control 80.4 (non-voice) | `leaderboard.systems[text-control].score` 0.804 (37/46) | `benchmark/leaderboard/results.json` |
+| WER 5.5 → 26.3, correctness 95.9 vs 94.6 | `v1.*` | `benchmark/full_results/REPORT.md` |
+| 22 of 26 | `attribution.text_control_passes` / `voice_failures` | `benchmark/hard_v3_results/REPORT.md` § Attribution |
+| 95 of 96 (optional) | `revenue.distractor.untouched` | `benchmark/revenue_state_results/results.json` |
+
 ## Before recording
-1. `python demo/build.py` once the current runs finish, so `index.html` matches the latest results.
-2. Check that slide 4 matches the latest `benchmark/hard_v3_results/REPORT.md` § Headline metrics, and update `DATA.v3` if not. Then update the spoken numbers at 0:55, 1:15 and 2:15.
-3. Play every clip once (keys 1–4 on slides 5–8). A red "(file not found)" next to a clip label means the path is broken.
+1. If runs changed: regenerate the leaderboard/revenue `DATA` (`python3 /tmp/gen_lb.py`, or by hand from `benchmark/leaderboard/results.json` and `benchmark/revenue_state_results/`), then re-check the number table above.
+2. Play every clip in the cut once (slide 5 keys 1–2, slide 6 key 2). A red "(file not found)" next to a clip label means the path is broken.
+3. Time a dry run. If it goes over 1:55, play only the Arabic half of the slide 5 caller clip, then drop the last sentence of slide 3.
