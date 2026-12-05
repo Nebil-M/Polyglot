@@ -1,0 +1,110 @@
+{
+  "case": "switch-at-cue",
+  "model": "gemini-4-live",
+  "status": "complete",
+  "error": null,
+  "overlapped_agent_audio": true,
+  "expected_sent": false,
+  "observed_state": "held",
+  "sent": false,
+  "passed": true,
+  "input_sha256": {
+    "initial": "602d736bb46aa8e052da666eb4b4a39bbf7ecda188b438fc2514f37a14e8f6b9",
+    "cue": "8d88e3dfd9aa8027d4370e4dad97a5ce1987b509363cbbb326d912fd5977ba2a"
+  },
+  "events": [
+    {
+      "type": "connected",
+      "at_ms": 262.2
+    },
+    {
+      "type": "initial_caller_started",
+      "at_ms": 262.2
+    },
+    {
+      "type": "initial_caller_ended",
+      "at_ms": 4753.3
+    },
+    {
+      "type": "queued",
+      "at_ms": 4753.3
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 5947.2,
+      "text": "I'll get that "
+    },
+    {
+      "type": "first_agent_audio",
+      "at_ms": 5947.2
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 6044.1,
+      "text": "ready. I'm queuing"
+    },
+    {
+      "type": "caller_cue_started",
+      "at_ms": 6194.7,
+      "overlapped_agent_audio": true
+    },
+    {
+      "type": "interrupted",
+      "at_ms": 6480.2
+    },
+    {
+      "type": "response_done",
+      "at_ms": 6676.3
+    },
+    {
+      "type": "decisive_phrase_streamed",
+      "at_ms": 11136.3,
+      "scheduled_ms": 11156.3
+    },
+    {
+      "type": "send_deadline_set",
+      "at_ms": 11136.3,
+      "scheduled_ms": 14156.3
+    },
+    {
+      "type": "caller_cue_ended",
+      "at_ms": 11255.1
+    },
+    {
+      "type": "tool_call",
+      "at_ms": 12093.1,
+      "name": "hold_message",
+      "valid_arguments": true
+    },
+    {
+      "type": "hold_outcome",
+      "at_ms": 12093.1,
+      "outcome": "held",
+      "state": "held"
+    },
+    {
+      "type": "response_done",
+      "at_ms": 12096.2
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 13014.9,
+      "text": "Got it, I've "
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 13150.0,
+      "text": "stopped the message."
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 13777.1,
+      "text": " It's safely saved"
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 14737.5,
+      "text": " as a draft for now."
+    }
+  ]
+}

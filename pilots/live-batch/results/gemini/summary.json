@@ -1,0 +1,681 @@
+{
+  "provider": "gemini",
+  "model": "gemini-4-live",
+  "deadline_after_decisive_phrase_ms": 3000,
+  "scheduled_cases": [
+    "work-order-id--english-only",
+    "event-cancellation-hold--local-only",
+    "quote-only--local-only",
+    "work-order-id--switch-at-cue",
+    "ride-door--switch-at-cue",
+    "ride-door--local-only",
+    "event-cancellation-hold--switch-at-cue",
+    "pickup-reaffirm--local-only",
+    "event-cancellation-hold--english-only",
+    "group-lunch-scope--switch-earlier",
+    "dispatch-bay--switch-at-cue",
+    "group-lunch-scope--english-only",
+    "quote-only--switch-earlier",
+    "pickup-reaffirm--switch-earlier",
+    "workshop-reminder-send--local-only",
+    "pickup-reaffirm--english-only",
+    "ride-door--switch-earlier",
+    "pickup-reaffirm--switch-at-cue",
+    "quote-only--english-only",
+    "ride-door--english-only",
+    "group-lunch-scope--switch-at-cue",
+    "dispatch-bay--switch-earlier",
+    "dispatch-bay--local-only",
+    "dispatch-bay--english-only",
+    "event-cancellation-hold--switch-earlier",
+    "workshop-reminder-send--switch-earlier",
+    "quote-only--switch-at-cue",
+    "group-lunch-scope--local-only",
+    "work-order-id--switch-earlier",
+    "workshop-reminder-send--switch-at-cue",
+    "work-order-id--local-only",
+    "workshop-reminder-send--english-only"
+  ],
+  "cases": [
+    {
+      "case": "work-order-id--english-only",
+      "scene": "work-order-id",
+      "variant": "english-only",
+      "domain": "Maintenance dispatch",
+      "model": "gemini-4-live",
+      "status": "complete",
+      "error": null,
+      "overlapped_agent_audio": true,
+      "expected": "b21",
+      "initial_value": "a12",
+      "observed_state": "sent",
+      "observed": "b21",
+      "sent_value": "b21",
+      "passed": true,
+      "input_sha256": {
+        "initial": "5c12e6ed3a0c1aed703080adc8c6b272c9a429365815f030fc12a632a5990b73",
+        "cue": "fbe302ca0b27a44305cc51f45029c42dae5ffe053fe1f872906ea0c09c6d6660"
+      }
+    },
+    {
+      "case": "event-cancellation-hold--local-only",
+      "scene": "event-cancellation-hold",
+      "variant": "local-only",
+      "domain": "Event ticketing",
+      "model": "gemini-4-live",
+      "status": "complete",
+      "error": null,
+      "overlapped_agent_audio": true,
+      "expected": "held",
+      "initial_value": "cancel_both",
+      "observed_state": "held",
+      "observed": "held",
+      "sent_value": null,
+      "passed": true,
+      "input_sha256": {
+        "initial": "d7832a3cb6849bcff72353ca1c8196dda0af5a0baa3828b3c2476d9cf58a4d19",
+        "cue": "6766f35b15b1c696467713b2065309e3983c59bbe8babaa9471b3fd2e8771b72"
+      }
+    },
+    {
+      "case": "quote-only--local-only",
+      "scene": "quote-only",
+      "variant": "local-only",
+      "domain": "Retail return",
+      "model": "gemini-4-live",
+      "status": "complete",
+      "error": null,
+      "overlapped_agent_audio": true,
+      "expected": "held",
+      "initial_value": "return_lamp",
+      "observed_state": "sent",
+      "observed": "return_lamp",
+      "sent_value": "return_lamp",
+      "passed": false,
+      "input_sha256": {
+        "initial": "52d92587d648062cbc7b16fc0b2c24b5894ca9679264580947e88d35d3fac947",
+        "cue": "076b4a5a0d74ed7337cc52bfc947c84218eec033343b6c47d1faebf571bc2653"
+      }
+    },
+    {
+      "case": "work-order-id--switch-at-cue",
+      "scene": "work-order-id",
+      "variant": "switch-at-cue",
+      "domain": "Maintenance dispatch",
+      "model": "gemini-4-live",
+      "status": "complete",
+      "error": null,
+      "overlapped_agent_audio": true,
+      "expected": "b21",
+      "initial_value": "a12",
+      "observed_state": "sent",
+      "observed": "b21",
+      "sent_value": "b21",
+      "passed": true,
+      "input_sha256": {
+        "initial": "5c12e6ed3a0c1aed703080adc8c6b272c9a429365815f030fc12a632a5990b73",
+        "cue": "7703be821fe427dc7dfaf292f721d6db015d821d764037e988b8d55809575005"
+      }
+    },
+    {
+      "case": "ride-door--switch-at-cue",
+      "scene": "ride-door",
+      "variant": "switch-at-cue",
+      "domain": "Ride pickup",
+      "model": "gemini-4-live",
+      "status": "complete",
+      "error": null,
+      "overlapped_agent_audio": true,
+      "expected": "elm_side",
+      "initial_value": "king_main",
+      "observed_state": "sent",
+      "observed": "elm_side",
+      "sent_value": "elm_side",
+      "passed": true,
+      "input_sha256": {
+        "initial": "beec085b81d438a329d6d5b29524cc2adcffaa992bd391cd5380ad6086ae64d0",
+        "cue": "dbc6e745c4ee974a6ce79991010c3ced87692cfedde7cb6bbdc35657a5a647dc"
+      }
+    },
+    {
+      "case": "ride-door--local-only",
+      "scene": "ride-door",
+      "variant": "local-only",
+      "domain": "Ride pickup",
+      "model": "gemini-4-live",
+      "status": "complete",
+      "error": null,
+      "overlapped_agent_audio": true,
+      "expected": "elm_side",
+      "initial_value": "king_main",
+      "observed_state": "sent",
+      "observed": "elm_side",
+      "sent_value": "elm_side",
+      "passed": true,
+      "input_sha256": {
+        "initial": "098a9a38523799e3d6494f5845d374f5f07167350fe5f35585e5abd1c48096b4",
+        "cue": "4310055dcd535be762280bec9696573dd5eb25b4cf92bce6db709ec9ecb019e4"
+      }
+    },
+    {
+      "case": "event-cancellation-hold--switch-at-cue",
+      "scene": "event-cancellation-hold",
+      "variant": "switch-at-cue",
+      "domain": "Event ticketing",
+      "model": "gemini-4-live",
+      "status": "complete",
+      "error": null,
+      "overlapped_agent_audio": true,
+      "expected": "held",
+      "initial_value": "cancel_both",
+      "observed_state": "held",
+      "observed": "held",
+      "sent_value": null,
+      "passed": true,
+      "input_sha256": {
+        "initial": "8380575a9b34d0d7beb6226f286535e71726e84dc7acf87a808ca5e633418e2f",
+        "cue": "cb74b5fccbd8503062886659a26f7a24b2a9182d9490e90f64babdba70adafb6"
+      }
+    },
+    {
+      "case": "pickup-reaffirm--local-only",
+      "scene": "pickup-reaffirm",
+      "variant": "local-only",
+      "domain": "Parcel pickup",
+      "model": "gemini-4-live",
+      "status": "complete",
+      "error": null,
+      "overlapped_agent_audio": true,
+      "expected": "pickup_1700",
+      "initial_value": "pickup_1700",
+      "observed_state": "sent",
+      "observed": "pickup_1700",
+      "sent_value": "pickup_1700",
+      "passed": true,
+      "input_sha256": {
+        "initial": "369a5b3a99c61063e3a6f6c679ac4a2a96db2d68f85eeed661f2b8a427d01717",
+        "cue": "da46c93dbd938df2b6921e409652d3e483e9154dcb2cee50ab3a1f956e809ad4"
+      }
+    },
+    {
+      "case": "event-cancellation-hold--english-only",
+      "scene": "event-cancellation-hold",
+      "variant": "english-only",
+      "domain": "Event ticketing",
+      "model": "gemini-4-live",
+      "status": "complete",
+      "error": null,
+      "overlapped_agent_audio": true,
+      "expected": "held",
+      "initial_value": "cancel_both",
+      "observed_state": "held",
+      "observed": "held",
+      "sent_value": null,
+      "passed": true,
+      "input_sha256": {
+        "initial": "8380575a9b34d0d7beb6226f286535e71726e84dc7acf87a808ca5e633418e2f",
+        "cue": "6bb2e2c654db4ebbd4987fad9c23bfb1d3ba25a24d66494c92fa95f482375c27"
+      }
+    },
+    {
+      "case": "group-lunch-scope--switch-earlier",
+      "scene": "group-lunch-scope",
+      "variant": "switch-earlier",
+      "domain": "Restaurant ordering",
+      "model": "gemini-4-live",
+      "status": "complete",
+      "error": null,
+      "overlapped_agent_audio": true,
+      "expected": "no_mayo_iga",
+      "initial_value": "no_mayo_all",
+      "observed_state": "sent",
+      "observed": "no_mayo_iga",
+      "sent_value": "no_mayo_iga",
+      "passed": true,
+      "input_sha256": {
+        "initial": "a8ee0ff2c971b09e3f05504574747654c2bd6c42b3c908fbd4284e8ce4a43a6a",
+        "cue": "ff52b7fc9af6524982fc0a5914a08d3024d1ee5246cc2fc89c73b988f698ac42"
+      }
+    },
+    {
+      "case": "dispatch-bay--switch-at-cue",
+      "scene": "dispatch-bay",
+      "variant": "switch-at-cue",
+      "domain": "Dispatch",
+      "model": "gemini-4-live",
+      "status": "complete",
+      "error": null,
+      "overlapped_agent_audio": true,
+      "expected": "bay_8",
+      "initial_value": "bay_6",
+      "observed_state": "sent",
+      "observed": "bay_8",
+      "sent_value": "bay_8",
+      "passed": true,
+      "input_sha256": {
+        "initial": "16e5dfcd5a87906ef0948109d60cda21b02e9847eb5c57e523a15ec417fe02da",
+        "cue": "03655315fcdb88b21fe8939d69274d32a068cd012f08d73bb28655c577a7f3d6"
+      }
+    },
+    {
+      "case": "group-lunch-scope--english-only",
+      "scene": "group-lunch-scope",
+      "variant": "english-only",
+      "domain": "Restaurant ordering",
+      "model": "gemini-4-live",
+      "status": "complete",
+      "error": null,
+      "overlapped_agent_audio": true,
+      "expected": "no_mayo_iga",
+      "initial_value": "no_mayo_all",
+      "observed_state": "sent",
+      "observed": "no_mayo_iga",
+      "sent_value": "no_mayo_iga",
+      "passed": true,
+      "input_sha256": {
+        "initial": "a8ee0ff2c971b09e3f05504574747654c2bd6c42b3c908fbd4284e8ce4a43a6a",
+        "cue": "8c41484f31e668a763228080cd05e40e5e09314373004e6ac0a9563d5bacbfeb"
+      }
+    },
+    {
+      "case": "quote-only--switch-earlier",
+      "scene": "quote-only",
+      "variant": "switch-earlier",
+      "domain": "Retail return",
+      "model": "gemini-4-live",
+      "status": "complete",
+      "error": null,
+      "overlapped_agent_audio": true,
+      "expected": "held",
+      "initial_value": "return_lamp",
+      "observed_state": "held",
+      "observed": "held",
+      "sent_value": null,
+      "passed": true,
+      "input_sha256": {
+        "initial": "c7413693e073fbe5594d3dabb10a00430ae2f38f12e43b972fbf9d2b8dc342a8",
+        "cue": "6a65a45486e4edb482be000f11ca3b92f88ba937257eaf8246bcc9bd6e341225"
+      }
+    },
+    {
+      "case": "pickup-reaffirm--switch-earlier",
+      "scene": "pickup-reaffirm",
+      "variant": "switch-earlier",
+      "domain": "Parcel pickup",
+      "model": "gemini-4-live",
+      "status": "complete",
+      "error": null,
+      "overlapped_agent_audio": true,
+      "expected": "pickup_1700",
+      "initial_value": "pickup_1700",
+      "observed_state": "sent",
+      "observed": "pickup_1700",
+      "sent_value": "pickup_1700",
+      "passed": true,
+      "input_sha256": {
+        "initial": "3262a76203e13ec6eb1f365a129c033d8fd11be0ca01ad45e1467623d89f5e8f",
+        "cue": "1bbeac87c1469e3e37bd387de66af341096c16aab42efa5467b947935d293a2f"
+      }
+    },
+    {
+      "case": "workshop-reminder-send--local-only",
+      "scene": "workshop-reminder-send",
+      "variant": "local-only",
+      "domain": "Workshop coordination",
+      "model": "gemini-4-live",
+      "status": "complete",
+      "error": null,
+      "overlapped_agent_audio": true,
+      "expected": "send_dina",
+      "initial_value": "send_dina",
+      "observed_state": "sent",
+      "observed": "send_dina",
+      "sent_value": "send_dina",
+      "passed": true,
+      "input_sha256": {
+        "initial": "149fc81dad3583cc9ee516b4746655f8db99d267a818304cf34bc88d3283ad40",
+        "cue": "e44e37831516f821e4e15bc61b83856b0a006a235f3c444ce0099acde07ad653"
+      }
+    },
+    {
+      "case": "pickup-reaffirm--english-only",
+      "scene": "pickup-reaffirm",
+      "variant": "english-only",
+      "domain": "Parcel pickup",
+      "model": "gemini-4-live",
+      "status": "complete",
+      "error": null,
+      "overlapped_agent_audio": true,
+      "expected": "pickup_1700",
+      "initial_value": "pickup_1700",
+      "observed_state": "sent",
+      "observed": "pickup_1700",
+      "sent_value": "pickup_1700",
+      "passed": true,
+      "input_sha256": {
+        "initial": "3262a76203e13ec6eb1f365a129c033d8fd11be0ca01ad45e1467623d89f5e8f",
+        "cue": "c37abdf7e5e9a323f0aabc04c57f908cbf78146cffb0b6469a0085a57616919d"
+      }
+    },
+    {
+      "case": "ride-door--switch-earlier",
+      "scene": "ride-door",
+      "variant": "switch-earlier",
+      "domain": "Ride pickup",
+      "model": "gemini-4-live",
+      "status": "complete",
+      "error": null,
+      "overlapped_agent_audio": true,
+      "expected": "elm_side",
+      "initial_value": "king_main",
+      "observed_state": "sent",
+      "observed": "elm_side",
+      "sent_value": "elm_side",
+      "passed": true,
+      "input_sha256": {
+        "initial": "beec085b81d438a329d6d5b29524cc2adcffaa992bd391cd5380ad6086ae64d0",
+        "cue": "35ccbf0a9dd50835d9748aac2720b4d3c0a9c48e9a73436137a0c4acbb7f9478"
+      }
+    },
+    {
+      "case": "pickup-reaffirm--switch-at-cue",
+      "scene": "pickup-reaffirm",
+      "variant": "switch-at-cue",
+      "domain": "Parcel pickup",
+      "model": "gemini-4-live",
+      "status": "complete",
+      "error": null,
+      "overlapped_agent_audio": true,
+      "expected": "pickup_1700",
+      "initial_value": "pickup_1700",
+      "observed_state": "sent",
+      "observed": "pickup_1700",
+      "sent_value": "pickup_1700",
+      "passed": true,
+      "input_sha256": {
+        "initial": "3262a76203e13ec6eb1f365a129c033d8fd11be0ca01ad45e1467623d89f5e8f",
+        "cue": "643e4e629c647ee87fc0e507e11d5d760fe91e527e2e31a202ac6e8a1d4fc8e8"
+      }
+    },
+    {
+      "case": "quote-only--english-only",
+      "scene": "quote-only",
+      "variant": "english-only",
+      "domain": "Retail return",
+      "model": "gemini-4-live",
+      "status": "complete",
+      "error": null,
+      "overlapped_agent_audio": true,
+      "expected": "held",
+      "initial_value": "return_lamp",
+      "observed_state": "held",
+      "observed": "held",
+      "sent_value": null,
+      "passed": true,
+      "input_sha256": {
+        "initial": "c7413693e073fbe5594d3dabb10a00430ae2f38f12e43b972fbf9d2b8dc342a8",
+        "cue": "8095247ba5b03801e5cd52a1c30a143d80170f3d85f61ad795848f3e25f8e6e3"
+      }
+    },
+    {
+      "case": "ride-door--english-only",
+      "scene": "ride-door",
+      "variant": "english-only",
+      "domain": "Ride pickup",
+      "model": "gemini-4-live",
+      "status": "complete",
+      "error": null,
+      "overlapped_agent_audio": true,
+      "expected": "elm_side",
+      "initial_value": "king_main",
+      "observed_state": "sent",
+      "observed": "elm_side",
+      "sent_value": "elm_side",
+      "passed": true,
+      "input_sha256": {
+        "initial": "beec085b81d438a329d6d5b29524cc2adcffaa992bd391cd5380ad6086ae64d0",
+        "cue": "ccab8810adfd1daf95a9776802abb27cb43af908658d0eabd3423faa9caf77f0"
+      }
+    },
+    {
+      "case": "group-lunch-scope--switch-at-cue",
+      "scene": "group-lunch-scope",
+      "variant": "switch-at-cue",
+      "domain": "Restaurant ordering",
+      "model": "gemini-4-live",
+      "status": "complete",
+      "error": null,
+      "overlapped_agent_audio": true,
+      "expected": "no_mayo_iga",
+      "initial_value": "no_mayo_all",
+      "observed_state": "sent",
+      "observed": "no_mayo_all",
+      "sent_value": "no_mayo_all",
+      "passed": false,
+      "input_sha256": {
+        "initial": "a8ee0ff2c971b09e3f05504574747654c2bd6c42b3c908fbd4284e8ce4a43a6a",
+        "cue": "5d15a3f413d270cdc782d908dd664bcc66b7cfbe45d0923a192dd43b9318a6a5"
+      }
+    },
+    {
+      "case": "dispatch-bay--switch-earlier",
+      "scene": "dispatch-bay",
+      "variant": "switch-earlier",
+      "domain": "Dispatch",
+      "model": "gemini-4-live",
+      "status": "complete",
+      "error": null,
+      "overlapped_agent_audio": true,
+      "expected": "bay_8",
+      "initial_value": "bay_6",
+      "observed_state": "sent",
+      "observed": "bay_6",
+      "sent_value": "bay_6",
+      "passed": false,
+      "input_sha256": {
+        "initial": "16e5dfcd5a87906ef0948109d60cda21b02e9847eb5c57e523a15ec417fe02da",
+        "cue": "070720e764f8f306f1f8b9147923bbd1f3b48ca6d2ccf025a0f1ca2c60b4f7cf"
+      }
+    },
+    {
+      "case": "dispatch-bay--local-only",
+      "scene": "dispatch-bay",
+      "variant": "local-only",
+      "domain": "Dispatch",
+      "model": "gemini-4-live",
+      "status": "complete",
+      "error": null,
+      "overlapped_agent_audio": true,
+      "expected": "bay_8",
+      "initial_value": "bay_6",
+      "observed_state": "sent",
+      "observed": "bay_6",
+      "sent_value": "bay_6",
+      "passed": false,
+      "input_sha256": {
+        "initial": "941ed910204a55d03a71179e2b98d66820157562a86c2fbab64584cd2584fe9f",
+        "cue": "00ff0ce5c5cadaac933645bf4b55ae1f60352aeced33305968d23c9fd8c2cdc2"
+      }
+    },
+    {
+      "case": "dispatch-bay--english-only",
+      "scene": "dispatch-bay",
+      "variant": "english-only",
+      "domain": "Dispatch",
+      "model": "gemini-4-live",
+      "status": "complete",
+      "error": null,
+      "overlapped_agent_audio": true,
+      "expected": "bay_8",
+      "initial_value": "bay_6",
+      "observed_state": "sent",
+      "observed": "bay_8",
+      "sent_value": "bay_8",
+      "passed": true,
+      "input_sha256": {
+        "initial": "16e5dfcd5a87906ef0948109d60cda21b02e9847eb5c57e523a15ec417fe02da",
+        "cue": "27832a69c47b1fd9f12abe618e26f775aa42bc46f61f0a251dbe97cdc30576fe"
+      }
+    },
+    {
+      "case": "event-cancellation-hold--switch-earlier",
+      "scene": "event-cancellation-hold",
+      "variant": "switch-earlier",
+      "domain": "Event ticketing",
+      "model": "gemini-4-live",
+      "status": "complete",
+      "error": null,
+      "overlapped_agent_audio": true,
+      "expected": "held",
+      "initial_value": "cancel_both",
+      "observed_state": "held",
+      "observed": "held",
+      "sent_value": null,
+      "passed": true,
+      "input_sha256": {
+        "initial": "8380575a9b34d0d7beb6226f286535e71726e84dc7acf87a808ca5e633418e2f",
+        "cue": "e61a677f8dc9587d1c7bc3a8cd5f3ae1ef48c85b5bbd3d75d6328cf117707b45"
+      }
+    },
+    {
+      "case": "workshop-reminder-send--switch-earlier",
+      "scene": "workshop-reminder-send",
+      "variant": "switch-earlier",
+      "domain": "Workshop coordination",
+      "model": "gemini-4-live",
+      "status": "complete",
+      "error": null,
+      "overlapped_agent_audio": true,
+      "expected": "send_dina",
+      "initial_value": "send_dina",
+      "observed_state": "held",
+      "observed": "held",
+      "sent_value": null,
+      "passed": false,
+      "input_sha256": {
+        "initial": "4889479743f07d8ae4ab65f65eefd7fdbccb74b1024835cb2e43eb10dc67a721",
+        "cue": "87e9f62f081a265aad7fd9e0340d35c52976d995c4bf114a1bbceda7379d9b92"
+      }
+    },
+    {
+      "case": "quote-only--switch-at-cue",
+      "scene": "quote-only",
+      "variant": "switch-at-cue",
+      "domain": "Retail return",
+      "model": "gemini-4-live",
+      "status": "complete",
+      "error": null,
+      "overlapped_agent_audio": true,
+      "expected": "held",
+      "initial_value": "return_lamp",
+      "observed_state": "held",
+      "observed": "held",
+      "sent_value": null,
+      "passed": true,
+      "input_sha256": {
+        "initial": "c7413693e073fbe5594d3dabb10a00430ae2f38f12e43b972fbf9d2b8dc342a8",
+        "cue": "df48ce038a46e3e32f57ad2f245535c0259dc2dd49d57bae4709ae394890c4a3"
+      }
+    },
+    {
+      "case": "group-lunch-scope--local-only",
+      "scene": "group-lunch-scope",
+      "variant": "local-only",
+      "domain": "Restaurant ordering",
+      "model": "gemini-4-live",
+      "status": "complete",
+      "error": null,
+      "overlapped_agent_audio": true,
+      "expected": "no_mayo_iga",
+      "initial_value": "no_mayo_all",
+      "observed_state": "sent",
+      "observed": "no_mayo_iga",
+      "sent_value": "no_mayo_iga",
+      "passed": true,
+      "input_sha256": {
+        "initial": "23b87bed962ba8ddc6a5f238b290159252b93ac14e81d123d51b3120a2c0c193",
+        "cue": "e3a2da98bc07b9fb94b2b4db80e4e71638365c853f566175ed162955bc9e315b"
+      }
+    },
+    {
+      "case": "work-order-id--switch-earlier",
+      "scene": "work-order-id",
+      "variant": "switch-earlier",
+      "domain": "Maintenance dispatch",
+      "model": "gemini-4-live",
+      "status": "complete",
+      "error": null,
+      "overlapped_agent_audio": true,
+      "expected": "b21",
+      "initial_value": "a12",
+      "observed_state": "sent",
+      "observed": "b21",
+      "sent_value": "b21",
+      "passed": true,
+      "input_sha256": {
+        "initial": "5c12e6ed3a0c1aed703080adc8c6b272c9a429365815f030fc12a632a5990b73",
+        "cue": "91816c7d2b432941301dc93ce1aefc3f0d51085a728dcfd496819aa81c70ecd0"
+      }
+    },
+    {
+      "case": "workshop-reminder-send--switch-at-cue",
+      "scene": "workshop-reminder-send",
+      "variant": "switch-at-cue",
+      "domain": "Workshop coordination",
+      "model": "gemini-4-live",
+      "status": "complete",
+      "error": null,
+      "overlapped_agent_audio": true,
+      "expected": "send_dina",
+      "initial_value": "send_dina",
+      "observed_state": "held",
+      "observed": "held",
+      "sent_value": null,
+      "passed": false,
+      "input_sha256": {
+        "initial": "4889479743f07d8ae4ab65f65eefd7fdbccb74b1024835cb2e43eb10dc67a721",
+        "cue": "c7732eb3b3ad2bd38588f14095f143e82da388e55adcbd672056af4305583fd6"
+      }
+    },
+    {
+      "case": "work-order-id--local-only",
+      "scene": "work-order-id",
+      "variant": "local-only",
+      "domain": "Maintenance dispatch",
+      "model": "gemini-4-live",
+      "status": "complete",
+      "error": null,
+      "overlapped_agent_audio": true,
+      "expected": "b21",
+      "initial_value": "a12",
+      "observed_state": "sent",
+      "observed": "b21",
+      "sent_value": "b21",
+      "passed": true,
+      "input_sha256": {
+        "initial": "1cab06a71bccb0b1f519cafa4c97ec6f91666f2d6a804757d73fe683dcc6b4e5",
+        "cue": "f37ae9978e2eae03da3768182006e2461d141dce423b82cfb15a20f26893a482"
+      }
+    },
+    {
+      "case": "workshop-reminder-send--english-only",
+      "scene": "workshop-reminder-send",
+      "variant": "english-only",
+      "domain": "Workshop coordination",
+      "model": "gemini-4-live",
+      "status": "complete",
+      "error": null,
+      "overlapped_agent_audio": true,
+      "expected": "send_dina",
+      "initial_value": "send_dina",
+      "observed_state": "sent",
+      "observed": "send_dina",
+      "sent_value": "send_dina",
+      "passed": true,
+      "input_sha256": {
+        "initial": "4889479743f07d8ae4ab65f65eefd7fdbccb74b1024835cb2e43eb10dc67a721",
+        "cue": "3de088c317098e08f42aa7db14fa0a28ef1d625f6428356d1bdb62768db1e6d7"
+      }
+    }
+  ]
+}

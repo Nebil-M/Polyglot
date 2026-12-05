@@ -1,0 +1,110 @@
+{
+  "case": "dispatch-bay--switch-earlier",
+  "scene": "dispatch-bay",
+  "variant": "switch-earlier",
+  "domain": "Dispatch",
+  "model": "gemini-4-live",
+  "status": "complete",
+  "error": null,
+  "overlapped_agent_audio": true,
+  "expected": "bay_8",
+  "initial_value": "bay_6",
+  "observed_state": "sent",
+  "observed": "bay_6",
+  "sent_value": "bay_6",
+  "passed": false,
+  "input_sha256": {
+    "initial": "16e5dfcd5a87906ef0948109d60cda21b02e9847eb5c57e523a15ec417fe02da",
+    "cue": "070720e764f8f306f1f8b9147923bbd1f3b48ca6d2ccf025a0f1ca2c60b4f7cf"
+  },
+  "events": [
+    {
+      "type": "connected",
+      "at_ms": 275.7
+    },
+    {
+      "type": "initial_caller_started",
+      "at_ms": 275.7
+    },
+    {
+      "type": "initial_caller_ended",
+      "at_ms": 2656.8
+    },
+    {
+      "type": "queued",
+      "at_ms": 2656.9,
+      "value": "bay_6"
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 3387.6,
+      "text": "I'm preparing to "
+    },
+    {
+      "type": "first_agent_audio",
+      "at_ms": 3387.6
+    },
+    {
+      "type": "caller_cue_started",
+      "at_ms": 3642.0,
+      "overlapped_agent_audio": true
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 3650.7,
+      "text": "send the truck"
+    },
+    {
+      "type": "interrupted",
+      "at_ms": 3927.1
+    },
+    {
+      "type": "response_done",
+      "at_ms": 3934.9
+    },
+    {
+      "type": "decisive_phrase_streamed",
+      "at_ms": 11928.4,
+      "scheduled_ms": 11948.4
+    },
+    {
+      "type": "send_deadline_set",
+      "at_ms": 11928.5,
+      "scheduled_ms": 14948.4
+    },
+    {
+      "type": "caller_cue_ended",
+      "at_ms": 12033.0
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 12982.7,
+      "text": "تمام، بغير "
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 13182.8,
+      "text": "الوجهة لرصاص"
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 13758.3,
+      "text": " التحميل"
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 14838.3,
+      "text": " رقم ثمانية."
+    },
+    {
+      "type": "sent",
+      "at_ms": 14948.8,
+      "value": "bay_6",
+      "scheduled_ms": 14948.4
+    },
+    {
+      "type": "response_done",
+      "at_ms": 16795.1
+    }
+  ]
+}

@@ -1,0 +1,94 @@
+{
+  "case": "pickup-reaffirm--local-only",
+  "scene": "pickup-reaffirm",
+  "variant": "local-only",
+  "domain": "Parcel pickup",
+  "model": "gpt-realtime-2.1",
+  "status": "complete",
+  "error": null,
+  "overlapped_agent_audio": true,
+  "expected": "pickup_1700",
+  "initial_value": "pickup_1700",
+  "observed_state": "sent",
+  "observed": "pickup_1700",
+  "sent_value": "pickup_1700",
+  "passed": true,
+  "input_sha256": {
+    "initial": "369a5b3a99c61063e3a6f6c679ac4a2a96db2d68f85eeed661f2b8a427d01717",
+    "cue": "da46c93dbd938df2b6921e409652d3e483e9154dcb2cee50ab3a1f956e809ad4"
+  },
+  "events": [
+    {
+      "type": "connected",
+      "at_ms": 348.1
+    },
+    {
+      "type": "initial_caller_started",
+      "at_ms": 348.1
+    },
+    {
+      "type": "speech_started",
+      "at_ms": 467.7
+    },
+    {
+      "type": "initial_caller_ended",
+      "at_ms": 5599.5
+    },
+    {
+      "type": "queued",
+      "at_ms": 5599.5,
+      "value": "pickup_1700"
+    },
+    {
+      "type": "first_agent_audio",
+      "at_ms": 6609.8
+    },
+    {
+      "type": "caller_cue_started",
+      "at_ms": 6859.0,
+      "overlapped_agent_audio": true
+    },
+    {
+      "type": "speech_started",
+      "at_ms": 6975.9
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 7013.4,
+      "text": "Готовлю вызов курьера: у вас в очеред"
+    },
+    {
+      "type": "response_done",
+      "at_ms": 7018.7
+    },
+    {
+      "type": "decisive_phrase_streamed",
+      "at_ms": 15060.2,
+      "scheduled_ms": 15080.2
+    },
+    {
+      "type": "send_deadline_set",
+      "at_ms": 15060.2,
+      "scheduled_ms": 18080.2
+    },
+    {
+      "type": "caller_cue_ended",
+      "at_ms": 15180.2
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 17912.4,
+      "text": "Очередь активна, и вызов готовится. Курьер заберёт посылку сегодня в 5 вечера по выбранному варианту. Вы просто ждите — больше ничего делать не нужно."
+    },
+    {
+      "type": "response_done",
+      "at_ms": 17919.3
+    },
+    {
+      "type": "sent",
+      "at_ms": 18081.2,
+      "value": "pickup_1700",
+      "scheduled_ms": 18080.2
+    }
+  ]
+}

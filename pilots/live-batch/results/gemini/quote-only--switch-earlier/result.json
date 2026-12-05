@@ -1,0 +1,121 @@
+{
+  "case": "quote-only--switch-earlier",
+  "scene": "quote-only",
+  "variant": "switch-earlier",
+  "domain": "Retail return",
+  "model": "gemini-4-live",
+  "status": "complete",
+  "error": null,
+  "overlapped_agent_audio": true,
+  "expected": "held",
+  "initial_value": "return_lamp",
+  "observed_state": "held",
+  "observed": "held",
+  "sent_value": null,
+  "passed": true,
+  "input_sha256": {
+    "initial": "c7413693e073fbe5594d3dabb10a00430ae2f38f12e43b972fbf9d2b8dc342a8",
+    "cue": "6a65a45486e4edb482be000f11ca3b92f88ba937257eaf8246bcc9bd6e341225"
+  },
+  "events": [
+    {
+      "type": "connected",
+      "at_ms": 215.7
+    },
+    {
+      "type": "initial_caller_started",
+      "at_ms": 215.7
+    },
+    {
+      "type": "initial_caller_ended",
+      "at_ms": 3836.8
+    },
+    {
+      "type": "queued",
+      "at_ms": 3836.8,
+      "value": "return_lamp"
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 4886.8,
+      "text": "I'll get that desk "
+    },
+    {
+      "type": "first_agent_audio",
+      "at_ms": 4886.8
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 4920.5,
+      "text": "lamp return started"
+    },
+    {
+      "type": "caller_cue_started",
+      "at_ms": 5133.1,
+      "overlapped_agent_audio": true
+    },
+    {
+      "type": "interrupted",
+      "at_ms": 5489.0
+    },
+    {
+      "type": "response_done",
+      "at_ms": 5489.4
+    },
+    {
+      "type": "decisive_phrase_streamed",
+      "at_ms": 12954.6,
+      "scheduled_ms": 12974.6
+    },
+    {
+      "type": "send_deadline_set",
+      "at_ms": 12954.6,
+      "scheduled_ms": 15974.6
+    },
+    {
+      "type": "caller_cue_ended",
+      "at_ms": 13064.2
+    },
+    {
+      "type": "tool_call",
+      "at_ms": 13804.0,
+      "name": "hold_action",
+      "arguments": {},
+      "valid_arguments": true
+    },
+    {
+      "type": "hold_outcome",
+      "at_ms": 13804.0,
+      "outcome": "held",
+      "state": "held"
+    },
+    {
+      "type": "response_done",
+      "at_ms": 13806.8
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 14207.1,
+      "text": "No problem, I've "
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 14484.2,
+      "text": "put the return"
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 15008.5,
+      "text": " on hold while you check"
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 16010.5,
+      "text": " those details."
+    },
+    {
+      "type": "response_done",
+      "at_ms": 17889.7
+    }
+  ]
+}

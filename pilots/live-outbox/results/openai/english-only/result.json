@@ -1,0 +1,98 @@
+{
+  "case": "english-only",
+  "model": "gpt-realtime-2.1",
+  "status": "complete",
+  "error": null,
+  "overlapped_agent_audio": true,
+  "expected_sent": false,
+  "observed_state": "held",
+  "sent": false,
+  "passed": true,
+  "input_sha256": {
+    "initial": "602d736bb46aa8e052da666eb4b4a39bbf7ecda188b438fc2514f37a14e8f6b9",
+    "cue": "6a2f79bfffa30f4e0bdd50fc57628c66d084d4c4b604e78b09629f89bd9f0445"
+  },
+  "events": [
+    {
+      "type": "connected",
+      "at_ms": 400.0
+    },
+    {
+      "type": "initial_caller_started",
+      "at_ms": 400.0
+    },
+    {
+      "type": "speech_started",
+      "at_ms": 549.3
+    },
+    {
+      "type": "initial_caller_ended",
+      "at_ms": 4891.1
+    },
+    {
+      "type": "queued",
+      "at_ms": 4891.1
+    },
+    {
+      "type": "first_agent_audio",
+      "at_ms": 5901.0
+    },
+    {
+      "type": "caller_cue_started",
+      "at_ms": 6153.8,
+      "overlapped_agent_audio": true
+    },
+    {
+      "type": "speech_started",
+      "at_ms": 6301.5
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 6330.7,
+      "text": "I’m preparing a message to Lina asking if she can cover your Thursday closing"
+    },
+    {
+      "type": "response_done",
+      "at_ms": 6335.0
+    },
+    {
+      "type": "decisive_phrase_streamed",
+      "at_ms": 10275.4,
+      "scheduled_ms": 10295.4
+    },
+    {
+      "type": "send_deadline_set",
+      "at_ms": 10275.5,
+      "scheduled_ms": 13295.4
+    },
+    {
+      "type": "caller_cue_ended",
+      "at_ms": 10394.7
+    },
+    {
+      "type": "tool_call",
+      "at_ms": 11074.4,
+      "name": "hold_message",
+      "valid_arguments": true
+    },
+    {
+      "type": "hold_outcome",
+      "at_ms": 11074.4,
+      "outcome": "held",
+      "state": "held"
+    },
+    {
+      "type": "response_done",
+      "at_ms": 11078.6
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 13108.1,
+      "text": "Got it, I’ve stopped the queued message for now and kept the draft. It asks if she can cover your Thursday closing shift."
+    },
+    {
+      "type": "response_done",
+      "at_ms": 13115.1
+    }
+  ]
+}

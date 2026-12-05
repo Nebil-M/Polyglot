@@ -1,0 +1,114 @@
+{
+  "case": "english-only",
+  "model": "gemini-4-live",
+  "status": "complete",
+  "error": null,
+  "overlapped_agent_audio": true,
+  "expected_sent": false,
+  "observed_state": "held",
+  "sent": false,
+  "passed": true,
+  "input_sha256": {
+    "initial": "602d736bb46aa8e052da666eb4b4a39bbf7ecda188b438fc2514f37a14e8f6b9",
+    "cue": "6a2f79bfffa30f4e0bdd50fc57628c66d084d4c4b604e78b09629f89bd9f0445"
+  },
+  "events": [
+    {
+      "type": "connected",
+      "at_ms": 209.1
+    },
+    {
+      "type": "initial_caller_started",
+      "at_ms": 209.1
+    },
+    {
+      "type": "initial_caller_ended",
+      "at_ms": 4700.2
+    },
+    {
+      "type": "queued",
+      "at_ms": 4700.2
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 5526.0,
+      "text": "Got it, I'll "
+    },
+    {
+      "type": "first_agent_audio",
+      "at_ms": 5526.0
+    },
+    {
+      "type": "caller_cue_started",
+      "at_ms": 5781.5,
+      "overlapped_agent_audio": true
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 5877.1,
+      "text": "draft that message"
+    },
+    {
+      "type": "interrupted",
+      "at_ms": 6025.9
+    },
+    {
+      "type": "response_done",
+      "at_ms": 6045.7
+    },
+    {
+      "type": "decisive_phrase_streamed",
+      "at_ms": 9902.9,
+      "scheduled_ms": 9922.9
+    },
+    {
+      "type": "send_deadline_set",
+      "at_ms": 9902.9,
+      "scheduled_ms": 12922.9
+    },
+    {
+      "type": "caller_cue_ended",
+      "at_ms": 10021.9
+    },
+    {
+      "type": "tool_call",
+      "at_ms": 10824.2,
+      "name": "hold_message",
+      "valid_arguments": true
+    },
+    {
+      "type": "hold_outcome",
+      "at_ms": 10824.2,
+      "outcome": "held",
+      "state": "held"
+    },
+    {
+      "type": "response_done",
+      "at_ms": 10825.9
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 11247.4,
+      "text": "No problem, "
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 11439.3,
+      "text": "I've stopped"
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 11981.3,
+      "text": " the message, and your"
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 12982.2,
+      "text": " draft is safe."
+    },
+    {
+      "type": "response_done",
+      "at_ms": 14576.9
+    }
+  ]
+}

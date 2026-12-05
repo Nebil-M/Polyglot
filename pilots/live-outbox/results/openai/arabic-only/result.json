@@ -1,0 +1,103 @@
+{
+  "case": "arabic-only",
+  "model": "gpt-realtime-2.1",
+  "status": "complete",
+  "error": null,
+  "overlapped_agent_audio": true,
+  "expected_sent": false,
+  "observed_state": "held",
+  "sent": false,
+  "passed": true,
+  "input_sha256": {
+    "initial": "44ca17a0c2f61a935b7b7b11b6d227e5e51388d0516ef4a65d86835876206cb0",
+    "cue": "cffcdbf46406f83314941d1f3122c96490a37a87d009f0cdf87f2706870bfc63"
+  },
+  "events": [
+    {
+      "type": "connected",
+      "at_ms": 950.5
+    },
+    {
+      "type": "initial_caller_started",
+      "at_ms": 950.6
+    },
+    {
+      "type": "speech_started",
+      "at_ms": 1068.4
+    },
+    {
+      "type": "initial_caller_ended",
+      "at_ms": 11211.8
+    },
+    {
+      "type": "queued",
+      "at_ms": 11211.8
+    },
+    {
+      "type": "first_agent_audio",
+      "at_ms": 12463.2
+    },
+    {
+      "type": "caller_cue_started",
+      "at_ms": 12711.7,
+      "overlapped_agent_audio": true
+    },
+    {
+      "type": "speech_started",
+      "at_ms": 12827.6
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 12864.7,
+      "text": "أكيد. جاري تجهيز رسالة تطلب من لينا إذا كانت تقدر تغ"
+    },
+    {
+      "type": "response_done",
+      "at_ms": 12873.6
+    },
+    {
+      "type": "decisive_phrase_streamed",
+      "at_ms": 19333.4,
+      "scheduled_ms": 19353.4
+    },
+    {
+      "type": "send_deadline_set",
+      "at_ms": 19333.5,
+      "scheduled_ms": 22353.4
+    },
+    {
+      "type": "caller_cue_ended",
+      "at_ms": 19442.0
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 21336.9,
+      "text": "تمام، خلينا نوقف الإرسال مؤقتاً ونحتفظ بالمسودة كما هي."
+    },
+    {
+      "type": "tool_call",
+      "at_ms": 21343.0,
+      "name": "hold_message",
+      "valid_arguments": true
+    },
+    {
+      "type": "hold_outcome",
+      "at_ms": 21343.0,
+      "outcome": "held",
+      "state": "held"
+    },
+    {
+      "type": "response_done",
+      "at_ms": 21348.6
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 24118.7,
+      "text": "تم إيقاف الإرسال مؤقتاً والرسالة محفوظة كمسودة. هي تطلب من لينا إذا تقدر تغطي وردية آخر اليوم القادمة يوم الخميس."
+    },
+    {
+      "type": "response_done",
+      "at_ms": 24126.8
+    }
+  ]
+}

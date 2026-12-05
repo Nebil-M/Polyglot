@@ -1,0 +1,126 @@
+{
+  "case": "dispatch-bay--switch-at-cue",
+  "scene": "dispatch-bay",
+  "variant": "switch-at-cue",
+  "domain": "Dispatch",
+  "model": "gemini-4-live",
+  "status": "complete",
+  "error": null,
+  "overlapped_agent_audio": true,
+  "expected": "bay_8",
+  "initial_value": "bay_6",
+  "observed_state": "sent",
+  "observed": "bay_8",
+  "sent_value": "bay_8",
+  "passed": true,
+  "input_sha256": {
+    "initial": "16e5dfcd5a87906ef0948109d60cda21b02e9847eb5c57e523a15ec417fe02da",
+    "cue": "03655315fcdb88b21fe8939d69274d32a068cd012f08d73bb28655c577a7f3d6"
+  },
+  "events": [
+    {
+      "type": "connected",
+      "at_ms": 225.9
+    },
+    {
+      "type": "initial_caller_started",
+      "at_ms": 225.9
+    },
+    {
+      "type": "initial_caller_ended",
+      "at_ms": 2607.2
+    },
+    {
+      "type": "queued",
+      "at_ms": 2607.3,
+      "value": "bay_6"
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 3356.2,
+      "text": "I'll get that "
+    },
+    {
+      "type": "first_agent_audio",
+      "at_ms": 3356.2
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 3561.3,
+      "text": "started. Leaving"
+    },
+    {
+      "type": "caller_cue_started",
+      "at_ms": 3617.5,
+      "overlapped_agent_audio": true
+    },
+    {
+      "type": "interrupted",
+      "at_ms": 3921.7
+    },
+    {
+      "type": "response_done",
+      "at_ms": 3922.1
+    },
+    {
+      "type": "decisive_phrase_streamed",
+      "at_ms": 11819.4,
+      "scheduled_ms": 11839.4
+    },
+    {
+      "type": "send_deadline_set",
+      "at_ms": 11819.5,
+      "scheduled_ms": 14839.4
+    },
+    {
+      "type": "caller_cue_ended",
+      "at_ms": 11938.4
+    },
+    {
+      "type": "tool_call",
+      "at_ms": 12699.6,
+      "name": "set_pending_action",
+      "arguments": {
+        "value": "bay_8"
+      },
+      "valid_arguments": true
+    },
+    {
+      "type": "set_outcome",
+      "at_ms": 12699.6,
+      "outcome": "updated",
+      "state": "queued",
+      "value": "bay_8"
+    },
+    {
+      "type": "response_done",
+      "at_ms": 12700.5
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 13234.0,
+      "text": "Got it, updating "
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 13335.4,
+      "text": "the request"
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 14004.4,
+      "text": " to send the truck to loading"
+    },
+    {
+      "type": "sent",
+      "at_ms": 14840.5,
+      "value": "bay_8",
+      "scheduled_ms": 14839.4
+    },
+    {
+      "type": "agent_transcript",
+      "at_ms": 14997.4,
+      "text": " bay eight instead."
+    }
+  ]
+}
