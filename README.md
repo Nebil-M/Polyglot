@@ -7,7 +7,7 @@ Eval framework for voice-first models under code-switching, mixed grammar and no
 python -m venv .venv && .venv/bin/pip install -e '.[dev]'
 cp .env.example .env                                    # paste OPENAI_API_KEY, GEMINI_API_KEY, ELEVENLABS_API_KEY
 set -a && . ./.env && set +a
-.venv/bin/python scripts/elevenlabs_call_audio.py       # call audio via ElevenLabs (needs ffmpeg)
+.venv/bin/python scripts/elevenlabs_call_audio.py --overwrite  # replace placeholder call audio
 .venv/bin/polyglot run --model openai_audio:gpt-audio-1.5
 .venv/bin/polyglot run --model gemini_live:gemini-4-live
 ```
