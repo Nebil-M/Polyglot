@@ -26,7 +26,7 @@ EVENTS = ["conversation_initiation_metadata", "audio", "agent_response", "user_t
 
 class ElevenLabsAgentModel(VoiceModel):
     """ElevenLabs Agents (Scribe ASR -> LLM -> ElevenLabs TTS). The call and follow-up are streamed in real time over the
-    conversation WebSocket; agent audio after the follow-up starts is the answer, and anything said earlier is kept in meta."""
+    conversation WebSocket; agent audio after the follow-up ends is the answer, and anything said earlier is kept in meta."""
 
     def __init__(self, llm: str = "gemini-3.8-flash", timeout_s: float = 90):
         self.llm = llm
@@ -79,7 +79,7 @@ class ElevenLabsAgentModel(VoiceModel):
                     elif kind == "conversation_initiation_metadata":
                         conversation_id = message["conversation_initiation_metadata_event"].get("conversation_id")
                     elif kind == "audio":
-                        if state["phase"] == "follow_up":
+                        if state["phase"] == "answer":
                             answer_audio.extend(base64.b64decode(message["audio_event"]["audio_base_64"]))
                             state["last_audio"] = time.monotonic()
                         else:
@@ -101,6 +101,7 @@ class ElevenLabsAgentModel(VoiceModel):
                 await send(bytes(RATE))
                 state["phase"] = "follow_up"
                 await send(follow_up)
+                state["phase"] = "answer"
                 silence = bytes(chunk)
                 while state["last_audio"] is None or time.monotonic() - state["last_audio"] < QUIET_S:
                     await ws.send(json.dumps({"user_audio_chunk": base64.b64encode(silence).decode()}))
@@ -115,11 +116,11 @@ class ElevenLabsAgentModel(VoiceModel):
             finally:
                 receiver.cancel()
 
-        answer_text = " ".join(e["text"] for e in events if e["phase"] == "follow_up" and e["type"] == "agent_response")
+        answer_text = " ".join(e["text"] for e in events if e["phase"] == "answer" and e["type"] == "agent_response")
         meta = {
             "latency_s": round(time.monotonic() - started, 2),
             "conversation_id": conversation_id,
-            "spoke_during_call": [e["text"] for e in events if e["phase"] == "call" and e["type"] == "agent_response"],
+            "spoke_before_answer": [e["text"] for e in events if e["phase"] != "answer" and e["type"] == "agent_response"],
             "asr_heard": [e["text"] for e in events if e["type"] == "user_transcript"],
             "events": events,
         }
