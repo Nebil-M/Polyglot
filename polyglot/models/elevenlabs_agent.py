@@ -24,6 +24,14 @@ PROMPT = INSTRUCTIONS + (
 EVENTS = ["conversation_initiation_metadata", "audio", "agent_response", "user_transcript", "interruption", "ping"]
 
 
+def trim_trailing_silence(pcm: bytes, threshold: int = 500) -> bytes:
+    samples = memoryview(pcm).cast("h")
+    end = len(samples)
+    while end and abs(samples[end - 1]) < threshold:
+        end -= 1
+    return pcm[: end * 2]
+
+
 class ElevenLabsAgentModel(VoiceModel):
     """ElevenLabs Agents (Scribe ASR -> LLM -> ElevenLabs TTS). The call and follow-up are streamed in real time over the
     conversation WebSocket; agent audio after the follow-up ends is the answer, and anything said earlier is kept in meta."""
@@ -56,7 +64,8 @@ class ElevenLabsAgentModel(VoiceModel):
                 await http.delete(f"/convai/agents/{agent_id}")
 
     async def _converse(self, url: str, call_pcm: bytes, follow_up_pcm: bytes) -> ModelAnswer:
-        call, follow_up = resample(call_pcm, SAMPLE_RATE, RATE), resample(follow_up_pcm, SAMPLE_RATE, RATE)
+        call = resample(call_pcm, SAMPLE_RATE, RATE)
+        follow_up = trim_trailing_silence(resample(follow_up_pcm, SAMPLE_RATE, RATE))
         chunk = int(RATE * CHUNK_S) * 2
         state = {"phase": "call", "last_audio": None}
         answer_audio, events = bytearray(), []

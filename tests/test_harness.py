@@ -140,3 +140,12 @@ def test_load_env(tmp_path, monkeypatch):
     assert os.environ["OPENAI_API_KEY"] == "sk-test"
     assert "GEMINI_API_KEY" not in os.environ
     assert "AI_GATEWAY_URL" not in os.environ
+
+
+def test_trim_trailing_silence():
+    import struct
+
+    from polyglot.models.elevenlabs_agent import trim_trailing_silence
+
+    pcm = struct.pack("<4h", 1000, -2000, 10, 0)
+    assert trim_trailing_silence(pcm) == struct.pack("<2h", 1000, -2000)
