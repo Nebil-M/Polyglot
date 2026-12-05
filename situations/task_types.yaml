@@ -1,0 +1,6 @@
+# Slip-up types a task can test. They are shared by every situation; add one here before using it in a task.
+false_start_correction: The caller states a detail, then corrects it (possibly in the other language).
+language_switch_detail: A key detail is only given after a switch into the other language.
+tentative_option: The caller offers an option as uncertain ("maybe", "może"), which must stay tentative.
+conflict_across_languages: Two statements in different languages conflict, and the conflict is never resolved.
+cancellation: The caller cancels or withdraws something said earlier in the call.
