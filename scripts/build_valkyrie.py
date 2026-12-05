@@ -1,7 +1,7 @@
 """Write the Valkyrie dataset (one task per call record) and the `polyglot-voice` agent package.
 
-    python scripts/build_valkyrie.py
-    valk dataset push polyglot/hospital-smoke build/valkyrie/dataset
+    python scripts/build_valkyrie.py --situation hospital
+    valk dataset push polyglot/hospital build/valkyrie/dataset
     valk agent push build/valkyrie/agent
     valk run start ... -s AI_GATEWAY_API_KEY vercel-ai-gateway   # the agent declares no secrets; map the key per run
 """
@@ -13,7 +13,8 @@ from pathlib import Path
 
 import yaml
 
-from polyglot.judge import TRANSCRIBE_MODEL
+from polyglot.asr import DEFAULT_ASR
+from polyglot.models.base import instructions_for
 from polyglot.record import load_records
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -22,15 +23,16 @@ SECRET = "AI_GATEWAY_API_KEY"
 
 DOCKERFILE = """FROM python:3.12-slim
 RUN apt-get update && apt-get install -y --no-install-recommends ffmpeg && rm -rf /var/lib/apt/lists/*
-RUN pip install --no-cache-dir "openai[realtime]>=2.0" "pydantic>=2.0" "pyyaml>=6.0"
+RUN pip install --no-cache-dir "openai[realtime]>=2.0" "pydantic>=2.0" "pyyaml>=6.0" "httpx>=0.27"
 COPY audio /task/audio
 WORKDIR /task
 """
 
 INSTRUCTION = """# Answer what you understood from a recorded phone call
 
-- `/task/audio/call.wav` is a recorded call between a hospital receptionist and a caller.
+- `/task/audio/call.wav` is a recorded phone call.
 - `/task/audio/follow_up.wav` is a spoken question about that call.
+- `/task/audio/instructions.txt` is the system prompt for the model under test.
 - Play the call and then the question into one voice session with the model under test.
 - Save the spoken answer to `/logs/artifacts/answer.wav` and its transcript to `/logs/artifacts/answer.json`.
 """
@@ -65,8 +67,10 @@ def task_toml(record, judge_via: str, judge_model: str, transcribe_model: str) -
     sections = {
         "task": {"name": f"polyglot/{record.id}"},
         "metadata": {
-            "category": record.task,
-            "tags": [record.variant, record.pair_id, *record.languages],
+            "category": record.task_type,
+            "tags": [record.situation, record.variant, record.pair_id, *record.languages],
+            "situation": record.situation,
+            "task_type": record.task_type,
             "pair_id": record.pair_id,
             "variant": record.variant,
         },
@@ -93,17 +97,15 @@ def copy_package(target: Path) -> None:
 
 
 def build_dataset(args, out: Path) -> None:
-    follow_config = yaml.safe_load(args.follow_up.read_text(encoding="utf-8"))
-    follow_up = (args.follow_up.parent / follow_config["audio"]).resolve()
-    for record in load_records(args.records):
+    for record in load_records(args.situations, args.situation, args.task):
         task = out / record.id
-        call = record.call_audio_path(args.records.parent)
-        for source in (call, follow_up):
-            if not source.exists():
-                raise SystemExit(f"Missing audio {source}. Run scripts/espeak_placeholder_audio.py first.")
+        for source in (record.call_audio, record.follow_up_audio):
+            if not Path(source).exists():
+                raise SystemExit(f"Missing audio {source}. Run `polyglot audio` first.")
         (task / "environment/audio").mkdir(parents=True)
-        shutil.copy(call, task / "environment/audio/call.wav")
-        shutil.copy(follow_up, task / "environment/audio/follow_up.wav")
+        shutil.copy(record.call_audio, task / "environment/audio/call.wav")
+        shutil.copy(record.follow_up_audio, task / "environment/audio/follow_up.wav")
+        (task / "environment/audio/instructions.txt").write_text(instructions_for(record.role), encoding="utf-8")
         (task / "environment/Dockerfile").write_text(DOCKERFILE)
         (task / "instruction.md").write_text(INSTRUCTION)
         (task / "task.toml").write_text(task_toml(record, args.judge_via, args.judge_model, args.transcribe_model))
@@ -112,7 +114,7 @@ def build_dataset(args, out: Path) -> None:
         copy_package(task / "tests")
     shutil.copy(ROOT / "valkyrie/metric.py", out / "metric.py")
     (out / "score_types.json").write_text(
-        json.dumps({"accuracy": {"unit": "percent", "description": "Share of the five fields judged correct."}})
+        json.dumps({"accuracy": {"unit": "percent", "description": "Share of the task's scored fields judged correct."}})
     )
 
 
@@ -133,7 +135,7 @@ def build_agent(out: Path) -> None:
             "model": {
                 "type": "str",
                 "required": True,
-                "description": "Realtime model ID on Vercel AI Gateway, such as openai/gpt-realtime-2, or mock",
+                "description": "Model spec, such as elevenlabs_agent:eleven_realtime_v1_max, openai_realtime:gpt-realtime-2, or mock",
             }
         },
     }
@@ -142,12 +144,13 @@ def build_agent(out: Path) -> None:
 
 def main() -> None:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--records", type=Path, default=ROOT / "data/smoke/records.json")
-    parser.add_argument("--follow-up", type=Path, default=ROOT / "configs/follow_up.yaml")
+    parser.add_argument("--situations", type=Path, default=ROOT / "situations")
+    parser.add_argument("--situation", nargs="*")
+    parser.add_argument("--task", nargs="*")
     parser.add_argument("--out", type=Path, default=ROOT / "build/valkyrie")
     parser.add_argument("--judge-via", choices=["vercel", "valkyrie", "mock"], default="vercel")
     parser.add_argument("--judge-model", default="openai/gpt-5-mini")
-    parser.add_argument("--transcribe-model", default=TRANSCRIBE_MODEL)
+    parser.add_argument("--transcribe-model", default=DEFAULT_ASR)
     args = parser.parse_args()
     if args.judge_via == "mock":
         args.judge_model, args.transcribe_model = "mock", "none"

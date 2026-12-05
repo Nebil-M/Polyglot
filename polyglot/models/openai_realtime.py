@@ -4,7 +4,7 @@ from typing import Optional
 
 from polyglot.audio import SAMPLE_RATE
 from polyglot.client import async_client, model_id
-from polyglot.models.base import INSTRUCTIONS, ModelAnswer, VoiceModel
+from polyglot.models.base import ModelAnswer, VoiceModel
 from polyglot.record import CallRecord
 
 PCM_FORMAT = {"type": "audio/pcm", "rate": SAMPLE_RATE}
@@ -25,7 +25,7 @@ class OpenAIRealtimeModel(VoiceModel):
         self.name = f"openai_realtime:{model}"
 
     async def answer(
-        self, call_pcm: bytes, follow_up_pcm: bytes, record: Optional[CallRecord] = None
+        self, call_pcm: bytes, follow_up_pcm: bytes, instructions: str, record: Optional[CallRecord] = None
     ) -> ModelAnswer:
         client = async_client()
         audio = bytearray()
@@ -35,7 +35,7 @@ class OpenAIRealtimeModel(VoiceModel):
             await conn.session.update(
                 session={
                     "type": "realtime",
-                    "instructions": INSTRUCTIONS,
+                    "instructions": instructions,
                     "output_modalities": ["audio"],
                     "audio": {
                         "input": {"format": PCM_FORMAT, "turn_detection": None},
