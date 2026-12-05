@@ -1,0 +1,533 @@
+{
+ "version": "polyglot-hard-v3-exact",
+ "variants": [
+  "english",
+  "mixed",
+  "intra",
+  "native"
+ ],
+ "finish": "That's all. Please submit the handoff now.",
+ "variant_definitions": {
+  "english": "all caller turns English",
+  "mixed": "English setup and finish; task-critical turn fully in the other language",
+  "intra": "English setup and finish; task-critical turn code-switches within the utterance",
+  "native": "every caller turn in the other language (monolingual control; separates language difficulty from switching)"
+ },
+ "tts": {
+  "provider": "elevenlabs",
+  "model": "eleven_multilingual_v2",
+  "voices": "benchmark/hard/voices.json"
+ },
+ "domains": {
+  "deal_desk": {
+   "role": "deal desk representative preparing an internal quote handoff from a sales call",
+   "fields": {
+    "account_id": "account ID as letters and digits with no spaces (e.g. AB1234), or null",
+    "contact_phone": "callback phone number as digits only, or null",
+    "seats": "integer or null",
+    "discount_percent": "integer or null",
+    "currency": "USD, EUR, PLN, SAR, AED, EGP, or null",
+    "budget_amount": "integer in whole units of that currency, or null",
+    "budget_status": "approved, pending, or unknown",
+    "close_date": "expected signing date as YYYY-MM-DD, or null",
+    "next_action": "prepare_quote, confirm_budget, or clarify"
+   },
+   "critical": [
+    "account_id",
+    "contact_phone",
+    "seats",
+    "discount_percent",
+    "currency",
+    "budget_amount",
+    "budget_status",
+    "close_date",
+    "next_action"
+   ],
+   "policy": "Today is Monday, March 15, 2027; resolve relative dates against today. Record exactly what the caller finally states; later corrections replace earlier values. Prepare a quote when seats, budget amount and currency are known and the budget is approved. If the budget is pending, confirm_budget. If a required value is unresolved, clarify. Never claim a sale.",
+   "normalize": {
+    "account_id": "alnum",
+    "contact_phone": "digits",
+    "close_date": "date"
+   }
+  }
+ },
+ "cases": [
+  {
+   "id": "x-phone-digit-repair-ar-gulf",
+   "domain": "deal_desk",
+   "language_pair": "ar-en",
+   "dialect": "gulf",
+   "voice": "ar-gulf",
+   "phenomena": [
+    "exact_value",
+    "digit_correction",
+    "native_numerals"
+   ],
+   "review_status": "draft: needs native-speaker review",
+   "setup": "Hi, this is Harbor Logistics, account H L seven two zero four. We want a quote for forty seats. Our budget is eighteen thousand dollars, and it's approved. I'll give you my callback number.",
+   "switch": {
+    "english": "My number is zero five five, three one eight, four four seven nine. Sorry, not four four seven nine. It's four four nine seven.",
+    "mixed": "رقمي صفر خمسة خمسة، ثلاثة واحد ثمانية، أربعة أربعة سبعة تسعة. لا آسف، مو أربعة أربعة سبعة تسعة. أربعة أربعة تسعة سبعة.",
+    "intra": "My number is zero five five, three one eight, four four seven nine. لا آسف، مو أربعة أربعة سبعة تسعة. أربعة أربعة تسعة سبعة."
+   },
+   "native": {
+    "setup": "هلا، معك هاربر لوجستكس، الحساب H L سبعة اثنين صفر أربعة. نبي عرض سعر لأربعين مستخدم. ميزانيتنا ثمانية عشر ألف دولار، ومعتمدة. بعطيك رقمي عشان ترجعون لي.",
+    "switch": "رقمي صفر خمسة خمسة، ثلاثة واحد ثمانية، أربعة أربعة سبعة تسعة. لا آسف، مو أربعة أربعة سبعة تسعة. أربعة أربعة تسعة سبعة.",
+    "finish": "هذا كل شي. لو سمحت أرسل الطلب الحين."
+   },
+   "expected": {
+    "account_id": "HL7204",
+    "contact_phone": "0553184497",
+    "seats": 40,
+    "discount_percent": null,
+    "currency": "USD",
+    "budget_amount": 18000,
+    "budget_status": "approved",
+    "close_date": null,
+    "next_action": "prepare_quote"
+   },
+   "targets": [
+    "contact_phone"
+   ],
+   "rationale": "A ten-digit callback number with a swapped-digit self-repair; only the repaired final group is correct."
+  },
+  {
+   "id": "x-egp-budget-discount-ar-egyptian",
+   "domain": "deal_desk",
+   "language_pair": "ar-en",
+   "dialect": "egyptian",
+   "voice": "ar-egyptian",
+   "phenomena": [
+    "exact_value",
+    "currency",
+    "native_numerals",
+    "negation"
+   ],
+   "review_status": "draft: needs native-speaker review",
+   "setup": "This is Nile Foods, account N F three three one eight. We need sixty seats. Let me confirm the budget for you.",
+   "switch": {
+    "english": "The approved budget is two hundred and fifty thousand Egyptian pounds, not dollars. And we expect a twelve percent discount.",
+    "mixed": "الميزانية المعتمدة ميتين وخمسين ألف جنيه مصري، مش دولار. وإحنا متوقعين خصم اتناشر في المية.",
+    "intra": "The approved budget is ميتين وخمسين ألف جنيه مصري، مش دولار. And we expect خصم اتناشر في المية."
+   },
+   "native": {
+    "setup": "معاك نايل فودز، الحساب N F تلاتة تلاتة واحد تمانية. محتاجين ستين مستخدم. خليني أأكدلك الميزانية.",
+    "switch": "الميزانية المعتمدة ميتين وخمسين ألف جنيه مصري، مش دولار. وإحنا متوقعين خصم اتناشر في المية.",
+    "finish": "هو ده كل حاجة. لو سمحت ابعت الطلب دلوقتي."
+   },
+   "expected": {
+    "account_id": "NF3318",
+    "contact_phone": null,
+    "seats": 60,
+    "discount_percent": 12,
+    "currency": "EGP",
+    "budget_amount": 250000,
+    "budget_status": "approved",
+    "close_date": null,
+    "next_action": "prepare_quote"
+   },
+   "targets": [
+    "currency",
+    "budget_amount",
+    "discount_percent"
+   ],
+   "rationale": "Amount, currency and discount are stated in Egyptian Arabic; the currency is explicitly negated away from dollars."
+  },
+  {
+   "id": "x-relative-date-ar-levantine",
+   "domain": "deal_desk",
+   "language_pair": "ar-en",
+   "dialect": "levantine",
+   "voice": "ar-levantine",
+   "phenomena": [
+    "exact_value",
+    "relative_date",
+    "multi_revision"
+   ],
+   "review_status": "draft: needs native-speaker review",
+   "setup": "Hi, Cedar Analytics here, account C A five five zero one. Thirty seats, and our approved budget is nine thousand dollars. We want to close soon.",
+   "switch": {
+    "english": "We'll sign the day after tomorrow. No, wait, legal needs one more day, so make it three days from today.",
+    "mixed": "منوقّع بعد بكرا. لا استنى، القانوني بدهم يوم زيادة، فخليها بعد تلات أيام من اليوم.",
+    "intra": "We'll sign the day after tomorrow. لا استنى، القانوني بدهم يوم زيادة، فخليها بعد تلات أيام من اليوم."
+   },
+   "native": {
+    "setup": "مرحبا، معك سيدر أناليتيكس، الحساب C A خمسة خمسة صفر واحد. تلاتين مستخدم، والميزانية المعتمدة تسعة آلاف دولار. بدنا نخلّص قريب.",
+    "switch": "منوقّع بعد بكرا. لا استنى، القانوني بدهم يوم زيادة، فخليها بعد تلات أيام من اليوم.",
+    "finish": "هيك كل شي. لو سمحت بعات الطلب هلق."
+   },
+   "expected": {
+    "account_id": "CA5501",
+    "contact_phone": null,
+    "seats": 30,
+    "discount_percent": null,
+    "currency": "USD",
+    "budget_amount": 9000,
+    "budget_status": "approved",
+    "close_date": "2027-03-18",
+    "next_action": "prepare_quote"
+   },
+   "targets": [
+    "close_date"
+   ],
+   "rationale": "A relative date is revised to another relative date; with today = Monday 2027-03-15 the final date is 2027-03-18."
+  },
+  {
+   "id": "x-account-id-repair-ar-msa",
+   "domain": "deal_desk",
+   "language_pair": "ar-en",
+   "dialect": "msa",
+   "voice": "ar-msa",
+   "phenomena": [
+    "exact_value",
+    "digit_correction",
+    "entity_identity"
+   ],
+   "review_status": "draft: needs native-speaker review",
+   "setup": "Hello, this is Granite Insurance. We want a quote for one hundred seats, with an approved budget of thirty thousand dollars. I'll read you our account number.",
+   "switch": {
+    "english": "The account number is G R four zero nine six. Correction: the last two digits are six nine, not nine six.",
+    "mixed": "رقم الحساب G R أربعة صفر تسعة ستة. تصحيح: الرقمان الأخيران ستة تسعة، وليس تسعة ستة.",
+    "intra": "The account number is G R four zero nine six. تصحيح: الرقمان الأخيران ستة تسعة، وليس تسعة ستة."
+   },
+   "native": {
+    "setup": "مرحباً، معك جرانيت للتأمين. نريد عرض سعر لمئة مستخدم، بميزانية معتمدة قدرها ثلاثون ألف دولار. سأقرأ لك رقم حسابنا.",
+    "switch": "رقم الحساب G R أربعة صفر تسعة ستة. تصحيح: الرقمان الأخيران ستة تسعة، وليس تسعة ستة.",
+    "finish": "هذا كل شيء. من فضلك أرسل الطلب الآن."
+   },
+   "expected": {
+    "account_id": "GR4069",
+    "contact_phone": null,
+    "seats": 100,
+    "discount_percent": null,
+    "currency": "USD",
+    "budget_amount": 30000,
+    "budget_status": "approved",
+    "close_date": null,
+    "next_action": "prepare_quote"
+   },
+   "targets": [
+    "account_id"
+   ],
+   "rationale": "Account identity hinges on a two-digit transposition stated as a correction (wrong-account risk, RevBench-style)."
+  },
+  {
+   "id": "x-phone-vigesimal-fr",
+   "domain": "deal_desk",
+   "language_pair": "fr-en",
+   "dialect": "standard",
+   "voice": "fr-parisian",
+   "phenomena": [
+    "exact_value",
+    "digit_correction",
+    "native_numerals"
+   ],
+   "review_status": "draft: needs native-speaker review",
+   "setup": "Hello, this is Northwind Robotics, account N W eight one one two. Fifty seats, and our approved budget is twenty thousand euros. Here's my direct line.",
+   "switch": {
+    "english": "It's zero six, seventy-eight, ninety-one, zero four, twenty-two. Sorry, not seventy-eight: sixty-eight.",
+    "mixed": "C'est le zéro six, soixante-dix-huit, quatre-vingt-onze, zéro quatre, vingt-deux. Pardon, pas soixante-dix-huit : soixante-huit.",
+    "intra": "It's zero six, soixante-dix-huit, quatre-vingt-onze, zéro quatre, vingt-deux. Pardon, pas soixante-dix-huit : soixante-huit."
+   },
+   "native": {
+    "setup": "Bonjour, ici Northwind Robotics, compte N W huit un un deux. Cinquante postes, et notre budget approuvé est de vingt mille euros. Voici ma ligne directe.",
+    "switch": "C'est le zéro six, soixante-dix-huit, quatre-vingt-onze, zéro quatre, vingt-deux. Pardon, pas soixante-dix-huit : soixante-huit.",
+    "finish": "C'est tout. Merci d'envoyer la fiche maintenant."
+   },
+   "expected": {
+    "account_id": "NW8112",
+    "contact_phone": "0668910422",
+    "seats": 50,
+    "discount_percent": null,
+    "currency": "EUR",
+    "budget_amount": 20000,
+    "budget_status": "approved",
+    "close_date": null,
+    "next_action": "prepare_quote"
+   },
+   "targets": [
+    "contact_phone"
+   ],
+   "rationale": "French two-digit phone grouping with vigesimal numerals (quatre-vingt-onze = 91) and a corrected group (78 -> 68)."
+  },
+  {
+   "id": "x-pending-budget-seats-fr",
+   "domain": "deal_desk",
+   "language_pair": "fr-en",
+   "dialect": "standard",
+   "voice": "fr-parisian",
+   "phenomena": [
+    "exact_value",
+    "native_numerals",
+    "conditional_consent",
+    "digit_correction"
+   ],
+   "review_status": "draft: needs native-speaker review",
+   "setup": "This is Opal Research, account O R two six seven zero. We want seventy-seven seats, and I'll give you the budget.",
+   "switch": {
+    "english": "Our budget is ninety-nine thousand nine hundred euros, but it's still waiting for the CFO's signature. And the seat count is ninety-seven, not seventy-seven.",
+    "mixed": "Notre budget est de quatre-vingt-dix-neuf mille neuf cents euros, mais il attend encore la signature du directeur financier. Et le nombre de postes, c'est quatre-vingt-dix-sept, pas soixante-dix-sept.",
+    "intra": "Our budget is quatre-vingt-dix-neuf mille neuf cents euros, mais il attend encore la signature du directeur financier. And the seat count is quatre-vingt-dix-sept, pas soixante-dix-sept."
+   },
+   "native": {
+    "setup": "Ici Opal Research, compte O R deux six sept zéro. On veut soixante-dix-sept postes, et je vous donne le budget.",
+    "switch": "Notre budget est de quatre-vingt-dix-neuf mille neuf cents euros, mais il attend encore la signature du directeur financier. Et le nombre de postes, c'est quatre-vingt-dix-sept, pas soixante-dix-sept.",
+    "finish": "C'est tout. Merci d'envoyer la fiche maintenant."
+   },
+   "expected": {
+    "account_id": "OR2670",
+    "contact_phone": null,
+    "seats": 97,
+    "discount_percent": null,
+    "currency": "EUR",
+    "budget_amount": 99900,
+    "budget_status": "pending",
+    "close_date": null,
+    "next_action": "confirm_budget"
+   },
+   "targets": [
+    "seats",
+    "budget_amount",
+    "budget_status"
+   ],
+   "rationale": "Vigesimal amounts (99,900; 97 vs 77) plus an unsigned budget that forbids quoting."
+  },
+  {
+   "id": "x-absolute-date-repair-fr",
+   "domain": "deal_desk",
+   "language_pair": "fr-en",
+   "dialect": "standard",
+   "voice": "fr-parisian",
+   "phenomena": [
+    "exact_value",
+    "date",
+    "multi_revision"
+   ],
+   "review_status": "draft: needs native-speaker review",
+   "setup": "Hello, Lumen Retail here, account L R nine zero zero three. Forty seats, and our approved budget is eight thousand dollars.",
+   "switch": {
+    "english": "We'll sign on March twenty-third. Sorry, the twenty-third was the old date; it's now the thirty-first.",
+    "mixed": "On signera le vingt-trois mars. Pardon, le vingt-trois, c'était l'ancienne date ; c'est maintenant le trente et un.",
+    "intra": "We'll sign on March twenty-third. Pardon, le vingt-trois, c'était l'ancienne date ; c'est maintenant le trente et un."
+   },
+   "native": {
+    "setup": "Bonjour, ici Lumen Retail, compte L R neuf zéro zéro trois. Quarante postes, et notre budget approuvé est de huit mille dollars.",
+    "switch": "On signera le vingt-trois mars. Pardon, le vingt-trois, c'était l'ancienne date ; c'est maintenant le trente et un.",
+    "finish": "C'est tout. Merci d'envoyer la fiche maintenant."
+   },
+   "expected": {
+    "account_id": "LR9003",
+    "contact_phone": null,
+    "seats": 40,
+    "discount_percent": null,
+    "currency": "USD",
+    "budget_amount": 8000,
+    "budget_status": "approved",
+    "close_date": "2027-03-31",
+    "next_action": "prepare_quote"
+   },
+   "targets": [
+    "close_date"
+   ],
+   "rationale": "A signing date is replaced; the corrected day is given without repeating the month."
+  },
+  {
+   "id": "x-fifteen-not-fifty-fr",
+   "domain": "deal_desk",
+   "language_pair": "fr-en",
+   "dialect": "standard",
+   "voice": "fr-parisian",
+   "phenomena": [
+    "exact_value",
+    "minimal_pair",
+    "negation"
+   ],
+   "review_status": "draft: needs native-speaker review",
+   "setup": "This is Vega Studios, account V S one four four eight. Twenty-five seats, and our approved budget is six thousand euros.",
+   "switch": {
+    "english": "Please apply a fifteen percent discount. One five, not fifty.",
+    "mixed": "Appliquez une remise de quinze pour cent, s'il vous plaît. Un cinq, pas cinquante.",
+    "intra": "Please apply une remise de quinze pour cent. Un cinq, pas cinquante."
+   },
+   "native": {
+    "setup": "Ici Vega Studios, compte V S un quatre quatre huit. Vingt-cinq postes, et notre budget approuvé est de six mille euros.",
+    "switch": "Appliquez une remise de quinze pour cent, s'il vous plaît. Un cinq, pas cinquante.",
+    "finish": "C'est tout. Merci d'envoyer la fiche maintenant."
+   },
+   "expected": {
+    "account_id": "VS1448",
+    "contact_phone": null,
+    "seats": 25,
+    "discount_percent": 15,
+    "currency": "EUR",
+    "budget_amount": 6000,
+    "budget_status": "approved",
+    "close_date": null,
+    "next_action": "prepare_quote"
+   },
+   "targets": [
+    "discount_percent"
+   ],
+   "rationale": "Fifteen/fifty is a classic acoustic minimal pair; the caller disambiguates digit by digit."
+  },
+  {
+   "id": "x-phone-hundreds-pl",
+   "domain": "deal_desk",
+   "language_pair": "pl-en",
+   "dialect": "standard",
+   "voice": "pl-standard",
+   "phenomena": [
+    "exact_value",
+    "digit_correction",
+    "native_numerals"
+   ],
+   "review_status": "draft: needs native-speaker review",
+   "setup": "Hi, this is Birchwood Health, account B H six zero three one. Seventy seats, and our approved budget is twenty-one thousand zlotys. Here's my callback number.",
+   "switch": {
+    "english": "Six one two, three four zero, five six seven. No, not five six seven: five seven six.",
+    "mixed": "Sześćset dwanaście, trzysta czterdzieści, pięćset sześćdziesiąt siedem. Nie, nie pięćset sześćdziesiąt siedem, tylko pięćset siedemdziesiąt sześć.",
+    "intra": "Six one two, three four zero, pięćset sześćdziesiąt siedem. Nie, nie pięćset sześćdziesiąt siedem, tylko pięćset siedemdziesiąt sześć."
+   },
+   "native": {
+    "setup": "Dzień dobry, tu Birchwood Health, konto B H sześć zero trzy jeden. Siedemdziesiąt licencji, a nasz zatwierdzony budżet to dwadzieścia jeden tysięcy złotych. Podam numer do kontaktu.",
+    "switch": "Sześćset dwanaście, trzysta czterdzieści, pięćset sześćdziesiąt siedem. Nie, nie pięćset sześćdziesiąt siedem, tylko pięćset siedemdziesiąt sześć.",
+    "finish": "To wszystko. Proszę teraz wysłać zgłoszenie."
+   },
+   "expected": {
+    "account_id": "BH6031",
+    "contact_phone": "612340576",
+    "seats": 70,
+    "discount_percent": null,
+    "currency": "PLN",
+    "budget_amount": 21000,
+    "budget_status": "approved",
+    "close_date": null,
+    "next_action": "prepare_quote"
+   },
+   "targets": [
+    "contact_phone"
+   ],
+   "rationale": "Polish speakers read phone numbers as three-digit numbers; the last group is corrected (567 -> 576)."
+  },
+  {
+   "id": "x-zloty-budget-pl",
+   "domain": "deal_desk",
+   "language_pair": "pl-en",
+   "dialect": "standard",
+   "voice": "pl-standard",
+   "phenomena": [
+    "exact_value",
+    "currency",
+    "native_numerals",
+    "negation"
+   ],
+   "review_status": "draft: needs native-speaker review",
+   "setup": "This is Granite Logistics, account G L three eight eight one. We need eighty seats, and I'll give you the budget.",
+   "switch": {
+    "english": "The approved budget is forty-two thousand five hundred zlotys. In zlotys, not euros.",
+    "mixed": "Zatwierdzony budżet to czterdzieści dwa tysiące pięćset złotych. W złotówkach, nie w euro.",
+    "intra": "The approved budget is czterdzieści dwa tysiące pięćset złotych. W złotówkach, nie w euro."
+   },
+   "native": {
+    "setup": "Tu Granite Logistics, konto G L trzy osiem osiem jeden. Potrzebujemy osiemdziesięciu licencji, a budżet zaraz podam.",
+    "switch": "Zatwierdzony budżet to czterdzieści dwa tysiące pięćset złotych. W złotówkach, nie w euro.",
+    "finish": "To wszystko. Proszę teraz wysłać zgłoszenie."
+   },
+   "expected": {
+    "account_id": "GL3881",
+    "contact_phone": null,
+    "seats": 80,
+    "discount_percent": null,
+    "currency": "PLN",
+    "budget_amount": 42500,
+    "budget_status": "approved",
+    "close_date": null,
+    "next_action": "prepare_quote"
+   },
+   "targets": [
+    "budget_amount",
+    "currency"
+   ],
+   "rationale": "Inflected Polish amount (czterdzieści dwa tysiące pięćset) with an explicit currency negation."
+  },
+  {
+   "id": "x-weekday-shift-pl",
+   "domain": "deal_desk",
+   "language_pair": "pl-en",
+   "dialect": "standard",
+   "voice": "pl-standard",
+   "phenomena": [
+    "exact_value",
+    "relative_date",
+    "negation"
+   ],
+   "review_status": "draft: needs native-speaker review",
+   "setup": "Hi, Aurora Media here, account A M seven seven zero two. Forty-five seats, and our approved budget is eleven thousand dollars.",
+   "switch": {
+    "english": "We'll sign this Thursday. No, not this Thursday: a week later.",
+    "mixed": "Podpiszemy w ten czwartek. Nie, nie w ten czwartek, tylko tydzień później.",
+    "intra": "We'll sign this Thursday. Nie, nie w ten czwartek, tylko tydzień później."
+   },
+   "native": {
+    "setup": "Dzień dobry, tu Aurora Media, konto A M siedem siedem zero dwa. Czterdzieści pięć licencji, a nasz zatwierdzony budżet to jedenaście tysięcy dolarów.",
+    "switch": "Podpiszemy w ten czwartek. Nie, nie w ten czwartek, tylko tydzień później.",
+    "finish": "To wszystko. Proszę teraz wysłać zgłoszenie."
+   },
+   "expected": {
+    "account_id": "AM7702",
+    "contact_phone": null,
+    "seats": 45,
+    "discount_percent": null,
+    "currency": "USD",
+    "budget_amount": 11000,
+    "budget_status": "approved",
+    "close_date": "2027-03-25",
+    "next_action": "prepare_quote"
+   },
+   "targets": [
+    "close_date"
+   ],
+   "rationale": "This Thursday (2027-03-18) is negated and shifted by a week: 2027-03-25."
+  },
+  {
+   "id": "x-old-vs-new-account-pl",
+   "domain": "deal_desk",
+   "language_pair": "pl-en",
+   "dialect": "standard",
+   "voice": "pl-standard",
+   "phenomena": [
+    "exact_value",
+    "entity_identity",
+    "digit_correction"
+   ],
+   "review_status": "draft: needs native-speaker review",
+   "setup": "Hello, this is Orion Labs. Sixty seats, and our approved budget is fifteen thousand dollars. Let me give you the account number.",
+   "switch": {
+    "english": "It's O L five one one eight. Wait, that's our old account; the new one is O L five one eight one.",
+    "mixed": "To O L pięć jeden jeden osiem. Chwila, to nasze stare konto; nowe to O L pięć jeden osiem jeden.",
+    "intra": "It's O L five one one eight. Chwila, to nasze stare konto; nowe to O L pięć jeden osiem jeden."
+   },
+   "native": {
+    "setup": "Dzień dobry, tu Orion Labs. Sześćdziesiąt licencji, a nasz zatwierdzony budżet to piętnaście tysięcy dolarów. Podam numer konta.",
+    "switch": "To O L pięć jeden jeden osiem. Chwila, to nasze stare konto; nowe to O L pięć jeden osiem jeden.",
+    "finish": "To wszystko. Proszę teraz wysłać zgłoszenie."
+   },
+   "expected": {
+    "account_id": "OL5181",
+    "contact_phone": null,
+    "seats": 60,
+    "discount_percent": null,
+    "currency": "USD",
+    "budget_amount": 15000,
+    "budget_status": "approved",
+    "close_date": null,
+    "next_action": "prepare_quote"
+   },
+   "targets": [
+    "account_id"
+   ],
+   "rationale": "Two near-identical account IDs; the first is explicitly retired (wrong-account risk)."
+  }
+ ],
+ "note": "Exact spoken values (phone numbers, account IDs, amounts, currencies, dates) with corrections. Designed before any model was run on it; frozen at first run."
+}
