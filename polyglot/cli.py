@@ -1,6 +1,7 @@
 import argparse
 import json
 import os
+import re
 from pathlib import Path
 
 from polyglot.models import get_model
@@ -18,7 +19,7 @@ def load_env(path: Path = Path(".env")) -> None:
     for line in path.read_text(encoding="utf-8").splitlines():
         key, sep, value = line.partition("=")
         key = key.strip().removeprefix("export ").strip()
-        value = value.split(" #")[0].strip().strip("'\"")
+        value = re.split(r"\s#", value)[0].strip().strip("'\"")
         if sep and key in ENV_KEYS and value:
             os.environ.setdefault(key, value)
 
