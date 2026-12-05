@@ -117,6 +117,17 @@ valk run start --agent polyglot-hard-voice --dataset polyglot-hard/exact@v1 --mo
 
 Hosted run `cb569e9b-0786-4471-a5d4-068ed0dbc975` reproduced the local result within sampling noise: 85.4% vs 86.5% target pass on 96 tasks.
 
+## Repository
+
+| Path | What it is |
+|---|---|
+| `benchmark/` | The Polyglot benchmark: tasks (`hard*/cases.json`, `revenue_state.py`), caller audio, runners, graders, reports, leaderboard, grader audit |
+| `reproduce.sh` | One command that rebuilds every report and figure from the tracked results |
+| `valkyrie/` | Hosted packaging for Vals AI Valkyrie (task export, agent, vendored grader, metric) |
+| `polyglot/`, `situations/`, `scripts/`, `tests/` | Spoken-answer harness (Nebil): the model answers a follow-up question out loud, and an LLM extracts the fields, which are graded against an answer key; hospital situation. See [docs/spoken-answer-harness.md](docs/spoken-answer-harness.md) |
+| `pilots/`, `case-bank/` | Live pilots (Alex): live barge-in action batch, Egyptian Arabic / Polish correction pilots, voice-model comparison, case bank and prior art |
+| `revenue/` | Revenue CRM simulator and scorer used by the CRM tasks |
+
 ## Limitations
 
 - **Synthetic speech.** Callers are ElevenLabs voices chosen per dialect. That is cleaner than real phone audio, and the dialect sound depends on the voice. Real bilingual recordings are the next step.
