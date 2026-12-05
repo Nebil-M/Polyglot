@@ -5,7 +5,7 @@
     valk agent push build/valkyrie/agent
     valk run start ... -s AI_GATEWAY_API_KEY vercel-ai-gateway -s ELEVENLABS_API_KEY elevenlabs   # map keys per run
     # Grade with a Modal-hosted model: --judge-via openai-compatible --judge-base-url <model api url>/v1
-    #   --judge-model <model name>, then add -s OPENAI_API_KEY modal-model-key to the run
+    #   --judge-model <model name>. The verifier reads the Valkyrie secrets named by --*-secret directly.
 """
 
 import argparse
@@ -22,6 +22,8 @@ from polyglot.record import load_records
 ROOT = Path(__file__).resolve().parents[1]
 AGENT_NAME = "polyglot-voice"
 SECRET = "AI_GATEWAY_API_KEY"
+# Valkyrie secret names the verifier reads directly (`${name}` in task.toml).
+SECRETS = {"elevenlabs": "elevenlabs", "judge": "polyglot-judge-key", "gateway": "vercel-ai-gateway"}
 
 DOCKERFILE = """FROM python:3.12-slim
 RUN apt-get update && apt-get install -y --no-install-recommends ffmpeg && rm -rf /var/lib/apt/lists/*
@@ -59,15 +61,18 @@ def toml_value(value) -> str:
     return str(value).lower() if isinstance(value, bool) else str(value)
 
 
-def task_toml(record, judge_via: str, judge_model: str, transcribe_model: str, judge_base_url: str = "") -> str:
+def task_toml(
+    record, judge_via: str, judge_model: str, transcribe_model: str, judge_base_url: str = "", secrets: dict = None
+) -> str:
+    secrets = {**SECRETS, **(secrets or {})}
     verifier_env = {"JUDGE_MODEL": judge_model, "TRANSCRIBE_MODEL": transcribe_model}
     verifier = {"timeout_sec": 600.0, "environment_mode": "shared"}
     if transcribe_model.startswith("elevenlabs/"):
-        verifier_env["ELEVENLABS_API_KEY"] = "${ELEVENLABS_API_KEY}"
+        verifier_env["ELEVENLABS_API_KEY"] = "${" + secrets["elevenlabs"] + "}"
     if judge_via == "vercel":
-        verifier_env[SECRET] = "${" + SECRET + "}"
+        verifier_env[SECRET] = "${" + secrets["gateway"] + "}"
     elif judge_via == "openai-compatible":
-        verifier_env.update({"JUDGE_API_KEY": "${OPENAI_API_KEY}", "JUDGE_BASE_URL": judge_base_url})
+        verifier_env.update({"JUDGE_API_KEY": "${" + secrets["judge"] + "}", "JUDGE_BASE_URL": judge_base_url})
     elif judge_via == "valkyrie":
         verifier["models"] = [judge_model] + ([transcribe_model] if transcribe_model != "none" else [])
     sections = {
@@ -116,7 +121,7 @@ def build_dataset(args, out: Path) -> None:
         (task / "environment/Dockerfile").write_text(DOCKERFILE)
         (task / "instruction.md").write_text(INSTRUCTION)
         (task / "task.toml").write_text(
-            task_toml(record, args.judge_via, args.judge_model, args.transcribe_model, args.judge_base_url)
+            task_toml(record, args.judge_via, args.judge_model, args.transcribe_model, args.judge_base_url, args.secrets)
         )
         write_executable(task / "tests/test.sh", TEST_SH)
         (task / "tests/record.json").write_text(record.model_dump_json(indent=2), encoding="utf-8")
@@ -161,7 +166,10 @@ def main() -> None:
     parser.add_argument("--judge-base-url", default="", help="OpenAI-compatible URL ending in /v1, e.g. a Modal Model API")
     parser.add_argument("--judge-model", default="openai/gpt-5-mini")
     parser.add_argument("--transcribe-model", default=DEFAULT_ASR)
+    for name, default in SECRETS.items():
+        parser.add_argument(f"--{name}-secret", default=default, help=f"Valkyrie secret holding the {name} key")
     args = parser.parse_args()
+    args.secrets = {name: getattr(args, f"{name}_secret") for name in SECRETS}
     if args.judge_via == "openai-compatible" and not args.judge_base_url:
         parser.error("--judge-via openai-compatible needs --judge-base-url")
     if args.judge_via == "mock":

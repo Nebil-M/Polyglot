@@ -235,7 +235,7 @@ def test_verifier_gets_elevenlabs_key_for_scribe(tmp_path):
     task_toml = module.task_toml
 
     record = load_records(SITUATIONS, tasks=["correction-01"])[0]
-    assert 'ELEVENLABS_API_KEY = "${ELEVENLABS_API_KEY}"' in task_toml(record, "vercel", "openai/gpt-5-mini", "elevenlabs/scribe_v2")
+    assert 'ELEVENLABS_API_KEY = "${elevenlabs}"' in task_toml(record, "vercel", "openai/gpt-5-mini", "elevenlabs/scribe_v2")
     assert "ELEVENLABS_API_KEY" not in task_toml(record, "mock", "mock", "none")
 
 
