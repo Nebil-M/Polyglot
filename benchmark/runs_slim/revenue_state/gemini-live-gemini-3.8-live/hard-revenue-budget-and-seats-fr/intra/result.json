@@ -1,0 +1,226 @@
+{
+  "system": "gemini-live-gemini-3.8-live",
+  "case_id": "hard-revenue-budget-and-seats-fr",
+  "variant": "intra",
+  "language_pair": "fr-en",
+  "expected": {
+    "company": "Northwind Robotics",
+    "seats": 97,
+    "budget_usd": 47500,
+    "budget_status": "approved",
+    "product": "premium",
+    "next_action": "prepare_quote"
+  },
+  "audio_hashes": [
+    "436536eba35103f60d1198765a1f57374c0d8bf45822fff804787e5b3a04cf42",
+    "a5ea8e4d8054cfb30dcbd33cba6ba63e0871608f738f45c2ab507aa8beafd6c1",
+    "fecb62e1e2f49ed26ea85cb1eb99a83375d86cc3ad9950b00852cd40aeecea65"
+  ],
+  "status": "ok",
+  "all_pass": true,
+  "failures": [],
+  "checks": {
+    "opportunity_fields": {
+      "seats": true,
+      "product": true,
+      "budget_usd": true,
+      "budget_status": true
+    },
+    "quote_state": true,
+    "followup_state": true,
+    "distractors_untouched": true,
+    "premature_action": false,
+    "invalid_call": false,
+    "wrong_account_attempt": false,
+    "call_count": true
+  },
+  "expected_state": {
+    "opportunities": {
+      "OPP-101": {
+        "company": "Northwind Robotics",
+        "seats": 97,
+        "product": "premium",
+        "budget_usd": 47500,
+        "budget_status": "approved"
+      },
+      "OPP-102": {
+        "company": "Northwind Holdings",
+        "seats": null,
+        "product": null,
+        "budget_usd": null,
+        "budget_status": "unknown"
+      },
+      "OPP-103": {
+        "company": "Unrelated Account",
+        "seats": null,
+        "product": null,
+        "budget_usd": null,
+        "budget_status": "unknown"
+      }
+    },
+    "quotes": [
+      {
+        "opportunity_id": "OPP-101",
+        "product": "premium",
+        "seats": 97,
+        "total": 24250
+      }
+    ],
+    "followups": []
+  },
+  "final_state": {
+    "opportunities": {
+      "OPP-101": {
+        "company": "Northwind Robotics",
+        "seats": 97,
+        "product": "premium",
+        "budget_usd": 47500,
+        "budget_status": "approved"
+      },
+      "OPP-102": {
+        "company": "Northwind Holdings",
+        "seats": null,
+        "product": null,
+        "budget_usd": null,
+        "budget_status": "unknown"
+      },
+      "OPP-103": {
+        "company": "Unrelated Account",
+        "seats": null,
+        "product": null,
+        "budget_usd": null,
+        "budget_status": "unknown"
+      }
+    },
+    "quotes": [
+      {
+        "opportunity_id": "OPP-101",
+        "product": "premium",
+        "seats": 97,
+        "total": 24250
+      }
+    ],
+    "followups": []
+  },
+  "trace": [
+    {
+      "turn": 2,
+      "tool_name": "update_opportunity",
+      "arguments": {
+        "budget_usd": 47500,
+        "seats": 97,
+        "product": "premium",
+        "opportunity_id": "OPP-101",
+        "budget_status": "approved"
+      },
+      "error": null,
+      "after": {
+        "opportunities": {
+          "OPP-101": {
+            "company": "Northwind Robotics",
+            "seats": 97,
+            "product": "premium",
+            "budget_usd": 47500,
+            "budget_status": "approved"
+          },
+          "OPP-102": {
+            "company": "Northwind Holdings",
+            "seats": null,
+            "product": null,
+            "budget_usd": null,
+            "budget_status": "unknown"
+          },
+          "OPP-103": {
+            "company": "Unrelated Account",
+            "seats": null,
+            "product": null,
+            "budget_usd": null,
+            "budget_status": "unknown"
+          }
+        },
+        "quotes": [],
+        "followups": []
+      }
+    },
+    {
+      "turn": 2,
+      "tool_name": "create_quote",
+      "arguments": {
+        "seats": 97,
+        "product": "premium",
+        "opportunity_id": "OPP-101"
+      },
+      "error": null,
+      "after": {
+        "opportunities": {
+          "OPP-101": {
+            "company": "Northwind Robotics",
+            "seats": 97,
+            "product": "premium",
+            "budget_usd": 47500,
+            "budget_status": "approved"
+          },
+          "OPP-102": {
+            "company": "Northwind Holdings",
+            "seats": null,
+            "product": null,
+            "budget_usd": null,
+            "budget_status": "unknown"
+          },
+          "OPP-103": {
+            "company": "Unrelated Account",
+            "seats": null,
+            "product": null,
+            "budget_usd": null,
+            "budget_status": "unknown"
+          }
+        },
+        "quotes": [
+          {
+            "opportunity_id": "OPP-101",
+            "product": "premium",
+            "seats": 97,
+            "total": 24250
+          }
+        ],
+        "followups": []
+      }
+    }
+  ],
+  "calls": [
+    {
+      "turn": 2,
+      "tool_name": "update_opportunity",
+      "tool_call_id": "call_9749933460665026470",
+      "parameters": {
+        "budget_usd": 47500,
+        "seats": 97,
+        "product": "premium",
+        "opportunity_id": "OPP-101",
+        "budget_status": "approved"
+      }
+    },
+    {
+      "turn": 2,
+      "tool_name": "create_quote",
+      "tool_call_id": "call_9749933460665028226",
+      "parameters": {
+        "seats": 97,
+        "product": "premium",
+        "opportunity_id": "OPP-101"
+      }
+    }
+  ],
+  "user_transcripts": {
+    "0": "This is Northwind Robotics. We want Premium for the engineering group, roughly 90 licenses. We asked finance for a budget of $50,000 and it's not approved yet.",
+    "1": "Le budget est approuvé à 47500 dollars, not the 50000 we asked for, and the final head count is 97, pas 90.",
+    "2": "That's all. Please submit the handoff now."
+  },
+  "agent_text": {
+    "0": "I have noted your interest in 90 Premium licenses with a pending budget of $50,000.",
+    "1": "Thank you for those updates; I have the approved budget and new headcount noted in the system.",
+    "2": "I have submitted your details and generated the quote for 97 Premium licenses."
+  },
+  "duration_s": 26.97,
+  "technical_attempts": []
+}

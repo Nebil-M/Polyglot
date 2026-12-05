@@ -1,0 +1,79 @@
+{
+  "case_id": "x-pending-budget-seats-fr",
+  "variant": "english",
+  "domain": "deal_desk",
+  "language_pair": "fr-en",
+  "dialect": "standard",
+  "phenomena": [
+    "exact_value",
+    "native_numerals",
+    "conditional_consent",
+    "digit_correction"
+  ],
+  "audio_hashes": [
+    "f08e4aad8915936d85e87521d2ea9b0c40b4c61b56af81203b687cb14eaa5d37",
+    "bd64b2b8d5431f083606032e08d2fa71311cc61a58dacacdeabb1cf7cd51c1ad",
+    "cbcf70b48010a3fb57eafd81d1175ff84c57ab15d0adde89d1916f2263844a99"
+  ],
+  "status": "ok",
+  "checks": {
+    "account_id": "wrong",
+    "contact_phone": "correct",
+    "seats": "correct",
+    "discount_percent": "correct",
+    "currency": "correct",
+    "budget_amount": "correct",
+    "budget_status": "correct",
+    "close_date": "correct",
+    "next_action": "correct"
+  },
+  "unexpected_fields": [],
+  "raw_score": 0.8888888888888888,
+  "gated_score": 0.0,
+  "all_pass": false,
+  "critical_failures": [
+    "account_id"
+  ],
+  "target_fields": [
+    "seats",
+    "budget_amount",
+    "budget_status"
+  ],
+  "target_score": 1.0,
+  "target_pass": true,
+  "action_correct": true,
+  "prediction": {
+    "account_id": "o r two six seven zero",
+    "contact_phone": null,
+    "seats": 97,
+    "discount_percent": null,
+    "currency": "EUR",
+    "budget_amount": 99900,
+    "budget_status": "pending",
+    "close_date": null,
+    "next_action": "confirm_budget"
+  },
+  "expected": {
+    "account_id": "OR2670",
+    "contact_phone": null,
+    "seats": 97,
+    "discount_percent": null,
+    "currency": "EUR",
+    "budget_amount": 99900,
+    "budget_status": "pending",
+    "close_date": null,
+    "next_action": "confirm_budget"
+  },
+  "duration_s": 50.74,
+  "user_transcripts": {
+    "0": "This is Opel Research. Account o r two six seven zero. We want seventy seven seats, and I'll give you the budget.",
+    "1": "Our budget is ninety nine thousand nine hundred euro. But it's still waiting for the CFO's signature. And the seat count is ninety seven. Not seventy seven.",
+    "2": "That's all. Please submit the handoff now."
+  },
+  "agent_text": {
+    "0": "Thanks for the info from Opel Research with account ID o r two six seven zero. You mentioned 77 seats. Could you please provide the budget amount and currency? Is the budget approved?",
+    "1": "Got it, the budget is €99,900 but still pending CFO signature, and the seat count is 97. Anything else to add?",
+    "2": "The information has been submitted with the updated seat count of 97 and a pending budget of €99,900. Let me know if you need any further assistance."
+  },
+  "technical_attempts": []
+}

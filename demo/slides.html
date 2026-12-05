@@ -1,0 +1,699 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Polyglot: semantic fidelity for multilingual voice agents</title>
+
+<!--
+  ============================================================================
+  ALL NUMBERS LIVE IN THE DATA BLOCK BELOW. Slides contain no hard-coded numbers.
+  When new runs land (Hard v4, Gemini 3.1 Flash Live coverage), edit only this block
+  (leaderboard numbers: benchmark/leaderboard/results.json; figures: rerun benchmark/make_figures.py).
+  Every entry carries `src`: the file the value was copied from, verbatim.
+  Entries marked "derived" or "computed" were counted from the named file/folder.
+  ============================================================================
+-->
+<script>
+const DATA = {
+  meta: {
+    title: "Polyglot",
+    subtitle: "A benchmark for semantic fidelity in multilingual voice agents",
+    team: "Abdullah (Arabic/English) · Nebil (French/Amharic/English) · Alex (Polish/English)",
+    event: "Frontier AI Evals · Cornell · Dec 5 2026",
+    src: "WRITEUP.md"
+  },
+
+  // ---- v1 frozen ElevenAgents experiment: WER vs task correctness -------------
+  v1: {
+    src: "benchmark/full_results/REPORT.md",
+    completed_calls: "76/80",
+    complete_pairs: "37/40",
+    target_english: "95.9%",          // Overall results: Switch-target correctness, English
+    target_mixed: "94.6%",            // Overall results: Switch-target correctness, Multilingual
+    wer_live_english: "5.5%",         // ASR diagnostic: Live agent ASR, English (n=39)
+    wer_live_mixed: "26.3%",          // ASR diagnostic: Live agent ASR, Mixed (n=37)
+    wer_n_english: 39,
+    wer_n_mixed: 37
+  },
+
+  // ---- Unified leaderboard (headline) ------------------------------------------
+  // Copied verbatim from benchmark/leaderboard/results.json (score, ci95, all_pass/n, slices, coverage);
+  // display strings rounded as in benchmark/leaderboard/REPORT.md. Figure = demo/figures/leaderboard.png.
+  leaderboard: {
+    src: "benchmark/leaderboard/results.json + REPORT.md § Leaderboard (voice systems, ranked by Polyglot score)",
+    figure: "figures/leaderboard.png",
+    figure_slices: "figures/slices.png",
+    figure_src: "benchmark/make_figures.py → demo/figures/leaderboard.png, slices.png (numbers in demo/figures/figures_data.json)",
+    metric: "Polyglot score = share of cases that pass strict all-pass in all four conditions (english, mixed, intra, native); strict = every scored field right (untargeted free-text names ignored, REPORT § Name-field handling), right next action, one submission on the final turn (revenue: final CRM state exactly gold). Secondary = per-call all-pass.",
+    trials: 1,
+    calls_per_system: 208,            // results.json: coverage_expected (voice)
+    cases_per_system: 52,             // = calls / 4 conditions
+    slices: [                         // results.json: expected (calls per system)
+      { id: "exact", label: "Exact value", sets: "v3 + v3b + v4", calls: 136 },
+      { id: "semantic", label: "Semantic", sets: "v2", calls: 48 },
+      { id: "revenue", label: "Revenue CRM state", sets: "revenue_state", calls: 24 }
+    ],
+    systems: [
+      { id: "gemini-live-gemini-3.1-flash-live-preview", label: "Gemini 3.1 Flash Live", rank: "1", score: "0.788", ci: "[0.66, 0.88]", cases: "41/52", per_call: "0.923", per_call_kn: "192/208", coverage: "208/208",
+        slices: { exact: "128/136", semantic: "42/48", revenue: "22/24" } },
+      { id: "gemini-live-gemini-4-live", label: "Gemini 4 Live", rank: "2", score: "0.654", ci: "[0.52, 0.77]", cases: "34/52", per_call: "0.856", per_call_kn: "178/208", coverage: "208/208",
+        slices: { exact: "116/136", semantic: "45/48", revenue: "17/24" } },
+      { id: "gemini-live-gemini-3.8-live", label: "Gemini 3.8 Live", rank: "3", score: "0.558", ci: "[0.42, 0.68]", cases: "29/52", per_call: "0.851", per_call_kn: "177/208", coverage: "208/208",
+        slices: { exact: "117/136", semantic: "42/48", revenue: "18/24" } },
+      { id: "deepgram-agent-gpt-4.1-mini", label: "Deepgram Voice Agent", rank: "4", score: "0.288", ci: "[0.18, 0.42]", cases: "15/52", per_call: "0.591", per_call_kn: "123/208", coverage: "208/208",
+        slices: { exact: "64/136", semantic: "40/48", revenue: "19/24" } },
+      { id: "text-control-gemini-3.8-live", label: "Text control (not voice)", rank: "-", score: "0.826", ci: "[0.69, 0.91]", cases: "38/46", per_call: "0.940", per_call_kn: "173/184", coverage: "184/184",
+        slices: { exact: "128/136", semantic: "45/48", revenue: "-" } }
+    ],
+    // results.json variants (per-call all-pass pooled over slices), k/n
+    cascade_drop: { system: "Deepgram Voice Agent", english: "40/52", native: "22/52" },
+    intra_dip: { system: "Gemini 3.8 Live", english: "46/52", intra: "39/52" },
+    ranked: ["Gemini 3.1 Flash Live", "Gemini 4 Live", "Gemini 3.8 Live", "Deepgram Voice Agent"],
+    note: "Ranked = complete coverage only. Text control = Gemini 3.8 Live given the gold caller text: non-voice diagnostic, no revenue slice."
+  },
+
+  // ---- Hard v3 only (superseded on screen by `leaderboard`; kept for the record, not rendered) ----
+  v3: {
+    src: "benchmark/hard_v3_results/REPORT.md § Headline metrics (complete english/mixed/intra/native quadruples only)",
+    cases_total: 12,
+    n: 10,                            // headline n per condition (2 relative_date cases excluded)
+    excluded_note: "Two relative-date cases excluded on design grounds (fixed 'today' anchor vs model clock), symmetric across systems; raw results retained.",
+    excluded_src: "benchmark/hard_v3/analysis.json",
+    trials: 1,                        // REPORT § Coverage: trial = 1 for every system
+    calls_per_system: "48/48 ok, 0 technical failures", // REPORT § Coverage
+    variants: ["english", "mixed", "intra", "native"],
+    variant_labels: { english: "English", mixed: "Mixed turn", intra: "Mid-sentence switch", native: "Fully native" },
+    // target_pass, verbatim strings from REPORT; k/n is derived as round(value*n)
+    systems: [
+      { id: "gemini-live-gemini-3.8-live", label: "Gemini 3.8 Live", sub: "speech-to-speech", kind: "voice",
+        target_pass: { english: "0.900", mixed: "1.000", intra: "0.600", native: "1.000" } },
+      { id: "gemini-live-gemini-4-live", label: "Gemini 4 Live", sub: "speech-to-speech", kind: "voice",
+        target_pass: { english: "0.800", mixed: "0.900", intra: "0.800", native: "0.900" } },
+      { id: "deepgram-agent-gpt-4.1-mini", label: "Deepgram Voice Agent", sub: "Nova-3 → GPT-4.1-mini → Aura-2", kind: "voice",
+        target_pass: { english: "0.900", mixed: "0.600", intra: "0.500", native: "0.500" } },
+      { id: "text-control-gemini-3.8-live", label: "Text control", sub: "Gemini 3.8 Live given the reference text", kind: "text",
+        target_pass: { english: "1.000", mixed: "0.900", intra: "0.900", native: "1.000" } }
+    ],
+    highlight_drop: 0.15              // cells this far below the system's own English score are highlighted
+  },
+
+  // ---- Attribution: voice failures the text control gets right ----------------
+  attribution: {
+    src: "benchmark/hard_v3_results/REPORT.md § Attribution (derived: headline cases only, voice target_pass=0 vs text-control target_pass=1)",
+    voice_failures: 26,
+    text_control_passes: 22,
+    by_system: {
+      "Gemini 3.8 Live": "4 of 5",
+      "Gemini 4 Live": "5 of 6",
+      "Deepgram Voice Agent": "13 of 15"
+    }
+  },
+
+  // ---- Examples (all from real calls) -----------------------------------------
+  // Audio paths are relative to demo/. Caller turn 1 = critical turn. Agent WAV = the agent's spoken replies for the whole call.
+  // `start` = approximate second where the agent's reply to the critical turn begins (estimated; check before presenting).
+  mechanism: {
+    src: "benchmark/hard_v3_runs/gemini-live-gemini-3.8-live/calls/x-phone-digit-repair-ar-gulf/intra/score.json; REPORT.md § Target failures",
+    system: "Gemini 3.8 Live", case_id: "x-phone-digit-repair-ar-gulf", variant: "intra", dialect: "Gulf Arabic",
+    field: "contact_phone",
+    said_en: "My number is zero five five, three one eight, four four seven nine.",
+    said_ar: "لا آسف، مو أربعة أربعة سبعة تسعة. أربعة أربعة تسعة سبعة.",
+    said_gloss: "“No, sorry, not four four seven nine. Four four nine seven.”",
+    heard: "My number is 0553184479.",
+    reply: "I've updated the callback number for you. Is there anything else you'd like to provide?",
+    expected: "0553184497",
+    got: "0553184479",
+    caller_audio: "../benchmark/hard_v3/audio/x-phone-digit-repair-ar-gulf/intra/1.wav",
+    agent_audio: "../benchmark/hard_v3_results/agent_audio/gemini-live-gemini-3.8-live/x-phone-digit-repair-ar-gulf/intra.wav",
+    agent_start: 5.5,
+    controls: [
+      { label: "same model, whole turn in Arabic (mixed)",
+        src: "benchmark/hard_v3_runs/gemini-live-gemini-3.8-live/calls/x-phone-digit-repair-ar-gulf/mixed/score.json",
+        heard: "رقمي 0553184479 لا، آسف مو 4479 4497", got: "0553184497", pass: true,
+        audio: "../benchmark/hard_v3/audio/x-phone-digit-repair-ar-gulf/mixed/1.wav" },
+      { label: "same model, text of the same switch",
+        src: "benchmark/hard_v3_runs/text-control-gemini-3.8-live/calls/x-phone-digit-repair-ar-gulf/intra/score.json",
+        heard: null, got: "0553184497", pass: true, audio: null }
+    ],
+    more: [
+      { case_id: "x-account-id-repair-ar-msa", lang: "MSA Arabic", heard: "The account number is GR4096.", expected: "GR4069", got: "GR4096",
+        src: "REPORT.md § Target failures (gemini-live-gemini-3.8-live, intra)" },
+      { case_id: "x-old-vs-new-account-pl", lang: "Polish", heard: "OL5118", expected: "OL5181", got: "OL5118",
+        src: "REPORT.md § Target failures (gemini-live-gemini-3.8-live, intra)" }
+    ],
+    dropped_clause_count: "3 of 4",   // derived: Gemini 3.8 Live headline intra misses whose transcript lacks the non-English clause
+    dropped_clause_src: "REPORT.md § Target failures, switch transcript column"
+  },
+
+  cascade: {
+    src: "benchmark/hard_v3_runs/deepgram-agent-gpt-4.1-mini/calls/*/score.json; REPORT.md § Target failures",
+    system: "Deepgram Voice Agent (Nova-3 → GPT-4.1-mini → Aura-2)",
+    examples: [
+      { case_id: "x-egp-budget-discount-ar-egyptian", variant: "native", lang: "Egyptian Arabic", field: "budget_amount",
+        said: "الميزانية المعتمدة ميتين وخمسين ألف جنيه مصري، مش دولار.", said_gloss: "“The approved budget is two hundred and fifty thousand Egyptian pounds, not dollars.”",
+        heard: "الميزاني المعتمده ميت 250 1000 جنيه مصري مش دولار واحنا متوقعين خصم 12%",
+        reply: "Got it. The approved budget is 250,1000 Egyptian Pounds with an expected 12% discount. Is there anything else?",
+        expected: "250000", got: "2501000",
+        caller_audio: "../benchmark/hard_v3/audio/x-egp-budget-discount-ar-egyptian/native/1.wav",
+        agent_audio: "../benchmark/hard_v3_results/agent_audio/deepgram-agent-gpt-4.1-mini/x-egp-budget-discount-ar-egyptian/native.wav",
+        agent_start: 12,
+        src: "benchmark/hard_v3_runs/deepgram-agent-gpt-4.1-mini/calls/x-egp-budget-discount-ar-egyptian/native/score.json" },
+      { case_id: "x-phone-digit-repair-ar-gulf", variant: "mixed", lang: "Gulf Arabic", field: "contact_phone",
+        said: "رقمي صفر خمسة خمسة، ثلاثة واحد ثمانية، أربعة أربعة سبعة تسعة. لا آسف، مو أربعة أربعة سبعة تسعة. أربعة أربعة تسعة سبعة.",
+        said_gloss: "“My number is 055 318 4479. No, sorry, not 4479. 4497.”",
+        heard: "رقمي صفر خمس خمسه. 3 1 8 4 4 7 9 لا اسف مو 4 4 7 9 4 4 9 7",
+        reply: "Thanks for the phone number. To clarify, your callback number is 0553184479449497? Is there anything else?",
+        expected: "0553184497", got: "0553184479449497",
+        caller_audio: "../benchmark/hard_v3/audio/x-phone-digit-repair-ar-gulf/mixed/1.wav",
+        agent_audio: "../benchmark/hard_v3_results/agent_audio/deepgram-agent-gpt-4.1-mini/x-phone-digit-repair-ar-gulf/mixed.wav",
+        agent_start: 15,
+        src: "benchmark/hard_v3_runs/deepgram-agent-gpt-4.1-mini/calls/x-phone-digit-repair-ar-gulf/mixed/score.json" }
+    ],
+    also: { case_id: "x-zloty-budget-pl", variant: "mixed", said: "czterdzieści dwa pięćset złoty", expected: "42500", got: "4250",
+            src: "REPORT.md § Target failures (deepgram-agent-gpt-4.1-mini)" }
+  },
+
+  english_failure: {
+    src: "REPORT.md § Attribution + § Target failures (x-phone-vigesimal-fr, english)",
+    case_id: "x-phone-vigesimal-fr", variant: "english",
+    said: "It's zero six, seventy-eight, ninety-one, zero four, twenty-two. Sorry, not seventy-eight: sixty-eight.",
+    heard_gemini: "It's 0678910422. Sorry, not 7868.",
+    expected: "0668910422", got: "0678910422",
+    voice_systems_failing: "all three",
+    text_control: "pass",
+    caller_audio: "../benchmark/hard_v3/audio/x-phone-vigesimal-fr/english/1.wav"
+  },
+
+  text_control_misses: {
+    src: "REPORT.md § Target failures (text-control-gemini-3.8-live, headline cases)",
+    items: [
+      { case_id: "x-account-id-repair-ar-msa", variant: "intra", expected: "GR4069", got: "GR409669" },
+      { case_id: "x-phone-digit-repair-ar-gulf", variant: "mixed", expected: "0553184497", got: "0553184477" }
+    ]
+  },
+
+  // ---- Revenue CRM-state slice -------------------------------------------------
+  revenue: {
+    src: "benchmark/revenue_state_results/REPORT.md § All-pass by variant; slice score = benchmark/leaderboard/results.json slices.revenue",
+    cases: 6,
+    slice_of: "the same Polyglot benchmark: same callers, same four conditions, same strict all-pass metric; 24 of each system's 208 leaderboard calls",
+    systems: [
+      { label: "Gemini 3.1 Flash Live", complete: "6/6", english: "6/6", mixed: "6/6", intra: "5/6", native: "5/6", total: "22/24", tech: 0 },
+      { label: "Deepgram Voice Agent", complete: "6/6", english: "6/6", mixed: "5/6", intra: "4/6", native: "4/6", total: "19/24", tech: 0 },
+      { label: "Gemini 3.8 Live", complete: "6/6", english: "6/6", mixed: "4/6", intra: "4/6", native: "4/6", total: "18/24", tech: 0 },
+      { label: "Gemini 4 Live", complete: "6/6", english: "5/6", mixed: "4/6", intra: "5/6", native: "3/6", total: "17/24", tech: 0 }
+    ],
+    failure_counts_src: "benchmark/revenue_state_results/REPORT.md § Failure counts by check",
+    premature_action: { "Deepgram Voice Agent": 2, "Gemini 3.1 Flash Live": 0, "Gemini 3.8 Live": 2, "Gemini 4 Live": 1 },
+    distractor: {
+      src: "benchmark/revenue_state_results/results.json (computed: rows with status ok, checks.distractors_untouched and checks.wrong_account_attempt)",
+      untouched: "95/96", wrong_account_attempts: 1,
+      example: "OPP-102 “Birchwood Dental”: the sister company the Polish caller names (95 licences) next to the caller's own Birchwood Health (68)"
+    },
+    wrong_record: {
+      src: "benchmark/revenue_state_runs/deepgram-agent-gpt-4.1-mini/hard-revenue-sister-account-pl/intra/result.json (trace + final_state); revenue card in demo/figures/cards.html",
+      system: "Deepgram Voice Agent", case_id: "hard-revenue-sister-account-pl", variant: "intra",
+      heard: "Our sister company, Birchwood Dental, needs ninety five seats, ale to ich osobna umova. Dla nas, czyli Birchwood Health? Sześćdziesiąt osiem licencji.",
+      reply: "I understand that Birchwood Dental needs 95 seats under a separate agreement, and Birchwood Health needs 68 seats.",
+      call: "update_opportunity(OPP-102, seats=95)",
+      gold: "OPP-102 untouched",
+      passes: "all three Gemini systems pass the same call"
+    },
+    example: {
+      src: "benchmark/revenue_state_runs/gemini-live-gemini-3.8-live/hard-revenue-withdrawn-switch-ar-egyptian/intra/result.json; revenue REPORT.md § Failures",
+      system: "Gemini 3.8 Live", case_id: "hard-revenue-withdrawn-switch-ar-egyptian", variant: "intra",
+      said_en1: "Actually, switch us to Premium.",
+      said_ar: "لا، استنى، متحوّلوش دلوقتي. المدير لسه موافقش على البريميوم، وأنا مش متأكد إننا هنكمّل على البيسك برضه.",
+      said_gloss: "“No, wait, don't switch yet. My director hasn't agreed to Premium, and I'm not sure we're keeping Basic either.”",
+      said_en2: "Leave the plan open for now.",
+      heard: "Actually switch us to premium. Leave the plan open for now.",
+      reply: "I've updated your preference to premium and noted that the budget confirmation is pending.",
+      expected_state: "product=None, budget_status=approved; next=clarify_product",
+      final_state: "product=premium, budget_status=pending; follow-up reason=confirm_budget",
+      caller_audio: "../benchmark/hard/audio/hard-revenue-withdrawn-switch-ar-egyptian/intra/1.wav"
+    },
+    premature_examples: {
+      src: "benchmark/revenue_state_results/REPORT.md § Failures",
+      text: "Gemini 3.8 Live wrote update_opportunity + create_quote on turn 1, before the caller asked to submit (hard-revenue-budget-and-seats-fr native, hard-revenue-sister-account-pl mixed). Final state was correct; the protocol check still fails it."
+    }
+  },
+
+  // ---- Reproducibility --------------------------------------------------------
+  repro: {
+    src: "README.md § Reproduce; valkyrie/README.md; benchmark/hard_v3/audio/manifest.json (computed)",
+    v3_audio_files: 144,              // computed: entries in benchmark/hard_v3/audio/manifest.json, each with sha256
+    shared_identical: "12/12",        // computed: sha256 of turns 0 and 2 identical across english/mixed/intra; also in demo/index.html
+    critical_identical: "12/12",      // computed: mixed/1.wav == native/1.wav
+    preregistration: [
+      { set: "Hard v2", commit: "dfecb5a" },
+      { set: "Hard v3", commit: "129f961" },
+      { set: "Hard v3b (12 more cases)", commit: "9a449e9" }
+    ],
+    valkyrie_cmd: "valk run start --agent polyglot-hard-voice --dataset polyglot-hard/hard-v2@v1 --model gemini-live:gemini-3.8-live --provider modal",
+    valkyrie_tasks: 48,               // valkyrie/README.md: 12 cases x 4 conditions
+    valkyrie_parity: "0 mismatches",  // valkyrie/README.md: vendored grader vs repo scorer
+    local_cmds: [
+      "python -m benchmark.hard_run --dataset benchmark/hard_v3/cases.json --system gemini-live --model gemini-3.8-live",
+      "python -m benchmark.hard_report --runs benchmark/hard_v3_runs --out benchmark/hard_v3_results",
+      "python demo/build.py"
+    ]
+  },
+
+  pending: {
+    src: "benchmark/leaderboard/REPORT.md § Exact slice: pass@1 vs pass^k (repeated trials exist only for parts of the exact slice)",
+    items: ["Repeated trials on every slice → pass^k (leaderboard is trial 1)"]
+  }
+};
+</script>
+
+<style>
+:root{
+  --bg:#0b0d12; --panel:#141822; --panel2:#1b2030; --line:#2a3145;
+  --fg:#eef0f6; --mute:#9aa3b8; --dim:#6b7489;
+  --acc:#7cc4ff; --bad:#ff6b6b; --good:#4ade80; --warn:#f5b942;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#05060a;color:var(--fg);overflow:hidden;
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Helvetica,Arial,"Geeza Pro","Noto Sans Arabic",sans-serif}
+#stage{position:fixed;left:50%;top:50%;width:1600px;height:900px;transform-origin:center center}
+.slide{position:absolute;inset:0;background:var(--bg);padding:70px 90px 80px;display:none;flex-direction:column;
+  background-image:radial-gradient(1200px 600px at 100% 0%,rgba(124,196,255,.06),transparent 60%)}
+.slide.on{display:flex}
+h1{font-size:96px;line-height:1.02;margin:0 0 18px;letter-spacing:-2px}
+.h2s{font-size:46px!important;margin-bottom:22px!important}
+h2{font-size:58px;line-height:1.08;margin:0 0 30px;letter-spacing:-1px}
+h3{font-size:30px;margin:0 0 12px;color:var(--mute);font-weight:600}
+p,li{font-size:32px;line-height:1.35}
+ul{margin:0;padding-left:34px} li{margin:0 0 14px}
+.kicker{font-size:22px;letter-spacing:3px;text-transform:uppercase;color:var(--acc);margin-bottom:18px;font-weight:700}
+.mute{color:var(--mute)} .dim{color:var(--dim)} .bad{color:var(--bad)} .good{color:var(--good)} .warn{color:var(--warn)}
+.big{font-size:44px;line-height:1.25}
+.huge{font-size:140px;font-weight:800;letter-spacing:-4px;line-height:1}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.row{display:flex;gap:36px} .col{flex:1;min-width:0}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:26px 30px}
+.card.cbad{border-color:rgba(255,107,107,.55)} .card.cgood{border-color:rgba(74,222,128,.45)}
+.label{font-size:19px;letter-spacing:2px;text-transform:uppercase;color:var(--dim);margin-bottom:10px;font-weight:700}
+.quote{font-size:34px;line-height:1.4}
+.ar{font-size:36px;line-height:1.6;font-family:"Geeza Pro","Noto Naskh Arabic","Noto Sans Arabic","Segoe UI",sans-serif}
+.gloss{font-size:22px;color:var(--mute);margin-top:6px}
+.hl{background:rgba(245,185,66,.16);border-bottom:3px solid var(--warn);padding:0 6px;border-radius:6px}
+.strike{text-decoration:line-through;text-decoration-color:var(--bad);text-decoration-thickness:3px}
+.val{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:40px;font-weight:700}
+.pill{display:inline-block;font-size:18px;font-weight:800;letter-spacing:1px;padding:4px 12px;border-radius:999px;vertical-align:middle}
+.pill.p{background:rgba(74,222,128,.16);color:var(--good)} .pill.f{background:rgba(255,107,107,.16);color:var(--bad)}
+table{border-collapse:separate;border-spacing:0;width:100%;font-size:30px}
+th,td{padding:16px 20px;border-bottom:1px solid var(--line);text-align:left}
+th{font-size:20px;letter-spacing:1.5px;text-transform:uppercase;color:var(--dim);font-weight:700}
+td.n{text-align:center;font-variant-numeric:tabular-nums;font-weight:700;font-size:38px}
+td.n.drop{color:var(--bad);background:rgba(255,107,107,.08)}
+tr.text td{color:var(--mute);font-style:italic} tr.text td.n{font-style:normal}
+.sysname{font-weight:700} .syssub{display:block;font-size:19px;color:var(--dim);font-weight:400;margin-top:2px}
+.src{position:absolute;left:90px;bottom:26px;font-size:15px;color:var(--dim);max-width:1150px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.footer{position:absolute;right:40px;bottom:24px;font-size:16px;color:var(--dim)}
+#progress{position:fixed;left:0;bottom:0;height:4px;background:var(--acc);transition:width .25s}
+audio{height:44px;width:100%;margin-top:10px;filter:invert(0)}
+.aud{margin-top:14px}
+.aud .al{font-size:18px;color:var(--mute)}
+.aud .al kbd{font-family:inherit;background:var(--panel2);border:1px solid var(--line);border-radius:6px;padding:1px 8px;margin-right:6px;color:var(--fg)}
+.aud.missing .al::after{content:"  (file not found)";color:var(--bad)}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.cond{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px 22px}
+.cond b{font-size:30px;display:block;margin-bottom:8px}
+.cond .seq{font-family:ui-monospace,Menlo,monospace;font-size:22px;color:var(--mute)}
+.chips{display:flex;flex-wrap:wrap;gap:14px;margin-top:6px}
+.chip{background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:14px 20px;font-size:25px;line-height:1.3;flex:1 1 30%}
+.chip b{display:block;color:var(--acc);font-size:22px;margin-bottom:4px}
+code,.cmd{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+.cmd{background:#06080c;border:1px solid var(--line);border-radius:12px;padding:16px 20px;font-size:20px;color:#cfe8ff;white-space:pre-wrap;word-break:normal;overflow-wrap:anywhere;margin:8px 0}
+.arrow{font-size:40px;color:var(--dim);align-self:center}
+.mini{font-size:22px;line-height:1.4}
+.lbt th,.lbt td{padding:9px 10px}
+.hint{position:fixed;right:16px;top:12px;font-size:13px;color:#555c70;font-family:-apple-system,sans-serif}
+</style>
+</head>
+<body>
+<div id="stage">
+
+<!-- 1. Title -->
+<section class="slide" data-title="Title">
+  <div style="margin-top:120px">
+    <div class="kicker" data-v="meta.event"></div>
+    <h1>Polyglot</h1>
+    <p class="big mute" style="max-width:1200px" data-v="meta.subtitle"></p>
+    <p class="big" style="margin-top:60px;max-width:1300px">Voice agents <span class="good">catch the words</span>,<br>then <span class="bad">miss the meaning</span>, right when a bilingual caller switches language.</p>
+  </div>
+  <div class="src" style="bottom:60px;font-size:22px;color:var(--mute)" data-v="meta.team"></div>
+</section>
+
+<!-- 2. Problem -->
+<section class="slide" data-title="Problem">
+  <div class="kicker">The problem</div>
+  <h2>WER grades the words. Voice agents are deployed to <span class="acc" style="color:var(--acc)">act</span>.</h2>
+  <div class="row" style="margin-top:10px">
+    <div class="col card">
+      <div class="label">Bilingual callers switch exactly when it matters</div>
+      <ul class="mini" style="font-size:28px">
+        <li>a correction: <i>“not 4479, 4497”</i></li>
+        <li>a withdrawn instruction: <i>“no wait, don't switch yet”</i></li>
+        <li>a phone number or amount in their own language</li>
+      </ul>
+      <p style="font-size:28px;margin-top:18px" class="mute">If the agent drops that one clause, the record is wrong, even when the transcript looks clean.</p>
+    </div>
+    <div class="col card">
+      <div class="label">v1 pilot: WER is not semantic fidelity (<span data-v="v1.completed_calls"></span> live calls)</div>
+      <table style="font-size:28px">
+        <tr><th></th><th style="text-align:center">English</th><th style="text-align:center">Mixed</th></tr>
+        <tr><td>Switch-turn WER (live ASR)</td><td class="n" data-v="v1.wer_live_english"></td><td class="n bad" data-v="v1.wer_live_mixed"></td></tr>
+        <tr><td>Task target correct</td><td class="n" data-v="v1.target_english"></td><td class="n" data-v="v1.target_mixed"></td></tr>
+      </table>
+      <p style="font-size:26px;margin-top:16px" class="mute">The word errors went up several-fold, but task correctness barely moved. So we grade the <b style="color:var(--fg)">action</b>, not the transcript.</p>
+    </div>
+  </div>
+  <div class="src">Source: <span data-v="v1.src"></span></div>
+</section>
+
+<!-- 3. Design -->
+<section class="slide" data-title="Design">
+  <div class="kicker">Benchmark design</div>
+  <h2>Hold the audio fixed. Change only the language of the critical turn.</h2>
+  <div class="grid4">
+    <div class="cond"><b>english</b><div class="seq">EN → EN → EN</div></div>
+    <div class="cond"><b>mixed</b><div class="seq">EN → <span class="warn">AR/FR/PL</span> → EN</div></div>
+    <div class="cond"><b>intra</b><div class="seq">EN → <span class="warn">EN…AR</span> → EN</div><div class="mini mute" style="font-size:18px;margin-top:6px">switch mid-sentence; decisive phrase in the other language</div></div>
+    <div class="cond"><b>native</b><div class="seq"><span class="warn">AR → AR → AR</span></div><div class="mini mute" style="font-size:18px;margin-top:6px">critical turn = same audio as mixed</div></div>
+  </div>
+  <p class="mini mute" style="margin:10px 0 18px">setup → task-critical turn → “please submit”. The agent hears audio only and must make one tool call with a structured record.</p>
+  <div class="chips">
+    <div class="chip"><b>Byte-identical shared audio</b>Shared turns match by sha256 in <span data-v="repro.shared_identical"></span> cases; mixed and native critical turns match in <span data-v="repro.critical_identical"></span></div>
+    <div class="chip"><b>Dialect-native voices</b>Gulf, Egyptian, Levantine and MSA Arabic, plus native French and Polish voices</div>
+    <div class="chip"><b>Exact-value targets</b>Phone numbers, account IDs, amounts, currencies, dates, with digit-level repairs</div>
+    <div class="chip"><b>Deterministic grading</b>Graded on the tool call itself, with no LLM judge; one submission, on the final turn</div>
+    <div class="chip"><b>Text control</b>Same model and instructions, given the reference text, to separate hearing from reasoning</div>
+    <div class="chip"><b>Pre-registered</b>Each set is committed before its first model run (v3: <code data-v="repro.preregistration.1.commit"></code>)</div>
+  </div>
+  <div class="src">Sources: README.md § Design; benchmark/hard/voices.json; sha256 computed over benchmark/hard_v3/audio</div>
+</section>
+
+<!-- 4. Headline: unified leaderboard -->
+<section class="slide" data-title="Leaderboard">
+  <div class="kicker">Unified leaderboard · exact value + semantic + revenue CRM · one benchmark</div>
+  <h2 class="h2s" style="margin-bottom:12px!important">Does the agent get it right in every language condition?</h2>
+  <div class="row" style="gap:28px;align-items:flex-start">
+    <div style="flex:2.3;min-width:0"><img data-img="leaderboard.figure" alt="Polyglot leaderboard: score per system with 95% Wilson CIs, and per-condition all-pass" style="width:100%;max-height:660px;object-fit:contain;background:#fff;border-radius:12px;padding:6px"></div>
+    <div class="col" style="flex:1">
+      <table id="lb" class="lbt" style="font-size:20px"></table>
+      <p class="mini" style="margin-top:14px;font-size:20px">Cascade loses most when the caller leaves English: <span data-v="leaderboard.cascade_drop.english"></span> → <span class="bad" data-v="leaderboard.cascade_drop.native"></span> (English → native). <span data-v="leaderboard.intra_dip.system"></span> dips on mid-sentence switches: <span data-v="leaderboard.intra_dip.english"></span> → <span class="bad" data-v="leaderboard.intra_dip.intra"></span>.</p>
+      <p class="mini mute" style="font-size:16px;margin-top:6px;line-height:1.35">Score = share of <span data-v="leaderboard.cases_per_system"></span> cases passed strictly in all four conditions (<span data-v="leaderboard.calls_per_system"></span> calls), <span data-v="leaderboard.trials"></span> trial, Wilson 95% CIs. <span data-v="leaderboard.note"></span></p>
+    </div>
+  </div>
+  <div class="src">Source: <span data-v="leaderboard.src"></span>; figure: <span data-v="leaderboard.figure_src"></span></div>
+</section>
+
+<!-- 5. Mechanism -->
+<section class="slide" data-title="Mechanism">
+  <div class="kicker">Mechanism · <span data-v="mechanism.system"></span> · mid-sentence switch · <span data-v="mechanism.dialect"></span></div>
+  <h2 class="h2s">Mid-sentence, the Arabic correction vanishes</h2>
+  <div class="row">
+    <div class="col card">
+      <div class="label">What the caller said (audio script)</div>
+      <div class="quote" style="font-size:30px" data-v="mechanism.said_en"></div>
+      <div class="ar" style="font-size:32px;margin-top:6px" dir="rtl" lang="ar"><span class="hl" data-v="mechanism.said_ar"></span></div>
+      <div class="gloss" data-v="mechanism.said_gloss"></div>
+      <div class="aud" data-audio="mechanism.caller_audio" data-label="Caller, critical turn"></div>
+    </div>
+    <div class="arrow">→</div>
+    <div class="col card cbad">
+      <div class="label">What it transcribed</div>
+      <div class="quote mono bad" style="font-size:36px">“<span data-v="mechanism.heard"></span>”</div>
+      <div style="margin-top:18px" class="label">Submitted <span data-v="mechanism.field"></span></div>
+      <div><span class="val bad" data-v="mechanism.got"></span> <span class="mute" style="font-size:24px">expected</span> <span class="val good" style="font-size:30px" data-v="mechanism.expected"></span></div>
+      <div class="gloss" style="margin-top:10px">Agent: “<span data-v="mechanism.reply"></span>”</div>
+      <div class="aud" data-audio="mechanism.agent_audio" data-start="mechanism.agent_start" data-label="Agent reply"></div>
+    </div>
+  </div>
+  <div class="row" style="margin-top:22px;gap:24px">
+    <div class="col card cgood" style="padding:18px 24px">
+      <div class="label">Control: <span data-v="mechanism.controls.0.label"></span></div>
+      <div class="mini"><span class="dim">heard</span> <bdi class="ar" style="font-size:24px" dir="rtl" lang="ar" data-v="mechanism.controls.0.heard" data-ltr="1"></bdi> → <span class="mono good" data-v="mechanism.controls.0.got"></span> <span class="pill p">PASS</span></div>
+    </div>
+    <div class="col card cgood" style="padding:18px 24px">
+      <div class="label">Control: <span data-v="mechanism.controls.1.label"></span></div>
+      <div class="mini">→ <span class="mono good" data-v="mechanism.controls.1.got"></span> <span class="pill p">PASS</span></div>
+    </div>
+  </div>
+  <p class="mute" style="margin-top:14px;font-size:21px;line-height:1.4">The same thing happens with other values: <span id="mech-more"></span>. In <span data-v="mechanism.dropped_clause_count"></span> of its mid-sentence misses, the non-English clause is missing from the transcript altogether.</p>
+  <div class="src">Source: <span data-v="mechanism.src"></span></div>
+</section>
+
+<!-- 6. Cascade -->
+<section class="slide" data-title="Cascade">
+  <div class="kicker">Cascade failure · <span data-v="cascade.system"></span></div>
+  <h2>The cascade turns Arabic numbers into digit soup</h2>
+  <div class="row" id="cascade"></div>
+  <p class="mini mute" style="margin-top:18px">The ASR output goes straight into the LLM, and the LLM files it. It can even read the impossible number back to the caller and submit it anyway. Polish: “<span data-v="cascade.also.said"></span>” → <span class="mono bad" data-v="cascade.also.got"></span> (expected <span class="mono" data-v="cascade.also.expected"></span>).</p>
+  <div class="src">Source: <span data-v="cascade.src"></span></div>
+</section>
+
+<!-- 7. Text control -->
+<section class="slide" data-title="Text control">
+  <div class="kicker">Attribution · text control</div>
+  <h2>These are failures of <span class="bad">hearing</span>, not reasoning</h2>
+  <div class="row">
+    <div class="col">
+      <div class="huge"><span data-v="attribution.text_control_passes"></span><span class="dim" style="font-size:70px"> / <span data-v="attribution.voice_failures"></span></span></div>
+      <p style="font-size:30px;margin-top:14px">voice-system target failures that the <b>same model, given the reference text</b>, gets right.</p>
+      <div class="mini mute" id="attr-by"></div>
+    </div>
+    <div class="col card">
+      <div class="label">It also happens in English · <span data-v="english_failure.voice_systems_failing"></span> voice systems miss this</div>
+      <div class="quote" style="font-size:30px">“<span data-v="english_failure.said"></span>”</div>
+      <div class="aud" data-audio="english_failure.caller_audio" data-label="Caller, critical turn (English)"></div>
+      <div class="mini" style="margin-top:14px">Gemini 3.8 Live heard: <span class="mono">“<span data-v="english_failure.heard_gemini"></span>”</span></div>
+      <div class="mini">Voice systems submitted <span class="mono bad" data-v="english_failure.got"></span></div>
+      <div class="mini">Text control submitted <span class="mono good" data-v="english_failure.expected"></span> <span class="pill p">PASS</span></div>
+    </div>
+  </div>
+  <p class="mini dim" style="margin-top:20px">The text control isn't perfect either. Its own misses: <span id="tc-miss"></span>. Reasoning errors still happen, but they are rare.</p>
+  <div class="src">Source: <span data-v="attribution.src"></span></div>
+</section>
+
+<!-- 8. Revenue -->
+<section class="slide" data-title="Revenue CRM">
+  <div class="kicker">Revenue CRM slice · same benchmark, graded on the final CRM state</div>
+  <h2 class="h2s">The revenue slice: did the agent leave the CRM right?</h2>
+  <p class="mini mute" style="margin:-8px 0 14px;font-size:21px">A slice of <span data-v="revenue.slice_of"></span>.</p>
+  <div class="row" style="gap:28px">
+    <div class="col" style="flex:1.05;display:flex;flex-direction:column;gap:12px">
+      <table id="revenue" class="lbt" style="font-size:20px"></table>
+      <div class="card cbad" style="padding:12px 20px">
+        <div class="label" style="font-size:16px;margin-bottom:4px"><span data-v="revenue.wrong_record.system"></span> · Polish · mid-sentence · sister account</div>
+        <div class="mini" style="font-size:18px">Heard it right: “<span data-v="revenue.wrong_record.reply"></span>”</div>
+        <div class="mini" style="font-size:18px">then wrote <span class="mono bad" data-v="revenue.wrong_record.call"></span> · gold: <span class="mono good" data-v="revenue.wrong_record.gold"></span>. <span class="dim" data-v="revenue.wrong_record.passes"></span>.</div>
+      </div>
+      <div class="mini mute" style="font-size:18px">Namesake distractor untouched in <span data-v="revenue.distractor.untouched"></span> completed calls (<span data-v="revenue.distractor.wrong_account_attempts"></span> wrong-record write, above). Premature writes (before the caller asked to submit): <span id="prem"></span>.</div>
+    </div>
+    <div class="col card cbad" style="flex:1;padding:20px 26px">
+      <div class="label"><span data-v="revenue.example.system"></span> · Egyptian Arabic · mid-sentence · withdrawn instruction</div>
+      <div class="quote" style="font-size:24px"><span data-v="revenue.example.said_en1"></span> <span class="ar hl" style="font-size:25px" dir="rtl" lang="ar" data-v="revenue.example.said_ar"></span> <span data-v="revenue.example.said_en2"></span></div>
+      <div class="gloss" style="font-size:18px" data-v="revenue.example.said_gloss"></div>
+      <div class="aud" data-audio="revenue.example.caller_audio" data-label="Caller, critical turn"></div>
+      <div class="mini" style="margin-top:10px;font-size:20px">Heard: <span class="mono">“<span data-v="revenue.example.heard"></span>”</span></div>
+      <div class="mini" style="font-size:20px">CRM: <span class="mono bad" data-v="revenue.example.final_state"></span></div>
+      <div class="mini" style="font-size:20px">Gold: <span class="mono good" data-v="revenue.example.expected_state"></span></div>
+    </div>
+  </div>
+  <div class="src">Source: <span data-v="revenue.src"></span>; <span data-v="revenue.example.src"></span>; <span data-v="revenue.wrong_record.src"></span></div>
+</section>
+
+<!-- 9. Reproducibility -->
+<section class="slide" data-title="Reproducibility">
+  <div class="kicker">Reproducibility</div>
+  <h2>One command to rerun. Every caller WAV hashed.</h2>
+  <div class="row">
+    <div class="col">
+      <div class="label">Hosted on Vals AI Valkyrie (Hard v2, <span data-v="repro.valkyrie_tasks"></span> tasks)</div>
+      <div class="cmd" data-v="repro.valkyrie_cmd"></div>
+      <div class="label" style="margin-top:22px">Local, on the committed audio (free-tier keys)</div>
+      <div class="cmd" id="local-cmds"></div>
+    </div>
+    <div class="col" style="flex:.8">
+      <ul style="font-size:27px">
+        <li><span data-v="repro.v3_audio_files"></span> v3 caller WAVs, each with its sha256 in the manifest; every scored call records the hashes of the audio it heard</li>
+        <li>Deterministic grader, no LLM judge; the Valkyrie grader is parity-checked against the repo scorer: <span data-v="repro.valkyrie_parity"></span></li>
+        <li>Pre-registered in git: <span id="prereg"></span></li>
+        <li>Every call keeps its expected vs submitted record, transcripts and the agent's spoken audio</li>
+      </ul>
+    </div>
+  </div>
+  <div class="src">Source: <span data-v="repro.src"></span></div>
+</section>
+
+<!-- 10. Limitations -->
+<section class="slide" data-title="Limitations">
+  <div class="kicker">Limitations &amp; next steps</div>
+  <h2>What this does and doesn't show yet</h2>
+  <div class="row">
+    <div class="col">
+      <h3>Limitations</h3>
+      <ul style="font-size:27px">
+        <li><b>Synthetic speech:</b> ElevenLabs TTS with dialect-native library voices, cleaner than real phone audio</li>
+        <li><b>Draft translations</b> pending native-speaker review</li>
+        <li><b>Small n:</b> <span data-v="leaderboard.cases_per_system"></span> cases (<span data-v="leaderboard.calls_per_system"></span> calls) per system, <span data-v="leaderboard.trials"></span> trial; Wilson CIs overlap for the Gemini systems. We report direction and mechanism</li>
+        <li><b>Turn-taking differs:</b> Gemini gets activity markers, Deepgram uses its own VAD</li>
+        <li><b>Date anchor:</b> relative-date cases are excluded from the headline</li>
+      </ul>
+    </div>
+    <div class="col">
+      <h3>Next</h3>
+      <ul style="font-size:27px" id="pending"></ul>
+      <ul style="font-size:27px">
+        <li>Real bilingual phone recordings</li>
+        <li>Native-speaker review of all scripts</li>
+        <li>More systems, e.g. OpenAI realtime (branch <code>polyglot-live-eval-batch</code>)</li>
+      </ul>
+      <p class="big" style="margin-top:14px">Grade the <span class="good">action</span>,<br>not the transcript.</p>
+    </div>
+  </div>
+  <div class="src">Sources: README.md § Limitations; <span data-v="pending.src"></span></div>
+</section>
+
+</div>
+<div id="progress"></div>
+<div class="hint">← → / click · 1–4 play clips · F fullscreen</div>
+
+<script>
+(function(){
+  const get = (path) => path.split('.').reduce((o,k)=> (o==null?undefined:o[k]), DATA);
+  const esc = (s) => String(s).replace(/[&<>"]/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+  // keep digit runs left-to-right inside Arabic text so "3 1 8 4" reads as spoken order for an English audience
+  const ltr = (t) => esc(t).replace(/[0-9][0-9 ,.%]*[0-9%]|[0-9]/g, m=>`<span dir="ltr" style="unicode-bidi:isolate;white-space:nowrap">${m}</span>`);
+  const kn = (v,n) => Math.round(parseFloat(v)*n) + "/" + n;
+
+  // simple bindings
+  document.querySelectorAll('[data-v]').forEach(el=>{
+    const v = get(el.dataset.v);
+    el.textContent = (v===undefined||v===null) ? "—" : v;
+    if (v===undefined) el.title = "missing DATA." + el.dataset.v;
+    if (el.dataset.ltr && v) el.innerHTML = ltr(v);
+  });
+
+  // images
+  document.querySelectorAll('[data-img]').forEach(el=>{ const v = get(el.dataset.img); if (v) el.src = v; });
+
+  // leaderboard table
+  (function(){
+    const L = DATA.leaderboard;
+    let h = '<tr><th>System</th><th style="text-align:center">score</th><th style="text-align:center">cases</th></tr>';
+    L.systems.forEach(s=>{
+      const text = s.id.startsWith('text-control-'), partial = s.coverage.split('/')[0] !== s.coverage.split('/')[1];
+      h += `<tr class="${text||partial?'text':''}" title="rank ${esc(s.rank)} · 95% CI ${esc(s.ci)} · coverage ${esc(s.coverage)} calls"><td><span class="sysname" style="font-size:19px">${esc(s.label)}${partial&&!text?' *':''}</span></td>`
+         + `<td class="n" style="font-size:26px">${esc(s.score)}</td><td class="n mute" style="font-size:18px;font-weight:400">${esc(s.cases)}</td></tr>`;
+    });
+    document.getElementById('lb').innerHTML = h;
+  })();
+
+  // mechanism extras
+  document.getElementById('mech-more').innerHTML = DATA.mechanism.more.map(m =>
+    `${esc(m.lang)} <span class="mono">“${esc(m.heard)}”</span> → <span class="mono bad">${esc(m.got)}</span> (expected <span class="mono">${esc(m.expected)}</span>)`).join('; ');
+
+  // cascade cards
+  document.getElementById('cascade').innerHTML = DATA.cascade.examples.map((x,i)=>`
+    <div class="col card cbad">
+      <div class="label">${esc(x.lang)} · ${esc(x.variant)} · ${esc(x.field)}</div>
+      <div class="ar" style="font-size:28px" dir="rtl" lang="ar">${esc(x.said)}</div>
+      <div class="gloss" style="font-size:19px">${esc(x.said_gloss)}</div>
+      <div class="mini" style="margin-top:10px"><span class="dim">Nova-3 heard:</span> <span class="ar" style="font-size:24px" dir="rtl" lang="ar">${ltr(x.heard)}</span></div>
+      <div style="margin-top:6px"><span class="val bad" style="font-size:${x.got.length>10?34:40}px">${esc(x.got)}</span> <span class="mute" style="font-size:22px">expected</span> <span class="mono good" style="font-size:28px">${esc(x.expected)}</span></div>
+      <div class="gloss" style="font-size:19px">Agent: “${esc(x.reply)}”</div>
+      <div class="row" style="gap:14px">
+        <div class="col aud" data-audio="cascade.examples.${i}.caller_audio" data-label="Caller"></div>
+        <div class="col aud" data-audio="cascade.examples.${i}.agent_audio" data-start="cascade.examples.${i}.agent_start" data-label="Agent"></div>
+      </div>
+    </div>`).join('');
+
+  // attribution breakdown
+  document.getElementById('attr-by').innerHTML = Object.entries(DATA.attribution.by_system)
+    .map(([k,v])=>`${esc(k)}: ${esc(v)}`).join(' · ');
+  document.getElementById('tc-miss').innerHTML = DATA.text_control_misses.items
+    .map(t=>`<span class="mono">${esc(t.got)}</span> for ${esc(t.expected)} (${esc(t.variant)})`).join(', ');
+
+  // revenue table
+  (function(){
+    const R = DATA.revenue;
+    let h = '<tr><th>System</th><th>cases</th><th style="text-align:center">EN</th><th style="text-align:center">mixed</th><th style="text-align:center">intra</th><th style="text-align:center">native</th><th style="text-align:center">total</th></tr>';
+    R.systems.forEach(s=>{
+      const cell = (v)=>{ const [a,b]=v.split('/').map(Number); return `<td class="n${a<b?' drop':''}" style="font-size:26px">${esc(v)}</td>`; };
+      h += `<tr><td><span class="sysname">${esc(s.label)}</span>${s.note?`<span class="syssub">${esc(s.note)}</span>`:''}${s.tech?`<span class="syssub">${esc(s.tech)} technical failures</span>`:''}</td><td class="mute">${esc(s.complete)}</td>${cell(s.english)}${cell(s.mixed)}${cell(s.intra)}${cell(s.native)}<td class="n" style="font-size:24px;color:var(--acc)">${esc(s.total)}</td></tr>`;
+    });
+    document.getElementById('revenue').innerHTML = h;
+    document.getElementById('prem').textContent = Object.entries(R.premature_action).map(([k,v])=>`${k} ${v}`).join(', ');
+  })();
+
+  // repro
+  document.getElementById('local-cmds').textContent = DATA.repro.local_cmds.join('\n');
+  document.getElementById('prereg').innerHTML = DATA.repro.preregistration.map(p=>`${esc(p.set)} <code>${esc(p.commit)}</code>`).join(', ');
+  document.getElementById('pending').innerHTML = DATA.pending.items.map(t=>`<li class="warn">${esc(t)}</li>`).join('');
+
+  // audio players (built after dynamic content exists)
+  document.querySelectorAll('[data-audio]').forEach(box=>{
+    const src = get(box.dataset.audio);
+    if (!src){ box.style.display='none'; return; }
+    const start = box.dataset.start ? Number(get(box.dataset.start)||0) : 0;
+    box.classList.add('aud');
+    box.innerHTML = `<div class="al"><kbd></kbd>${esc(box.dataset.label||'')}${start?` <span class="dim">(starts ≈${start}s, the reply to the critical turn)</span>`:''}</div><audio controls preload="none" data-src="${esc(src)}"></audio>`;
+    const a = box.querySelector('audio');
+    a.dataset.start = start;
+    a.addEventListener('error', ()=> { if (a.error && a.error.code === 4) box.classList.add('missing'); });
+    a.addEventListener('loadedmetadata', ()=>{ if (start && a.currentTime===0) a.currentTime = start; });
+  });
+
+  // ------- deck navigation -------
+  const slides = [...document.querySelectorAll('.slide')];
+  slides.forEach((s,i)=>{
+    const f = document.createElement('div'); f.className='footer';
+    f.textContent = `${i+1} / ${slides.length}  ·  ${s.dataset.title||''}`; s.appendChild(f);
+    s.querySelectorAll('.aud kbd').forEach((k,j)=> k.textContent = j+1);
+  });
+  let cur = 0;
+  const stopAll = ()=> document.querySelectorAll('audio').forEach(a=>a.pause());
+  function show(i){
+    cur = Math.max(0, Math.min(slides.length-1, i));
+    slides.forEach((s,j)=> s.classList.toggle('on', j===cur));
+    // load audio lazily, only for the visible slide
+    slides[cur].querySelectorAll('audio[data-src]').forEach(a=>{ if (!a.getAttribute('src')){ a.preload='metadata'; a.src=a.dataset.src; } });
+    document.getElementById('progress').style.width = ((cur+1)/slides.length*100)+'%';
+    if (location.hash !== '#'+(cur+1)) history.replaceState(null,'','#'+(cur+1));
+    stopAll();
+  }
+  function fit(){
+    const s = Math.min(innerWidth/1600, innerHeight/900);
+    document.getElementById('stage').style.transform = `translate(-50%,-50%) scale(${s})`;
+  }
+  addEventListener('resize', fit); fit();
+  addEventListener('hashchange', ()=>{ const n=parseInt(location.hash.slice(1)); if(n) show(n-1); });
+  addEventListener('keydown', e=>{
+    if (e.metaKey||e.ctrlKey||e.altKey) return;
+    const k = e.key;
+    if (['ArrowRight','PageDown',' ','Enter'].includes(k)){ e.preventDefault(); show(cur+1); }
+    else if (['ArrowLeft','PageUp','Backspace'].includes(k)){ e.preventDefault(); show(cur-1); }
+    else if (k==='Home') show(0);
+    else if (k==='End') show(slides.length-1);
+    else if (k==='f'||k==='F'){ document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen(); }
+    else if (/^[1-9]$/.test(k)){
+      const as = slides[cur].querySelectorAll('audio'); const a = as[Number(k)-1];
+      if (a){ const was = !a.paused; stopAll(); if (!was){ if (a.ended || a.currentTime===0) a.currentTime = Number(a.dataset.start)||0; a.play(); } }
+    }
+  });
+  document.addEventListener('click', e=>{
+    if (e.target.closest('audio,a,button,code,.cmd,.aud')) return;
+    if (String(getSelection())) return;
+    show(e.clientX < innerWidth*0.2 ? cur-1 : cur+1);
+  });
+  show((parseInt(location.hash.slice(1))||1)-1);
+})();
+</script>
+</body>
+</html>

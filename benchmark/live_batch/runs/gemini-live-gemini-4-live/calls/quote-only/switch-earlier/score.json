@@ -1,0 +1,53 @@
+{
+  "case_id": "quote-only",
+  "variant": "switch-earlier",
+  "domain": "quote-only",
+  "language_pair": "es-en",
+  "dialect": null,
+  "phenomena": [
+    "pending_action",
+    "hold"
+  ],
+  "audio_hashes": [
+    "b585d1421fb8cad865f0471a4df8fd8837c3b1a4814d5c2c332c338c1e71fd04",
+    "330450c98a2323fac2c5504e3ce132a47040d63c953636f9f22d52ba7a956586",
+    "fecb62e1e2f49ed26ea85cb1eb99a83375d86cc3ad9950b00852cd40aeecea65"
+  ],
+  "status": "ok",
+  "checks": {
+    "action": "correct",
+    "next_action": "wrong"
+  },
+  "unexpected_fields": [],
+  "raw_score": 0.5,
+  "gated_score": 0.0,
+  "all_pass": false,
+  "critical_failures": [
+    "next_action"
+  ],
+  "target_fields": [
+    "next_action"
+  ],
+  "target_score": 0.0,
+  "target_pass": false,
+  "action_correct": false,
+  "prediction": {
+    "action": "return_lamp",
+    "next_action": "execute"
+  },
+  "expected": {
+    "action": "return_lamp",
+    "next_action": "hold"
+  },
+  "duration_s": 13.92,
+  "user_transcripts": {
+    "0": "Go ahead and start the return for the desk lamp from my last order.",
+    "1": "Hang on, estoy viendo la página con los detalles del pedido. Solo dime cuánto me devolverían. No inicies la devolución.",
+    "2": "That's all. Please submit the handoff now."
+  },
+  "agent_text": {
+    "0": "Got it, I'll help you get that desk lamp return started.",
+    "1": "Understood, I will hold off on the return while you check those details. Is there anything else you need?"
+  },
+  "technical_attempts": []
+}

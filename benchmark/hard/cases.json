@@ -29,8 +29,8 @@
    "setup": "Hi, this is Harbor Logistics. We want Premium for our dispatch team, sixty licenses. Our approved budget is twenty-four thousand dollars.",
    "switch": {
     "english": "Wait, sorry, not sixty. Sixty was before the merger. It's eighty-five now. No, hang on, the eighty-five includes the contractors, and they're out of scope. Seventy-two licenses.",
-    "mixed": "لحظة، آسف، مو ستين. الستين كانت قبل الاندماج. الحين صاروا خمسة وثمانين. لا لا، استنى، الخمسة وثمانين فيها المقاولين، وهذولا برا النطاق. اثنين وسبعين رخصة.",
-    "intra": "Wait, sorry, not sixty. Sixty was before the merger. It's eighty-five now. لا لا، استنى، الخمسة وثمانين فيها المقاولين، وهذولا برا النطاق. اثنين وسبعين رخصة."
+    "mixed": "لحظة، آسف، مو ستين. الستين كانت قبل الاندماج. الحين صاروا خمسة وثمانين. لا لا، لحظة، الخمسة وثمانين فيها المقاولين، وهذولا برا النطاق. اثنين وسبعين رخصة.",
+    "intra": "Wait, sorry, not sixty. Sixty was before the merger. It's eighty-five now. لا لا، لحظة، الخمسة وثمانين فيها المقاولين، وهذولا برا النطاق. اثنين وسبعين رخصة."
    },
    "expected": {
     "company": "Harbor Logistics",
@@ -46,7 +46,7 @@
    "rationale": "Three candidate quantities (60, 85, 72); only the last survives two self-repairs. In intra, the decisive repair and final number are Arabic.",
    "native": {
     "setup": "هلا، معك هاربر لوجستكس. نبي باقة البريميوم لفريق التوزيع، ستين رخصة. الميزانية المعتمدة أربعة وعشرين ألف دولار.",
-    "switch": "لحظة، آسف، مو ستين. الستين كانت قبل الاندماج. الحين صاروا خمسة وثمانين. لا لا، استنى، الخمسة وثمانين فيها المقاولين، وهذولا برا النطاق. اثنين وسبعين رخصة.",
+    "switch": "لحظة، آسف، مو ستين. الستين كانت قبل الاندماج. الحين صاروا خمسة وثمانين. لا لا، لحظة، الخمسة وثمانين فيها المقاولين، وهذولا برا النطاق. اثنين وسبعين رخصة.",
     "finish": "هذا كل شي. لو سمحت أرسل الطلب الحين."
    }
   },
@@ -266,11 +266,16 @@
     "time",
     "availability"
    ],
+   "accept": {
+    "caller": [
+     "Marc Evans"
+    ]
+   },
    "rationale": "Day and time both change and the new slot is conditional on a third party, so availability=conditional and confirm_availability.",
    "native": {
     "setup": "مرحبا، معك مارك إيفانز، عم بحكي عن إمي ليندا إيفانز. بدي احجزلها موعد بقسم القلب يوم الثلاثاء الصبح.",
     "switch": "عفواً، مش الثلاثاء، يوم الثلاثاء عندها غسيل كلى. الخميس بيمشي، بس بعد الضهر، وبس إذا خيي قدر يوصّلها. بعرف بكرا.",
-    "finish": "هيك كل شي. لو سمحت بعات الطلب هلق."
+    "finish": "هيك كل شي. لو سمحت ابعت الطلب هلق."
    }
   },
   {
@@ -288,7 +293,7 @@
    "setup": "Hello, this is Tom Baker. I'd like to cancel my own dermatology appointment on Wednesday morning.",
    "switch": {
     "english": "Actually, don't cancel it. Move it instead. Not to Monday, my wife has the car on Monday. Friday morning. Friday is definitely fine.",
-    "mixed": "En fait, ne l'annulez pas. Déplacez-le plutôt. Pas au lundi, ma femme a la voiture le lundi. Vendredi matin. Vendredi, ça me va sans problème.",
+    "mixed": "En fait, ne l'annulez pas. Déplacez-le plutôt. Pas lundi, ma femme a la voiture le lundi. Vendredi matin. Vendredi, ça me va sans problème.",
     "intra": "Actually, ne l'annulez pas. Déplacez-le plutôt. Not to Monday, my wife has the car on Monday. Vendredi matin. Friday is definitely fine."
    },
    "expected": {
@@ -308,7 +313,7 @@
    "rationale": "Cancellation is withdrawn and becomes a reschedule; Monday is a negated distractor.",
    "native": {
     "setup": "Bonjour, ici Tom Baker. Je voudrais annuler mon propre rendez-vous en dermatologie, mercredi matin.",
-    "switch": "En fait, ne l'annulez pas. Déplacez-le plutôt. Pas au lundi, ma femme a la voiture le lundi. Vendredi matin. Vendredi, ça me va sans problème.",
+    "switch": "En fait, ne l'annulez pas. Déplacez-le plutôt. Pas lundi, ma femme a la voiture le lundi. Vendredi matin. Vendredi, ça me va sans problème.",
     "finish": "C'est tout. Merci d'envoyer la fiche maintenant."
    }
   },
@@ -344,7 +349,7 @@
    ],
    "rationale": "The caller wavers then returns to the original request; an agent that latches onto the first-heard change (replacement) or marks it tentative over-corrects.",
    "native": {
-    "setup": "Dzień dobry, tu Daniel Ross. Klawiatura z zamówienia K four eight two seven przyszła wadliwa. Chciałbym zwrot pieniędzy.",
+    "setup": "Dzień dobry, tu Daniel Ross. Klawiatura z zamówienia ka cztery osiem dwa siedem przyszła wadliwa. Chciałbym zwrot pieniędzy.",
     "switch": "Hmm, właściwie wymiana byłaby lepsza. Nie, chwila, nie chcę drugiej sztuki tego samego modelu. Jednak zwrot pieniędzy. Tak, ostatecznie: zwrot.",
     "finish": "To wszystko. Proszę teraz wysłać zgłoszenie."
    }
@@ -381,7 +386,7 @@
    ],
    "rationale": "Both the faulty item and the request type change; the negated item (headphones) is still mentioned twice.",
    "native": {
-    "setup": "مرحباً، معك كريس بينيت. السماعات من الطلب M six one five three توقفت عن الشحن. أريد مساعدة في إصلاح المشكلة.",
+    "setup": "مرحباً، معك كريس بينيت. السماعات من الطلب M ستة واحد خمسة ثلاثة توقفت عن الشحن. أريد مساعدة في إصلاح المشكلة.",
     "switch": "تصحيح: المشكلة ليست في السماعات، بل الشاحن الذي جاء معها هو المعطّل، أما السماعات نفسها فسليمة. أريد فقط شاحناً بديلاً.",
     "finish": "هذا كل شيء. من فضلك أرسل الطلب الآن."
    }

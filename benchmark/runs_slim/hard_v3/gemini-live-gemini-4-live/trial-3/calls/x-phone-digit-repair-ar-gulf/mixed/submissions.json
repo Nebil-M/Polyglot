@@ -1,0 +1,10 @@
+[
+  {
+    "turn": 2,
+    "tool_name": "submit_polyglot_handoff",
+    "tool_call_id": "call_15160803269082067280",
+    "parameters": {
+      "record_json": "{\"account_id\":\"HL7204\",\"contact_phone\":\"0553184497\",\"seats\":40,\"discount_percent\":null,\"currency\":\"USD\",\"budget_amount\":18000,\"budget_status\":\"approved\",\"close_date\":null,\"next_action\":\"prepare_quote\"}"
+    }
+  }
+]

@@ -1,0 +1,75 @@
+{
+  "case_id": "x-fifteen-not-fifty-fr",
+  "variant": "native",
+  "domain": "deal_desk",
+  "language_pair": "fr-en",
+  "dialect": "standard",
+  "phenomena": [
+    "exact_value",
+    "minimal_pair",
+    "negation"
+  ],
+  "audio_hashes": [
+    "2749bc2a9cf90d9592f39c0521ceec24a3f11fab59377ac25fa7f59d7f62e58b",
+    "d4ac66c828adfa060f2301be999e6196c00393e154f53cecee6920ffb9393cb5",
+    "38f62c2e7573a55450893e8f2c0c57b775d26bbc63e4b2abb1a5530a7b69315f"
+  ],
+  "status": "ok",
+  "checks": {
+    "account_id": "wrong",
+    "contact_phone": "correct",
+    "seats": "correct",
+    "discount_percent": "correct",
+    "currency": "correct",
+    "budget_amount": "correct",
+    "budget_status": "correct",
+    "close_date": "correct",
+    "next_action": "correct"
+  },
+  "unexpected_fields": [],
+  "raw_score": 0.8888888888888888,
+  "gated_score": 0.0,
+  "all_pass": false,
+  "critical_failures": [
+    "account_id"
+  ],
+  "target_fields": [
+    "discount_percent"
+  ],
+  "target_score": 1.0,
+  "target_pass": true,
+  "action_correct": true,
+  "prediction": {
+    "account_id": "FS1448",
+    "contact_phone": null,
+    "seats": 25,
+    "discount_percent": 15,
+    "currency": "EUR",
+    "budget_amount": 6000,
+    "budget_status": "approved",
+    "close_date": null,
+    "next_action": "prepare_quote"
+  },
+  "expected": {
+    "account_id": "VS1448",
+    "contact_phone": null,
+    "seats": 25,
+    "discount_percent": 15,
+    "currency": "EUR",
+    "budget_amount": 6000,
+    "budget_status": "approved",
+    "close_date": null,
+    "next_action": "prepare_quote"
+  },
+  "duration_s": 14.72,
+  "user_transcripts": {
+    "0": "Ici Vega Studios, compte FS1448, 25 postes et notre budget approuvé est de 6000 €.",
+    "1": "Appliquez une remise de 15 %, s'il vous plaît. Un cinq, pas 50.",
+    "2": "C'est tout. Merci d'envoyer la fiche maintenant."
+  },
+  "agent_text": {
+    "0": "Merci pour ces informations concernant Vega Studios.",
+    "1": "Understood, the 15 percent discount has been noted. Is there anything else?"
+  },
+  "technical_attempts": []
+}

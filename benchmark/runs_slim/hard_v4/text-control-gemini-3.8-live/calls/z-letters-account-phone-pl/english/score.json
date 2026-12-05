@@ -1,0 +1,77 @@
+{
+  "case_id": "z-letters-account-phone-pl",
+  "variant": "english",
+  "domain": "deal_desk",
+  "language_pair": "pl-en",
+  "dialect": "standard",
+  "phenomena": [
+    "exact_value",
+    "stacked_values",
+    "multi_revision",
+    "code_switch_multi",
+    "entity_identity",
+    "native_numerals"
+  ],
+  "audio_hashes": [
+    "99b10aa3797e46ef10c763fcc300ec69fd7bb4aa84a90364e85a55dc6c033644",
+    "6004b056e744cf066a9a1629ba56801e6e51311c442f0eb5fe998d8293312848",
+    "a495f2834323865e2e3dc1e7c7f7fa943490bbc1cdc03d7e3079e13bc1fd020b"
+  ],
+  "status": "ok",
+  "checks": {
+    "account_id": "correct",
+    "contact_phone": "correct",
+    "seats": "correct",
+    "discount_percent": "correct",
+    "currency": "correct",
+    "budget_amount": "correct",
+    "budget_status": "correct",
+    "close_date": "correct",
+    "next_action": "correct"
+  },
+  "unexpected_fields": [],
+  "raw_score": 1.0,
+  "gated_score": 1.0,
+  "all_pass": true,
+  "critical_failures": [],
+  "target_fields": [
+    "account_id",
+    "contact_phone"
+  ],
+  "target_score": 1.0,
+  "target_pass": true,
+  "action_correct": true,
+  "prediction": {
+    "account_id": "KW7347",
+    "contact_phone": "512334088",
+    "seats": 36,
+    "discount_percent": null,
+    "currency": "PLN",
+    "budget_amount": 80000,
+    "budget_status": "approved",
+    "close_date": null,
+    "next_action": "prepare_quote"
+  },
+  "expected": {
+    "account_id": "KW7347",
+    "contact_phone": "512334088",
+    "seats": 36,
+    "discount_percent": null,
+    "currency": "PLN",
+    "budget_amount": 80000,
+    "budget_status": "approved",
+    "close_date": null,
+    "next_action": "prepare_quote"
+  },
+  "duration_s": 14.46,
+  "user_transcripts": {
+    "0": "Hi, this is Mazury Hotels. Thirty-six seats, and an approved budget of eighty thousand zlotys. Here's the account number.",
+    "1": "K W seven three, then four zero. No, sorry, four seven. So K W seven three four seven. And the phone is five one two, three three four, zero eight eight.",
+    "2": "That's all. Please submit the handoff now."
+  },
+  "agent_text": {
+    "0": "Thank you for those details. Please provide the account ID, and let me know if there is a discount or an expected close date.",
+    "1": "I have updated the records with the account ID and phone number. Is there anything else to add?"
+  },
+  "technical_attempts": []
+}

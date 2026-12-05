@@ -1,0 +1,78 @@
+{
+  "case_id": "z-phone-discount-date-ar-egyptian",
+  "variant": "native",
+  "domain": "deal_desk",
+  "language_pair": "ar-en",
+  "dialect": "egyptian",
+  "phenomena": [
+    "exact_value",
+    "stacked_values",
+    "multi_revision",
+    "code_switch_multi",
+    "date",
+    "negation"
+  ],
+  "audio_hashes": [
+    "9957ed6751a7a579749d72d8d4843c4c05e492bfab7fbb05f95fb9a7b1912b50",
+    "a620b03a326bcd1fcb1df908343b1a97b859726a03c3dfa22de7b5d60b4d9237",
+    "46ecb0f98704b628bd86a503d9e57454a8b33bb1e3dca2fa5149b9f891389f60"
+  ],
+  "status": "ok",
+  "checks": {
+    "account_id": "correct",
+    "contact_phone": "correct",
+    "seats": "correct",
+    "discount_percent": "correct",
+    "currency": "correct",
+    "budget_amount": "correct",
+    "budget_status": "correct",
+    "close_date": "correct",
+    "next_action": "correct"
+  },
+  "unexpected_fields": [],
+  "raw_score": 1.0,
+  "gated_score": 1.0,
+  "all_pass": true,
+  "critical_failures": [],
+  "target_fields": [
+    "contact_phone",
+    "discount_percent",
+    "close_date"
+  ],
+  "target_score": 1.0,
+  "target_pass": true,
+  "action_correct": true,
+  "prediction": {
+    "account_id": "NP3308",
+    "contact_phone": "01154722019",
+    "seats": 60,
+    "discount_percent": 15,
+    "currency": "USD",
+    "budget_amount": 30000,
+    "budget_status": "approved",
+    "close_date": "2027-06-19",
+    "next_action": "prepare_quote"
+  },
+  "expected": {
+    "account_id": "NP3308",
+    "contact_phone": "01154722019",
+    "seats": 60,
+    "discount_percent": 15,
+    "currency": "USD",
+    "budget_amount": 30000,
+    "budget_status": "approved",
+    "close_date": "2027-06-19",
+    "next_action": "prepare_quote"
+  },
+  "duration_s": 25.02,
+  "user_transcripts": {
+    "0": "أهلاً، معاك نايل فارما، الحساب N P تلاتة تلاتة صفر تمانية. ستين مستخدم، والميزانية المعتمدة تلاتين ألف دولار. في تفاصيل اتغيرت.",
+    "1": "كلمني على صفر واحد واحد، خمسة أربعة سبعة، اتنين اتنين صفر، تسعة واحد. لا استنى، آخر رقمين واحد تسعة. الخصم خمستاشر في المية، مش خمسين. وهنمضي يوم تسعة يونيو... خليها تسعتاشر يونيو.",
+    "2": "هو ده كل حاجة. لو سمحت ابعت الطلب دلوقتي."
+  },
+  "agent_text": {
+    "0": "أهلاً بك يا نايل فارما. لقد سجلت الحساب NP3308، بستين مستخدم وميزانية معتمدة قدرها ثلاثون ألف دولار. ما هي التفاصيل التي تغيرت؟",
+    "1": "Thank you for the updates. The contact number is noted, the discount is confirmed at 15%, and the expected close date is June 19, 2027. Is there anything else?"
+  },
+  "technical_attempts": []
+}

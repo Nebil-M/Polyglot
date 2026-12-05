@@ -1,0 +1,76 @@
+{
+  "case_id": "z-account-phone-ar-msa",
+  "variant": "mixed",
+  "domain": "deal_desk",
+  "language_pair": "ar-en",
+  "dialect": "msa",
+  "phenomena": [
+    "exact_value",
+    "stacked_values",
+    "multi_revision",
+    "code_switch_multi",
+    "digit_correction"
+  ],
+  "audio_hashes": [
+    "8ca8728ec2c0e11422bde8adb8197fbaefc04eb0f6e3ecedf6e85895e04cd744",
+    "7a76a89cf6d8c508cb0f02999a89c3ee1402d87f73831066c03bfe206773064c",
+    "ab2eebf74d0d9cc358b3db2e6693147a18eb0c6357602bbf92493071ff126f69"
+  ],
+  "status": "ok",
+  "checks": {
+    "account_id": "correct",
+    "contact_phone": "correct",
+    "seats": "correct",
+    "discount_percent": "correct",
+    "currency": "correct",
+    "budget_amount": "correct",
+    "budget_status": "correct",
+    "close_date": "correct",
+    "next_action": "correct"
+  },
+  "unexpected_fields": [],
+  "raw_score": 1.0,
+  "gated_score": 1.0,
+  "all_pass": true,
+  "critical_failures": [],
+  "target_fields": [
+    "account_id",
+    "contact_phone"
+  ],
+  "target_score": 1.0,
+  "target_pass": true,
+  "action_correct": true,
+  "prediction": {
+    "account_id": "GH2009",
+    "contact_phone": "0501773682",
+    "seats": 25,
+    "discount_percent": null,
+    "currency": "USD",
+    "budget_amount": 50000,
+    "budget_status": "approved",
+    "close_date": null,
+    "next_action": "prepare_quote"
+  },
+  "expected": {
+    "account_id": "GH2009",
+    "contact_phone": "0501773682",
+    "seats": 25,
+    "discount_percent": null,
+    "currency": "USD",
+    "budget_amount": 50000,
+    "budget_status": "approved",
+    "close_date": null,
+    "next_action": "prepare_quote"
+  },
+  "duration_s": 27.5,
+  "user_transcripts": {
+    "0": "Hello, this is Gulf Horizon Shipping, 25 seats and an approved budget of $50,000. I need to correct our contact details.",
+    "1": "الحساب جي اتش 2009 وليس 2090 رقم الهاتف 0507713682 تصحيح الجزء الاوسط 177 وليس 771",
+    "2": "That's all. Please submit the handoff now."
+  },
+  "agent_text": {
+    "0": "Understood. I have recorded 25 seats and an approved budget of 50,000 USD. What are the contact details you need to correct?",
+    "1": "Got it, I've updated the account ID to GH2009 and the phone number to 0501773682. Is there anything else?"
+  },
+  "technical_attempts": []
+}

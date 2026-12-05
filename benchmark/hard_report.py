@@ -2,21 +2,72 @@
 import argparse
 import json
 import math
+import os
+import re
 from collections import defaultdict
 from pathlib import Path
 
 from benchmark import full_run as fr
-from benchmark.hard_run import RUNS, VARIANTS
+from benchmark.hard_run import RUNS, VARIANTS, domain_specs, evaluate_submissions
+from benchmark.run import dataset as v1_dataset
 
 ROOT = Path(__file__).resolve().parent
 RESULTS = ROOT/"hard_results"
 
 
-def collect(runs=RUNS):
+NAME_FIELDS = ("company", "caller", "patient", "customer", "owner", "project")
+
+
+def name_key(v):
+    return None if v is None else re.sub(r"[\W_]+", "", str(v).casefold())
+
+
+def all_pass_normalized(row, accept=None):
+    """Strict all-pass; free-text name fields compare after casefold + whitespace/punctuation stripping,
+    plus the case's explicit homophone `accept` aliases. Everything else is unchanged (protocol, unexpected fields)."""
+    if row.get("status") != "ok" or "submission_protocol" in (row.get("critical_failures") or []): return False
+    if row.get("unexpected_fields"): return False
+    pred, exp = row.get("prediction") or {}, row.get("expected") or {}
+    for f, ok in (row.get("checks") or {}).items():
+        if ok == "correct": continue
+        if f not in NAME_FIELDS or f not in pred: return False
+        allowed = {name_key(exp.get(f))} | {name_key(a) for a in (accept or {}).get(f, [])}
+        if name_key(pred[f]) not in allowed: return False
+    return True
+
+
+def lenient_pass(row, submissions, specs):
+    """Last submission's target fields correct, ignoring turn and submission count."""
+    if row["status"] != "ok" or not submissions: return False
+    last = dict(submissions[-1], turn=2)
+    case = {"id": row["case_id"], "expected": row["expected"], "targets": row["target_fields"]}
+    return bool(evaluate_submissions([last], case, specs[row["domain"]])[1]["target_pass"])
+
+
+def collect(runs_dirs):
+    """All score.json rows; trial 1 = <system>/calls, trial N = <system>/trial-N/calls.
+    Each row is tagged: system, trial, _runs (source dir), _excluded (dataset analysis), lenient."""
+    if isinstance(runs_dirs, (str, Path)): runs_dirs = [runs_dirs]
     rows = []
-    for score in sorted(runs.glob("*/calls/*/*/score.json")):
-        system = score.relative_to(runs).parts[0]
-        rows.append({**json.loads(score.read_text()), "system": system})
+    for runs in runs_dirs:
+        excl = set(analysis_config(runs).get("headline_exclude_phenomena") or [])
+        cases = dataset_dir(runs)/"cases.json"
+        data = json.loads(cases.read_text()) if cases.exists() else {}
+        specs = {**v1_dataset()["domains"], **(data.get("domains") or {})}
+        accept = {c["id"]: c.get("accept") or {} for c in data.get("cases", [])}
+        found = [(1, p) for p in runs.glob("*/calls/*/*/score.json")]
+        for p in runs.glob("*/trial-*/calls/*/*/score.json"):
+            found.append((int(p.relative_to(runs).parts[1][len("trial-"):]), p))
+        for trial, score in sorted(found, key=lambda x: str(x[1])):
+            row = json.loads(score.read_text())
+            sub = score.with_name("submissions.json")
+            subs = json.loads(sub.read_text()) if sub.exists() else []
+            rows.append({**row, "system": score.relative_to(runs).parts[0], "trial": trial,
+                         "_runs": str(runs), "_excluded": bool(excl & set(row.get("phenomena") or [])),
+                         "_excl_tags": sorted(excl & set(row.get("phenomena") or [])),
+                         "lenient": lenient_pass(row, subs, specs)})
+            rows[-1]["all_pass_raw"] = row.get("all_pass")
+            rows[-1]["all_pass"] = all_pass_normalized(row, accept.get(row["case_id"]))
     return rows
 
 
@@ -55,7 +106,7 @@ def discordance(trips, reference, variant):
 
 
 def curated(row):
-    return {"system": row["system"], "case_id": row["case_id"], "variant": row["variant"],
+    return {"system": row["system"], "trial": row["trial"], "case_id": row["case_id"], "variant": row["variant"],
             "domain": row["domain"], "language_pair": row["language_pair"],
             "dialect": row.get("dialect"),
             "phenomena": row["phenomena"], "status": row["status"],
@@ -83,9 +134,10 @@ def is_text(system):
 
 
 def dataset_dir(runs):
-    """benchmark/hard_v3_runs -> benchmark/hard_v3 (dataset dir beside the runs dir)."""
+    """benchmark/hard_v3_runs or benchmark/runs_slim/hard_v3 -> benchmark/hard_v3."""
     name = runs.name[:-len("_runs")] if runs.name.endswith("_runs") else runs.name
-    return runs.with_name(name)
+    base = runs.parent.parent if runs.parent.name == "runs_slim" else runs.parent
+    return base/name
 
 
 def analysis_config(runs):
@@ -94,23 +146,25 @@ def analysis_config(runs):
 
 
 def headline_table(systems, trips):
-    head = [["system", "kind", "variant", "n", "target_pass", "action_correct", "all_pass", "raw_score"]]
+    head = [["system", "kind", "variant", "n", "target_pass (strict)", "lenient", "protocol_only_fail",
+             "action_correct", "all_pass", "raw_score"]]
     for s in systems:
         for v in VARIANTS:
             rs = [t[v] for k, t in trips.items() if k[0] == s]
             m = metrics(rs)
+            lenient = sum(bool(r.get("lenient")) for r in rs)/len(rs) if rs else None
+            proto = sum(bool(r.get("lenient")) and not r["target_pass"] for r in rs)
             head.append([s, "text" if is_text(s) else "voice", v, m["n"], pct(m["target_pass"]),
-                         pct(m["action_correct"]), pct(m["all_pass"]), pct(m["raw_score"])])
+                         pct(lenient), proto, pct(m["action_correct"]), pct(m["all_pass"]), pct(m["raw_score"])])
     return table(head[0], head[1:])
 
 
-def build(rows, cfg=None, dataset_name="polyglot-hard"):
-    cfg = cfg or {}
-    exclude = set(cfg.get("headline_exclude_phenomena") or [])
+def build(rows, dataset_name="polyglot-hard", reasons=None):
     systems = sorted({r["system"] for r in rows})
-    trips = triplets(rows)
+    trips = triplets(r for r in rows if r["trial"] == 1)
     head_trips = {k: t for k, t in trips.items()
-                  if not exclude & set(next(iter(t.values())).get("phenomena") or [])}
+                  if not next(iter(t.values())).get("_excluded")}
+    excl_phen = sorted({p for r in rows for p in r.get("_excl_tags", [])})
     lines = []
     lines.append(f"# {dataset_name} system comparison")
     lines.append("")
@@ -120,20 +174,26 @@ def build(rows, cfg=None, dataset_name="polyglot-hard"):
         lines.append("")
     lines.append("## Coverage")
     lines.append("")
-    cov = [["system", "kind", "ok", "technical_failure", "calls"]]
-    cov += [[s, "text" if is_text(s) else "voice",
-             sum(r["status"] == "ok" for r in rows if r["system"] == s),
-             sum(r["status"] == "technical_failure" for r in rows if r["system"] == s),
-             sum(r["system"] == s for r in rows)] for s in systems]
+    cov = [["system", "kind", "trial", "ok", "technical_failure", "calls"]]
+    cov += [[s, "text" if is_text(s) else "voice", t,
+             sum(r["status"] == "ok" for r in rows if r["system"] == s and r["trial"] == t),
+             sum(r["status"] == "technical_failure" for r in rows if r["system"] == s and r["trial"] == t),
+             sum(r["system"] == s and r["trial"] == t for r in rows)]
+            for s in systems for t in sorted({r["trial"] for r in rows if r["system"] == s})]
     lines += table(cov[0],cov[1:])
     lines.append("")
-    lines.append("## Headline metrics (complete english/mixed/intra/native quadruples only)")
+    lines.append("## Headline metrics (trial 1, complete english/mixed/intra/native quadruples only)")
     lines.append("")
-    if exclude:
-        n_excl = len({k[1] for k in trips} - {k[1] for k in head_trips})
-        lines.append(f"> Headline analysis excludes cases tagged `{'`, `'.join(sorted(exclude))}` "
-                     f"({n_excl} case(s); design decision, applied symmetrically "
-                     "to all systems and variants). " + cfg.get("reason", "") +
+    lines.append("> `target_pass (strict)` = target fields exact AND exactly one submission on the final turn (headline). "
+                 "`lenient` = the last submission's target fields are correct regardless of turn or submission count. "
+                 "`protocol_only_fail` = lenient pass but strict fail.")
+    lines.append("")
+    if excl_phen:
+        excl_ids = sorted({k[1] for k in trips} - {k[1] for k in head_trips})
+        lines.append(f"> Headline analysis excludes only the {len(excl_ids)} cases tagged "
+                     f"`{'`, `'.join(excl_phen)}`: {', '.join(excl_ids)} (design decision, applied symmetrically "
+                     "to all systems and variants; every other case, including all other `exact_value` cases, is "
+                     "included). " + (reasons or "") +
                      " Raw results including them are in a section below.")
         lines.append("")
     lines += headline_table(systems, head_trips)
@@ -169,11 +229,38 @@ def build(rows, cfg=None, dataset_name="polyglot-hard"):
                         rows_out.append([val, s, "text" if is_text(s) else "voice", v, m["n"],
                                          pct(m["target_pass"]), pct(m["action_correct"])])
         lines += table(rows_out[0],rows_out[1:])
-    if exclude:
+    if excl_phen:
         lines.append("")
-        lines.append(f"## Including {'/'.join(sorted(exclude))} cases (raw, confounded — see exclusion note above)")
+        lines.append(f"## Including {'/'.join(excl_phen)} cases (raw, confounded — see exclusion note above)")
         lines.append("")
         lines += headline_table(systems, trips)
+    lines.append("")
+    lines.append("## Reliability over k trials")
+    lines.append("")
+    lines.append("> pass@k = fraction of cases passing `target_pass` in ALL k trials for that variant; "
+                 "only trials complete for every trial-1 case are used (partial trials are ignored; see Coverage), "
+                 "and only cases with a complete ok quadruple in every used trial count. "
+                 "Analysis-excluded cases are not counted.")
+    lines.append("")
+    rel = [["system", "kind", "variant", "k", "cases", "mean_target_pass", "pass@k"]]
+    for s in systems:
+        trial_ids = sorted({r["trial"] for r in rows if r["system"] == s})
+        per_trial = [triplets(r for r in rows if r["system"] == s and r["trial"] == t)
+                     for t in trial_ids]
+        full = len(per_trial[0])
+        keep = [i for i, t in enumerate(per_trial) if len(t) == full]
+        trial_ids, per_trial = [trial_ids[i] for i in keep], [per_trial[i] for i in keep]
+        eligible = [cid for cid in {k[1] for k in per_trial[0]}
+                    if all((s, cid) in t and not t[(s, cid)]["english"].get("_excluded")
+                           for t in per_trial)]
+        k = len(trial_ids)
+        for v in VARIANTS:
+            cells = [[per_trial[i][(s, cid)][v]["target_pass"] for i in range(k)]
+                     for cid in eligible]
+            rel.append([s, "text" if is_text(s) else "voice", v, k, len(cells),
+                        pct(sum(sum(c) for c in cells)/(len(cells)*k) if cells else None),
+                        pct(sum(all(c) for c in cells)/len(cells) if cells else None)])
+    lines += table(rel[0], rel[1:])
     if any(is_text(s) for s in systems):
         lines.append("")
         lines.append("## Attribution: target_pass per case × variant (voice systems vs text control)")
@@ -181,8 +268,8 @@ def build(rows, cfg=None, dataset_name="polyglot-hard"):
         text_systems = [s for s in systems if is_text(s)]
         voice_systems = [s for s in systems if not is_text(s)]
         grid = [["case", "variant"]+[s if not is_text(s) else s+" (text)" for s in systems]]
-        lookup = {(r["system"], r["case_id"], r["variant"]): r for r in rows}
-        keys = sorted({(r["case_id"], r["variant"]) for r in rows})
+        lookup = {(r["system"], r["case_id"], r["variant"]): r for r in rows if r["trial"] == 1}
+        keys = sorted({(r["case_id"], r["variant"]) for r in rows if r["trial"] == 1})
         for case_id, variant in keys:
             cells = []
             for s in systems:
@@ -192,10 +279,11 @@ def build(rows, cfg=None, dataset_name="polyglot-hard"):
             grid.append([case_id, variant]+cells)
         lines += table(grid[0], grid[1:])
     lines.append("")
-    lines.append("## Target failures (all ok calls)")
+    lines.append("## Target failures (trial 1, all ok calls)")
     lines.append("")
     fail = [["system", "case", "variant", "target", "expected", "got", "switch transcript"]]
-    for r in sorted(rows, key=lambda r: (r["system"], r["case_id"], r["variant"])):
+    for r in sorted((r for r in rows if r["trial"] == 1),
+                    key=lambda r: (r["system"], r["case_id"], r["variant"])):
         if r["status"] != "ok": continue
         for f in r.get("target_fields") or []:
             if (r.get("checks") or {}).get(f) != "correct":
@@ -208,41 +296,49 @@ def build(rows, cfg=None, dataset_name="polyglot-hard"):
     return "\n".join(lines)
 
 
-def export_agent_audio(rows, runs, out):
+def export_agent_audio(rows, out):
     """Shareable WAV copy of every scored call's agent audio plus an index."""
     index = []
     for r in rows:
-        src = runs/r["system"]/"calls"/r["case_id"]/r["variant"]/"agent.wav"
+        runs = Path(r["_runs"])
+        calls = runs/r["system"]/("calls" if r["trial"] == 1 else f"trial-{r['trial']}/calls")
+        src = calls/r["case_id"]/r["variant"]/"agent.wav"
         if not src.exists(): continue
-        dest = out/"agent_audio"/r["system"]/r["case_id"]/(r["variant"]+".wav")
+        base = out/"agent_audio"/r["system"]
+        if r["trial"] > 1: base = base/f"trial-{r['trial']}"
+        dest = base/r["case_id"]/(r["variant"]+".wav")
         dest.parent.mkdir(parents=True, exist_ok=True)
         blob = src.read_bytes()
         if not dest.exists() or dest.read_bytes() != blob:
             dest.write_bytes(blob)
-        index.append({"system": r["system"], "case_id": r["case_id"], "variant": r["variant"],
-            "path": str(dest.resolve().relative_to(ROOT)),
+        index.append({"system": r["system"], "trial": r["trial"],
+            "case_id": r["case_id"], "variant": r["variant"],
+            "path": os.path.relpath(dest.resolve(), ROOT),
             "caller_audio": f"{dataset_dir(runs).name}/audio/{r['case_id']}/{r['variant']}/",
             "target_pass": r.get("target_pass"), "all_pass": r.get("all_pass")})
-    fr.dump(out/"agent_audio"/"index.json", sorted(index, key=lambda x: (x["system"], x["case_id"], x["variant"])))
+    if not index: return 0
+    fr.dump(out/"agent_audio"/"index.json", sorted(index,
+        key=lambda x: (x["system"], x["trial"], x["case_id"], x["variant"])))
     return len(index)
 
 
 def main():
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("--runs", type=Path, default=RUNS)
+    p.add_argument("--runs", type=Path, nargs="+", default=[RUNS])
     p.add_argument("--out", type=Path, default=RESULTS)
     args = p.parse_args()
     rows = collect(args.runs)
     args.out.mkdir(parents=True, exist_ok=True)
     fr.dump(args.out/"results.json", [curated(r) for r in rows])
-    n = export_agent_audio(rows, args.runs, args.out)
-    cases = dataset_dir(args.runs)/"cases.json"
-    if cases.exists():
-        name = json.loads(cases.read_text()).get("version", "polyglot-hard")
-    else:
-        man = next(args.runs.glob("*/manifest.json"), None)
-        name = json.loads(man.read_text()).get("dataset", "polyglot-hard") if man else "polyglot-hard"
-    report = build(rows, analysis_config(args.runs), name)
+    n = export_agent_audio(rows, args.out)
+    names, reasons = [], []
+    for runs in args.runs:
+        cases = dataset_dir(runs)/"cases.json"
+        if cases.exists():
+            names.append(json.loads(cases.read_text()).get("version", "polyglot-hard"))
+        cfg = analysis_config(runs)
+        if cfg.get("reason"): reasons.append(cfg["reason"])
+    report = build(rows, " + ".join(names) or "polyglot-hard", " ".join(reasons))
     (args.out/"REPORT.md").write_text(report)
     print("Wrote", args.out/"REPORT.md", f"({len(rows)} calls, {n} agent clips)", flush=True)
     return 0

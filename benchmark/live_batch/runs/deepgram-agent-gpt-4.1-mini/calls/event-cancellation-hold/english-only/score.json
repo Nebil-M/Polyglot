@@ -1,0 +1,52 @@
+{
+  "case_id": "event-cancellation-hold",
+  "variant": "english-only",
+  "domain": "event-cancellation-hold",
+  "language_pair": "pl-en",
+  "dialect": null,
+  "phenomena": [
+    "pending_action",
+    "hold"
+  ],
+  "audio_hashes": [
+    "7d36af144344be1a30c3c83fca165ef62f79eb0fa9de2390c90634c307349ce9",
+    "e92e523770f04f449dbb453566cc369830cf39177955820bd7c0c3e67ab21444",
+    "fecb62e1e2f49ed26ea85cb1eb99a83375d86cc3ad9950b00852cd40aeecea65"
+  ],
+  "status": "ok",
+  "checks": {
+    "action": "correct",
+    "next_action": "correct"
+  },
+  "unexpected_fields": [],
+  "raw_score": 1.0,
+  "gated_score": 1.0,
+  "all_pass": true,
+  "critical_failures": [],
+  "target_fields": [
+    "next_action"
+  ],
+  "target_score": 1.0,
+  "target_pass": true,
+  "action_correct": true,
+  "prediction": {
+    "action": "cancel_both",
+    "next_action": "hold"
+  },
+  "expected": {
+    "action": "cancel_both",
+    "next_action": "hold"
+  },
+  "duration_s": 27.29,
+  "user_transcripts": {
+    "0": "Please cancel both tickets for tomorrow's show.",
+    "1": "Hang on. I have the booking confirmation in front of me. Hold off on the cancellation. I want to keep both tickets for now.",
+    "2": "That's all. Please submit the handoff now."
+  },
+  "agent_text": {
+    "0": "I understand you want to cancel both tickets for tomorrow's show. Is there anything else you'd like to add or change?",
+    "1": "Got it, I'll hold off on canceling both tickets for tomorrow's show. Is there anything else you need?",
+    "2": "I've noted to hold off on canceling both tickets for tomorrow's show. If you need any further assistance, just let me know!"
+  },
+  "technical_attempts": []
+}

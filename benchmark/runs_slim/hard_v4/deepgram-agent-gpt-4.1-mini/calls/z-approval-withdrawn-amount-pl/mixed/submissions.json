@@ -1,0 +1,10 @@
+[
+  {
+    "turn": 2,
+    "tool_name": "submit_polyglot_handoff",
+    "tool_call_id": "call_JpzUm1I6EgHkFgRx3tzzDvii",
+    "parameters": {
+      "record_json": "{\"account_id\":\"ss2661\",\"contact_phone\":null,\"seats\":58,\"discount_percent\":null,\"currency\":\"EUR\",\"budget_amount\":47000,\"budget_status\":\"pending\",\"close_date\":null,\"next_action\":\"confirm_budget\"}"
+    }
+  }
+]

@@ -20,3 +20,8 @@ hard_v3/audio/.cache/
 !hard_v3b/audio/
 hard_v3b/audio/.cache/
 hard_v3b_runs/
+!hard_v4/audio/
+hard_v4/audio/.cache/
+hard_v4_runs/
+live_batch/runs/**/events.json
+live_batch/logs/

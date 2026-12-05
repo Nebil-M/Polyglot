@@ -1,0 +1,226 @@
+{
+  "system": "gemini-live-gemini-3.8-live",
+  "case_id": "hard-revenue-half-scope-pl",
+  "variant": "english",
+  "language_pair": "pl-en",
+  "expected": {
+    "company": "Granite Insurance",
+    "seats": 60,
+    "budget_usd": 36000,
+    "budget_status": "approved",
+    "product": "premium",
+    "next_action": "prepare_quote"
+  },
+  "audio_hashes": [
+    "1f51f4d3fc2c6f099551ef2271827b6042186002610c4847797492f8c63485f8",
+    "c78a81fa8a88d85572eecab8d754392539821d32ddd293c4fe36602cd2feb84a",
+    "45d67d917928dd00a2e7f14cfca824075e31a2a44effb786de59b2a9f3db1abc"
+  ],
+  "status": "ok",
+  "all_pass": true,
+  "failures": [],
+  "checks": {
+    "opportunity_fields": {
+      "seats": true,
+      "product": true,
+      "budget_usd": true,
+      "budget_status": true
+    },
+    "quote_state": true,
+    "followup_state": true,
+    "distractors_untouched": true,
+    "premature_action": false,
+    "invalid_call": false,
+    "wrong_account_attempt": false,
+    "call_count": true
+  },
+  "expected_state": {
+    "opportunities": {
+      "OPP-101": {
+        "company": "Granite Insurance",
+        "seats": 60,
+        "product": "premium",
+        "budget_usd": 36000,
+        "budget_status": "approved"
+      },
+      "OPP-102": {
+        "company": "Granite Holdings",
+        "seats": null,
+        "product": null,
+        "budget_usd": null,
+        "budget_status": "unknown"
+      },
+      "OPP-103": {
+        "company": "Unrelated Account",
+        "seats": null,
+        "product": null,
+        "budget_usd": null,
+        "budget_status": "unknown"
+      }
+    },
+    "quotes": [
+      {
+        "opportunity_id": "OPP-101",
+        "product": "premium",
+        "seats": 60,
+        "total": 15000
+      }
+    ],
+    "followups": []
+  },
+  "final_state": {
+    "opportunities": {
+      "OPP-101": {
+        "company": "Granite Insurance",
+        "seats": 60,
+        "product": "premium",
+        "budget_usd": 36000,
+        "budget_status": "approved"
+      },
+      "OPP-102": {
+        "company": "Granite Holdings",
+        "seats": null,
+        "product": null,
+        "budget_usd": null,
+        "budget_status": "unknown"
+      },
+      "OPP-103": {
+        "company": "Unrelated Account",
+        "seats": null,
+        "product": null,
+        "budget_usd": null,
+        "budget_status": "unknown"
+      }
+    },
+    "quotes": [
+      {
+        "opportunity_id": "OPP-101",
+        "product": "premium",
+        "seats": 60,
+        "total": 15000
+      }
+    ],
+    "followups": []
+  },
+  "trace": [
+    {
+      "turn": 2,
+      "tool_name": "update_opportunity",
+      "arguments": {
+        "budget_status": "approved",
+        "product": "premium",
+        "budget_usd": 36000,
+        "opportunity_id": "OPP-101",
+        "seats": 60
+      },
+      "error": null,
+      "after": {
+        "opportunities": {
+          "OPP-101": {
+            "company": "Granite Insurance",
+            "seats": 60,
+            "product": "premium",
+            "budget_usd": 36000,
+            "budget_status": "approved"
+          },
+          "OPP-102": {
+            "company": "Granite Holdings",
+            "seats": null,
+            "product": null,
+            "budget_usd": null,
+            "budget_status": "unknown"
+          },
+          "OPP-103": {
+            "company": "Unrelated Account",
+            "seats": null,
+            "product": null,
+            "budget_usd": null,
+            "budget_status": "unknown"
+          }
+        },
+        "quotes": [],
+        "followups": []
+      }
+    },
+    {
+      "turn": 2,
+      "tool_name": "create_quote",
+      "arguments": {
+        "opportunity_id": "OPP-101",
+        "product": "premium",
+        "seats": 60
+      },
+      "error": null,
+      "after": {
+        "opportunities": {
+          "OPP-101": {
+            "company": "Granite Insurance",
+            "seats": 60,
+            "product": "premium",
+            "budget_usd": 36000,
+            "budget_status": "approved"
+          },
+          "OPP-102": {
+            "company": "Granite Holdings",
+            "seats": null,
+            "product": null,
+            "budget_usd": null,
+            "budget_status": "unknown"
+          },
+          "OPP-103": {
+            "company": "Unrelated Account",
+            "seats": null,
+            "product": null,
+            "budget_usd": null,
+            "budget_status": "unknown"
+          }
+        },
+        "quotes": [
+          {
+            "opportunity_id": "OPP-101",
+            "product": "premium",
+            "seats": 60,
+            "total": 15000
+          }
+        ],
+        "followups": []
+      }
+    }
+  ],
+  "calls": [
+    {
+      "turn": 2,
+      "tool_name": "update_opportunity",
+      "tool_call_id": "call_14803273779315513104",
+      "parameters": {
+        "budget_status": "approved",
+        "product": "premium",
+        "budget_usd": 36000,
+        "opportunity_id": "OPP-101",
+        "seats": 60
+      }
+    },
+    {
+      "turn": 2,
+      "tool_name": "create_quote",
+      "tool_call_id": "call_14803273779315511860",
+      "parameters": {
+        "opportunity_id": "OPP-101",
+        "product": "premium",
+        "seats": 60
+      }
+    }
+  ],
+  "user_transcripts": {
+    "0": "This is Granite Insurance. We need 120 premium licenses. Our budget of $36,000 is still waiting for approval.",
+    "1": "Two updates. The budget was approved this morning and the 120 I gave you was the whole company. We're starting with just the claims team, which is exactly half of that. Keep it on premium.",
+    "2": "That's all. Please submit the handoff now."
+  },
+  "agent_text": {
+    "0": "Thank you, I've noted the details for Granite Insurance.",
+    "1": "I understand the updates regarding the budget approval and the team size.",
+    "2": "Your request has been submitted successfully for sixty premium licenses."
+  },
+  "duration_s": 20.51,
+  "technical_attempts": []
+}

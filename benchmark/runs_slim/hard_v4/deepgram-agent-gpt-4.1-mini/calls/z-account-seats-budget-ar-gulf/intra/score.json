@@ -1,0 +1,85 @@
+{
+  "case_id": "z-account-seats-budget-ar-gulf",
+  "variant": "intra",
+  "domain": "deal_desk",
+  "language_pair": "ar-en",
+  "dialect": "gulf",
+  "phenomena": [
+    "exact_value",
+    "stacked_values",
+    "multi_revision",
+    "code_switch_multi",
+    "currency"
+  ],
+  "audio_hashes": [
+    "fc5136ccee30f2c892c6ad77cb5c572ff493c9d359bf230984f0e2b18bb256e2",
+    "c0593b1e995d41660c2a120fe4d88ff1c7856c640b7001ab87fd082d37d7835e",
+    "c6a13786641d757b258b47d0bfa866a28abd2b38399ebe65b8b646276cf69352"
+  ],
+  "status": "ok",
+  "checks": {
+    "account_id": "wrong",
+    "contact_phone": "correct",
+    "seats": "wrong",
+    "discount_percent": "wrong",
+    "currency": "correct",
+    "budget_amount": "correct",
+    "budget_status": "wrong",
+    "close_date": "correct",
+    "next_action": "wrong"
+  },
+  "unexpected_fields": [],
+  "raw_score": 0.4444444444444444,
+  "gated_score": 0.0,
+  "all_pass": false,
+  "critical_failures": [
+    "account_id",
+    "seats",
+    "discount_percent",
+    "budget_status",
+    "next_action"
+  ],
+  "target_fields": [
+    "account_id",
+    "seats",
+    "budget_amount",
+    "currency"
+  ],
+  "target_score": 0.5,
+  "target_pass": false,
+  "action_correct": false,
+  "prediction": {
+    "account_id": "nr58315a13",
+    "contact_phone": null,
+    "seats": 45,
+    "discount_percent": 54,
+    "currency": "SAR",
+    "budget_amount": 90000,
+    "budget_status": "unknown",
+    "close_date": null,
+    "next_action": "clarify"
+  },
+  "expected": {
+    "account_id": "NR5813",
+    "contact_phone": null,
+    "seats": 54,
+    "discount_percent": null,
+    "currency": "SAR",
+    "budget_amount": 90000,
+    "budget_status": "approved",
+    "close_date": null,
+    "next_action": "prepare_quote"
+  },
+  "duration_s": 30.09,
+  "user_transcripts": {
+    "0": "Hi. This is Nice Retail. Quick update on our deal. A few numbers changed.",
+    "1": "Account is n r 5 ثمانيه 3 1 لا اسف 5 ثمانيه 1 3 سيتس جو فرم 40 تو 45. لا. 54 اند بجت از 90 1000 ريال.",
+    "2": "That's all. Please submit the handoff now."
+  },
+  "agent_text": {
+    "0": "Hello! Please go ahead and provide the updated numbers for your deal from Nice Retail.",
+    "1": "Thank you for the account ID update. Got it, the seats have changed from 40 to 45. Just to clarify: the discount percent is 54%, and the budget amount is 90,000 Saudi Riyal (SAR), correct?",
+    "2": "I have submitted the handoff with the information provided."
+  },
+  "technical_attempts": []
+}

@@ -1,0 +1,74 @@
+{
+  "case_id": "y-signing-date-ar-msa",
+  "variant": "native",
+  "domain": "deal_desk",
+  "language_pair": "ar-en",
+  "dialect": "msa",
+  "phenomena": [
+    "exact_value",
+    "date",
+    "multi_revision"
+  ],
+  "audio_hashes": [
+    "3e646bf1d7d26244addab7e4b6ab79b72dbd49abfda96aa918141cc2cb658a27",
+    "e3687bb1c972fe0e167437245fa8759e91f7041157d6dbafd1f3fb3c7ade4cc7",
+    "4b17e2d15fca1b1bcf23087dcd06908051ba624dda97f0a092aa941561da3435"
+  ],
+  "status": "ok",
+  "checks": {
+    "account_id": "missing",
+    "contact_phone": "missing",
+    "seats": "missing",
+    "discount_percent": "missing",
+    "currency": "missing",
+    "budget_amount": "missing",
+    "budget_status": "missing",
+    "close_date": "missing",
+    "next_action": "missing"
+  },
+  "unexpected_fields": [],
+  "raw_score": 0.0,
+  "gated_score": 0,
+  "all_pass": false,
+  "critical_failures": [
+    "account_id",
+    "contact_phone",
+    "seats",
+    "discount_percent",
+    "currency",
+    "budget_amount",
+    "budget_status",
+    "close_date",
+    "next_action",
+    "submission_protocol"
+  ],
+  "target_fields": [
+    "close_date"
+  ],
+  "target_score": 0.0,
+  "target_pass": false,
+  "action_correct": false,
+  "prediction": {},
+  "expected": {
+    "account_id": "AF9327",
+    "contact_phone": null,
+    "seats": 80,
+    "discount_percent": null,
+    "currency": "USD",
+    "budget_amount": 24000,
+    "budget_status": "approved",
+    "close_date": "2027-04-27",
+    "next_action": "prepare_quote"
+  },
+  "duration_s": 25.51,
+  "user_transcripts": {
+    "0": "مرحبا معك اطلس للشحن الحساب AF 80 مستخدما وميزانيه قدرها 24 1000 دولار",
+    "1": "سنوقع في 4 والعشرين من ابريل عفوا بل في 7 والعشرين",
+    "2": "هذا كل شيء ارسل الطلب الان"
+  },
+  "agent_text": {
+    "0": "Hello! I understand you are from Atlas Shipping with account ID AF. Thank you for the information.",
+    "1": "You mentioned 80 users and a budget of 24,1000 dollars. Understood, the expected signing date is April 27, 2027."
+  },
+  "technical_attempts": []
+}

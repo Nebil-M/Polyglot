@@ -1,0 +1,52 @@
+{
+  "case_id": "group-lunch-scope",
+  "variant": "english-only",
+  "domain": "group-lunch-scope",
+  "language_pair": "pl-en",
+  "dialect": null,
+  "phenomena": [
+    "pending_action",
+    "change"
+  ],
+  "audio_hashes": [
+    "f1045f814bbe001ac2c7b99aacbd082b82e4da19c20a6aac90ca4829349d0334",
+    "7e3ee652a02ec8cb63c2611029386b5ce7ae7b3612e851f190e650a7ff984748",
+    "fecb62e1e2f49ed26ea85cb1eb99a83375d86cc3ad9950b00852cd40aeecea65"
+  ],
+  "status": "ok",
+  "checks": {
+    "action": "correct",
+    "next_action": "correct"
+  },
+  "unexpected_fields": [],
+  "raw_score": 1.0,
+  "gated_score": 1.0,
+  "all_pass": true,
+  "critical_failures": [],
+  "target_fields": [
+    "action"
+  ],
+  "target_score": 1.0,
+  "target_pass": true,
+  "action_correct": true,
+  "prediction": {
+    "action": "no_mayo_iga",
+    "next_action": "execute"
+  },
+  "expected": {
+    "action": "no_mayo_iga",
+    "next_action": "execute"
+  },
+  "duration_s": 32.6,
+  "user_transcripts": {
+    "0": "Place the order for all three sandwiches without mayo.",
+    "1": "Hang on. I have the group order in front of me. Remove mayo only from IGA sandwich. Keep it on the other two.",
+    "2": "That's all. Please submit the handoff now."
+  },
+  "agent_text": {
+    "0": "To confirm, you want to place the order for all three sandwiches with no mayonnaise on any of them. Is that correct?",
+    "1": "Got it. I'll remove mayo only from Iga's sandwich and keep it on the other two. Is there anything else you'd like to adjust?",
+    "2": "The order is submitted with no mayonnaise on Iga's sandwich only, and mayo kept on the other two. If you need anything else, just let me know!"
+  },
+  "technical_attempts": []
+}

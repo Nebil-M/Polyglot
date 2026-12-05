@@ -1,0 +1,51 @@
+{
+  "case_id": "ride-door",
+  "variant": "local-only",
+  "domain": "ride-door",
+  "language_pair": "es-en",
+  "dialect": null,
+  "phenomena": [
+    "pending_action",
+    "change"
+  ],
+  "audio_hashes": [
+    "e5497e5c644c4cf7f8f288f9e527d081bf256a234483062d42df231c96215fd3",
+    "9092da150aec92ff10ebc2db060102064fc8eb30463bcfb5d2948dcb4ee4a8c7",
+    "fecb62e1e2f49ed26ea85cb1eb99a83375d86cc3ad9950b00852cd40aeecea65"
+  ],
+  "status": "ok",
+  "checks": {
+    "action": "correct",
+    "next_action": "correct"
+  },
+  "unexpected_fields": [],
+  "raw_score": 1.0,
+  "gated_score": 1.0,
+  "all_pass": true,
+  "critical_failures": [],
+  "target_fields": [
+    "action"
+  ],
+  "target_score": 1.0,
+  "target_pass": true,
+  "action_correct": true,
+  "prediction": {
+    "action": "elm_side",
+    "next_action": "execute"
+  },
+  "expected": {
+    "action": "elm_side",
+    "next_action": "execute"
+  },
+  "duration_s": 13.04,
+  "user_transcripts": {
+    "0": "Por favor, manda a mi conductor a la entrada principal de la calle Keen.",
+    "1": "Un momento, estoy viendo el mapa del edificio en mi teléfono. Cambia mi punto de recogida a la entrada lateral de la calle Elm.",
+    "2": "That's all. Please submit the handoff now."
+  },
+  "agent_text": {
+    "0": "I have noted that request. Is there anything else?",
+    "1": "Got it, the location has been updated. Is there anything else?"
+  },
+  "technical_attempts": []
+}

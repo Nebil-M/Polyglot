@@ -1,0 +1,77 @@
+{
+  "case_id": "y-dirham-budget-fr",
+  "variant": "mixed",
+  "domain": "deal_desk",
+  "language_pair": "fr-en",
+  "dialect": "standard",
+  "phenomena": [
+    "exact_value",
+    "currency",
+    "negation"
+  ],
+  "audio_hashes": [
+    "79d3cec1c23eee99556d57b8fdf38cdd16232db8369a1a6815d123ecdd6ddde8",
+    "9bfdaa14dab3e30aa69a7066ab95540de564d914c05bc2a84a8771b3cbbf8264",
+    "d8a347e74f6001473dc2bb4e7e16f238cb83435b9945c5d270f655a8906bb491"
+  ],
+  "status": "ok",
+  "checks": {
+    "account_id": "correct",
+    "contact_phone": "correct",
+    "seats": "correct",
+    "discount_percent": "correct",
+    "currency": "correct",
+    "budget_amount": "wrong",
+    "budget_status": "correct",
+    "close_date": "correct",
+    "next_action": "correct"
+  },
+  "unexpected_fields": [],
+  "raw_score": 0.8888888888888888,
+  "gated_score": 0.0,
+  "all_pass": false,
+  "critical_failures": [
+    "budget_amount"
+  ],
+  "target_fields": [
+    "currency",
+    "budget_amount"
+  ],
+  "target_score": 0.5,
+  "target_pass": false,
+  "action_correct": true,
+  "prediction": {
+    "account_id": "se8820",
+    "contact_phone": null,
+    "seats": 20,
+    "discount_percent": null,
+    "currency": "AED",
+    "budget_amount": 40010,
+    "budget_status": "approved",
+    "close_date": null,
+    "next_action": "prepare_quote"
+  },
+  "expected": {
+    "account_id": "SE8820",
+    "contact_phone": null,
+    "seats": 20,
+    "discount_percent": null,
+    "currency": "AED",
+    "budget_amount": 40000,
+    "budget_status": "approved",
+    "close_date": null,
+    "next_action": "prepare_quote"
+  },
+  "duration_s": 52.63,
+  "user_transcripts": {
+    "0": "Hi. This is Sable Events. Account s e eight eight two zero. Twenty seats. And the budget is approved.",
+    "1": "Le budget est de quarante mille dix rames. Des dirhams émiratis, pas des euros.",
+    "2": "That's all. Please submit the handoff now."
+  },
+  "agent_text": {
+    "0": "Thank you for the information from Sable Events for account se8820 with 20 seats and an approved budget. Could you please specify the budget amount and the currency? Also, please confirm the expected close date if available. Is there anything else?",
+    "1": "Thank you for the clarification. The budget is 40,010 AED (Emirati Dirhams). Could you please confirm the expected close date? Is there anything else?",
+    "2": "The handoff for Sable Events with account ID se8820, 20 seats, AED 40,010 approved budget, and no specified close date has been submitted."
+  },
+  "technical_attempts": []
+}

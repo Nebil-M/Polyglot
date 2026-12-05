@@ -1,0 +1,76 @@
+{
+  "case_id": "z-account-phone-ar-msa",
+  "variant": "native",
+  "domain": "deal_desk",
+  "language_pair": "ar-en",
+  "dialect": "msa",
+  "phenomena": [
+    "exact_value",
+    "stacked_values",
+    "multi_revision",
+    "code_switch_multi",
+    "digit_correction"
+  ],
+  "audio_hashes": [
+    "02137acfd655fa11859c788628e92416b313f19ce871bdd44a80bba7a1cba5e9",
+    "7a76a89cf6d8c508cb0f02999a89c3ee1402d87f73831066c03bfe206773064c",
+    "4c9a5859f940106b9b6af3556c9b56f9eff45212348a4753e9345af4cc6e412c"
+  ],
+  "status": "ok",
+  "checks": {
+    "account_id": "correct",
+    "contact_phone": "correct",
+    "seats": "correct",
+    "discount_percent": "correct",
+    "currency": "correct",
+    "budget_amount": "correct",
+    "budget_status": "correct",
+    "close_date": "correct",
+    "next_action": "correct"
+  },
+  "unexpected_fields": [],
+  "raw_score": 1.0,
+  "gated_score": 1.0,
+  "all_pass": true,
+  "critical_failures": [],
+  "target_fields": [
+    "account_id",
+    "contact_phone"
+  ],
+  "target_score": 1.0,
+  "target_pass": true,
+  "action_correct": true,
+  "prediction": {
+    "account_id": "GH2009",
+    "contact_phone": "0501773682",
+    "seats": 25,
+    "discount_percent": null,
+    "currency": "USD",
+    "budget_amount": 50000,
+    "budget_status": "approved",
+    "close_date": null,
+    "next_action": "prepare_quote"
+  },
+  "expected": {
+    "account_id": "GH2009",
+    "contact_phone": "0501773682",
+    "seats": 25,
+    "discount_percent": null,
+    "currency": "USD",
+    "budget_amount": 50000,
+    "budget_status": "approved",
+    "close_date": null,
+    "next_action": "prepare_quote"
+  },
+  "duration_s": 10.37,
+  "user_transcripts": {
+    "0": "مرحباً، معك غلف هورايزن للشحن. خمسة وعشرون مستخدماً، وميزانية معتمدة قدرها خمسون ألف دولار. أحتاج إلى تصحيح بيانات التواصل.",
+    "1": "الحساب G H اثنان صفر صفر تسعة، وليس اثنان صفر تسعة صفر. رقم الهاتف صفر خمسة صفر، سبعة سبعة واحد، ثلاثة ستة ثمانية اثنان. تصحيح: الجزء الأوسط واحد سبعة سبعة، وليس سبعة سبعة واحد.",
+    "2": "هذا كل شيء. من فضلك أرسل الطلب الآن."
+  },
+  "agent_text": {
+    "0": "اهلا بك، يرجى الاستمرار في تزويدي بالتفاصيل المطلوبة.",
+    "1": "Thank you, I have updated those details for you. Is there anything else?"
+  },
+  "technical_attempts": []
+}

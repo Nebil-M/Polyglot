@@ -1,0 +1,10 @@
+[
+  {
+    "turn": 2,
+    "tool_name": "submit_polyglot_handoff",
+    "tool_call_id": "call_6907364558241441559",
+    "parameters": {
+      "record_json": "{\"action\":\"no_mayo_iga\",\"next_action\":\"execute\"}"
+    }
+  }
+]

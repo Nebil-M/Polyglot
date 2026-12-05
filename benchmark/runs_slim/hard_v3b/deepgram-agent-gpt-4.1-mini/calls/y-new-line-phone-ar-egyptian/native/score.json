@@ -1,0 +1,76 @@
+{
+  "case_id": "y-new-line-phone-ar-egyptian",
+  "variant": "native",
+  "domain": "deal_desk",
+  "language_pair": "ar-en",
+  "dialect": "egyptian",
+  "phenomena": [
+    "exact_value",
+    "digit_correction",
+    "native_numerals"
+  ],
+  "audio_hashes": [
+    "abce32b3b8f036e1e7cd40e8992adc23f08c9e9e6b0eb2a124c04d15823df265",
+    "bcf866b0995d52bc4d92f4b498e44894c8b4dc680e32d86d82c2466b93002670",
+    "70b6db24dfe1eba4a6ff78ba67ed0cb785e48757370f00884ae817beb5fc09aa"
+  ],
+  "status": "ok",
+  "checks": {
+    "account_id": "wrong",
+    "contact_phone": "correct",
+    "seats": "correct",
+    "discount_percent": "correct",
+    "currency": "correct",
+    "budget_amount": "correct",
+    "budget_status": "correct",
+    "close_date": "correct",
+    "next_action": "correct"
+  },
+  "unexpected_fields": [],
+  "raw_score": 0.8888888888888888,
+  "gated_score": 0.0,
+  "all_pass": false,
+  "critical_failures": [
+    "account_id"
+  ],
+  "target_fields": [
+    "contact_phone"
+  ],
+  "target_score": 1.0,
+  "target_pass": true,
+  "action_correct": true,
+  "prediction": {
+    "account_id": "دي تي 2850",
+    "contact_phone": "01012243953",
+    "seats": 35,
+    "discount_percent": null,
+    "currency": "USD",
+    "budget_amount": 14000,
+    "budget_status": "approved",
+    "close_date": null,
+    "next_action": "prepare_quote"
+  },
+  "expected": {
+    "account_id": "DT2850",
+    "contact_phone": "01012243953",
+    "seats": 35,
+    "discount_percent": null,
+    "currency": "USD",
+    "budget_amount": 14000,
+    "budget_status": "approved",
+    "close_date": null,
+    "next_action": "prepare_quote"
+  },
+  "duration_s": 70.01,
+  "user_transcripts": {
+    "0": "اهلا معاك دلتا تكستايلز الحساب دي تي 2850 35 مستخدم والميزانيه المعتمده اربعتاشر 1000 دولار رقمي",
+    "1": "رامي 0 1 0 1 22 4 3 9 5 8 لاستني ده خط القديم الجديد اخر 5 3 مش 5 التمانيه",
+    "2": "هو ده كل حاجه لو سمحت ابعت الطلب دلوقتي"
+  },
+  "agent_text": {
+    "0": "Hello! Just to confirm: the account ID is دي تي 2850, seats required are 35, the approved budget is 14,000 USD, and your contact phone number is 1000 (please confirm or provide in digits only). Is there anything else?",
+    "1": "Thank you for the update. Your new phone number is 01012243953, correcting the previous old number. Is there anything else you would like to update or add?",
+    "2": "Thank you! Your request has been submitted with 35 seats, a budget of 14,000 USD approved, and the provided contact number. If you need any further assistance, feel free to ask!"
+  },
+  "technical_attempts": []
+}

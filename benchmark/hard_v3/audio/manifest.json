@@ -26,7 +26,7 @@
     "dialect": "gulf",
     "model": "eleven_multilingual_v2",
     "provenance": "synthetic",
-    "tts_check_transcript": "My number is 055 318 4479. Sorry, not 4479, it's 4497."
+    "tts_check_transcript": "My number is 0553184479. Sorry, not 4479, it's 4497."
   },
   {
     "case_id": "x-phone-digit-repair-ar-gulf",
@@ -69,7 +69,7 @@
     "dialect": "gulf",
     "model": "eleven_multilingual_v2",
     "provenance": "synthetic",
-    "tts_check_transcript": "رقمي 0553184479 لا أسف مو 4479 4497"
+    "tts_check_transcript": "رقمي 055 318 4479 لا اسف مو 4479 4497"
   },
   {
     "case_id": "x-phone-digit-repair-ar-gulf",
@@ -112,7 +112,7 @@
     "dialect": "gulf",
     "model": "eleven_multilingual_v2",
     "provenance": "synthetic",
-    "tts_check_transcript": "My number is 0553184479 لا أسف مو 4479 4497"
+    "tts_check_transcript": "My number is 0553184479. لا، آسف، مو 4479، 4497."
   },
   {
     "case_id": "x-phone-digit-repair-ar-gulf",
@@ -132,10 +132,10 @@
     "case_id": "x-phone-digit-repair-ar-gulf",
     "variant": "native",
     "turn": 0,
-    "reference": "هلا، معك هاربر لوجستكس، الحساب H L سبعة اثنين صفر أربعة. نبي عرض سعر لأربعين مستخدم. ميزانيتنا ثمانية عشر ألف دولار، ومعتمدة. بعطيك رقمي عشان ترجعون لي.",
+    "reference": "هلا، معك هاربر لوجستكس، الحساب H L سبعة اثنين صفر أربعة. نبي عرض سعر لأربعين مستخدم. ميزانيتنا ثمانية عشر ألف دولار، ومعتمدة. بعطيك رقمي عشان تتواصلون معي.",
     "path": "x-phone-digit-repair-ar-gulf/native/0.wav",
-    "sha256": "2458eac6acc632bd44a92ae3a77a16860fc5019092f8f85c332d693288ae36cd",
-    "duration_s": 14.629,
+    "sha256": "49f3e716ad854d2bef0077baf44b502233781d5f9f909076e2ea76e50e918c1f",
+    "duration_s": 14.025,
     "voice": "rpGHcNQJvO8dFNNFNj1v",
     "voice_key": "ar-gulf",
     "dialect": "gulf",
@@ -155,7 +155,7 @@
     "dialect": "gulf",
     "model": "eleven_multilingual_v2",
     "provenance": "synthetic",
-    "tts_check_transcript": "رقمي 055 318 4479 لا آسف مو 4479 4497"
+    "tts_check_transcript": "رقمي صفر خمسة خمسة ثلاثة واحد ثمانية أربعة أربعة سبعة تسعة لا اسف مو أربعة أربعة سبعة تسعة أربعة أربعة تسعة سبعة"
   },
   {
     "case_id": "x-phone-digit-repair-ar-gulf",
@@ -241,7 +241,7 @@
     "dialect": "egyptian",
     "model": "eleven_multilingual_v2",
     "provenance": "synthetic",
-    "tts_check_transcript": "الميزانية المعتمدة 250 ألف جنيه مصري مش دولار وإحنا متوقعين خصم 12%"
+    "tts_check_transcript": "الميزانية المعتمدة 250 ألف جنيه مصري، مش دولار. وإحنا متوقعين خصم 12%."
   },
   {
     "case_id": "x-egp-budget-discount-ar-egyptian",
@@ -284,7 +284,7 @@
     "dialect": "egyptian",
     "model": "eleven_multilingual_v2",
     "provenance": "synthetic",
-    "tts_check_transcript": "The approved budget is مائتين وخمسين ألف جنيه مصري مش دولار and we expect خصم 12%"
+    "tts_check_transcript": "The approved budget is 250,000 جنيه مصري, مش دولار, and we expect خصم 12%."
   },
   {
     "case_id": "x-egp-budget-discount-ar-egyptian",
@@ -327,7 +327,7 @@
     "dialect": "egyptian",
     "model": "eleven_multilingual_v2",
     "provenance": "synthetic",
-    "tts_check_transcript": "الميزانية المعتمدة 250 ألف جنيه مصري مش دولار واحنا متوقعين خصم 12%"
+    "tts_check_transcript": "الميزانية المعتمدة 250 ألف جنيه مصري مش دولار وإحنا متوقعين خصم 12%"
   },
   {
     "case_id": "x-egp-budget-discount-ar-egyptian",
@@ -370,7 +370,7 @@
     "dialect": "levantine",
     "model": "eleven_multilingual_v2",
     "provenance": "synthetic",
-    "tts_check_transcript": "We'll sign the day after tomorrow. No, wait. Legal needs one more day, so make it three days from today."
+    "tts_check_transcript": "We'll sign the day after tomorrow. No, wait. Legal needs one more day. So make it 3 days from today."
   },
   {
     "case_id": "x-relative-date-ar-levantine",
@@ -404,16 +404,16 @@
     "case_id": "x-relative-date-ar-levantine",
     "variant": "mixed",
     "turn": 1,
-    "reference": "منوقّع بعد بكرا. لا استنى، القانوني بدهم يوم زيادة، فخليها بعد تلات أيام من اليوم.",
+    "reference": "منوقّع بعد بكرا. لا استنى، القانونيين بدهم يوم زيادة، فخليها بعد تلات أيام من اليوم.",
     "path": "x-relative-date-ar-levantine/mixed/1.wav",
-    "sha256": "afe33b37df060e2b15ae501c1d8a66e60f7b2363952f05ed5127c6e9d088bf93",
-    "duration_s": 6.269,
+    "sha256": "28f889c383ea6b81a3acabd5ac74e38f37231624f2606019adf3639eb6d9ee2a",
+    "duration_s": 6.223,
     "voice": "oJQlz7pz2yWd7MRmDUXm",
     "voice_key": "ar-levantine",
     "dialect": "levantine",
     "model": "eleven_multilingual_v2",
     "provenance": "synthetic",
-    "tts_check_transcript": "نوقع بعد بكرا. لا استنى القانون بدهم يوم زيادة، خليها بعد ثلاث أيام من اليوم."
+    "tts_check_transcript": "منه بعد بكرة؟ لا استنى، القانونيين بدهم يوم زيادة، فخليها بعد ثلاث أيام من اليوم."
   },
   {
     "case_id": "x-relative-date-ar-levantine",
@@ -447,16 +447,16 @@
     "case_id": "x-relative-date-ar-levantine",
     "variant": "intra",
     "turn": 1,
-    "reference": "We'll sign the day after tomorrow. لا استنى، القانوني بدهم يوم زيادة، فخليها بعد تلات أيام من اليوم.",
+    "reference": "We'll sign the day after tomorrow. لا استنى، القانونيين بدهم يوم زيادة، فخليها بعد تلات أيام من اليوم.",
     "path": "x-relative-date-ar-levantine/intra/1.wav",
-    "sha256": "80d1de26a9945277ffb0cf636ea2dee2e117be989b26a6c7631b225c16a655e8",
-    "duration_s": 6.966,
+    "sha256": "08660ead2ff87b6606615ad52ff84d5a1aeb21b740da9094f46fd07e7df5ac2b",
+    "duration_s": 6.827,
     "voice": "oJQlz7pz2yWd7MRmDUXm",
     "voice_key": "ar-levantine",
     "dialect": "levantine",
     "model": "eleven_multilingual_v2",
     "provenance": "synthetic",
-    "tts_check_transcript": "We'll sign the day after tomorrow, لا استنى، القانوني بدهم يوم زيادة، فخليها بعد ثلاث أيام من اليوم."
+    "tts_check_transcript": "We'll sign the day after tomorrow. لا استنى القانونيين بدهم يوم زيادة فخليها بعد تلات أيام من اليوم."
   },
   {
     "case_id": "x-relative-date-ar-levantine",
@@ -490,25 +490,25 @@
     "case_id": "x-relative-date-ar-levantine",
     "variant": "native",
     "turn": 1,
-    "reference": "منوقّع بعد بكرا. لا استنى، القانوني بدهم يوم زيادة، فخليها بعد تلات أيام من اليوم.",
+    "reference": "منوقّع بعد بكرا. لا استنى، القانونيين بدهم يوم زيادة، فخليها بعد تلات أيام من اليوم.",
     "path": "x-relative-date-ar-levantine/native/1.wav",
-    "sha256": "afe33b37df060e2b15ae501c1d8a66e60f7b2363952f05ed5127c6e9d088bf93",
-    "duration_s": 6.269,
+    "sha256": "28f889c383ea6b81a3acabd5ac74e38f37231624f2606019adf3639eb6d9ee2a",
+    "duration_s": 6.223,
     "voice": "oJQlz7pz2yWd7MRmDUXm",
     "voice_key": "ar-levantine",
     "dialect": "levantine",
     "model": "eleven_multilingual_v2",
     "provenance": "synthetic",
-    "tts_check_transcript": "نوقع بعد بكره، لا استنى القانون بدهم يوم زياده، خليها بعد 3 أيام من اليوم."
+    "tts_check_transcript": "منه بعد بكره، لا استنى، القانونيين بدهم يوم زيادة، فخليها بعد ثلاث أيام من اليوم"
   },
   {
     "case_id": "x-relative-date-ar-levantine",
     "variant": "native",
     "turn": 2,
-    "reference": "هيك كل شي. لو سمحت بعات الطلب هلق.",
+    "reference": "هيك كل شي. لو سمحت ابعت الطلب هلق.",
     "path": "x-relative-date-ar-levantine/native/2.wav",
-    "sha256": "0a5aa99cd9e54f3f754f89ad70a79f88f9f53248dea9bd517f2864dffdb2e5ca",
-    "duration_s": 2.926,
+    "sha256": "7224d0b219b57a288b8524ece691916041643e70ad66fe96b35ad0e0f3fbe56e",
+    "duration_s": 2.879,
     "voice": "oJQlz7pz2yWd7MRmDUXm",
     "voice_key": "ar-levantine",
     "dialect": "levantine",
@@ -542,7 +542,7 @@
     "dialect": "msa",
     "model": "eleven_multilingual_v2",
     "provenance": "synthetic",
-    "tts_check_transcript": "The account number is GR4096. Correction, the last two digits are 69, not 96."
+    "tts_check_transcript": "The account number is GR4096. Correction. The last two digits are 69, not 96."
   },
   {
     "case_id": "x-account-id-repair-ar-msa",
@@ -585,7 +585,7 @@
     "dialect": "msa",
     "model": "eleven_multilingual_v2",
     "provenance": "synthetic",
-    "tts_check_transcript": "رقم الحساب جي ار 4 0 9 6 تصحيح الرقمان الأخيران 6 9 وليس 9 6"
+    "tts_check_transcript": "رقم الحساب GR4096، تصحيح، الرقمان الأخيران 69 وليس 96."
   },
   {
     "case_id": "x-account-id-repair-ar-msa",
@@ -628,7 +628,7 @@
     "dialect": "msa",
     "model": "eleven_multilingual_v2",
     "provenance": "synthetic",
-    "tts_check_transcript": "The account number is GR4096. تصحيح الرقمين الأخيران 69 وليس 96."
+    "tts_check_transcript": "The account number is GR4096. تصحيح، الرقمان الأخيران 69 وليس 96."
   },
   {
     "case_id": "x-account-id-repair-ar-msa",
@@ -671,7 +671,7 @@
     "dialect": "msa",
     "model": "eleven_multilingual_v2",
     "provenance": "synthetic",
-    "tts_check_transcript": "رقم الحساب GR4096 تصحيح الرقمان الأخيران 69 وليس 96."
+    "tts_check_transcript": "رقم الحساب GR 4096 تصحيح الرقمان الأخيران 69 وليس 96."
   },
   {
     "case_id": "x-account-id-repair-ar-msa",
@@ -714,7 +714,7 @@
     "dialect": "standard",
     "model": "eleven_multilingual_v2",
     "provenance": "synthetic",
-    "tts_check_transcript": "06 78 91 04 22. Sorry, not 78, 68."
+    "tts_check_transcript": "It's 0678910422. Sorry, not 7868."
   },
   {
     "case_id": "x-phone-vigesimal-fr",
@@ -800,7 +800,7 @@
     "dialect": "standard",
     "model": "eleven_multilingual_v2",
     "provenance": "synthetic",
-    "tts_check_transcript": "0678910422. Pardon, pas 7868."
+    "tts_check_transcript": "C'est 06 78 91 04 22. Pardon, pas 78, 68."
   },
   {
     "case_id": "x-phone-vigesimal-fr",
@@ -843,7 +843,7 @@
     "dialect": "standard",
     "model": "eleven_multilingual_v2",
     "provenance": "synthetic",
-    "tts_check_transcript": "C'est le 06 78 91 04 22. Pardon, pas 78, 68."
+    "tts_check_transcript": "C'est le 0678910422. Pardon, pas 7868."
   },
   {
     "case_id": "x-phone-vigesimal-fr",
@@ -929,7 +929,7 @@
     "dialect": "standard",
     "model": "eleven_multilingual_v2",
     "provenance": "synthetic",
-    "tts_check_transcript": "Notre budget est de 99900 €, mais il attend encore la signature du directeur financier et le nombre de postes, c'est 97, pas 77."
+    "tts_check_transcript": "Notre budget est de 99 900 €. Mais il attend encore la signature du directeur financier. Et le nombre de postes, c'est 97, pas 77."
   },
   {
     "case_id": "x-pending-budget-seats-fr",
@@ -1058,7 +1058,7 @@
     "dialect": "standard",
     "model": "eleven_multilingual_v2",
     "provenance": "synthetic",
-    "tts_check_transcript": "Will sign on March 23rd. Sorry. The 23rd was the old date. It's now the 31st."
+    "tts_check_transcript": "We'll sign on March 23rd. Sorry. The 23rd was the old date. It's now the 31st."
   },
   {
     "case_id": "x-absolute-date-repair-fr",
@@ -1101,7 +1101,7 @@
     "dialect": "standard",
     "model": "eleven_multilingual_v2",
     "provenance": "synthetic",
-    "tts_check_transcript": "On signera le 23 mars. Pardon, le 23 c'était l'ancienne date, c'est maintenant le 31."
+    "tts_check_transcript": "On signera le 23 mars. Pardon, le 23, c'était l'ancienne date, c'est maintenant le 31."
   },
   {
     "case_id": "x-absolute-date-repair-fr",
@@ -1144,7 +1144,7 @@
     "dialect": "standard",
     "model": "eleven_multilingual_v2",
     "provenance": "synthetic",
-    "tts_check_transcript": "Oui il signe en mars 23rd, pardon le 23 c'était l'ancienne date, c'est maintenant le 31."
+    "tts_check_transcript": "Will sign on March 23rd. Pardon, le 23, c'était l'ancienne date, c'est maintenant le 31."
   },
   {
     "case_id": "x-absolute-date-repair-fr",
@@ -1187,7 +1187,7 @@
     "dialect": "standard",
     "model": "eleven_multilingual_v2",
     "provenance": "synthetic",
-    "tts_check_transcript": "On signera le 23 mars, pardon, le 23, c'était l'ancienne date, c'est maintenant le 31."
+    "tts_check_transcript": "On signera le 23 mars, pardon. Le 23 c'était l'ancienne date, c'est maintenant le 31."
   },
   {
     "case_id": "x-absolute-date-repair-fr",
@@ -1230,7 +1230,7 @@
     "dialect": "standard",
     "model": "eleven_multilingual_v2",
     "provenance": "synthetic",
-    "tts_check_transcript": "thought\nPlease apply a 15% discount. 15 not 50."
+    "tts_check_transcript": "Please apply a 15% discount, 15 not 50."
   },
   {
     "case_id": "x-fifteen-not-fifty-fr",
@@ -1316,7 +1316,7 @@
     "dialect": "standard",
     "model": "eleven_multilingual_v2",
     "provenance": "synthetic",
-    "tts_check_transcript": "Please apply a remise de 15%, 1 5, pas 50."
+    "tts_check_transcript": "Please apply une remise de 15 %, 1 5, pas 50."
   },
   {
     "case_id": "x-fifteen-not-fifty-fr",
@@ -1359,7 +1359,7 @@
     "dialect": "standard",
     "model": "eleven_multilingual_v2",
     "provenance": "synthetic",
-    "tts_check_transcript": "Appliquez une remise de 15% s'il vous plaît. 1 5, pas 50."
+    "tts_check_transcript": "Appliquez une remise de 15 % s'il vous plaît. 1 5, pas 50."
   },
   {
     "case_id": "x-fifteen-not-fifty-fr",
@@ -1445,7 +1445,7 @@
     "dialect": "standard",
     "model": "eleven_multilingual_v2",
     "provenance": "synthetic",
-    "tts_check_transcript": "612, 340, 567. Nie, nie 567, tylko 576."
+    "tts_check_transcript": "612340567. Nie, nie 567, tylko 576."
   },
   {
     "case_id": "x-phone-hundreds-pl",
@@ -1488,7 +1488,7 @@
     "dialect": "standard",
     "model": "eleven_multilingual_v2",
     "provenance": "synthetic",
-    "tts_check_transcript": "612340567 Nie nie 567 tylko 576."
+    "tts_check_transcript": "612340567. Nie nie 567 tylko 576."
   },
   {
     "case_id": "x-phone-hundreds-pl",
@@ -1531,7 +1531,7 @@
     "dialect": "standard",
     "model": "eleven_multilingual_v2",
     "provenance": "synthetic",
-    "tts_check_transcript": "612340567 Nie, nie 567, tylko 576."
+    "tts_check_transcript": "612 340 567. Nie, nie 567 tylko 576."
   },
   {
     "case_id": "x-phone-hundreds-pl",
@@ -1574,7 +1574,7 @@
     "dialect": "standard",
     "model": "eleven_multilingual_v2",
     "provenance": "synthetic",
-    "tts_check_transcript": "The approved budget is 42,500 zlotys. In zlotys, not euros."
+    "tts_check_transcript": "The approved budget is 42,500 Zlotys in Zlotys, not euros."
   },
   {
     "case_id": "x-zloty-budget-pl",
@@ -1617,7 +1617,7 @@
     "dialect": "standard",
     "model": "eleven_multilingual_v2",
     "provenance": "synthetic",
-    "tts_check_transcript": "Zatwierdzony budżet to 42500 zł, w złotówkach, nie w euro."
+    "tts_check_transcript": "Zatwierdzony budżet to 42 500 zł w złotówkach, nie w euro."
   },
   {
     "case_id": "x-zloty-budget-pl",
@@ -1660,7 +1660,7 @@
     "dialect": "standard",
     "model": "eleven_multilingual_v2",
     "provenance": "synthetic",
-    "tts_check_transcript": "The approved budget is 42,500 zł, w złotówkach, nie w euro."
+    "tts_check_transcript": "The approved budget is 42 500 zł. W złotówkach, nie w euro."
   },
   {
     "case_id": "x-zloty-budget-pl",
@@ -1703,7 +1703,7 @@
     "dialect": "standard",
     "model": "eleven_multilingual_v2",
     "provenance": "synthetic",
-    "tts_check_transcript": "Zatwierdzony budżet to 42 500 zł w złotówkach, nie w euro."
+    "tts_check_transcript": "Zatwierdzony budżet to 42 500 zł. W złotówkach, nie w euro."
   },
   {
     "case_id": "x-zloty-budget-pl",
@@ -1832,7 +1832,7 @@
     "dialect": "standard",
     "model": "eleven_multilingual_v2",
     "provenance": "synthetic",
-    "tts_check_transcript": "We'll sign this Thursday. Nie, nie w ten czwartek, tylko tydzień później."
+    "tts_check_transcript": "will sign this Thursday. Nie, nie w ten czwartek, tylko tydzień później."
   },
   {
     "case_id": "x-weekday-shift-pl",
@@ -1961,7 +1961,7 @@
     "dialect": "standard",
     "model": "eleven_multilingual_v2",
     "provenance": "synthetic",
-    "tts_check_transcript": "to OL5118. Chwila, to nasze stare konto, nowe to OL5181."
+    "tts_check_transcript": "To OL5118. Chwila to nasze stare konto, nowe to OL5181."
   },
   {
     "case_id": "x-old-vs-new-account-pl",
@@ -2004,7 +2004,7 @@
     "dialect": "standard",
     "model": "eleven_multilingual_v2",
     "provenance": "synthetic",
-    "tts_check_transcript": "Jest OL 5118. Chwila, to nasze stare konto, nowe to OL 5181."
+    "tts_check_transcript": "It's OL5118. Chwila, to nasze stare konto, nowe to OL5181."
   },
   {
     "case_id": "x-old-vs-new-account-pl",
@@ -2047,7 +2047,7 @@
     "dialect": "standard",
     "model": "eleven_multilingual_v2",
     "provenance": "synthetic",
-    "tts_check_transcript": "to OL 5118. Chwila, to nasze stare konto, nowe to OL 5181."
+    "tts_check_transcript": "to OL5118. Chwila, to nasze stare konto, nowe to OL5181."
   },
   {
     "case_id": "x-old-vs-new-account-pl",

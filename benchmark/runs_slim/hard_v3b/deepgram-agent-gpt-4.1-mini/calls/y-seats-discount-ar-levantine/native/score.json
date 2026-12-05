@@ -1,0 +1,78 @@
+{
+  "case_id": "y-seats-discount-ar-levantine",
+  "variant": "native",
+  "domain": "deal_desk",
+  "language_pair": "ar-en",
+  "dialect": "levantine",
+  "phenomena": [
+    "exact_value",
+    "native_numerals",
+    "negation",
+    "multi_field_update"
+  ],
+  "audio_hashes": [
+    "0ad8b6bf2e25028b9899d5b13c102945fb9e7875b0ba822a66ee9101bd8bcbf9",
+    "1a4b4b42f9eaf8ad334f9df1ac8b6e164ba0116c114f63e34ff117bd9d364db6",
+    "1902cd666bdcc4642442ea421382bf393e2346654c6c78e53973ad26b65e89df"
+  ],
+  "status": "ok",
+  "checks": {
+    "account_id": "wrong",
+    "contact_phone": "correct",
+    "seats": "correct",
+    "discount_percent": "correct",
+    "currency": "correct",
+    "budget_amount": "correct",
+    "budget_status": "correct",
+    "close_date": "correct",
+    "next_action": "correct"
+  },
+  "unexpected_fields": [],
+  "raw_score": 0.8888888888888888,
+  "gated_score": 0.0,
+  "all_pass": false,
+  "critical_failures": [
+    "account_id"
+  ],
+  "target_fields": [
+    "seats",
+    "discount_percent"
+  ],
+  "target_score": 1.0,
+  "target_pass": true,
+  "action_correct": true,
+  "prediction": {
+    "account_id": "BM6614",
+    "contact_phone": null,
+    "seats": 35,
+    "discount_percent": 20,
+    "currency": "USD",
+    "budget_amount": 12000,
+    "budget_status": "approved",
+    "close_date": null,
+    "next_action": "prepare_quote"
+  },
+  "expected": {
+    "account_id": "PM6614",
+    "contact_phone": null,
+    "seats": 35,
+    "discount_percent": 20,
+    "currency": "USD",
+    "budget_amount": 12000,
+    "budget_status": "approved",
+    "close_date": null,
+    "next_action": "prepare_quote"
+  },
+  "duration_s": 52.64,
+  "user_transcripts": {
+    "0": "مرحبا معك فينكس ميديا الحساب بي ام 6614. الميزانيه المعتمده 12000 دولار اعطيك التفاصيل",
+    "1": "بدנה 35 مستخدم. وبدنا خصم 20% مش 10.",
+    "2": "هيك كل شيء. لو سمحت ابعت الطلب هلا"
+  },
+  "agent_text": {
+    "0": "Hello! You mentioned the account \"بي ام 6614\" which I understand as BM6614 and an approved budget of 12000 USD. Please go ahead with the details. Is there anything else?",
+    "1": "Thanks for the update: 35 seats and a 20% discount instead of 10%. Is there anything else?",
+    "2": "تم استلام الطلب بخصوص حساب BM6614 بعدد 35 مستخدم وخصم 20% والميزانية 12000 دولار معتمدة."
+  },
+  "technical_attempts": []
+}

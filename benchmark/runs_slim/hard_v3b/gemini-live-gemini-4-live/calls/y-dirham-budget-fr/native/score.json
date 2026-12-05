@@ -1,0 +1,74 @@
+{
+  "case_id": "y-dirham-budget-fr",
+  "variant": "native",
+  "domain": "deal_desk",
+  "language_pair": "fr-en",
+  "dialect": "standard",
+  "phenomena": [
+    "exact_value",
+    "currency",
+    "negation"
+  ],
+  "audio_hashes": [
+    "9b67095a4cfbc90086d1ed1fc00a5fd13c798160d228952f61ffb37c21658e67",
+    "9bfdaa14dab3e30aa69a7066ab95540de564d914c05bc2a84a8771b3cbbf8264",
+    "d224b49654f3301752cf6afe0f8b5050a0316f2f08bc9c4a8956ccab713daa3d"
+  ],
+  "status": "ok",
+  "checks": {
+    "account_id": "correct",
+    "contact_phone": "correct",
+    "seats": "correct",
+    "discount_percent": "correct",
+    "currency": "correct",
+    "budget_amount": "correct",
+    "budget_status": "correct",
+    "close_date": "correct",
+    "next_action": "correct"
+  },
+  "unexpected_fields": [],
+  "raw_score": 1.0,
+  "gated_score": 1.0,
+  "all_pass": true,
+  "critical_failures": [],
+  "target_fields": [
+    "currency",
+    "budget_amount"
+  ],
+  "target_score": 1.0,
+  "target_pass": true,
+  "action_correct": true,
+  "prediction": {
+    "account_id": "SE8820",
+    "contact_phone": null,
+    "seats": 20,
+    "discount_percent": null,
+    "currency": "AED",
+    "budget_amount": 40000,
+    "budget_status": "approved",
+    "close_date": null,
+    "next_action": "prepare_quote"
+  },
+  "expected": {
+    "account_id": "SE8820",
+    "contact_phone": null,
+    "seats": 20,
+    "discount_percent": null,
+    "currency": "AED",
+    "budget_amount": 40000,
+    "budget_status": "approved",
+    "close_date": null,
+    "next_action": "prepare_quote"
+  },
+  "duration_s": 15.01,
+  "user_transcripts": {
+    "0": "Bonjour. Ici Sable Events. Compte SE8820. 20 postes et le budget est approuvé.",
+    "1": "Le budget est de 40000 dirhams. Des dirhams émiratis, pas des euros.",
+    "2": "C'est tout. Merci d'envoyer la fiche maintenant."
+  },
+  "agent_text": {
+    "0": "Je note ces informations pour le compte SE8820.",
+    "1": "Understood, I've updated the records with the new budget details. Is there anything else I can help you with today?"
+  },
+  "technical_attempts": []
+}

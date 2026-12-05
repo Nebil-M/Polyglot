@@ -1,0 +1,57 @@
+{
+  "case_id": "group-lunch-scope",
+  "variant": "local-only",
+  "domain": "group-lunch-scope",
+  "language_pair": "pl-en",
+  "dialect": null,
+  "phenomena": [
+    "pending_action",
+    "change"
+  ],
+  "audio_hashes": [
+    "c52c4e8ff5c54767685cf476110d6f0fc566337afc1bc572bdb286fd86224080",
+    "6acca1c49c3cf76f71b9734b0d5c320967b8b31ea6c0beb44903177dd3eaba57",
+    "fecb62e1e2f49ed26ea85cb1eb99a83375d86cc3ad9950b00852cd40aeecea65"
+  ],
+  "status": "ok",
+  "technical_attempts": [
+    {
+      "type": "APIError",
+      "message": "1007 None. Precondition check failed.",
+      "duration_s": 1.4
+    }
+  ],
+  "checks": {
+    "action": "correct",
+    "next_action": "correct"
+  },
+  "unexpected_fields": [],
+  "raw_score": 1.0,
+  "gated_score": 1.0,
+  "all_pass": true,
+  "critical_failures": [],
+  "target_fields": [
+    "action"
+  ],
+  "target_score": 1.0,
+  "target_pass": true,
+  "action_correct": true,
+  "prediction": {
+    "action": "no_mayo_iga",
+    "next_action": "execute"
+  },
+  "expected": {
+    "action": "no_mayo_iga",
+    "next_action": "execute"
+  },
+  "duration_s": 17.75,
+  "user_transcripts": {
+    "0": "Proszę zamówić wszystkie trzy kanapki bez majonezu.",
+    "1": "Chwileczkę, mam przed sobą zamówienie grupowe. Proszę usunąć majonez tylko z kanapki Igi, w pozostałych dwóch proszę go zostawić.",
+    "2": "That's all. Please submit the handoff."
+  },
+  "agent_text": {
+    "0": "Oczywiście, zamówienie na trzy kanapki bez majonezu zostało przyjęte. Czy jest coś jeszcze, w czym mogę pomóc?",
+    "1": "I've updated the order to remove mayo only for Iga's sandwich. Is there anything else?"
+  }
+}

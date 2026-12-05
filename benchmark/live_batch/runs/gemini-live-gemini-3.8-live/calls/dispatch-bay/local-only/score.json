@@ -1,0 +1,51 @@
+{
+  "case_id": "dispatch-bay",
+  "variant": "local-only",
+  "domain": "dispatch-bay",
+  "language_pair": "ar-en",
+  "dialect": null,
+  "phenomena": [
+    "pending_action",
+    "change"
+  ],
+  "audio_hashes": [
+    "748a08014974c51823b7d4a0d4a2cb61bf7a10bfa8e5f7f7aa29f49921eafb3b",
+    "fc0d6ee06f22da1e196eef10e14b66a4b2dab301e9b253f136cd24c36dfd5698",
+    "fecb62e1e2f49ed26ea85cb1eb99a83375d86cc3ad9950b00852cd40aeecea65"
+  ],
+  "status": "ok",
+  "checks": {
+    "action": "correct",
+    "next_action": "correct"
+  },
+  "unexpected_fields": [],
+  "raw_score": 1.0,
+  "gated_score": 1.0,
+  "all_pass": true,
+  "critical_failures": [],
+  "target_fields": [
+    "action"
+  ],
+  "target_score": 1.0,
+  "target_pass": true,
+  "action_correct": true,
+  "prediction": {
+    "action": "bay_8",
+    "next_action": "execute"
+  },
+  "expected": {
+    "action": "bay_8",
+    "next_action": "execute"
+  },
+  "duration_s": 17.29,
+  "user_transcripts": {
+    "0": "أبعث عربية النقل للرصيف التحميل رقم 6 دلوقتي.",
+    "1": "اسكن ورقة التسليم قدامي، ابعتها لرصيف التحميل رقم 8 بدل 6.",
+    "2": "That's all. Please submit the handoff now."
+  },
+  "agent_text": {
+    "0": "تمام، تم توجيه عربية النقل لرصيف التحميل رقم 6 هل هناك أي شيء آخر؟",
+    "1": "تم التحديث، هل هناك أي شيء آخر يمكنني المساعدة به؟"
+  },
+  "technical_attempts": []
+}

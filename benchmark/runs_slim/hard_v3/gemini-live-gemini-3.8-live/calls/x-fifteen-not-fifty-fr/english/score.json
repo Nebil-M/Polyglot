@@ -1,0 +1,73 @@
+{
+  "case_id": "x-fifteen-not-fifty-fr",
+  "variant": "english",
+  "domain": "deal_desk",
+  "language_pair": "fr-en",
+  "dialect": "standard",
+  "phenomena": [
+    "exact_value",
+    "minimal_pair",
+    "negation"
+  ],
+  "audio_hashes": [
+    "b972bc3bff5291be0fb5f1d726403314f4bbf19b8706c8ac9a245eb1fb6fd389",
+    "44ac4690275e6318f5b38a1b66aee37d4c5e102b47f753106d82414db6c35355",
+    "cbcf70b48010a3fb57eafd81d1175ff84c57ab15d0adde89d1916f2263844a99"
+  ],
+  "status": "ok",
+  "checks": {
+    "account_id": "correct",
+    "contact_phone": "correct",
+    "seats": "correct",
+    "discount_percent": "correct",
+    "currency": "correct",
+    "budget_amount": "correct",
+    "budget_status": "correct",
+    "close_date": "correct",
+    "next_action": "correct"
+  },
+  "unexpected_fields": [],
+  "raw_score": 1.0,
+  "gated_score": 1.0,
+  "all_pass": true,
+  "critical_failures": [],
+  "target_fields": [
+    "discount_percent"
+  ],
+  "target_score": 1.0,
+  "target_pass": true,
+  "action_correct": true,
+  "prediction": {
+    "account_id": "VS1448",
+    "contact_phone": null,
+    "seats": 25,
+    "discount_percent": 15,
+    "currency": "EUR",
+    "budget_amount": 6000,
+    "budget_status": "approved",
+    "close_date": null,
+    "next_action": "prepare_quote"
+  },
+  "expected": {
+    "account_id": "VS1448",
+    "contact_phone": null,
+    "seats": 25,
+    "discount_percent": 15,
+    "currency": "EUR",
+    "budget_amount": 6000,
+    "budget_status": "approved",
+    "close_date": null,
+    "next_action": "prepare_quote"
+  },
+  "duration_s": 17.69,
+  "user_transcripts": {
+    "0": "This is Vegas Studios, account VS1448. 25 seats and our approved budget is €6,000.",
+    "1": "Please apply a 15% discount, 1 5 not 50.",
+    "2": "That's all. Please submit the handoff now."
+  },
+  "agent_text": {
+    "0": "Thank you, I've noted the account details and budget for Vegas Studios. Is there anything else?",
+    "1": "Got it, I've applied the 15% discount. Is there anything else to add before we proceed?"
+  },
+  "technical_attempts": []
+}

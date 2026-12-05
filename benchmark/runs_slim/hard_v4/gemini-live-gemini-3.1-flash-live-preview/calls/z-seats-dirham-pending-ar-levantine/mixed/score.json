@@ -1,0 +1,79 @@
+{
+  "case_id": "z-seats-dirham-pending-ar-levantine",
+  "variant": "mixed",
+  "domain": "deal_desk",
+  "language_pair": "ar-en",
+  "dialect": "levantine",
+  "phenomena": [
+    "exact_value",
+    "stacked_values",
+    "multi_revision",
+    "code_switch_multi",
+    "currency",
+    "conditional_consent"
+  ],
+  "audio_hashes": [
+    "98fce9446877ed46c2d2308df10b056afff69688043f7d9efc5ba2be8c15367f",
+    "34cd24c6177162297630a3e45554f144ca5f751497a9cd3a07ef6334546e4015",
+    "ed69d08bf7c26e223d7b19f0a8fdfbd35b3bfbb37595d0210233d8bdcbcf2c2d"
+  ],
+  "status": "ok",
+  "checks": {
+    "account_id": "correct",
+    "contact_phone": "correct",
+    "seats": "correct",
+    "discount_percent": "correct",
+    "currency": "correct",
+    "budget_amount": "correct",
+    "budget_status": "correct",
+    "close_date": "correct",
+    "next_action": "correct"
+  },
+  "unexpected_fields": [],
+  "raw_score": 1.0,
+  "gated_score": 1.0,
+  "all_pass": true,
+  "critical_failures": [],
+  "target_fields": [
+    "seats",
+    "budget_amount",
+    "currency",
+    "budget_status"
+  ],
+  "target_score": 1.0,
+  "target_pass": true,
+  "action_correct": true,
+  "prediction": {
+    "account_id": "CB7442",
+    "contact_phone": null,
+    "seats": 77,
+    "discount_percent": null,
+    "currency": "AED",
+    "budget_amount": 314000,
+    "budget_status": "pending",
+    "close_date": null,
+    "next_action": "confirm_budget"
+  },
+  "expected": {
+    "account_id": "CB7442",
+    "contact_phone": null,
+    "seats": 77,
+    "discount_percent": null,
+    "currency": "AED",
+    "budget_amount": 314000,
+    "budget_status": "pending",
+    "close_date": null,
+    "next_action": "confirm_budget"
+  },
+  "duration_s": 28.09,
+  "user_transcripts": {
+    "0": "Hi, this is Cedar Bank, account CB7442. I have the final numbers.",
+    "1": "70 مستخدم لا 77 الميزانية تلت 140,000 درهم عفوا تلت 114,000 درهم إماراتي بس لسه مش معتمدة المالية لازم توقع",
+    "2": "That's all. Please submit the handoff now."
+  },
+  "agent_text": {
+    "0": "Hello! I have \"Cedar Bank\" and \"CB7442\". What are the final numbers, and is there any update on the budget status?",
+    "1": "I've got 77 seats, and a budget of 314,000 AED, pending approval. Is there anything else? When do you expect to close the deal?"
+  },
+  "technical_attempts": []
+}

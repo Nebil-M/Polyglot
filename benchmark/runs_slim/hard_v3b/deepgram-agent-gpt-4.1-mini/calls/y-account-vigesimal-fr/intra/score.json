@@ -1,0 +1,77 @@
+{
+  "case_id": "y-account-vigesimal-fr",
+  "variant": "intra",
+  "domain": "deal_desk",
+  "language_pair": "fr-en",
+  "dialect": "standard",
+  "phenomena": [
+    "exact_value",
+    "entity_identity",
+    "digit_correction",
+    "native_numerals"
+  ],
+  "audio_hashes": [
+    "cd931cd78d201510d00cddd41b9b8dbda3d119f40f19edbb6400d8e4daaef611",
+    "914ee861f64f170824b85c881fb83fd7b1ea0b815a9407fe46800ef50a2a6b94",
+    "d8a347e74f6001473dc2bb4e7e16f238cb83435b9945c5d270f655a8906bb491"
+  ],
+  "status": "ok",
+  "checks": {
+    "account_id": "wrong",
+    "contact_phone": "correct",
+    "seats": "correct",
+    "discount_percent": "correct",
+    "currency": "correct",
+    "budget_amount": "correct",
+    "budget_status": "correct",
+    "close_date": "correct",
+    "next_action": "correct"
+  },
+  "unexpected_fields": [],
+  "raw_score": 0.8888888888888888,
+  "gated_score": 0.0,
+  "all_pass": false,
+  "critical_failures": [
+    "account_id"
+  ],
+  "target_fields": [
+    "account_id"
+  ],
+  "target_score": 0.0,
+  "target_pass": false,
+  "action_correct": true,
+  "prediction": {
+    "account_id": "QR979765",
+    "contact_phone": null,
+    "seats": 45,
+    "discount_percent": null,
+    "currency": "EUR",
+    "budget_amount": 18000,
+    "budget_status": "approved",
+    "close_date": null,
+    "next_action": "prepare_quote"
+  },
+  "expected": {
+    "account_id": "QR9765",
+    "contact_phone": null,
+    "seats": 45,
+    "discount_percent": null,
+    "currency": "EUR",
+    "budget_amount": 18000,
+    "budget_status": "approved",
+    "close_date": null,
+    "next_action": "prepare_quote"
+  },
+  "duration_s": 50.94,
+  "user_transcripts": {
+    "0": "Hello? This is Mistral Logistics. Forty five seats, and an approved budget of eighteen thousand euros. Let me read you the account number.",
+    "1": "The account is q r quatre-vingt-dix-sept. Soixante quinze. Pardon. Quatre vingt dix sept soixante cinq",
+    "2": "That's all. Please submit the handoff now."
+  },
+  "agent_text": {
+    "0": "Thank you for the information: 45 seats with an approved budget of 18,000 EUR. Please provide the account number when ready. Is there anything else?",
+    "1": "Thank you. I have the account number as QR979765. Is there anything else?",
+    "2": "The handoff is submitted with account ID QR979765, 45 seats, an approved budget of 18,000 EUR, and next action to prepare the quote."
+  },
+  "technical_attempts": []
+}

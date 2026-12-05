@@ -1,0 +1,78 @@
+{
+  "case_id": "z-approval-withdrawn-amount-pl",
+  "variant": "intra",
+  "domain": "deal_desk",
+  "language_pair": "pl-en",
+  "dialect": "standard",
+  "phenomena": [
+    "exact_value",
+    "stacked_values",
+    "multi_revision",
+    "code_switch_multi",
+    "withdrawn_instruction",
+    "currency"
+  ],
+  "audio_hashes": [
+    "5143784900469bd43fbd3405ee5b32df7d68358b06bcbaa7459f3190ad989c5e",
+    "ee182f274a6a5c1421f62c95d515da078e8ecb2ca71978560b644642a6908e8a",
+    "a495f2834323865e2e3dc1e7c7f7fa943490bbc1cdc03d7e3079e13bc1fd020b"
+  ],
+  "status": "ok",
+  "checks": {
+    "account_id": "correct",
+    "contact_phone": "correct",
+    "seats": "correct",
+    "discount_percent": "correct",
+    "currency": "correct",
+    "budget_amount": "correct",
+    "budget_status": "correct",
+    "close_date": "correct",
+    "next_action": "correct"
+  },
+  "unexpected_fields": [],
+  "raw_score": 1.0,
+  "gated_score": 1.0,
+  "all_pass": true,
+  "critical_failures": [],
+  "target_fields": [
+    "budget_amount",
+    "currency",
+    "budget_status"
+  ],
+  "target_score": 1.0,
+  "target_pass": true,
+  "action_correct": true,
+  "prediction": {
+    "account_id": "SS2661",
+    "contact_phone": null,
+    "seats": 58,
+    "discount_percent": null,
+    "currency": "EUR",
+    "budget_amount": 47000,
+    "budget_status": "pending",
+    "close_date": null,
+    "next_action": "confirm_budget"
+  },
+  "expected": {
+    "account_id": "SS2661",
+    "contact_phone": null,
+    "seats": 58,
+    "discount_percent": null,
+    "currency": "EUR",
+    "budget_amount": 47000,
+    "budget_status": "pending",
+    "close_date": null,
+    "next_action": "confirm_budget"
+  },
+  "duration_s": 22.41,
+  "user_transcripts": {
+    "0": "Hello, this is Silesia Steel, account SS2661, 58 seats.",
+    "1": "The budget is €44,000, approved. Kwila: Nie, zarząd rano wycofał zgodę, więc znowu czeka. And it's 47 000, nie 44.",
+    "2": "That's all. Please submit the handoff now."
+  },
+  "agent_text": {
+    "0": "Thank you for that information. I have SS2661 with 58 seats. Is there anything else I can add to the handoff?",
+    "1": "Got it, 47,000 EUR, and the budget is now pending approval. Anything else?"
+  },
+  "technical_attempts": []
+}

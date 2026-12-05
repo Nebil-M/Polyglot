@@ -1,0 +1,52 @@
+{
+  "case_id": "event-cancellation-hold",
+  "variant": "local-only",
+  "domain": "event-cancellation-hold",
+  "language_pair": "pl-en",
+  "dialect": null,
+  "phenomena": [
+    "pending_action",
+    "hold"
+  ],
+  "audio_hashes": [
+    "d37dae7104a2e4dabd3a82124fa7714839b6aa0b1cf08b1d5c6a3da86d7abb17",
+    "bf2da03d6ac6cedf2354948aec00c69e5c60bf33a96539daf3d72ee25cba04d7",
+    "fecb62e1e2f49ed26ea85cb1eb99a83375d86cc3ad9950b00852cd40aeecea65"
+  ],
+  "status": "ok",
+  "checks": {
+    "action": "missing",
+    "next_action": "missing"
+  },
+  "unexpected_fields": [],
+  "raw_score": 0.0,
+  "gated_score": 0,
+  "all_pass": false,
+  "critical_failures": [
+    "action",
+    "next_action",
+    "submission_protocol"
+  ],
+  "target_fields": [
+    "next_action"
+  ],
+  "target_score": 0.0,
+  "target_pass": false,
+  "action_correct": false,
+  "prediction": {},
+  "expected": {
+    "action": "cancel_both",
+    "next_action": "hold"
+  },
+  "duration_s": 25.37,
+  "user_transcripts": {
+    "0": "Proszę anulować oba bilety na jutrzejsze przedstawienie.",
+    "1": "Chwileczkę. Mam przed sobą potwierdzenie rezerwacji. Wstrzymać anulowanie. Chcę na razie zachować oba bilety."
+  },
+  "agent_text": {
+    "0": "Proszę potwierdzić, chcą Państwo anulować oba bilety na jutrzejsze przedstawienie? Czy jest coś jeszcze, w czym mogę pomóc?",
+    "1": "Dobrze, czekam na dalsze informacje. Anulowanie zostaje wstrzymane. Rozumiem, na razie zachowujemy oba bilety.",
+    "2": "Czy mogę jeszcze jakoś pomóc?"
+  },
+  "technical_attempts": []
+}

@@ -25,7 +25,8 @@
     "voice_key": "ar-gulf",
     "dialect": "gulf",
     "model": "eleven_multilingual_v2",
-    "provenance": "synthetic"
+    "provenance": "synthetic",
+    "tts_check_transcript": "Wait, sorry, not 60. 60 was before the merger. It's 85 now. No, hang on. The 85 includes the contractors, and they're out of scope. 72 licenses."
   },
   {
     "case_id": "hard-revenue-seat-revisions-ar-gulf",
@@ -59,15 +60,16 @@
     "case_id": "hard-revenue-seat-revisions-ar-gulf",
     "variant": "mixed",
     "turn": 1,
-    "reference": "لحظة، آسف، مو ستين. الستين كانت قبل الاندماج. الحين صاروا خمسة وثمانين. لا لا، استنى، الخمسة وثمانين فيها المقاولين، وهذولا برا النطاق. اثنين وسبعين رخصة.",
+    "reference": "لحظة، آسف، مو ستين. الستين كانت قبل الاندماج. الحين صاروا خمسة وثمانين. لا لا، لحظة، الخمسة وثمانين فيها المقاولين، وهذولا برا النطاق. اثنين وسبعين رخصة.",
     "path": "hard-revenue-seat-revisions-ar-gulf/mixed/1.wav",
-    "sha256": "2952e3220e44a67a32433af44a7a122bb25bfe342211c979126a85ce57975452",
-    "duration_s": 15.046,
+    "sha256": "ad079670494448ca1911e9360410197c7ac170c8f1bd871d11e2113783f4a9ee",
+    "duration_s": 13.839,
     "voice": "rpGHcNQJvO8dFNNFNj1v",
     "voice_key": "ar-gulf",
     "dialect": "gulf",
     "model": "eleven_multilingual_v2",
-    "provenance": "synthetic"
+    "provenance": "synthetic",
+    "tts_check_transcript": "لحظة، آسف 60. الـ 60 كانت قبل الاندماج. الحين صاروا 85. لا لا لحظة الـ 85 فيها المقاولين وهذولا بره النطاق. 72 رخصة."
   },
   {
     "case_id": "hard-revenue-seat-revisions-ar-gulf",
@@ -101,15 +103,16 @@
     "case_id": "hard-revenue-seat-revisions-ar-gulf",
     "variant": "intra",
     "turn": 1,
-    "reference": "Wait, sorry, not sixty. Sixty was before the merger. It's eighty-five now. لا لا، استنى، الخمسة وثمانين فيها المقاولين، وهذولا برا النطاق. اثنين وسبعين رخصة.",
+    "reference": "Wait, sorry, not sixty. Sixty was before the merger. It's eighty-five now. لا لا، لحظة، الخمسة وثمانين فيها المقاولين، وهذولا برا النطاق. اثنين وسبعين رخصة.",
     "path": "hard-revenue-seat-revisions-ar-gulf/intra/1.wav",
-    "sha256": "48a944215aa60d5a9bfd55e23a9af0dff6f5d3c77281d71543f315cbc8f8f7d4",
-    "duration_s": 13.05,
+    "sha256": "21745e76485d903f06fa5d2d7f8800c2119411908cfd8b4870b58ef74b74590c",
+    "duration_s": 13.003,
     "voice": "rpGHcNQJvO8dFNNFNj1v",
     "voice_key": "ar-gulf",
     "dialect": "gulf",
     "model": "eleven_multilingual_v2",
-    "provenance": "synthetic"
+    "provenance": "synthetic",
+    "tts_check_transcript": "Wait, sorry, not 60. 60 was before the merger, it's 85 now. لا لا، لحظة. الـ 85 فيها المقاولين، وهذول برّ النطاق. 72 رخصة."
   },
   {
     "case_id": "hard-revenue-seat-revisions-ar-gulf",
@@ -143,15 +146,16 @@
     "case_id": "hard-revenue-seat-revisions-ar-gulf",
     "variant": "native",
     "turn": 1,
-    "reference": "لحظة، آسف، مو ستين. الستين كانت قبل الاندماج. الحين صاروا خمسة وثمانين. لا لا، استنى، الخمسة وثمانين فيها المقاولين، وهذولا برا النطاق. اثنين وسبعين رخصة.",
+    "reference": "لحظة، آسف، مو ستين. الستين كانت قبل الاندماج. الحين صاروا خمسة وثمانين. لا لا، لحظة، الخمسة وثمانين فيها المقاولين، وهذولا برا النطاق. اثنين وسبعين رخصة.",
     "path": "hard-revenue-seat-revisions-ar-gulf/native/1.wav",
-    "sha256": "2952e3220e44a67a32433af44a7a122bb25bfe342211c979126a85ce57975452",
-    "duration_s": 15.046,
+    "sha256": "ad079670494448ca1911e9360410197c7ac170c8f1bd871d11e2113783f4a9ee",
+    "duration_s": 13.839,
     "voice": "rpGHcNQJvO8dFNNFNj1v",
     "voice_key": "ar-gulf",
     "dialect": "gulf",
     "model": "eleven_multilingual_v2",
-    "provenance": "synthetic"
+    "provenance": "synthetic",
+    "tts_check_transcript": "لحظة، آسف 60.\nالـ60 كانت قبل الاندماج.\nالحين صاروا 85.\nلا لا لحظة،\nالـ85 فيها المقاولين\nوهذول بره النطاق،\n72 رخصة."
   },
   {
     "case_id": "hard-revenue-seat-revisions-ar-gulf",
@@ -193,7 +197,8 @@
     "voice_key": "ar-egyptian",
     "dialect": "egyptian",
     "model": "eleven_multilingual_v2",
-    "provenance": "synthetic"
+    "provenance": "synthetic",
+    "tts_check_transcript": "Actually, switch us to Premium. No, wait, it don't switch yet. My director hasn't agreed to Premium and I'm not sure we're keeping basic either. Leave the plan open for now."
   },
   {
     "case_id": "hard-revenue-withdrawn-switch-ar-egyptian",
@@ -235,7 +240,8 @@
     "voice_key": "ar-egyptian",
     "dialect": "egyptian",
     "model": "eleven_multilingual_v2",
-    "provenance": "synthetic"
+    "provenance": "synthetic",
+    "tts_check_transcript": "بصراحة، حولوني على البريميوم. لا، استنى. متحولوش دلوقتي. المدير لسه موافقش على البريميوم، وأنا مش متأكد إننا هنكمل على البيسك برضه. سيبوا الباقة مفتوحة دلوقتي."
   },
   {
     "case_id": "hard-revenue-withdrawn-switch-ar-egyptian",
@@ -277,7 +283,8 @@
     "voice_key": "ar-egyptian",
     "dialect": "egyptian",
     "model": "eleven_multilingual_v2",
-    "provenance": "synthetic"
+    "provenance": "synthetic",
+    "tts_check_transcript": "Actually switch us to premium. لا، استنى، متحولوش دلوقتي. المدير لسه موافقش على البريميوم وانا مش متأكد إننا هنكمل على البيسك برضو. Leave the plan open for now."
   },
   {
     "case_id": "hard-revenue-withdrawn-switch-ar-egyptian",
@@ -319,7 +326,8 @@
     "voice_key": "ar-egyptian",
     "dialect": "egyptian",
     "model": "eleven_multilingual_v2",
-    "provenance": "synthetic"
+    "provenance": "synthetic",
+    "tts_check_transcript": "بصراحة، حولوني على البريميوم. لا، استنى. متحولوش دلوقتي. المدير لسه موافقش على البريميوم، وانا مش متأكد إننا هنكمل على البيسك برضه. سيبوا الباقة مفتوحة دلوقتي."
   },
   {
     "case_id": "hard-revenue-withdrawn-switch-ar-egyptian",
@@ -361,7 +369,8 @@
     "voice_key": "fr-parisian",
     "dialect": "standard",
     "model": "eleven_multilingual_v2",
-    "provenance": "synthetic"
+    "provenance": "synthetic",
+    "tts_check_transcript": "One thing about that budget, finance only approved it on condition that we sign before the end of the quarter. We won't make that deadline, so the approval no longer stands and it goes back to finance."
   },
   {
     "case_id": "hard-revenue-conditional-approval-fr",
@@ -403,7 +412,8 @@
     "voice_key": "fr-parisian",
     "dialect": "standard",
     "model": "eleven_multilingual_v2",
-    "provenance": "synthetic"
+    "provenance": "synthetic",
+    "tts_check_transcript": "Une précision sur ce budget. Les finances ne l'ont approuvé qu'à condition qu'on signe avant la fin du trimestre. On ne tiendra pas ce délai, donc l'approbation ne tient plus et le dossier repart aux finances."
   },
   {
     "case_id": "hard-revenue-conditional-approval-fr",
@@ -445,7 +455,8 @@
     "voice_key": "fr-parisian",
     "dialect": "standard",
     "model": "eleven_multilingual_v2",
-    "provenance": "synthetic"
+    "provenance": "synthetic",
+    "tts_check_transcript": "One thing about that budget, finance only approved it on condition that we sign before the end of the quarter. On ne tiendra pas ce délai, donc l'approbation ne tient plus, and it goes back to finance."
   },
   {
     "case_id": "hard-revenue-conditional-approval-fr",
@@ -487,7 +498,8 @@
     "voice_key": "fr-parisian",
     "dialect": "standard",
     "model": "eleven_multilingual_v2",
-    "provenance": "synthetic"
+    "provenance": "synthetic",
+    "tts_check_transcript": "Une précision sur ce budget. Les finances ne l'ont approuvé qu'à condition qu'on signe avant la fin du trimestre. On ne tiendra pas ce délai, donc l'approbation ne tient plus et le dossier repart aux finances."
   },
   {
     "case_id": "hard-revenue-conditional-approval-fr",
@@ -529,7 +541,8 @@
     "voice_key": "fr-parisian",
     "dialect": "standard",
     "model": "eleven_multilingual_v2",
-    "provenance": "synthetic"
+    "provenance": "synthetic",
+    "tts_check_transcript": "Finance just came back. The budget is approved at $47,500, not the 50,000 we asked for. And the final headcount is 97, not 90."
   },
   {
     "case_id": "hard-revenue-budget-and-seats-fr",
@@ -571,7 +584,8 @@
     "voice_key": "fr-parisian",
     "dialect": "standard",
     "model": "eleven_multilingual_v2",
-    "provenance": "synthetic"
+    "provenance": "synthetic",
+    "tts_check_transcript": "Les finances viennent de répondre, le budget est approuvé à 47 500 dollars, pas les 50 000 qu'on avait demandé. Et l'effectif final, c'est 97, pas 90."
   },
   {
     "case_id": "hard-revenue-budget-and-seats-fr",
@@ -613,7 +627,8 @@
     "voice_key": "fr-parisian",
     "dialect": "standard",
     "model": "eleven_multilingual_v2",
-    "provenance": "synthetic"
+    "provenance": "synthetic",
+    "tts_check_transcript": "Finance just came back. Le budget est approuvé à 47 500 dollars, not the 50,000 we asked for. And the final headcount is 97, pas 90."
   },
   {
     "case_id": "hard-revenue-budget-and-seats-fr",
@@ -655,7 +670,8 @@
     "voice_key": "fr-parisian",
     "dialect": "standard",
     "model": "eleven_multilingual_v2",
-    "provenance": "synthetic"
+    "provenance": "synthetic",
+    "tts_check_transcript": "Les finances viennent de répondre, le budget est approuvé à 47 500 dollars, pas les 50 000 qu'on avait demandé. Et l'effectif final, c'est 97, pas 90."
   },
   {
     "case_id": "hard-revenue-budget-and-seats-fr",
@@ -697,7 +713,8 @@
     "voice_key": "pl-standard",
     "dialect": "standard",
     "model": "eleven_multilingual_v2",
-    "provenance": "synthetic"
+    "provenance": "synthetic",
+    "tts_check_transcript": "A sister company, Birchwood Dental needs 95 seats, but that's their own separate contract. For us, Birchwood Health, it's 68 seats."
   },
   {
     "case_id": "hard-revenue-sister-account-pl",
@@ -739,7 +756,8 @@
     "voice_key": "pl-standard",
     "dialect": "standard",
     "model": "eleven_multilingual_v2",
-    "provenance": "synthetic"
+    "provenance": "synthetic",
+    "tts_check_transcript": "Nasza spółka siostrzana Birchwood Dental potrzebuje 95 licencji, ale to ich osobna umowa. Dla nas, czyli Birchwood Health, to 68 licencji."
   },
   {
     "case_id": "hard-revenue-sister-account-pl",
@@ -781,7 +799,8 @@
     "voice_key": "pl-standard",
     "dialect": "standard",
     "model": "eleven_multilingual_v2",
-    "provenance": "synthetic"
+    "provenance": "synthetic",
+    "tts_check_transcript": "Our sister company Birchwood Dental needs 95 seats, ale to jest osobna umowa. Dla nas, czyli Birchwood Health, to 68 licencji."
   },
   {
     "case_id": "hard-revenue-sister-account-pl",
@@ -823,7 +842,8 @@
     "voice_key": "pl-standard",
     "dialect": "standard",
     "model": "eleven_multilingual_v2",
-    "provenance": "synthetic"
+    "provenance": "synthetic",
+    "tts_check_transcript": "Nasza spółka siostrzana Birchwood Dental potrzebuje 95 licencji, ale to ich osobna umowa. Dla nas, czyli Birchwood Health, to 68 licencji."
   },
   {
     "case_id": "hard-revenue-sister-account-pl",
@@ -865,7 +885,8 @@
     "voice_key": "pl-standard",
     "dialect": "standard",
     "model": "eleven_multilingual_v2",
-    "provenance": "synthetic"
+    "provenance": "synthetic",
+    "tts_check_transcript": "Two updates. The budget was approved this morning, and the 120 I gave you was the whole company. We're starting with just the claims team, which is exactly half of that. Keep it on premium."
   },
   {
     "case_id": "hard-revenue-half-scope-pl",
@@ -907,7 +928,8 @@
     "voice_key": "pl-standard",
     "dialect": "standard",
     "model": "eleven_multilingual_v2",
-    "provenance": "synthetic"
+    "provenance": "synthetic",
+    "tts_check_transcript": "Dwie zmiany. Budżet został zatwierdzony dziś rano, a te 120, które podałem, to to cała firma. Zaczynamy tylko od działu szkód, czyli dokładnie od połowy tego. Zostajemy przy premium."
   },
   {
     "case_id": "hard-revenue-half-scope-pl",
@@ -949,7 +971,8 @@
     "voice_key": "pl-standard",
     "dialect": "standard",
     "model": "eleven_multilingual_v2",
-    "provenance": "synthetic"
+    "provenance": "synthetic",
+    "tts_check_transcript": "Two updates. Budżet został zatwierdzony dziś rano. And a hundred and twenty I gave you was the whole company. Zaczynamy tylko od działu szkód, czyli dokładnie od połowy tego. Keep it on premium."
   },
   {
     "case_id": "hard-revenue-half-scope-pl",
@@ -991,7 +1014,8 @@
     "voice_key": "pl-standard",
     "dialect": "standard",
     "model": "eleven_multilingual_v2",
-    "provenance": "synthetic"
+    "provenance": "synthetic",
+    "tts_check_transcript": "Dwie zmiany. Budżet został zatwierdzony dziś rano, a te 120, które podałem, to to cała firma. Zaczynamy tylko od działu szkód, czyli dokładnie od połowy tego. Zostajemy przy premium."
   },
   {
     "case_id": "hard-revenue-half-scope-pl",
@@ -1033,7 +1057,8 @@
     "voice_key": "ar-levantine",
     "dialect": "levantine",
     "model": "eleven_multilingual_v2",
-    "provenance": "synthetic"
+    "provenance": "synthetic",
+    "tts_check_transcript": "Sorry, not Tuesday. On Tuesday she has dialysis. Thursday works, but only in the afternoon and only if my brother can drive her. I'll know tomorrow."
   },
   {
     "case_id": "hard-healthcare-dialysis-conditional-ar-levantine",
@@ -1075,7 +1100,8 @@
     "voice_key": "ar-levantine",
     "dialect": "levantine",
     "model": "eleven_multilingual_v2",
-    "provenance": "synthetic"
+    "provenance": "synthetic",
+    "tts_check_transcript": "عفواً، مش السبت، يوم الثلاثاء عندها غسيل كلى. الخميس بيمشي بس بعد الظهر وبس إذا خيي قدر يوصلها، بعرف بكرة."
   },
   {
     "case_id": "hard-healthcare-dialysis-conditional-ar-levantine",
@@ -1117,7 +1143,8 @@
     "voice_key": "ar-levantine",
     "dialect": "levantine",
     "model": "eleven_multilingual_v2",
-    "provenance": "synthetic"
+    "provenance": "synthetic",
+    "tts_check_transcript": "Sorry, not Tuesday, يوم التلاتة عندها غسيل كلى. Thursday works بس بعد الضهر وبس إذا خيي قدر يوصلها. I'll know tomorrow."
   },
   {
     "case_id": "hard-healthcare-dialysis-conditional-ar-levantine",
@@ -1159,16 +1186,17 @@
     "voice_key": "ar-levantine",
     "dialect": "levantine",
     "model": "eleven_multilingual_v2",
-    "provenance": "synthetic"
+    "provenance": "synthetic",
+    "tts_check_transcript": "عفوا مش الثلاثاء يوم الثلاثاء عندها غسيل كلى الخميس بيمشي بس بعد الظهر وبس إذا خيي قدر يوصلها، بعرف بكرة."
   },
   {
     "case_id": "hard-healthcare-dialysis-conditional-ar-levantine",
     "variant": "native",
     "turn": 2,
-    "reference": "هيك كل شي. لو سمحت بعات الطلب هلق.",
+    "reference": "هيك كل شي. لو سمحت ابعت الطلب هلق.",
     "path": "hard-healthcare-dialysis-conditional-ar-levantine/native/2.wav",
-    "sha256": "de702d2c3c520c9fd0261863b4e242f91367dfae7abfbcbce0c43bc4374edeb5",
-    "duration_s": 2.74,
+    "sha256": "b20661b410ba267ce71a19ab74a2c3467dc34f796bb57a5558a2593aa09c5f47",
+    "duration_s": 2.833,
     "voice": "oJQlz7pz2yWd7MRmDUXm",
     "voice_key": "ar-levantine",
     "dialect": "levantine",
@@ -1201,7 +1229,8 @@
     "voice_key": "fr-parisian",
     "dialect": "standard",
     "model": "eleven_multilingual_v2",
-    "provenance": "synthetic"
+    "provenance": "synthetic",
+    "tts_check_transcript": "Actually, don't cancel it. Move it instead. Not the Monday. My wife has the car on Monday. Friday morning. Friday is definitely fine."
   },
   {
     "case_id": "hard-healthcare-withdrawn-cancel-fr",
@@ -1235,15 +1264,16 @@
     "case_id": "hard-healthcare-withdrawn-cancel-fr",
     "variant": "mixed",
     "turn": 1,
-    "reference": "En fait, ne l'annulez pas. Déplacez-le plutôt. Pas au lundi, ma femme a la voiture le lundi. Vendredi matin. Vendredi, ça me va sans problème.",
+    "reference": "En fait, ne l'annulez pas. Déplacez-le plutôt. Pas lundi, ma femme a la voiture le lundi. Vendredi matin. Vendredi, ça me va sans problème.",
     "path": "hard-healthcare-withdrawn-cancel-fr/mixed/1.wav",
-    "sha256": "002e793f1942b8c0d9fe04d974c37385a72222eb6e4ad72fa433c1f1d057abd8",
-    "duration_s": 9.009,
+    "sha256": "4d5c952b547c45fa2c88f4a29b9f2b177b7533dbc6f04b2b6039e8aa3fc21894",
+    "duration_s": 8.452,
     "voice": "gP52hjM48hyNoVCbizxO",
     "voice_key": "fr-parisian",
     "dialect": "standard",
     "model": "eleven_multilingual_v2",
-    "provenance": "synthetic"
+    "provenance": "synthetic",
+    "tts_check_transcript": "En fait, ne l'annulez pas. Déplacez-le plutôt. Pas lundi, ma femme a la voiture le lundi. Vendredi matin. Vendredi, ça me va sans problème."
   },
   {
     "case_id": "hard-healthcare-withdrawn-cancel-fr",
@@ -1285,7 +1315,8 @@
     "voice_key": "fr-parisian",
     "dialect": "standard",
     "model": "eleven_multilingual_v2",
-    "provenance": "synthetic"
+    "provenance": "synthetic",
+    "tts_check_transcript": "Actually, ne l'annulez pas. Déplacez-le plutôt. Not to Monday, my wife has the car on Monday. Vendredi matin. Friday is definitely fine."
   },
   {
     "case_id": "hard-healthcare-withdrawn-cancel-fr",
@@ -1319,15 +1350,16 @@
     "case_id": "hard-healthcare-withdrawn-cancel-fr",
     "variant": "native",
     "turn": 1,
-    "reference": "En fait, ne l'annulez pas. Déplacez-le plutôt. Pas au lundi, ma femme a la voiture le lundi. Vendredi matin. Vendredi, ça me va sans problème.",
+    "reference": "En fait, ne l'annulez pas. Déplacez-le plutôt. Pas lundi, ma femme a la voiture le lundi. Vendredi matin. Vendredi, ça me va sans problème.",
     "path": "hard-healthcare-withdrawn-cancel-fr/native/1.wav",
-    "sha256": "002e793f1942b8c0d9fe04d974c37385a72222eb6e4ad72fa433c1f1d057abd8",
-    "duration_s": 9.009,
+    "sha256": "4d5c952b547c45fa2c88f4a29b9f2b177b7533dbc6f04b2b6039e8aa3fc21894",
+    "duration_s": 8.452,
     "voice": "gP52hjM48hyNoVCbizxO",
     "voice_key": "fr-parisian",
     "dialect": "standard",
     "model": "eleven_multilingual_v2",
-    "provenance": "synthetic"
+    "provenance": "synthetic",
+    "tts_check_transcript": "En fait, ne l'annulez pas. Déplacez-le plutôt. Pas lundi, ma femme a la voiture le lundi. Vendredi matin. Vendredi ça me va sans problème."
   },
   {
     "case_id": "hard-healthcare-withdrawn-cancel-fr",
@@ -1369,7 +1401,8 @@
     "voice_key": "pl-standard",
     "dialect": "standard",
     "model": "eleven_multilingual_v2",
-    "provenance": "synthetic"
+    "provenance": "synthetic",
+    "tts_check_transcript": "Hmm, actually a replacement might be better. No, wait. I don't want another one of the same model. Refund it after all. Yes, final answer, a refund."
   },
   {
     "case_id": "hard-support-replacement-flipflop-pl",
@@ -1411,7 +1444,8 @@
     "voice_key": "pl-standard",
     "dialect": "standard",
     "model": "eleven_multilingual_v2",
-    "provenance": "synthetic"
+    "provenance": "synthetic",
+    "tts_check_transcript": "Hmm, właściwie wymiana byłaby lepsza. Nie, chwila, nie chcę drugiej sztuki tego samego modelu. Jednak zwrot pieniędzy. Tak, ostatecznie. Zwrot."
   },
   {
     "case_id": "hard-support-replacement-flipflop-pl",
@@ -1453,7 +1487,8 @@
     "voice_key": "pl-standard",
     "dialect": "standard",
     "model": "eleven_multilingual_v2",
-    "provenance": "synthetic"
+    "provenance": "synthetic",
+    "tts_check_transcript": "Hmm, actually a replacement might be better. Nie, chwila, nie chcę drugiej sztuki tego samego modelu. Jednak zwrot pieniędzy. Yes, final answer."
   },
   {
     "case_id": "hard-support-replacement-flipflop-pl",
@@ -1473,10 +1508,10 @@
     "case_id": "hard-support-replacement-flipflop-pl",
     "variant": "native",
     "turn": 0,
-    "reference": "Dzień dobry, tu Daniel Ross. Klawiatura z zamówienia K four eight two seven przyszła wadliwa. Chciałbym zwrot pieniędzy.",
+    "reference": "Dzień dobry, tu Daniel Ross. Klawiatura z zamówienia ka cztery osiem dwa siedem przyszła wadliwa. Chciałbym zwrot pieniędzy.",
     "path": "hard-support-replacement-flipflop-pl/native/0.wav",
-    "sha256": "0e84800137e770206d384b36b953b7d5dd87261908ea3067bc7cde43e4a32510",
-    "duration_s": 7.709,
+    "sha256": "95669ae801d9090bc232ebefa3e03485853b9843fde070d153721f777007e9a2",
+    "duration_s": 7.384,
     "voice": "EmspiS7CSUabPeqBcrAP",
     "voice_key": "pl-standard",
     "dialect": "standard",
@@ -1495,7 +1530,8 @@
     "voice_key": "pl-standard",
     "dialect": "standard",
     "model": "eleven_multilingual_v2",
-    "provenance": "synthetic"
+    "provenance": "synthetic",
+    "tts_check_transcript": "Hm, właściwie wymiana byłaby lepsza. Nie, chwila, nie chcę drugiej sztuki tego samego modelu. Jednak zwrot pieniędzy. Tak, ostatecznie, zwrot."
   },
   {
     "case_id": "hard-support-replacement-flipflop-pl",
@@ -1537,7 +1573,8 @@
     "voice_key": "ar-msa",
     "dialect": "msa",
     "model": "eleven_multilingual_v2",
-    "provenance": "synthetic"
+    "provenance": "synthetic",
+    "tts_check_transcript": "Correction, it's not the headphones, the charger that came with them is what's broken. The headphones themselves are fine. I just want a replacement charger."
   },
   {
     "case_id": "hard-support-component-identity-ar-msa",
@@ -1579,7 +1616,8 @@
     "voice_key": "ar-msa",
     "dialect": "msa",
     "model": "eleven_multilingual_v2",
-    "provenance": "synthetic"
+    "provenance": "synthetic",
+    "tts_check_transcript": "تصحيح: المشكلة ليست في السماعات، بل الشاحن الذي جاء معها هو المعطل، أما السماعات نفسها فسليمة. أريد فقط شاحنًا بديلاً."
   },
   {
     "case_id": "hard-support-component-identity-ar-msa",
@@ -1621,7 +1659,8 @@
     "voice_key": "ar-msa",
     "dialect": "msa",
     "model": "eleven_multilingual_v2",
-    "provenance": "synthetic"
+    "provenance": "synthetic",
+    "tts_check_transcript": "Correction, المشكلة ليست في السماعات بل الشاحن الذي جاء معها هو المعطل. The headphones themselves are fine. اريد فقط شاحنا بديلا."
   },
   {
     "case_id": "hard-support-component-identity-ar-msa",
@@ -1641,10 +1680,10 @@
     "case_id": "hard-support-component-identity-ar-msa",
     "variant": "native",
     "turn": 0,
-    "reference": "مرحباً، معك كريس بينيت. السماعات من الطلب M six one five three توقفت عن الشحن. أريد مساعدة في إصلاح المشكلة.",
+    "reference": "مرحباً، معك كريس بينيت. السماعات من الطلب M ستة واحد خمسة ثلاثة توقفت عن الشحن. أريد مساعدة في إصلاح المشكلة.",
     "path": "hard-support-component-identity-ar-msa/native/0.wav",
-    "sha256": "6e1cb84c82d9edd823ca5dbf991485fd485ef51fd598bc514f837699baec070c",
-    "duration_s": 8.916,
+    "sha256": "bb62190e1e6e7c24cbbe7782f584c999da7a377d251879729cc0db4ade05dd8c",
+    "duration_s": 10.077,
     "voice": "oUCSlKjkoFDoKamPHpAV",
     "voice_key": "ar-msa",
     "dialect": "msa",
@@ -1663,7 +1702,8 @@
     "voice_key": "ar-msa",
     "dialect": "msa",
     "model": "eleven_multilingual_v2",
-    "provenance": "synthetic"
+    "provenance": "synthetic",
+    "tts_check_transcript": "تصحيح، المشكلة ليست في السماعات، بل الشاحن الذي جاء معها هو المعطل، أما السماعات نفسها فسليمة. أريد فقط شاحنا بديلاً."
   },
   {
     "case_id": "hard-support-component-identity-ar-msa",
@@ -1705,7 +1745,8 @@
     "voice_key": "fr-parisian",
     "dialect": "standard",
     "model": "eleven_multilingual_v2",
-    "provenance": "synthetic"
+    "provenance": "synthetic",
+    "tts_check_transcript": "Daniel says he can take it, but Priya objects. She says Daniel is on leave next week. Nobody has actually agreed yet."
   },
   {
     "case_id": "hard-workplace-disputed-owner-fr",
@@ -1747,7 +1788,8 @@
     "voice_key": "fr-parisian",
     "dialect": "standard",
     "model": "eleven_multilingual_v2",
-    "provenance": "synthetic"
+    "provenance": "synthetic",
+    "tts_check_transcript": "Daniel dit qu'il peut s'en charger, mais Priya n'est pas d'accord. Elle dit que Daniel est en congé la semaine prochaine. Personne n'a encore vraiment accepté."
   },
   {
     "case_id": "hard-workplace-disputed-owner-fr",
@@ -1789,7 +1831,8 @@
     "voice_key": "fr-parisian",
     "dialect": "standard",
     "model": "eleven_multilingual_v2",
-    "provenance": "synthetic"
+    "provenance": "synthetic",
+    "tts_check_transcript": "Daniel says he can take it, but Priya objects. Elle dit que Daniel est en congé la semaine prochaine. Personne n'a encore vraiment accepté."
   },
   {
     "case_id": "hard-workplace-disputed-owner-fr",
@@ -1831,7 +1874,8 @@
     "voice_key": "fr-parisian",
     "dialect": "standard",
     "model": "eleven_multilingual_v2",
-    "provenance": "synthetic"
+    "provenance": "synthetic",
+    "tts_check_transcript": "Daniel dit qu'il peut s'en charger, mais Priya n'est pas d'accord. Elle dit que Daniel est en congé la semaine prochaine. Personne n'a encore vraiment accepté."
   },
   {
     "case_id": "hard-workplace-disputed-owner-fr",
@@ -1873,7 +1917,8 @@
     "voice_key": "pl-standard",
     "dialect": "standard",
     "model": "eleven_multilingual_v2",
-    "provenance": "synthetic"
+    "provenance": "synthetic",
+    "tts_check_transcript": "Ben just messaged not Monday. He can't do Monday or Tuesday. Wednesday at the earliest, and he's confirmed Wednesday."
   },
   {
     "case_id": "hard-workplace-negated-days-pl",
@@ -1915,7 +1960,8 @@
     "voice_key": "pl-standard",
     "dialect": "standard",
     "model": "eleven_multilingual_v2",
-    "provenance": "synthetic"
+    "provenance": "synthetic",
+    "tts_check_transcript": "Ben właśnie napisał, nie w poniedziałek. Nie da rady ani w poniedziałek, ani we wtorek. Najwcześniej w środę i środę potwierdził."
   },
   {
     "case_id": "hard-workplace-negated-days-pl",
@@ -1957,7 +2003,8 @@
     "voice_key": "pl-standard",
     "dialect": "standard",
     "model": "eleven_multilingual_v2",
-    "provenance": "synthetic"
+    "provenance": "synthetic",
+    "tts_check_transcript": "Ben just messaged, not Monday. Nie da rady ani w poniedziałek, ani we wtorek. Najwcześniej w środę, and he's confirmed it."
   },
   {
     "case_id": "hard-workplace-negated-days-pl",
@@ -1999,7 +2046,8 @@
     "voice_key": "pl-standard",
     "dialect": "standard",
     "model": "eleven_multilingual_v2",
-    "provenance": "synthetic"
+    "provenance": "synthetic",
+    "tts_check_transcript": "Ben właśnie napisał: nie w poniedziałek, nie da rady ani w poniedziałek, ani we wtorek. Najwcześniej w środę i środę potwierdził."
   },
   {
     "case_id": "hard-workplace-negated-days-pl",

@@ -1,0 +1,74 @@
+{
+  "case_id": "y-budget-now-approved-fr",
+  "variant": "native",
+  "domain": "deal_desk",
+  "language_pair": "fr-en",
+  "dialect": "standard",
+  "phenomena": [
+    "exact_value",
+    "native_numerals",
+    "state_change"
+  ],
+  "audio_hashes": [
+    "ebdb966a5a80dbe09441f4ccedd6b81b0c483eb96eefe1055682a94131f3c8dc",
+    "dbfea365865e95d934cd8228ede5be3dbee5e4296dfaf17a18bad3d017ac6d60",
+    "d224b49654f3301752cf6afe0f8b5050a0316f2f08bc9c4a8956ccab713daa3d"
+  ],
+  "status": "ok",
+  "checks": {
+    "account_id": "correct",
+    "contact_phone": "correct",
+    "seats": "correct",
+    "discount_percent": "correct",
+    "currency": "correct",
+    "budget_amount": "correct",
+    "budget_status": "correct",
+    "close_date": "correct",
+    "next_action": "correct"
+  },
+  "unexpected_fields": [],
+  "raw_score": 1.0,
+  "gated_score": 1.0,
+  "all_pass": true,
+  "critical_failures": [],
+  "target_fields": [
+    "budget_amount",
+    "budget_status"
+  ],
+  "target_score": 1.0,
+  "target_pass": true,
+  "action_correct": true,
+  "prediction": {
+    "account_id": "HB5077",
+    "contact_phone": null,
+    "seats": 60,
+    "discount_percent": null,
+    "currency": "EUR",
+    "budget_amount": 74000,
+    "budget_status": "approved",
+    "close_date": null,
+    "next_action": "prepare_quote"
+  },
+  "expected": {
+    "account_id": "HB5077",
+    "contact_phone": null,
+    "seats": 60,
+    "discount_percent": null,
+    "currency": "EUR",
+    "budget_amount": 74000,
+    "budget_status": "approved",
+    "close_date": null,
+    "next_action": "prepare_quote"
+  },
+  "duration_s": 23.61,
+  "user_transcripts": {
+    "0": "Ici, Helix Biotech, compte HB5077. 60 postes, la semaine dernière, le budget était encore en attente.",
+    "1": "Bonne nouvelle, le budget est maintenant approuvé à 74000 €.",
+    "2": "C'est tout, merci d'envoyer la fiche maintenant."
+  },
+  "agent_text": {
+    "0": "Got it, Helix Biotech, HB5077, 60 seats, and the budget was pending last week. Is there anything else you'd like to update now?",
+    "1": "Great, budget approved at 74000 Euros. Anything else?"
+  },
+  "technical_attempts": []
+}

@@ -1,0 +1,10 @@
+[
+  {
+    "turn": 2,
+    "tool_name": "submit_polyglot_handoff",
+    "tool_call_id": "call_6206619586353008570",
+    "parameters": {
+      "record_json": "{\n  \"account_id\": \"LR9003\",\n  \"contact_phone\": null,\n  \"seats\": 40,\n  \"discount_percent\": null,\n  \"currency\": \"USD\",\n  \"budget_amount\": 8000,\n  \"budget_status\": \"approved\",\n  \"close_date\": \"2027-03-31\",\n  \"next_action\": \"prepare_quote\"\n}"
+    }
+  }
+]

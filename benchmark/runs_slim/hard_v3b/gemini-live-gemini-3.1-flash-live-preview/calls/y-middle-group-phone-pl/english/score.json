@@ -1,0 +1,74 @@
+{
+  "case_id": "y-middle-group-phone-pl",
+  "variant": "english",
+  "domain": "deal_desk",
+  "language_pair": "pl-en",
+  "dialect": "standard",
+  "phenomena": [
+    "exact_value",
+    "digit_correction",
+    "native_numerals"
+  ],
+  "audio_hashes": [
+    "1e162f574f024381ac6116469320bf2fc7a40e91df4fa4ff8159f913d506c607",
+    "96a9776f9e0461a784dc48f92451fb9b30908ca380648a8ef97a7d27fcbfacf7",
+    "d65ba3bc88be0f0975cf7da4baecb608d8a119cef547e833b23db845c215bf3d"
+  ],
+  "status": "ok",
+  "checks": {
+    "account_id": "correct",
+    "contact_phone": "correct",
+    "seats": "correct",
+    "discount_percent": "correct",
+    "currency": "correct",
+    "budget_amount": "correct",
+    "budget_status": "correct",
+    "close_date": "correct",
+    "next_action": "correct"
+  },
+  "unexpected_fields": [],
+  "raw_score": 1.0,
+  "gated_score": 1.0,
+  "all_pass": true,
+  "critical_failures": [],
+  "target_fields": [
+    "contact_phone"
+  ],
+  "target_score": 1.0,
+  "target_pass": true,
+  "action_correct": true,
+  "prediction": {
+    "account_id": "VM2268",
+    "contact_phone": "501213456",
+    "seats": 50,
+    "discount_percent": null,
+    "currency": "PLN",
+    "budget_amount": 19000,
+    "budget_status": "approved",
+    "close_date": null,
+    "next_action": "prepare_quote"
+  },
+  "expected": {
+    "account_id": "VM2268",
+    "contact_phone": "501213456",
+    "seats": 50,
+    "discount_percent": null,
+    "currency": "PLN",
+    "budget_amount": 19000,
+    "budget_status": "approved",
+    "close_date": null,
+    "next_action": "prepare_quote"
+  },
+  "duration_s": 17.97,
+  "user_transcripts": {
+    "0": "Hi, this is Vestil Media, account VM2268, fifty seats, and our approved budget is nineteen thousand zlotys. Here's my number.",
+    "1": "501230456. No, the middle part is 213.",
+    "2": "That's all. Please submit the handoff now."
+  },
+  "agent_text": {
+    "0": "Thank you for that information. Is there anything else?",
+    "1": "Got it. Phone number corrected. Is there anything else?",
+    "2": "Your handoff has been submitted."
+  },
+  "technical_attempts": []
+}

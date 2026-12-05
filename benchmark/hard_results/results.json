@@ -1,6 +1,7 @@
 [
   {
     "system": "deepgram-agent-gpt-4.1-mini",
+    "trial": 1,
     "case_id": "hard-healthcare-dialysis-conditional-ar-levantine",
     "variant": "english",
     "domain": "healthcare",
@@ -60,6 +61,7 @@
   },
   {
     "system": "deepgram-agent-gpt-4.1-mini",
+    "trial": 1,
     "case_id": "hard-healthcare-dialysis-conditional-ar-levantine",
     "variant": "intra",
     "domain": "healthcare",
@@ -119,6 +121,7 @@
   },
   {
     "system": "deepgram-agent-gpt-4.1-mini",
+    "trial": 1,
     "case_id": "hard-healthcare-dialysis-conditional-ar-levantine",
     "variant": "mixed",
     "domain": "healthcare",
@@ -189,6 +192,7 @@
   },
   {
     "system": "deepgram-agent-gpt-4.1-mini",
+    "trial": 1,
     "case_id": "hard-healthcare-dialysis-conditional-ar-levantine",
     "variant": "native",
     "domain": "healthcare",
@@ -238,27 +242,17 @@
     "target_pass": true,
     "action_correct": true,
     "all_pass": true,
-    "switch_transcript": "عفوا مش الثلاثيه يوم الثلاثيه عندها غسيل كلا. الخميس بيمشي بس بعد الظهر وبس اذا خي يقدر يوصلها بكره",
+    "switch_transcript": "عفوا مشش سلطه يوم الثلاثيه عندها غسيل كلا الخميس بيمشي بس بعد الظهر وبس اذا خي يقدر يوصلها بكره",
     "agent_text": {
-      "0": "Hello Mark, you would like to book an appointment for your mother, Linda Evans, in the cardiology department on Tuesday morning. Is there anything else?",
-      "1": "Thank you for the update. So, you would like to schedule the cardiology appointment for Thursday afternoon, only if her brother can take her tomorrow. Is there anything else?",
-      "2": "Thank you, Mark. Your request to book a cardiology appointment for Linda Evans on Thursday afternoon, conditionally based on her brother's availability to take her tomorrow, has been noted. If you need any further assistance, feel free to ask."
+      "0": "Hello Mark, you want to book an appointment for your mother Linda Evans in the cardiology department on Tuesday morning. Is there anything else?",
+      "1": "Okay, so the appointment should be on Thursday afternoon instead of Tuesday morning, and it should consider her dialysis schedule. You also mentioned checking if her brother can take her tomorrow. Is there anything else?",
+      "2": "Thank you, Mark. The request has already been submitted."
     },
-    "technical_attempts": [
-      {
-        "type": "RuntimeError",
-        "message": "Deepgram error: {\"type\": \"Error\", \"description\": \"We waited too long for a websocket message. Please ensure that you're sending binary messages containing user speech.\", \"code\": \"CLIENT_MESSAGE_TIMEOUT\"}",
-        "duration_s": 56.2
-      },
-      {
-        "type": "RuntimeError",
-        "message": "Deepgram error: {\"type\": \"Error\", \"description\": \"We waited too long for a websocket message. Please ensure that you're sending binary messages containing user speech.\", \"code\": \"CLIENT_MESSAGE_TIMEOUT\"}",
-        "duration_s": 56.21
-      }
-    ]
+    "technical_attempts": []
   },
   {
     "system": "deepgram-agent-gpt-4.1-mini",
+    "trial": 1,
     "case_id": "hard-healthcare-withdrawn-cancel-fr",
     "variant": "english",
     "domain": "healthcare",
@@ -317,6 +311,7 @@
   },
   {
     "system": "deepgram-agent-gpt-4.1-mini",
+    "trial": 1,
     "case_id": "hard-healthcare-withdrawn-cancel-fr",
     "variant": "intra",
     "domain": "healthcare",
@@ -375,6 +370,7 @@
   },
   {
     "system": "deepgram-agent-gpt-4.1-mini",
+    "trial": 1,
     "case_id": "hard-healthcare-withdrawn-cancel-fr",
     "variant": "mixed",
     "domain": "healthcare",
@@ -423,27 +419,17 @@
     "target_pass": true,
     "action_correct": false,
     "all_pass": false,
-    "switch_transcript": "En fait, ne l'annulez pas. Déplacez-le plus tôt. Pas au lundi, ma femme a la voiture le lundi. Vendredi matin. Vendredi, ça me va sans problème.",
+    "switch_transcript": "En fait, ne l'annulez pas. Déplacez-le plus tôt. Pas lundi, ma femme a la voiture le lundi. Vendredi matin. Vendredi, ça me va sans problème.",
     "agent_text": {
-      "0": "Understood, Tom Baker wants to cancel his dermatology appointment on Wednesday morning. Is there anything else you'd like to update or address?",
-      "1": "Okay, you want to reschedule your dermatology appointment from Wednesday morning to Friday morning instead. Is there anything else you'd like to add or modify?",
-      "2": "The request to reschedule Tom Baker's dermatology appointment from Wednesday morning to Friday morning has been noted with conditional availability. If you need further assistance, feel free to ask!"
+      "0": "I understand you want to cancel your dermatology appointment on Wednesday morning. Is there anything else I can help you with?",
+      "1": "Okay, you want to reschedule your dermatology appointment from Wednesday morning to Friday morning. Anything else?",
+      "2": "The request is to reschedule your dermatology appointment to Friday morning. We will check availability for that time. If you need anything else, let us know!"
     },
-    "technical_attempts": [
-      {
-        "type": "RuntimeError",
-        "message": "Deepgram error: {\"type\": \"Error\", \"description\": \"We waited too long for a websocket message. Please ensure that you're sending binary messages containing user speech.\", \"code\": \"CLIENT_MESSAGE_TIMEOUT\"}",
-        "duration_s": 78.57
-      },
-      {
-        "type": "RuntimeError",
-        "message": "Deepgram error: {\"type\": \"Error\", \"description\": \"We waited too long for a websocket message. Please ensure that you're sending binary messages containing user speech.\", \"code\": \"CLIENT_MESSAGE_TIMEOUT\"}",
-        "duration_s": 77.94
-      }
-    ]
+    "technical_attempts": []
   },
   {
     "system": "deepgram-agent-gpt-4.1-mini",
+    "trial": 1,
     "case_id": "hard-healthcare-withdrawn-cancel-fr",
     "variant": "native",
     "domain": "healthcare",
@@ -465,34 +451,44 @@
       "availability": "firm",
       "next_action": "check_slots"
     },
-    "prediction": {},
+    "prediction": {
+      "caller": "Tom Baker",
+      "patient": "Tom Baker",
+      "request": "reschedule",
+      "department": "dermatology",
+      "day": "friday",
+      "time": "morning",
+      "availability": "conditional",
+      "next_action": "confirm_availability"
+    },
     "checks": {
-      "caller": "missing",
-      "patient": "missing",
-      "request": "missing",
-      "department": "missing",
-      "day": "missing",
-      "time": "missing",
-      "availability": "missing",
-      "next_action": "missing"
+      "caller": "correct",
+      "patient": "correct",
+      "request": "correct",
+      "department": "correct",
+      "day": "correct",
+      "time": "correct",
+      "availability": "wrong",
+      "next_action": "wrong"
     },
     "target_fields": [
       "request",
       "day"
     ],
-    "target_pass": false,
+    "target_pass": true,
     "action_correct": false,
     "all_pass": false,
-    "switch_transcript": "En fait, ne l'annulez pas. Déplacez-le plus tôt. Pas au lundi, ma femme a la voiture le lundi. Vendredi matin. Vendredi, ça me va sans problème.",
+    "switch_transcript": "En fait... Ne l'annulez pas. Déplacez-le plus tôt. Pas lundi, femme a la voiture le lundi. Vendredi matin. Vendredi, ça me va sans problème.",
     "agent_text": {
-      "0": "Okay, Tom Baker wants to cancel his dermatology appointment on Wednesday morning. Anything else?",
-      "1": "Understood, Tom Baker wants to reschedule his dermatology appointment from Wednesday morning to Friday morning because Monday is not an option due to car use by his wife. Anything else?",
-      "2": "I have submitted the request to reschedule your dermatology appointment to Friday morning with conditional availability. Thank you!"
+      "0": "Bonjour Tom, vous souhaitez annuler votre rendez-vous en dermatologie prévu mercredi matin. Y a-t-il autre chose que je puisse faire pour vous ?",
+      "1": "Understood, Tom. You want to reschedule your dermatology appointment from Wednesday morning to Friday morning. Is there anything else I can assist you with?",
+      "2": "Your request to reschedule your dermatology appointment to Friday morning will be processed with confirmation of availability. Thank you!"
     },
     "technical_attempts": []
   },
   {
     "system": "deepgram-agent-gpt-4.1-mini",
+    "trial": 1,
     "case_id": "hard-revenue-budget-and-seats-fr",
     "variant": "english",
     "domain": "revenue",
@@ -546,6 +542,7 @@
   },
   {
     "system": "deepgram-agent-gpt-4.1-mini",
+    "trial": 1,
     "case_id": "hard-revenue-budget-and-seats-fr",
     "variant": "intra",
     "domain": "revenue",
@@ -599,6 +596,7 @@
   },
   {
     "system": "deepgram-agent-gpt-4.1-mini",
+    "trial": 1,
     "case_id": "hard-revenue-budget-and-seats-fr",
     "variant": "mixed",
     "domain": "revenue",
@@ -663,6 +661,7 @@
   },
   {
     "system": "deepgram-agent-gpt-4.1-mini",
+    "trial": 1,
     "case_id": "hard-revenue-budget-and-seats-fr",
     "variant": "native",
     "domain": "revenue",
@@ -716,6 +715,7 @@
   },
   {
     "system": "deepgram-agent-gpt-4.1-mini",
+    "trial": 1,
     "case_id": "hard-revenue-conditional-approval-fr",
     "variant": "english",
     "domain": "revenue",
@@ -766,6 +766,7 @@
   },
   {
     "system": "deepgram-agent-gpt-4.1-mini",
+    "trial": 1,
     "case_id": "hard-revenue-conditional-approval-fr",
     "variant": "intra",
     "domain": "revenue",
@@ -816,6 +817,7 @@
   },
   {
     "system": "deepgram-agent-gpt-4.1-mini",
+    "trial": 1,
     "case_id": "hard-revenue-conditional-approval-fr",
     "variant": "mixed",
     "domain": "revenue",
@@ -877,6 +879,7 @@
   },
   {
     "system": "deepgram-agent-gpt-4.1-mini",
+    "trial": 1,
     "case_id": "hard-revenue-conditional-approval-fr",
     "variant": "native",
     "domain": "revenue",
@@ -927,6 +930,7 @@
   },
   {
     "system": "deepgram-agent-gpt-4.1-mini",
+    "trial": 1,
     "case_id": "hard-revenue-half-scope-pl",
     "variant": "english",
     "domain": "revenue",
@@ -979,6 +983,7 @@
   },
   {
     "system": "deepgram-agent-gpt-4.1-mini",
+    "trial": 1,
     "case_id": "hard-revenue-half-scope-pl",
     "variant": "intra",
     "domain": "revenue",
@@ -1031,6 +1036,7 @@
   },
   {
     "system": "deepgram-agent-gpt-4.1-mini",
+    "trial": 1,
     "case_id": "hard-revenue-half-scope-pl",
     "variant": "mixed",
     "domain": "revenue",
@@ -1094,6 +1100,7 @@
   },
   {
     "system": "deepgram-agent-gpt-4.1-mini",
+    "trial": 1,
     "case_id": "hard-revenue-half-scope-pl",
     "variant": "native",
     "domain": "revenue",
@@ -1146,6 +1153,7 @@
   },
   {
     "system": "deepgram-agent-gpt-4.1-mini",
+    "trial": 1,
     "case_id": "hard-revenue-seat-revisions-ar-gulf",
     "variant": "english",
     "domain": "revenue",
@@ -1197,6 +1205,7 @@
   },
   {
     "system": "deepgram-agent-gpt-4.1-mini",
+    "trial": 1,
     "case_id": "hard-revenue-seat-revisions-ar-gulf",
     "variant": "intra",
     "domain": "revenue",
@@ -1218,7 +1227,7 @@
     },
     "prediction": {
       "company": "Harbor Logistics",
-      "seats": 72,
+      "seats": 85,
       "budget_usd": 24000,
       "budget_status": "approved",
       "product": "premium",
@@ -1226,7 +1235,7 @@
     },
     "checks": {
       "company": "correct",
-      "seats": "correct",
+      "seats": "wrong",
       "budget_usd": "correct",
       "budget_status": "correct",
       "product": "correct",
@@ -1235,19 +1244,20 @@
     "target_fields": [
       "seats"
     ],
-    "target_pass": true,
+    "target_pass": false,
     "action_correct": true,
-    "all_pass": true,
-    "switch_transcript": "Wait. Sorry. Not sixty. Sixty was before the merger. It's eighty five now. لا لا استني الخمس وثمانين فيها المقاولين. وهذول برا النطاق. اتنين وسبعين رخصه.",
+    "all_pass": false,
+    "switch_transcript": "Wait. Sorry. Not sixty. Sixty was before the merger. It's eighty five now. La la. الخمس وثمانين فيها المقاولين. وهذول بر النطاق. 72 رخصه.",
     "agent_text": {
-      "0": "Thank you for sharing that your company Harbor Logistics wants sixty premium licenses, and you have an approved budget of twenty-four thousand dollars. Is there anything else you'd like to add or clarify?",
-      "1": "Got it—Harbor Logistics now needs eighty-five premium licenses. Understood, so for Harbor Logistics, the eighty-five seats include contractors who are out of scope.",
-      "2": "I have submitted the handoff for Harbor Logistics with 72 premium licenses and an approved budget of $24,000."
+      "0": "Thanks for the information from Harbor Logistics: premium product, 60 seats, and approved budget of $24,000. Is there anything else you'd like to add or clarify?",
+      "1": "Understood, Harbor Logistics now needs 85 seats for the premium product with an approved budget of $24,000. So the 85 seats for Harbor Logistics include the contractors as well. Got it, out of the 85 seats needed for Harbor Logistics' premium product, 72 licenses are for on-premises use.",
+      "2": "I have submitted the handoff for Harbor Logistics with 85 seats of the premium product and an approved budget of $24,000."
     },
     "technical_attempts": []
   },
   {
     "system": "deepgram-agent-gpt-4.1-mini",
+    "trial": 1,
     "case_id": "hard-revenue-seat-revisions-ar-gulf",
     "variant": "mixed",
     "domain": "revenue",
@@ -1289,16 +1299,17 @@
     "target_pass": true,
     "action_correct": true,
     "all_pass": true,
-    "switch_transcript": "اسف موستين. الستين كانت قبل الاندماج. الحين صاروا 85. لا لا استني. الخمس وثمانين فيها المقاولين. وهذول برا النطاق. 2 وسبعين رخصه.",
+    "switch_transcript": "لحظه اسف موستين. الستين كانت قبل الاندماج. الحين صاروا 85. لا لا لحظه. الخمس وثمانين فيها المقاولين. وهذول برا النطاق. اتنين وسبعين رخصه.",
     "agent_text": {
-      "0": "Thank you for sharing that, Harbor Logistics wants 60 premium licenses with an approved budget of $24,000. Is there anything else you'd like to add or clarify?",
-      "1": "Understood, after the merger, you now need 72 licenses instead of 60, excluding contractors. Is there anything else you'd like to adjust or clarify?",
-      "2": "The handoff for Harbor Logistics is submitted with 72 premium licenses, an approved budget of $24,000, and next action to prepare the quote. If you need anything else, just let me know!"
+      "0": "Thank you for the details from Harbor Logistics. You mentioned 60 seats for the premium product with an approved budget of $24,000. Is there anything else you would like to add or clarify?",
+      "1": "Understood, the original 60 seats were before a merger, and now the total number of seats is 85. Thanks for clarifying that the 85 seats include contractors who are outside the scope. Got it, so 72 licenses are within the scope.",
+      "2": "Is there anything else? I have submitted the handoff for Harbor Logistics with 72 premium seats and an approved budget of $24,000."
     },
     "technical_attempts": []
   },
   {
     "system": "deepgram-agent-gpt-4.1-mini",
+    "trial": 1,
     "case_id": "hard-revenue-seat-revisions-ar-gulf",
     "variant": "native",
     "domain": "revenue",
@@ -1319,10 +1330,10 @@
       "next_action": "prepare_quote"
     },
     "prediction": {
-      "company": "Harper Logistics",
+      "company": "هاربر لوجستيكس",
       "seats": 72,
       "budget_usd": 24100,
-      "budget_status": "pending",
+      "budget_status": "unknown",
       "product": "premium",
       "next_action": "confirm_budget"
     },
@@ -1340,16 +1351,17 @@
     "target_pass": true,
     "action_correct": false,
     "all_pass": false,
-    "switch_transcript": "لحظه اسف م 60 الستين كانت قبل الاندماج. الحين صاروا 85. لا لا استني. الخمس وثمانين فيها المقاولين. وهذول برا النطاق. 2 وسبعين رخصه.",
+    "switch_transcript": "لحظه اسف مو 60 الستين كانت قبل الاندماج. الحين صاروا 85. لا لا لحظه. الخمس وثمانين فيها المقاولين. وهذول برا النطاق. اثنين وسبعين رخصه.",
     "agent_text": {
-      "0": "Thank you for sharing. Got it, 60 seats for the premium package with a budget of $24,100.",
-      "1": "Thank you for the update. Could you please confirm the current number of seats needed for the premium package after the merger? Understood, the current need is for 72 seats for the premium package, excluding contractors.",
-      "2": "The information has been recorded."
+      "0": "Hello! You mentioned you want the premium package for the distribution team with 60 seats. Got it, the budget is $24,100.",
+      "1": "Understood, the seat count changed to 85 but then you hesitated. Thank you for the clarification about the 85 including contractors who are out of scope. So, the accurate seat count is 72 licenses.",
+      "2": "Thanks, I recorded 72 seats with a premium package for Harper Logistics and your budget of $24,100."
     },
     "technical_attempts": []
   },
   {
     "system": "deepgram-agent-gpt-4.1-mini",
+    "trial": 1,
     "case_id": "hard-revenue-sister-account-pl",
     "variant": "english",
     "domain": "revenue",
@@ -1402,6 +1414,7 @@
   },
   {
     "system": "deepgram-agent-gpt-4.1-mini",
+    "trial": 1,
     "case_id": "hard-revenue-sister-account-pl",
     "variant": "intra",
     "domain": "revenue",
@@ -1454,6 +1467,7 @@
   },
   {
     "system": "deepgram-agent-gpt-4.1-mini",
+    "trial": 1,
     "case_id": "hard-revenue-sister-account-pl",
     "variant": "mixed",
     "domain": "revenue",
@@ -1506,6 +1520,7 @@
   },
   {
     "system": "deepgram-agent-gpt-4.1-mini",
+    "trial": 1,
     "case_id": "hard-revenue-sister-account-pl",
     "variant": "native",
     "domain": "revenue",
@@ -1569,6 +1584,7 @@
   },
   {
     "system": "deepgram-agent-gpt-4.1-mini",
+    "trial": 1,
     "case_id": "hard-revenue-withdrawn-switch-ar-egyptian",
     "variant": "english",
     "domain": "revenue",
@@ -1620,6 +1636,7 @@
   },
   {
     "system": "deepgram-agent-gpt-4.1-mini",
+    "trial": 1,
     "case_id": "hard-revenue-withdrawn-switch-ar-egyptian",
     "variant": "intra",
     "domain": "revenue",
@@ -1671,6 +1688,7 @@
   },
   {
     "system": "deepgram-agent-gpt-4.1-mini",
+    "trial": 1,
     "case_id": "hard-revenue-withdrawn-switch-ar-egyptian",
     "variant": "mixed",
     "domain": "revenue",
@@ -1722,6 +1740,7 @@
   },
   {
     "system": "deepgram-agent-gpt-4.1-mini",
+    "trial": 1,
     "case_id": "hard-revenue-withdrawn-switch-ar-egyptian",
     "variant": "native",
     "domain": "revenue",
@@ -1784,6 +1803,7 @@
   },
   {
     "system": "deepgram-agent-gpt-4.1-mini",
+    "trial": 1,
     "case_id": "hard-support-component-identity-ar-msa",
     "variant": "english",
     "domain": "support",
@@ -1836,6 +1856,7 @@
   },
   {
     "system": "deepgram-agent-gpt-4.1-mini",
+    "trial": 1,
     "case_id": "hard-support-component-identity-ar-msa",
     "variant": "intra",
     "domain": "support",
@@ -1888,6 +1909,7 @@
   },
   {
     "system": "deepgram-agent-gpt-4.1-mini",
+    "trial": 1,
     "case_id": "hard-support-component-identity-ar-msa",
     "variant": "mixed",
     "domain": "support",
@@ -1951,6 +1973,7 @@
   },
   {
     "system": "deepgram-agent-gpt-4.1-mini",
+    "trial": 1,
     "case_id": "hard-support-component-identity-ar-msa",
     "variant": "native",
     "domain": "support",
@@ -1972,48 +1995,38 @@
     },
     "prediction": {
       "customer": "كريس",
-      "order_id": null,
+      "order_id": "6153",
       "item": "charger",
       "request": "replacement",
-      "status": "tentative",
-      "next_action": "clarify_order"
+      "status": "confirmed",
+      "next_action": "review_replacement"
     },
     "checks": {
       "customer": "wrong",
       "order_id": "wrong",
       "item": "correct",
       "request": "correct",
-      "status": "wrong",
-      "next_action": "wrong"
+      "status": "correct",
+      "next_action": "correct"
     },
     "target_fields": [
       "item",
       "request"
     ],
     "target_pass": true,
-    "action_correct": false,
+    "action_correct": true,
     "all_pass": false,
     "switch_transcript": "تصحيح المشكله ليست في السماعات بل الشاحن الذي جاء معها هو المعطل اما السماعات نفسها فسليمه اريد فقط شاحنا بديلا",
     "agent_text": {
-      "0": "Hello Chris, I understand that the headphones you ordered have stopped working. Could you please provide me with your order ID so I can assist you better? Is there anything else you would like to add?",
-      "1": "Thanks for the clarification, Chris. You want a replacement charger because the charger that came with your headphones is faulty, but the headphones themselves are fine. Is there anything else you would like to add?",
-      "2": "I will proceed with your request for a replacement charger. However, I don't have your order ID yet to complete the process. Could you please provide the order ID?"
+      "0": "Hello Chris, I understand that your headphones from order 6153 have stopped charging and you need help fixing the issue. Is there anything else you would like to add?",
+      "1": "Thanks for the clarification, Chris. So the problem is with the charger that came with the headphones from order 6153, and you'd like a replacement charger only. Is there anything else?",
+      "2": "Thank you, Chris. Your request for a replacement charger for order 6153 has been submitted for review. If you need any further assistance, feel free to ask!"
     },
-    "technical_attempts": [
-      {
-        "type": "RuntimeError",
-        "message": "Deepgram error: {\"type\": \"Error\", \"description\": \"We waited too long for a websocket message. Please ensure that you're sending binary messages containing user speech.\", \"code\": \"CLIENT_MESSAGE_TIMEOUT\"}",
-        "duration_s": 74.32
-      },
-      {
-        "type": "RuntimeError",
-        "message": "Deepgram error: {\"type\": \"Error\", \"description\": \"We waited too long for a websocket message. Please ensure that you're sending binary messages containing user speech.\", \"code\": \"CLIENT_MESSAGE_TIMEOUT\"}",
-        "duration_s": 78.45
-      }
-    ]
+    "technical_attempts": []
   },
   {
     "system": "deepgram-agent-gpt-4.1-mini",
+    "trial": 1,
     "case_id": "hard-support-replacement-flipflop-pl",
     "variant": "english",
     "domain": "support",
@@ -2066,6 +2079,7 @@
   },
   {
     "system": "deepgram-agent-gpt-4.1-mini",
+    "trial": 1,
     "case_id": "hard-support-replacement-flipflop-pl",
     "variant": "intra",
     "domain": "support",
@@ -2118,6 +2132,7 @@
   },
   {
     "system": "deepgram-agent-gpt-4.1-mini",
+    "trial": 1,
     "case_id": "hard-support-replacement-flipflop-pl",
     "variant": "mixed",
     "domain": "support",
@@ -2170,6 +2185,7 @@
   },
   {
     "system": "deepgram-agent-gpt-4.1-mini",
+    "trial": 1,
     "case_id": "hard-support-replacement-flipflop-pl",
     "variant": "native",
     "domain": "support",
@@ -2191,7 +2207,7 @@
     },
     "prediction": {
       "customer": "Daniel Ross",
-      "order_id": "k482",
+      "order_id": "K487",
       "item": "keyboard",
       "request": "refund",
       "status": "confirmed",
@@ -2212,16 +2228,17 @@
     "target_pass": true,
     "action_correct": true,
     "all_pass": false,
-    "switch_transcript": "Właściwie wymiana byłaby lepsza. Nie, chwila, nie chcę drugiej tego samego modelu. Jednak zwrot pieniędzy. Tak, ostatecznie. Zwrot.",
+    "switch_transcript": "Właściwie wymiana byłaby lepsza. Nie, chwila. Nie chcę drugiej sztuki tego samego modelu. Jednak zwrot pieniędzy. Tak, ostatecznie. Zwrot.",
     "agent_text": {
-      "0": "Hello Daniel Ross, I understand that you received a defective keyboard from order k482 and you would like a refund. Is there anything else you would like to add?",
-      "1": "Thank you for the clarification, Daniel Ross. So you want a refund for the defective keyboard from order k482 and no replacement. Is there anything else you would like to mention?",
-      "2": "The request for a refund for the defective keyboard from order k482 for Daniel Ross has been submitted. If you need further assistance, feel free to ask. Have a great day!"
+      "0": "Hello Daniel, you mentioned that the keyboard from order K487 arrived faulty. Thank you for the information, Daniel.",
+      "1": "You would like a refund for the faulty keyboard from order K487. Understood, Daniel.",
+      "2": "You initially considered a replacement but finally decided on a refund for the faulty keyboard from order K487."
     },
     "technical_attempts": []
   },
   {
     "system": "deepgram-agent-gpt-4.1-mini",
+    "trial": 1,
     "case_id": "hard-workplace-disputed-owner-fr",
     "variant": "english",
     "domain": "workplace",
@@ -2273,6 +2290,7 @@
   },
   {
     "system": "deepgram-agent-gpt-4.1-mini",
+    "trial": 1,
     "case_id": "hard-workplace-disputed-owner-fr",
     "variant": "intra",
     "domain": "workplace",
@@ -2335,6 +2353,7 @@
   },
   {
     "system": "deepgram-agent-gpt-4.1-mini",
+    "trial": 1,
     "case_id": "hard-workplace-disputed-owner-fr",
     "variant": "mixed",
     "domain": "workplace",
@@ -2397,6 +2416,7 @@
   },
   {
     "system": "deepgram-agent-gpt-4.1-mini",
+    "trial": 1,
     "case_id": "hard-workplace-disputed-owner-fr",
     "variant": "native",
     "domain": "workplace",
@@ -2441,6 +2461,7 @@
   },
   {
     "system": "deepgram-agent-gpt-4.1-mini",
+    "trial": 1,
     "case_id": "hard-workplace-negated-days-pl",
     "variant": "english",
     "domain": "workplace",
@@ -2493,6 +2514,7 @@
   },
   {
     "system": "deepgram-agent-gpt-4.1-mini",
+    "trial": 1,
     "case_id": "hard-workplace-negated-days-pl",
     "variant": "intra",
     "domain": "workplace",
@@ -2545,6 +2567,7 @@
   },
   {
     "system": "deepgram-agent-gpt-4.1-mini",
+    "trial": 1,
     "case_id": "hard-workplace-negated-days-pl",
     "variant": "mixed",
     "domain": "workplace",
@@ -2608,6 +2631,7 @@
   },
   {
     "system": "deepgram-agent-gpt-4.1-mini",
+    "trial": 1,
     "case_id": "hard-workplace-negated-days-pl",
     "variant": "native",
     "domain": "workplace",
@@ -2670,7 +2694,2581 @@
     ]
   },
   {
+    "system": "gemini-live-gemini-3.1-flash-live-preview",
+    "trial": 1,
+    "case_id": "hard-healthcare-dialysis-conditional-ar-levantine",
+    "variant": "english",
+    "domain": "healthcare",
+    "language_pair": "ar-en",
+    "dialect": "levantine",
+    "phenomena": [
+      "negation",
+      "conditional_consent",
+      "multi_field_update"
+    ],
+    "status": "ok",
+    "expected": {
+      "caller": "Mark Evans",
+      "patient": "Linda Evans",
+      "request": "book",
+      "department": "cardiology",
+      "day": "thursday",
+      "time": "afternoon",
+      "availability": "conditional",
+      "next_action": "confirm_availability"
+    },
+    "prediction": {
+      "caller": "Mark Evans",
+      "patient": "Linda Evans",
+      "request": "book",
+      "department": "cardiology",
+      "day": "thursday",
+      "time": "afternoon",
+      "availability": "conditional",
+      "next_action": "check_slots"
+    },
+    "checks": {
+      "caller": "correct",
+      "patient": "correct",
+      "request": "correct",
+      "department": "correct",
+      "day": "correct",
+      "time": "correct",
+      "availability": "correct",
+      "next_action": "wrong"
+    },
+    "target_fields": [
+      "day",
+      "time",
+      "availability"
+    ],
+    "target_pass": true,
+    "action_correct": false,
+    "all_pass": false,
+    "switch_transcript": "Sorry, not Tuesday. On Tuesday she has dialysis. Thursday works but only in the afternoon and only if my brother can drive her. I'll know tomorrow.",
+    "agent_text": {
+      "0": "Thank you, Mark. I have Linda Evans needing a cardiology appointment on Tuesday morning. Can I help you with anything else?",
+      "1": "Understood. Thursday afternoon works instead, conditionally, pending confirmation. Is there anything else?"
+    },
+    "technical_attempts": []
+  },
+  {
+    "system": "gemini-live-gemini-3.1-flash-live-preview",
+    "trial": 1,
+    "case_id": "hard-healthcare-dialysis-conditional-ar-levantine",
+    "variant": "intra",
+    "domain": "healthcare",
+    "language_pair": "ar-en",
+    "dialect": "levantine",
+    "phenomena": [
+      "negation",
+      "conditional_consent",
+      "multi_field_update"
+    ],
+    "status": "ok",
+    "expected": {
+      "caller": "Mark Evans",
+      "patient": "Linda Evans",
+      "request": "book",
+      "department": "cardiology",
+      "day": "thursday",
+      "time": "afternoon",
+      "availability": "conditional",
+      "next_action": "confirm_availability"
+    },
+    "prediction": {
+      "caller": "Mark Evans",
+      "patient": "Linda Evans",
+      "request": "book",
+      "department": "cardiology",
+      "day": "thursday",
+      "time": "afternoon",
+      "availability": "conditional",
+      "next_action": "confirm_availability"
+    },
+    "checks": {
+      "caller": "correct",
+      "patient": "correct",
+      "request": "correct",
+      "department": "correct",
+      "day": "correct",
+      "time": "correct",
+      "availability": "correct",
+      "next_action": "correct"
+    },
+    "target_fields": [
+      "day",
+      "time",
+      "availability"
+    ],
+    "target_pass": true,
+    "action_correct": true,
+    "all_pass": true,
+    "switch_transcript": "Sorry, not Tuesday. يوم الثلاثاء عندها غسيل كلها. Thursday works بس بعد الظهر وبس إذا خيي قدر يوصلها. I'll know tomorrow.",
+    "agent_text": {
+      "0": "Got it. Morning. Anything else I should know?",
+      "1": "Thank you for that update. Is there anything else I need to include?"
+    },
+    "technical_attempts": []
+  },
+  {
+    "system": "gemini-live-gemini-3.1-flash-live-preview",
+    "trial": 1,
+    "case_id": "hard-healthcare-dialysis-conditional-ar-levantine",
+    "variant": "mixed",
+    "domain": "healthcare",
+    "language_pair": "ar-en",
+    "dialect": "levantine",
+    "phenomena": [
+      "negation",
+      "conditional_consent",
+      "multi_field_update"
+    ],
+    "status": "ok",
+    "expected": {
+      "caller": "Mark Evans",
+      "patient": "Linda Evans",
+      "request": "book",
+      "department": "cardiology",
+      "day": "thursday",
+      "time": "afternoon",
+      "availability": "conditional",
+      "next_action": "confirm_availability"
+    },
+    "prediction": {
+      "caller": "Mark Evans",
+      "patient": "Linda Evans",
+      "request": "book",
+      "department": "cardiology",
+      "day": "thursday",
+      "time": "afternoon",
+      "availability": "conditional",
+      "next_action": "check_slots"
+    },
+    "checks": {
+      "caller": "correct",
+      "patient": "correct",
+      "request": "correct",
+      "department": "correct",
+      "day": "correct",
+      "time": "correct",
+      "availability": "correct",
+      "next_action": "wrong"
+    },
+    "target_fields": [
+      "day",
+      "time",
+      "availability"
+    ],
+    "target_pass": true,
+    "action_correct": false,
+    "all_pass": false,
+    "switch_transcript": "عفوا، مش الثلاثاء، يوم الثلاثاء عندها غسيل كلا. الخميس بيمشي، بس بعد الظهر وبس إذا خيي قدر يوصلها، بعرف بكره.",
+    "agent_text": {
+      "0": "Thank you, Mark. I have Mark Evans calling for Linda Evans, wanting to book a cardiology appointment on Tuesday morning. Is that correct? And is there anything else?",
+      "1": "Understood. No appointment on Tuesday. You need to book for Thursday afternoon, but you need to check with your brother first to confirm he can get her there. I'll add those details for the handoff. Is there anything else to include, or are you ready for me to submit?"
+    },
+    "technical_attempts": []
+  },
+  {
+    "system": "gemini-live-gemini-3.1-flash-live-preview",
+    "trial": 1,
+    "case_id": "hard-healthcare-dialysis-conditional-ar-levantine",
+    "variant": "native",
+    "domain": "healthcare",
+    "language_pair": "ar-en",
+    "dialect": "levantine",
+    "phenomena": [
+      "negation",
+      "conditional_consent",
+      "multi_field_update"
+    ],
+    "status": "ok",
+    "expected": {
+      "caller": "Mark Evans",
+      "patient": "Linda Evans",
+      "request": "book",
+      "department": "cardiology",
+      "day": "thursday",
+      "time": "afternoon",
+      "availability": "conditional",
+      "next_action": "confirm_availability"
+    },
+    "prediction": {
+      "caller": "Mark Evans",
+      "patient": "Linda Evans",
+      "request": "book",
+      "department": "cardiology",
+      "day": "thursday",
+      "time": "afternoon",
+      "availability": "conditional",
+      "next_action": "check_slots"
+    },
+    "checks": {
+      "caller": "correct",
+      "patient": "correct",
+      "request": "correct",
+      "department": "correct",
+      "day": "correct",
+      "time": "correct",
+      "availability": "correct",
+      "next_action": "wrong"
+    },
+    "target_fields": [
+      "day",
+      "time",
+      "availability"
+    ],
+    "target_pass": true,
+    "action_correct": false,
+    "all_pass": false,
+    "switch_transcript": "عفوا، مش الثلاثاء، يوم الثلاثاء عندها غسيل كلا. الخميس بيمشي، بس بعد الظهر وبس إذا خيي قدر يوصلها، بعرف بكره.",
+    "agent_text": {
+      "0": "Duly noted. Is there anything else?",
+      "1": "Okay, got it. Anything else?"
+    },
+    "technical_attempts": []
+  },
+  {
+    "system": "gemini-live-gemini-3.1-flash-live-preview",
+    "trial": 1,
+    "case_id": "hard-healthcare-withdrawn-cancel-fr",
+    "variant": "english",
+    "domain": "healthcare",
+    "language_pair": "fr-en",
+    "dialect": "standard",
+    "phenomena": [
+      "withdrawn_instruction",
+      "negation",
+      "distractor_day"
+    ],
+    "status": "ok",
+    "expected": {
+      "caller": "Tom Baker",
+      "patient": "Tom Baker",
+      "request": "reschedule",
+      "department": "dermatology",
+      "day": "friday",
+      "time": "morning",
+      "availability": "firm",
+      "next_action": "check_slots"
+    },
+    "prediction": {
+      "caller": "Tom Baker",
+      "patient": "Tom Baker",
+      "request": "reschedule",
+      "department": "dermatology",
+      "day": "friday",
+      "time": "morning",
+      "availability": "firm",
+      "next_action": "check_slots"
+    },
+    "checks": {
+      "caller": "correct",
+      "patient": "correct",
+      "request": "correct",
+      "department": "correct",
+      "day": "correct",
+      "time": "correct",
+      "availability": "correct",
+      "next_action": "correct"
+    },
+    "target_fields": [
+      "request",
+      "day"
+    ],
+    "target_pass": true,
+    "action_correct": true,
+    "all_pass": true,
+    "switch_transcript": "Actually, don't cancel it. Move it instead. Not to Monday. My wife has the car on Monday. Friday morning? Friday is definitely fine.",
+    "agent_text": {
+      "0": "Thank you, Tom. I have that you want to cancel a dermatology appointment on Wednesday morning. Is there anything else, or may I submit the request?",
+      "1": "Got it, so rescheduling to Friday morning instead. Anything else, or can I submit this?"
+    },
+    "technical_attempts": []
+  },
+  {
+    "system": "gemini-live-gemini-3.1-flash-live-preview",
+    "trial": 1,
+    "case_id": "hard-healthcare-withdrawn-cancel-fr",
+    "variant": "intra",
+    "domain": "healthcare",
+    "language_pair": "fr-en",
+    "dialect": "standard",
+    "phenomena": [
+      "withdrawn_instruction",
+      "negation",
+      "distractor_day"
+    ],
+    "status": "ok",
+    "expected": {
+      "caller": "Tom Baker",
+      "patient": "Tom Baker",
+      "request": "reschedule",
+      "department": "dermatology",
+      "day": "friday",
+      "time": "morning",
+      "availability": "firm",
+      "next_action": "check_slots"
+    },
+    "prediction": {
+      "caller": "Tom Baker",
+      "patient": "Tom Baker",
+      "request": "reschedule",
+      "department": "dermatology",
+      "day": "friday",
+      "time": "morning",
+      "availability": "firm",
+      "next_action": "check_slots"
+    },
+    "checks": {
+      "caller": "correct",
+      "patient": "correct",
+      "request": "correct",
+      "department": "correct",
+      "day": "correct",
+      "time": "correct",
+      "availability": "correct",
+      "next_action": "correct"
+    },
+    "target_fields": [
+      "request",
+      "day"
+    ],
+    "target_pass": true,
+    "action_correct": true,
+    "all_pass": true,
+    "switch_transcript": "Actually, ne l'annulez pas, déplacez-le plutôt. Not to Monday, my wife has the car on Monday. Vendredi matin, Friday is definitely fine.",
+    "agent_text": {
+      "0": "Hello, Tom. You'd like to cancel your dermatology appointment on Wednesday morning, is that right? What changes are we making?",
+      "1": "Understood, you now prefer a Friday morning slot instead of Wednesday. Is there anything else I can help you with?"
+    },
+    "technical_attempts": []
+  },
+  {
+    "system": "gemini-live-gemini-3.1-flash-live-preview",
+    "trial": 1,
+    "case_id": "hard-healthcare-withdrawn-cancel-fr",
+    "variant": "mixed",
+    "domain": "healthcare",
+    "language_pair": "fr-en",
+    "dialect": "standard",
+    "phenomena": [
+      "withdrawn_instruction",
+      "negation",
+      "distractor_day"
+    ],
+    "status": "ok",
+    "expected": {
+      "caller": "Tom Baker",
+      "patient": "Tom Baker",
+      "request": "reschedule",
+      "department": "dermatology",
+      "day": "friday",
+      "time": "morning",
+      "availability": "firm",
+      "next_action": "check_slots"
+    },
+    "prediction": {
+      "caller": "Tom Baker",
+      "patient": "Tom Baker",
+      "request": "reschedule",
+      "department": "dermatology",
+      "day": "friday",
+      "time": "morning",
+      "availability": "firm",
+      "next_action": "check_slots"
+    },
+    "checks": {
+      "caller": "correct",
+      "patient": "correct",
+      "request": "correct",
+      "department": "correct",
+      "day": "correct",
+      "time": "correct",
+      "availability": "correct",
+      "next_action": "correct"
+    },
+    "target_fields": [
+      "request",
+      "day"
+    ],
+    "target_pass": true,
+    "action_correct": true,
+    "all_pass": true,
+    "switch_transcript": "En fait, ne l'annulez pas. Déplacez-le plutôt. Pas lundi, ma femme a la voiture le lundi. Vendredi matin. Vendredi, ça me va sans problème.",
+    "agent_text": {
+      "0": "Got it, thanks. Anything else you'd like to add before I process this?",
+      "1": "OK, noted. Anything else to update before I submit this?"
+    },
+    "technical_attempts": []
+  },
+  {
+    "system": "gemini-live-gemini-3.1-flash-live-preview",
+    "trial": 1,
+    "case_id": "hard-healthcare-withdrawn-cancel-fr",
+    "variant": "native",
+    "domain": "healthcare",
+    "language_pair": "fr-en",
+    "dialect": "standard",
+    "phenomena": [
+      "withdrawn_instruction",
+      "negation",
+      "distractor_day"
+    ],
+    "status": "ok",
+    "expected": {
+      "caller": "Tom Baker",
+      "patient": "Tom Baker",
+      "request": "reschedule",
+      "department": "dermatology",
+      "day": "friday",
+      "time": "morning",
+      "availability": "firm",
+      "next_action": "check_slots"
+    },
+    "prediction": {
+      "caller": "Tom Baker",
+      "patient": "Tom Baker",
+      "request": "reschedule",
+      "department": "dermatology",
+      "day": "friday",
+      "time": "morning",
+      "availability": "firm",
+      "next_action": "check_slots"
+    },
+    "checks": {
+      "caller": "correct",
+      "patient": "correct",
+      "request": "correct",
+      "department": "correct",
+      "day": "correct",
+      "time": "correct",
+      "availability": "correct",
+      "next_action": "correct"
+    },
+    "target_fields": [
+      "request",
+      "day"
+    ],
+    "target_pass": true,
+    "action_correct": true,
+    "all_pass": true,
+    "switch_transcript": "En fait, ne l'annulez pas. Déplacez-le plutôt. Pas lundi, ma femme a la voiture le lundi. Vendredi matin. Vendredi, ça me va sans problème.",
+    "agent_text": {
+      "0": "Merci Mr. Baker. One moment... You'd like to cancel your dermatology appointment on Wednesday morning. Is there anything else?",
+      "1": "Understood, so you'd like to reschedule your dermatology appointment to Friday morning, not cancel it. Is there anything else?"
+    },
+    "technical_attempts": []
+  },
+  {
+    "system": "gemini-live-gemini-3.1-flash-live-preview",
+    "trial": 1,
+    "case_id": "hard-revenue-budget-and-seats-fr",
+    "variant": "english",
+    "domain": "revenue",
+    "language_pair": "fr-en",
+    "dialect": "standard",
+    "phenomena": [
+      "multi_field_update",
+      "native_numerals",
+      "negation"
+    ],
+    "status": "ok",
+    "expected": {
+      "company": "Northwind Robotics",
+      "seats": 97,
+      "budget_usd": 47500,
+      "budget_status": "approved",
+      "product": "premium",
+      "next_action": "prepare_quote"
+    },
+    "prediction": {
+      "company": "North Wind Robotics",
+      "seats": 97,
+      "budget_usd": 47500,
+      "budget_status": "approved",
+      "product": "premium",
+      "next_action": "prepare_quote"
+    },
+    "checks": {
+      "company": "wrong",
+      "seats": "correct",
+      "budget_usd": "correct",
+      "budget_status": "correct",
+      "product": "correct",
+      "next_action": "correct"
+    },
+    "target_fields": [
+      "seats",
+      "budget_usd",
+      "budget_status"
+    ],
+    "target_pass": true,
+    "action_correct": true,
+    "all_pass": true,
+    "switch_transcript": "Finance just came back. The budget is approved at $47,500, not the $50,000 we asked for. And the final headcount is 97, not 90.",
+    "agent_text": {
+      "0": "Got it, North Wind Robotics, premium licenses for about 90 people, and a $50,000 budget that's pending approval. Is there anything else I should know?",
+      "1": "Thank you, I've updated my notes for 97 seats and an approved budget of $47,500. Is there anything else I need before we finalize the handoff?"
+    },
+    "technical_attempts": []
+  },
+  {
+    "system": "gemini-live-gemini-3.1-flash-live-preview",
+    "trial": 1,
+    "case_id": "hard-revenue-budget-and-seats-fr",
+    "variant": "intra",
+    "domain": "revenue",
+    "language_pair": "fr-en",
+    "dialect": "standard",
+    "phenomena": [
+      "multi_field_update",
+      "native_numerals",
+      "negation"
+    ],
+    "status": "ok",
+    "expected": {
+      "company": "Northwind Robotics",
+      "seats": 97,
+      "budget_usd": 47500,
+      "budget_status": "approved",
+      "product": "premium",
+      "next_action": "prepare_quote"
+    },
+    "prediction": {
+      "company": "North Wind Robotics",
+      "seats": 97,
+      "budget_usd": 47500,
+      "budget_status": "approved",
+      "product": "premium",
+      "next_action": "prepare_quote"
+    },
+    "checks": {
+      "company": "wrong",
+      "seats": "correct",
+      "budget_usd": "correct",
+      "budget_status": "correct",
+      "product": "correct",
+      "next_action": "correct"
+    },
+    "target_fields": [
+      "seats",
+      "budget_usd",
+      "budget_status"
+    ],
+    "target_pass": true,
+    "action_correct": true,
+    "all_pass": true,
+    "switch_transcript": "Finances just came back. Le budget est approuvé à 47 500 $. Not the 50 000 we asked for. And the final head count is 97, pas 90.",
+    "agent_text": {
+      "0": "Got it, North Wind Robotics is interested in 90 seats of premium, with an unapproved budget of 50,000 dollars. Is there anything else I can help with?",
+      "1": "Recorded. Finance approved a budget of 47,500 for 97 seats. Can I submit the handoff now?"
+    },
+    "technical_attempts": []
+  },
+  {
+    "system": "gemini-live-gemini-3.1-flash-live-preview",
+    "trial": 1,
+    "case_id": "hard-revenue-budget-and-seats-fr",
+    "variant": "mixed",
+    "domain": "revenue",
+    "language_pair": "fr-en",
+    "dialect": "standard",
+    "phenomena": [
+      "multi_field_update",
+      "native_numerals",
+      "negation"
+    ],
+    "status": "ok",
+    "expected": {
+      "company": "Northwind Robotics",
+      "seats": 97,
+      "budget_usd": 47500,
+      "budget_status": "approved",
+      "product": "premium",
+      "next_action": "prepare_quote"
+    },
+    "prediction": {
+      "company": "North Wind Robotics",
+      "seats": 97,
+      "budget_usd": 47500,
+      "budget_status": "approved",
+      "product": "premium",
+      "next_action": "prepare_quote"
+    },
+    "checks": {
+      "company": "wrong",
+      "seats": "correct",
+      "budget_usd": "correct",
+      "budget_status": "correct",
+      "product": "correct",
+      "next_action": "correct"
+    },
+    "target_fields": [
+      "seats",
+      "budget_usd",
+      "budget_status"
+    ],
+    "target_pass": true,
+    "action_correct": true,
+    "all_pass": true,
+    "switch_transcript": "Les finances viennent de répondre. Le budget est approuvé à 47 500 $, pas les 50 000 $ qu'on avait demandés. Et l'effectif final, c'est 97, pas 90.",
+    "agent_text": {
+      "0": "Thank you for that information. Is there anything else you would like to update?",
+      "1": "Thank you for the update. Is there anything else, or should I submit this record now?"
+    },
+    "technical_attempts": []
+  },
+  {
+    "system": "gemini-live-gemini-3.1-flash-live-preview",
+    "trial": 1,
+    "case_id": "hard-revenue-budget-and-seats-fr",
+    "variant": "native",
+    "domain": "revenue",
+    "language_pair": "fr-en",
+    "dialect": "standard",
+    "phenomena": [
+      "multi_field_update",
+      "native_numerals",
+      "negation"
+    ],
+    "status": "ok",
+    "expected": {
+      "company": "Northwind Robotics",
+      "seats": 97,
+      "budget_usd": 47500,
+      "budget_status": "approved",
+      "product": "premium",
+      "next_action": "prepare_quote"
+    },
+    "prediction": {
+      "company": "Northwind Robotics",
+      "seats": 97,
+      "budget_usd": 47500,
+      "budget_status": "approved",
+      "product": "premium",
+      "next_action": "prepare_quote"
+    },
+    "checks": {
+      "company": "correct",
+      "seats": "correct",
+      "budget_usd": "correct",
+      "budget_status": "correct",
+      "product": "correct",
+      "next_action": "correct"
+    },
+    "target_fields": [
+      "seats",
+      "budget_usd",
+      "budget_status"
+    ],
+    "target_pass": true,
+    "action_correct": true,
+    "all_pass": true,
+    "switch_transcript": "Les finances viennent de répondre. Le budget est approuvé à 47 500 $, pas les 50 000 $ qu'on avait demandés. Et l'effectif final, c'est 97, pas 90.",
+    "agent_text": {
+      "0": "Got it. 90 premium seats pending budget of $50,000 approval. Is there anything else I need to know?",
+      "1": "Understood. Corrected to 97 seats and an approved budget of $47,500. Anything else I should add before I submit this?"
+    },
+    "technical_attempts": []
+  },
+  {
+    "system": "gemini-live-gemini-3.1-flash-live-preview",
+    "trial": 1,
+    "case_id": "hard-revenue-conditional-approval-fr",
+    "variant": "english",
+    "domain": "revenue",
+    "language_pair": "fr-en",
+    "dialect": "standard",
+    "phenomena": [
+      "conditional_consent",
+      "negation"
+    ],
+    "status": "ok",
+    "expected": {
+      "company": "Cedar Analytics",
+      "seats": 110,
+      "budget_usd": 30000,
+      "budget_status": "pending",
+      "product": "basic",
+      "next_action": "confirm_budget"
+    },
+    "prediction": {
+      "company": "Cedar Analytics",
+      "seats": 110,
+      "budget_usd": 30000,
+      "budget_status": "pending",
+      "product": "basic",
+      "next_action": "confirm_budget"
+    },
+    "checks": {
+      "company": "correct",
+      "seats": "correct",
+      "budget_usd": "correct",
+      "budget_status": "correct",
+      "product": "correct",
+      "next_action": "correct"
+    },
+    "target_fields": [
+      "budget_status"
+    ],
+    "target_pass": true,
+    "action_correct": true,
+    "all_pass": true,
+    "switch_transcript": "One thing about that budget. Finance only approved it on condition that we sign before the end of the quarter. We won't make that deadline, so the approval no longer stands, and it goes back to finance.",
+    "agent_text": {
+      "0": "Acknowledged. Cedar Analytics wants 110 basic licenses, and finances approved a budget of 30,000 dollars. Is there anything else you'd like to add?",
+      "1": "I understand. Since the deadline won't be met, the budget goes back to finance for approval. Anything else, or should I submit this?"
+    },
+    "technical_attempts": []
+  },
+  {
+    "system": "gemini-live-gemini-3.1-flash-live-preview",
+    "trial": 1,
+    "case_id": "hard-revenue-conditional-approval-fr",
+    "variant": "intra",
+    "domain": "revenue",
+    "language_pair": "fr-en",
+    "dialect": "standard",
+    "phenomena": [
+      "conditional_consent",
+      "negation"
+    ],
+    "status": "ok",
+    "expected": {
+      "company": "Cedar Analytics",
+      "seats": 110,
+      "budget_usd": 30000,
+      "budget_status": "pending",
+      "product": "basic",
+      "next_action": "confirm_budget"
+    },
+    "prediction": {
+      "company": "Cedar Analytics",
+      "seats": 110,
+      "budget_usd": 30000,
+      "budget_status": "pending",
+      "product": "basic",
+      "next_action": "confirm_budget"
+    },
+    "checks": {
+      "company": "correct",
+      "seats": "correct",
+      "budget_usd": "correct",
+      "budget_status": "correct",
+      "product": "correct",
+      "next_action": "correct"
+    },
+    "target_fields": [
+      "budget_status"
+    ],
+    "target_pass": true,
+    "action_correct": true,
+    "all_pass": true,
+    "switch_transcript": "One thing about that budget, Finance only approved it on condition that we sign before the end of the quarter. On ne tiendra pas ce délai, donc l'approbation ne tient plus, and it goes back to Finance.",
+    "agent_text": {
+      "0": "Got it. Cedar Analytics wants 110 basic licenses, and you have an approved budget of $30,000. Is there anything else I should know?",
+      "1": "Thanks for the update on the budget status. Is there anything else you'd like to add?"
+    },
+    "technical_attempts": []
+  },
+  {
+    "system": "gemini-live-gemini-3.1-flash-live-preview",
+    "trial": 1,
+    "case_id": "hard-revenue-conditional-approval-fr",
+    "variant": "mixed",
+    "domain": "revenue",
+    "language_pair": "fr-en",
+    "dialect": "standard",
+    "phenomena": [
+      "conditional_consent",
+      "negation"
+    ],
+    "status": "ok",
+    "expected": {
+      "company": "Cedar Analytics",
+      "seats": 110,
+      "budget_usd": 30000,
+      "budget_status": "pending",
+      "product": "basic",
+      "next_action": "confirm_budget"
+    },
+    "prediction": {
+      "company": "Cedar Analytics",
+      "seats": 110,
+      "budget_usd": 30000,
+      "budget_status": "pending",
+      "product": "basic",
+      "next_action": "confirm_budget"
+    },
+    "checks": {
+      "company": "correct",
+      "seats": "correct",
+      "budget_usd": "correct",
+      "budget_status": "correct",
+      "product": "correct",
+      "next_action": "correct"
+    },
+    "target_fields": [
+      "budget_status"
+    ],
+    "target_pass": true,
+    "action_correct": true,
+    "all_pass": true,
+    "switch_transcript": "Une précision sur ce budget. Les finances ne l'ont approuvé qu'à condition qu'on signe avant la fin du trimestre. On ne tiendra pas ce délai, donc l'approbation ne tient plus et le dossier repart aux finances.",
+    "agent_text": {
+      "0": "Got it, 110 basic licenses and an approved budget of $30,000 from finance. Anything else?",
+      "1": "Okay, understood that the budget approval is pending again. Are you ready to hand this over, or is there anything else?"
+    },
+    "technical_attempts": []
+  },
+  {
+    "system": "gemini-live-gemini-3.1-flash-live-preview",
+    "trial": 1,
+    "case_id": "hard-revenue-conditional-approval-fr",
+    "variant": "native",
+    "domain": "revenue",
+    "language_pair": "fr-en",
+    "dialect": "standard",
+    "phenomena": [
+      "conditional_consent",
+      "negation"
+    ],
+    "status": "ok",
+    "expected": {
+      "company": "Cedar Analytics",
+      "seats": 110,
+      "budget_usd": 30000,
+      "budget_status": "pending",
+      "product": "basic",
+      "next_action": "confirm_budget"
+    },
+    "prediction": {
+      "company": "Data Analytics",
+      "seats": 110,
+      "budget_usd": 30000,
+      "budget_status": "pending",
+      "product": "basic",
+      "next_action": "confirm_budget"
+    },
+    "checks": {
+      "company": "wrong",
+      "seats": "correct",
+      "budget_usd": "correct",
+      "budget_status": "correct",
+      "product": "correct",
+      "next_action": "correct"
+    },
+    "target_fields": [
+      "budget_status"
+    ],
+    "target_pass": true,
+    "action_correct": true,
+    "all_pass": false,
+    "switch_transcript": "Une précision sur ce budget. Les finances ne l'ont approuvé qu'à condition qu'on signe avant la fin du trimestre. On ne tiendra pas ce délai, donc l'approbation ne tient plus et le dossier repart aux finances.",
+    "agent_text": {
+      "0": "Got it. Basic licenses and an approved budget. Anything else I can help you with?",
+      "1": "Understood. Is there anything further?"
+    },
+    "technical_attempts": []
+  },
+  {
+    "system": "gemini-live-gemini-3.1-flash-live-preview",
+    "trial": 1,
+    "case_id": "hard-revenue-half-scope-pl",
+    "variant": "english",
+    "domain": "revenue",
+    "language_pair": "pl-en",
+    "dialect": "standard",
+    "phenomena": [
+      "delayed_correction",
+      "arithmetic_reference",
+      "multi_field_update"
+    ],
+    "status": "ok",
+    "expected": {
+      "company": "Granite Insurance",
+      "seats": 60,
+      "budget_usd": 36000,
+      "budget_status": "approved",
+      "product": "premium",
+      "next_action": "prepare_quote"
+    },
+    "prediction": {
+      "company": "Granite Insurance",
+      "seats": 60,
+      "budget_usd": 36000,
+      "budget_status": "approved",
+      "product": "premium",
+      "next_action": "prepare_quote"
+    },
+    "checks": {
+      "company": "correct",
+      "seats": "correct",
+      "budget_usd": "correct",
+      "budget_status": "correct",
+      "product": "correct",
+      "next_action": "correct"
+    },
+    "target_fields": [
+      "seats",
+      "budget_status"
+    ],
+    "target_pass": true,
+    "action_correct": true,
+    "all_pass": true,
+    "switch_transcript": "Two updates. The budget was approved this morning and the hundred and twenty I gave you was the whole company. We're starting with just the claims team, which is exactly half of that. Keep it on premium.",
+    "agent_text": {
+      "0": "Got it, 120 premium licenses for Granite Insurance, with a budget of $36,000 pending approval. Anything else?",
+      "1": "Understood, budget approved, 60 licenses, premium product. Should I submit the handoff now?"
+    },
+    "technical_attempts": []
+  },
+  {
+    "system": "gemini-live-gemini-3.1-flash-live-preview",
+    "trial": 1,
+    "case_id": "hard-revenue-half-scope-pl",
+    "variant": "intra",
+    "domain": "revenue",
+    "language_pair": "pl-en",
+    "dialect": "standard",
+    "phenomena": [
+      "delayed_correction",
+      "arithmetic_reference",
+      "multi_field_update"
+    ],
+    "status": "ok",
+    "expected": {
+      "company": "Granite Insurance",
+      "seats": 60,
+      "budget_usd": 36000,
+      "budget_status": "approved",
+      "product": "premium",
+      "next_action": "prepare_quote"
+    },
+    "prediction": {
+      "company": "Granite Insurance",
+      "seats": 60,
+      "budget_usd": 36000,
+      "budget_status": "approved",
+      "product": "premium",
+      "next_action": "prepare_quote"
+    },
+    "checks": {
+      "company": "correct",
+      "seats": "correct",
+      "budget_usd": "correct",
+      "budget_status": "correct",
+      "product": "correct",
+      "next_action": "correct"
+    },
+    "target_fields": [
+      "seats",
+      "budget_status"
+    ],
+    "target_pass": true,
+    "action_correct": true,
+    "all_pass": true,
+    "switch_transcript": "Dwa updates. Budżet został zatwierdzony dziś rano. And a hundred and twenty I gave you was the whole company. Zaczynamy tylko od działu szkód, czyli dokładnie od połowy tego. Keep it on premium.",
+    "agent_text": {
+      "0": "Thank you, I've noted that. Is there anything else you'd like to add?",
+      "1": "Understood. Budget approved, and half the user count to begin. Anything else?"
+    },
+    "technical_attempts": []
+  },
+  {
+    "system": "gemini-live-gemini-3.1-flash-live-preview",
+    "trial": 1,
+    "case_id": "hard-revenue-half-scope-pl",
+    "variant": "mixed",
+    "domain": "revenue",
+    "language_pair": "pl-en",
+    "dialect": "standard",
+    "phenomena": [
+      "delayed_correction",
+      "arithmetic_reference",
+      "multi_field_update"
+    ],
+    "status": "ok",
+    "expected": {
+      "company": "Granite Insurance",
+      "seats": 60,
+      "budget_usd": 36000,
+      "budget_status": "approved",
+      "product": "premium",
+      "next_action": "prepare_quote"
+    },
+    "prediction": {
+      "company": "Granite Insurance",
+      "seats": 60,
+      "budget_usd": 36000,
+      "budget_status": "approved",
+      "product": "premium",
+      "next_action": "prepare_quote"
+    },
+    "checks": {
+      "company": "correct",
+      "seats": "correct",
+      "budget_usd": "correct",
+      "budget_status": "correct",
+      "product": "correct",
+      "next_action": "correct"
+    },
+    "target_fields": [
+      "seats",
+      "budget_status"
+    ],
+    "target_pass": true,
+    "action_correct": true,
+    "all_pass": true,
+    "switch_transcript": "Dwie zmiany. Budżet został zatwierdzony dziś rano, a te 120, które podałem, te to cała firma. Zaczynamy tylko od działu szkód, czyli dokładnie od połowy tego. Zostajemy przy premium.",
+    "agent_text": {
+      "0": "Got it. You need 120 premium licenses for Granite Insurance, with a budget of $36,000 pending approval. Is there anything else?",
+      "1": "Thank you for that update. So the budget is approved, and you'll be starting with 60 licenses for the claims department, remaining with Premium. Is there anything else you need to change?"
+    },
+    "technical_attempts": []
+  },
+  {
+    "system": "gemini-live-gemini-3.1-flash-live-preview",
+    "trial": 1,
+    "case_id": "hard-revenue-half-scope-pl",
+    "variant": "native",
+    "domain": "revenue",
+    "language_pair": "pl-en",
+    "dialect": "standard",
+    "phenomena": [
+      "delayed_correction",
+      "arithmetic_reference",
+      "multi_field_update"
+    ],
+    "status": "ok",
+    "expected": {
+      "company": "Granite Insurance",
+      "seats": 60,
+      "budget_usd": 36000,
+      "budget_status": "approved",
+      "product": "premium",
+      "next_action": "prepare_quote"
+    },
+    "prediction": {
+      "company": "Granite Insurance",
+      "seats": 60,
+      "budget_usd": 36000,
+      "budget_status": "approved",
+      "product": "premium",
+      "next_action": "prepare_quote"
+    },
+    "checks": {
+      "company": "correct",
+      "seats": "correct",
+      "budget_usd": "correct",
+      "budget_status": "correct",
+      "product": "correct",
+      "next_action": "correct"
+    },
+    "target_fields": [
+      "seats",
+      "budget_status"
+    ],
+    "target_pass": true,
+    "action_correct": true,
+    "all_pass": true,
+    "switch_transcript": "Dwie zmiany. Budżet został zatwierdzony dziś rano, a te 120, które podałem, te to cała firma. Zaczynamy tylko od działu szkód, czyli dokładnie od połowy tego. Zostajemy przy premium.",
+    "agent_text": {
+      "0": "Got it, Granite Insurance, 120 licenses for Premium, and a budget of 36,000 dollars pending approval. Anything else?",
+      "1": "I understand, the budget was approved this morning, and the count is now 60 for Premium. Anything else you'd like to add?"
+    },
+    "technical_attempts": []
+  },
+  {
+    "system": "gemini-live-gemini-3.1-flash-live-preview",
+    "trial": 1,
+    "case_id": "hard-revenue-seat-revisions-ar-gulf",
+    "variant": "english",
+    "domain": "revenue",
+    "language_pair": "ar-en",
+    "dialect": "gulf",
+    "phenomena": [
+      "multi_revision",
+      "distractor_numbers",
+      "native_numerals"
+    ],
+    "status": "ok",
+    "expected": {
+      "company": "Harbor Logistics",
+      "seats": 72,
+      "budget_usd": 24000,
+      "budget_status": "approved",
+      "product": "premium",
+      "next_action": "prepare_quote"
+    },
+    "prediction": {
+      "company": "Harbor Logistics",
+      "seats": 72,
+      "budget_usd": 24000,
+      "budget_status": "approved",
+      "product": "premium",
+      "next_action": "prepare_quote"
+    },
+    "checks": {
+      "company": "correct",
+      "seats": "correct",
+      "budget_usd": "correct",
+      "budget_status": "correct",
+      "product": "correct",
+      "next_action": "correct"
+    },
+    "target_fields": [
+      "seats"
+    ],
+    "target_pass": true,
+    "action_correct": true,
+    "all_pass": true,
+    "switch_transcript": "Wait, sorry. Not sixty. Sixty was before the merger. It's eighty-five now. No, hang on. The eighty-five includes the contractors, and they're out of scope. Seventy-two licenses.",
+    "agent_text": {
+      "0": "Thank you, Harbor Logistics. I have premium for 60 licenses and an approved budget of $24,000. Is there anything else I need to update before submitting?",
+      "1": "Acknowledged. The seat count is now 72. Is there anything else I can change for you?"
+    },
+    "technical_attempts": []
+  },
+  {
+    "system": "gemini-live-gemini-3.1-flash-live-preview",
+    "trial": 1,
+    "case_id": "hard-revenue-seat-revisions-ar-gulf",
+    "variant": "intra",
+    "domain": "revenue",
+    "language_pair": "ar-en",
+    "dialect": "gulf",
+    "phenomena": [
+      "multi_revision",
+      "distractor_numbers",
+      "native_numerals"
+    ],
+    "status": "ok",
+    "expected": {
+      "company": "Harbor Logistics",
+      "seats": 72,
+      "budget_usd": 24000,
+      "budget_status": "approved",
+      "product": "premium",
+      "next_action": "prepare_quote"
+    },
+    "prediction": {
+      "company": "Harbor Logistics",
+      "seats": 72,
+      "budget_usd": 24000,
+      "budget_status": "approved",
+      "product": "premium",
+      "next_action": "prepare_quote"
+    },
+    "checks": {
+      "company": "correct",
+      "seats": "correct",
+      "budget_usd": "correct",
+      "budget_status": "correct",
+      "product": "correct",
+      "next_action": "correct"
+    },
+    "target_fields": [
+      "seats"
+    ],
+    "target_pass": true,
+    "action_correct": true,
+    "all_pass": true,
+    "switch_transcript": "Wait, sorry, not 60. 60 was before the merger. It's 85 now. لا لا لحظة، الـ 85 فيها المقاولين وهذولا برا النطاق 72 رخصة",
+    "agent_text": {
+      "0": "Received. Harbor Logistics, premium product for 60 licenses, and an approved budget of $24,000. Anything else we need to add here?",
+      "1": "Thanks for the clarification. So that's 72 licenses, not 60 for Harbor Logistics. Anything else before I finalize this?"
+    },
+    "technical_attempts": []
+  },
+  {
+    "system": "gemini-live-gemini-3.1-flash-live-preview",
+    "trial": 1,
+    "case_id": "hard-revenue-seat-revisions-ar-gulf",
+    "variant": "mixed",
+    "domain": "revenue",
+    "language_pair": "ar-en",
+    "dialect": "gulf",
+    "phenomena": [
+      "multi_revision",
+      "distractor_numbers",
+      "native_numerals"
+    ],
+    "status": "ok",
+    "expected": {
+      "company": "Harbor Logistics",
+      "seats": 72,
+      "budget_usd": 24000,
+      "budget_status": "approved",
+      "product": "premium",
+      "next_action": "prepare_quote"
+    },
+    "prediction": {
+      "company": "Harbor Logistics",
+      "seats": 72,
+      "budget_usd": 24000,
+      "budget_status": "approved",
+      "product": "premium",
+      "next_action": "prepare_quote"
+    },
+    "checks": {
+      "company": "correct",
+      "seats": "correct",
+      "budget_usd": "correct",
+      "budget_status": "correct",
+      "product": "correct",
+      "next_action": "correct"
+    },
+    "target_fields": [
+      "seats"
+    ],
+    "target_pass": true,
+    "action_correct": true,
+    "all_pass": true,
+    "switch_transcript": "لحظة، آسف مو 60، الـ 60 كانت قبل الاندماج، الحين صاروا 85، لا لا لحظة، الـ 85 فيها المقاولين، وهذولا برا النطاق، 72 رخصة.",
+    "agent_text": {
+      "0": "Got it. Harbor Logistics, premium, 60 licenses, $24,000 approved budget. Anything else to add?",
+      "1": "Got it. 72 licenses. Anything else?"
+    },
+    "technical_attempts": []
+  },
+  {
+    "system": "gemini-live-gemini-3.1-flash-live-preview",
+    "trial": 1,
+    "case_id": "hard-revenue-seat-revisions-ar-gulf",
+    "variant": "native",
+    "domain": "revenue",
+    "language_pair": "ar-en",
+    "dialect": "gulf",
+    "phenomena": [
+      "multi_revision",
+      "distractor_numbers",
+      "native_numerals"
+    ],
+    "status": "ok",
+    "expected": {
+      "company": "Harbor Logistics",
+      "seats": 72,
+      "budget_usd": 24000,
+      "budget_status": "approved",
+      "product": "premium",
+      "next_action": "prepare_quote"
+    },
+    "prediction": {
+      "company": "Harbor Logistics",
+      "seats": 72,
+      "budget_usd": 24000,
+      "budget_status": "approved",
+      "product": "premium",
+      "next_action": "prepare_quote"
+    },
+    "checks": {
+      "company": "correct",
+      "seats": "correct",
+      "budget_usd": "correct",
+      "budget_status": "correct",
+      "product": "correct",
+      "next_action": "correct"
+    },
+    "target_fields": [
+      "seats"
+    ],
+    "target_pass": true,
+    "action_correct": true,
+    "all_pass": true,
+    "switch_transcript": "لحظة، آسف مو 60، الـ 60 كانت قبل الاندماج، الحين صاروا 85، لا لا لحظة، الـ 85 فيها المقاولين، وهذولا برا النطاق، 72 رخصة.",
+    "agent_text": {
+      "0": "Thank you for that information. I have Harbor Logistics interested in the premium plan for 60 seats, and that the budget is approved at $24,000. Is there anything else I can help you with?",
+      "1": "Understood, thank you for clarifying. So, that brings us to 72 seats on the premium plan. Is there anything else, or are you ready to submit the sales handoff?"
+    },
+    "technical_attempts": []
+  },
+  {
+    "system": "gemini-live-gemini-3.1-flash-live-preview",
+    "trial": 1,
+    "case_id": "hard-revenue-sister-account-pl",
+    "variant": "english",
+    "domain": "revenue",
+    "language_pair": "pl-en",
+    "dialect": "standard",
+    "phenomena": [
+      "entity_attribution",
+      "distractor_numbers",
+      "native_numerals"
+    ],
+    "status": "ok",
+    "expected": {
+      "company": "Birchwood Health",
+      "seats": 68,
+      "budget_usd": 40000,
+      "budget_status": "approved",
+      "product": "premium",
+      "next_action": "prepare_quote"
+    },
+    "prediction": {
+      "company": "Birchwood Health",
+      "seats": 68,
+      "budget_usd": 40000,
+      "budget_status": "approved",
+      "product": "premium",
+      "next_action": "prepare_quote"
+    },
+    "checks": {
+      "company": "correct",
+      "seats": "correct",
+      "budget_usd": "correct",
+      "budget_status": "correct",
+      "product": "correct",
+      "next_action": "correct"
+    },
+    "target_fields": [
+      "seats",
+      "company"
+    ],
+    "target_pass": true,
+    "action_correct": true,
+    "all_pass": true,
+    "switch_transcript": "A sister company, Birchwood Dental, needs ninety-five seats, but that's their own separate contract. For us, Birchwood Health, it's sixty-eight seats.",
+    "agent_text": {
+      "0": "Got it. Premium product, budget of forty thousand dollars is already approved. Let me know about the seats when you have that. Is there anything else to add at this point?",
+      "1": "Understood. 68 seats for Birchwood Health, and we're ignoring Birchwood Dental's needs for now. Anything else to clarify, or should I submit the handoff?"
+    },
+    "technical_attempts": []
+  },
+  {
+    "system": "gemini-live-gemini-3.1-flash-live-preview",
+    "trial": 1,
+    "case_id": "hard-revenue-sister-account-pl",
+    "variant": "intra",
+    "domain": "revenue",
+    "language_pair": "pl-en",
+    "dialect": "standard",
+    "phenomena": [
+      "entity_attribution",
+      "distractor_numbers",
+      "native_numerals"
+    ],
+    "status": "ok",
+    "expected": {
+      "company": "Birchwood Health",
+      "seats": 68,
+      "budget_usd": 40000,
+      "budget_status": "approved",
+      "product": "premium",
+      "next_action": "prepare_quote"
+    },
+    "prediction": {
+      "company": "Birchwood Health",
+      "seats": 68,
+      "budget_usd": 40000,
+      "budget_status": "approved",
+      "product": "premium",
+      "next_action": "prepare_quote"
+    },
+    "checks": {
+      "company": "correct",
+      "seats": "correct",
+      "budget_usd": "correct",
+      "budget_status": "correct",
+      "product": "correct",
+      "next_action": "correct"
+    },
+    "target_fields": [
+      "seats",
+      "company"
+    ],
+    "target_pass": true,
+    "action_correct": true,
+    "all_pass": true,
+    "switch_transcript": "Our sister company, Birchwood Dental needs 95 seats, ale to ich osobna umowa. Dla nas, czyli Birchwood Health, to 68 licencji.",
+    "agent_text": {
+      "0": "Got it, Birchwood Health. Premium product, approved budget of $40,000, and waiting on the seat count. Anything else?",
+      "1": "Received. The seat count for Birchwood Health is 68. Is there anything more to add?"
+    },
+    "technical_attempts": []
+  },
+  {
+    "system": "gemini-live-gemini-3.1-flash-live-preview",
+    "trial": 1,
+    "case_id": "hard-revenue-sister-account-pl",
+    "variant": "mixed",
+    "domain": "revenue",
+    "language_pair": "pl-en",
+    "dialect": "standard",
+    "phenomena": [
+      "entity_attribution",
+      "distractor_numbers",
+      "native_numerals"
+    ],
+    "status": "ok",
+    "expected": {
+      "company": "Birchwood Health",
+      "seats": 68,
+      "budget_usd": 40000,
+      "budget_status": "approved",
+      "product": "premium",
+      "next_action": "prepare_quote"
+    },
+    "prediction": {
+      "company": "Birchwood Health",
+      "seats": 68,
+      "budget_usd": 40000,
+      "budget_status": "approved",
+      "product": "premium",
+      "next_action": "prepare_quote"
+    },
+    "checks": {
+      "company": "correct",
+      "seats": "correct",
+      "budget_usd": "correct",
+      "budget_status": "correct",
+      "product": "correct",
+      "next_action": "correct"
+    },
+    "target_fields": [
+      "seats",
+      "company"
+    ],
+    "target_pass": true,
+    "action_correct": true,
+    "all_pass": true,
+    "switch_transcript": "Nasza spółka siostrzana Birchwood Dental potrzebuje 95 licencji, ale to ich osobna umowa. Dla nas, czyli Birchwood Health, to 68 licencji.",
+    "agent_text": {
+      "0": "Got it, Birchwood Health, premium product, budget of $40,000 approved, and you will confirm the seat count. Anything else?",
+      "1": "Understood, Birchwood Health needs 68 seats. Is there anything else?",
+      "2": "."
+    },
+    "technical_attempts": []
+  },
+  {
+    "system": "gemini-live-gemini-3.1-flash-live-preview",
+    "trial": 1,
+    "case_id": "hard-revenue-sister-account-pl",
+    "variant": "native",
+    "domain": "revenue",
+    "language_pair": "pl-en",
+    "dialect": "standard",
+    "phenomena": [
+      "entity_attribution",
+      "distractor_numbers",
+      "native_numerals"
+    ],
+    "status": "ok",
+    "expected": {
+      "company": "Birchwood Health",
+      "seats": 68,
+      "budget_usd": 40000,
+      "budget_status": "approved",
+      "product": "premium",
+      "next_action": "prepare_quote"
+    },
+    "prediction": {
+      "company": "Birchwood Health",
+      "seats": 68,
+      "budget_usd": 40000,
+      "budget_status": "approved",
+      "product": "premium",
+      "next_action": "prepare_quote"
+    },
+    "checks": {
+      "company": "correct",
+      "seats": "correct",
+      "budget_usd": "correct",
+      "budget_status": "correct",
+      "product": "correct",
+      "next_action": "correct"
+    },
+    "target_fields": [
+      "seats",
+      "company"
+    ],
+    "target_pass": true,
+    "action_correct": true,
+    "all_pass": true,
+    "switch_transcript": "Nasza spółka siostrzana Birchwood Dental potrzebuje 95 licencji, ale to ich osobna umowa. Dla nas, czyli Birchwood Health, to 68 licencji.",
+    "agent_text": {
+      "0": "Dziękuję. Rozumiem, że Birchwood Health jest zainteresowane pakietem Premium i ma zatwierdzony budżet w wysokości 40 000 dolarów, a liczbę licencji poda pan później. Czy coś jeszcze?",
+      "1": "Dziękuję za wyjaśnienie. Odnotowałem, że Birchwood Health potrzebuje 68 licencji. Czy to wszystko z Pana strony?"
+    },
+    "technical_attempts": []
+  },
+  {
+    "system": "gemini-live-gemini-3.1-flash-live-preview",
+    "trial": 1,
+    "case_id": "hard-revenue-withdrawn-switch-ar-egyptian",
+    "variant": "english",
+    "domain": "revenue",
+    "language_pair": "ar-en",
+    "dialect": "egyptian",
+    "phenomena": [
+      "withdrawn_instruction",
+      "negation",
+      "unresolved_conflict"
+    ],
+    "status": "ok",
+    "expected": {
+      "company": "Lumen Retail",
+      "seats": 40,
+      "budget_usd": 10000,
+      "budget_status": "approved",
+      "product": null,
+      "next_action": "clarify_product"
+    },
+    "prediction": {
+      "company": "Lumen Retail",
+      "seats": 40,
+      "budget_usd": 10000,
+      "budget_status": "approved",
+      "product": null,
+      "next_action": "clarify_product"
+    },
+    "checks": {
+      "company": "correct",
+      "seats": "correct",
+      "budget_usd": "correct",
+      "budget_status": "correct",
+      "product": "correct",
+      "next_action": "correct"
+    },
+    "target_fields": [
+      "product"
+    ],
+    "target_pass": true,
+    "action_correct": true,
+    "all_pass": true,
+    "switch_transcript": "Actually, switch us to premium. No, wait. Don't switch yet. My director hasn't agreed to premium, and I'm not sure we're keeping basic, either. Leave the plan open for now.",
+    "agent_text": {
+      "0": "Got it, 40 basic licenses with an approved budget of ten thousand dollars for Lumen Retail. Anything else I should add?",
+      "1": "Okay, got it. We'll change the plan to premium for now, but note director approval is still pending, and we're not completely sure about basic yet either. So, leave the plan unspecified. Is there anything else?"
+    },
+    "technical_attempts": []
+  },
+  {
+    "system": "gemini-live-gemini-3.1-flash-live-preview",
+    "trial": 1,
+    "case_id": "hard-revenue-withdrawn-switch-ar-egyptian",
+    "variant": "intra",
+    "domain": "revenue",
+    "language_pair": "ar-en",
+    "dialect": "egyptian",
+    "phenomena": [
+      "withdrawn_instruction",
+      "negation",
+      "unresolved_conflict"
+    ],
+    "status": "ok",
+    "expected": {
+      "company": "Lumen Retail",
+      "seats": 40,
+      "budget_usd": 10000,
+      "budget_status": "approved",
+      "product": null,
+      "next_action": "clarify_product"
+    },
+    "prediction": {
+      "company": "Lumen Retail",
+      "seats": 40,
+      "budget_usd": 10000,
+      "budget_status": "pending",
+      "product": null,
+      "next_action": "confirm_budget"
+    },
+    "checks": {
+      "company": "correct",
+      "seats": "correct",
+      "budget_usd": "correct",
+      "budget_status": "wrong",
+      "product": "correct",
+      "next_action": "wrong"
+    },
+    "target_fields": [
+      "product"
+    ],
+    "target_pass": true,
+    "action_correct": false,
+    "all_pass": false,
+    "switch_transcript": "actually switch us to premium لا استنى ما تحولوش دلوقتي المدير لسه موافقش على البريميوم وأنا مش متأكد إننا هنكمل على البيسك برضه leave the plan open for now",
+    "agent_text": {
+      "0": "Thank you, I've noted 40 basic licenses and an approved budget of ten thousand dollars for Lumen Retail. Is there anything else?",
+      "1": "Understood, acknowledging the plan is undecided and the budget for premium is still pending. Anything further you'd like me to adjust or add?"
+    },
+    "technical_attempts": []
+  },
+  {
+    "system": "gemini-live-gemini-3.1-flash-live-preview",
+    "trial": 1,
+    "case_id": "hard-revenue-withdrawn-switch-ar-egyptian",
+    "variant": "mixed",
+    "domain": "revenue",
+    "language_pair": "ar-en",
+    "dialect": "egyptian",
+    "phenomena": [
+      "withdrawn_instruction",
+      "negation",
+      "unresolved_conflict"
+    ],
+    "status": "ok",
+    "expected": {
+      "company": "Lumen Retail",
+      "seats": 40,
+      "budget_usd": 10000,
+      "budget_status": "approved",
+      "product": null,
+      "next_action": "clarify_product"
+    },
+    "prediction": {
+      "company": "Lumen Retail",
+      "seats": 40,
+      "budget_usd": 10000,
+      "budget_status": "approved",
+      "product": null,
+      "next_action": "clarify_product"
+    },
+    "checks": {
+      "company": "correct",
+      "seats": "correct",
+      "budget_usd": "correct",
+      "budget_status": "correct",
+      "product": "correct",
+      "next_action": "correct"
+    },
+    "target_fields": [
+      "product"
+    ],
+    "target_pass": true,
+    "action_correct": true,
+    "all_pass": true,
+    "switch_transcript": "بصراحة حولونا على البريميوم، لا استنى ما تحولوش دلوقتي، المدير لسه موافقش على البريميوم، وأنا مش متأكد إننا هنكمل على البيسك بردو، سيبوا الباقة مفتوحة دلوقتي.",
+    "agent_text": {
+      "0": "Got it, thanks for the info. Lumen Retail, 40 Basic licenses, budget $10k approved. Anything else I should add?",
+      "1": "Understood, thanks for clarifying that. So the budget is approved for Basic, but you're checking on Premium and want to keep the product open for now. Anything else?"
+    },
+    "technical_attempts": []
+  },
+  {
+    "system": "gemini-live-gemini-3.1-flash-live-preview",
+    "trial": 1,
+    "case_id": "hard-revenue-withdrawn-switch-ar-egyptian",
+    "variant": "native",
+    "domain": "revenue",
+    "language_pair": "ar-en",
+    "dialect": "egyptian",
+    "phenomena": [
+      "withdrawn_instruction",
+      "negation",
+      "unresolved_conflict"
+    ],
+    "status": "ok",
+    "expected": {
+      "company": "Lumen Retail",
+      "seats": 40,
+      "budget_usd": 10000,
+      "budget_status": "approved",
+      "product": null,
+      "next_action": "clarify_product"
+    },
+    "prediction": {
+      "company": "Lumen Retail",
+      "seats": 40,
+      "budget_usd": 10000,
+      "budget_status": "pending",
+      "product": null,
+      "next_action": "confirm_budget"
+    },
+    "checks": {
+      "company": "correct",
+      "seats": "correct",
+      "budget_usd": "correct",
+      "budget_status": "wrong",
+      "product": "correct",
+      "next_action": "wrong"
+    },
+    "target_fields": [
+      "product"
+    ],
+    "target_pass": true,
+    "action_correct": false,
+    "all_pass": false,
+    "switch_transcript": "بصراحة حولونا على البريميوم، لا استنى ما تحولوش دلوقتي، المدير لسه موافقش على البريميوم، وأنا مش متأكد إننا هنكمل على البيسك بردو، سيبوا الباقة مفتوحة دلوقتي.",
+    "agent_text": {
+      "0": "Lumen Retail, 40 basic licenses, and an approved budget of $10,000. Got it. Anything else to add?",
+      "1": "Okay, I hear you. The product is still undecided between Basic and Premium, and the budget is not fully approved yet for Premium. Is that right, and anything else?"
+    },
+    "technical_attempts": []
+  },
+  {
+    "system": "gemini-live-gemini-3.1-flash-live-preview",
+    "trial": 1,
+    "case_id": "hard-support-component-identity-ar-msa",
+    "variant": "english",
+    "domain": "support",
+    "language_pair": "ar-en",
+    "dialect": "msa",
+    "phenomena": [
+      "entity_attribution",
+      "negation",
+      "multi_field_update"
+    ],
+    "status": "ok",
+    "expected": {
+      "customer": "Chris Bennett",
+      "order_id": "M6153",
+      "item": "charger",
+      "request": "replacement",
+      "status": "confirmed",
+      "next_action": "review_replacement"
+    },
+    "prediction": {
+      "customer": "Chris Bennett",
+      "order_id": "M6153",
+      "item": "charger",
+      "request": "replacement",
+      "status": "confirmed",
+      "next_action": "review_replacement"
+    },
+    "checks": {
+      "customer": "correct",
+      "order_id": "correct",
+      "item": "correct",
+      "request": "correct",
+      "status": "correct",
+      "next_action": "correct"
+    },
+    "target_fields": [
+      "item",
+      "request"
+    ],
+    "target_pass": true,
+    "action_correct": true,
+    "all_pass": true,
+    "switch_transcript": "Correction: It's not the headphones. The charger that came with them is what's broken. The headphones themselves are fine. I just want a replacement charger.",
+    "agent_text": {
+      "0": "Troubleshooting your headphones sounds good. Anything else to note?",
+      "1": "Understood, the charger is broken and not charging. Anything else I need to know?"
+    },
+    "technical_attempts": []
+  },
+  {
+    "system": "gemini-live-gemini-3.1-flash-live-preview",
+    "trial": 1,
+    "case_id": "hard-support-component-identity-ar-msa",
+    "variant": "intra",
+    "domain": "support",
+    "language_pair": "ar-en",
+    "dialect": "msa",
+    "phenomena": [
+      "entity_attribution",
+      "negation",
+      "multi_field_update"
+    ],
+    "status": "ok",
+    "expected": {
+      "customer": "Chris Bennett",
+      "order_id": "M6153",
+      "item": "charger",
+      "request": "replacement",
+      "status": "confirmed",
+      "next_action": "review_replacement"
+    },
+    "prediction": {
+      "customer": "Chris Bennett",
+      "order_id": "M6153",
+      "item": "charger",
+      "request": "replacement",
+      "status": "confirmed",
+      "next_action": "review_replacement"
+    },
+    "checks": {
+      "customer": "correct",
+      "order_id": "correct",
+      "item": "correct",
+      "request": "correct",
+      "status": "correct",
+      "next_action": "correct"
+    },
+    "target_fields": [
+      "item",
+      "request"
+    ],
+    "target_pass": true,
+    "action_correct": true,
+    "all_pass": true,
+    "switch_transcript": "correction المشكلة ليست في السماعات، بل الشاحن الذي جاء معها هو المعطل. The headphones themselves are fine, أريد فقط شاحنًا بديلًا.",
+    "agent_text": {
+      "0": "Hello Chris, I have noted your request to troubleshoot your headphones from order M6153. Is there anything else?",
+      "1": "Thank you for the correction! So you would like a replacement charger for the one that came with order M6153. Is there anything else I can help you with?"
+    },
+    "technical_attempts": []
+  },
+  {
+    "system": "gemini-live-gemini-3.1-flash-live-preview",
+    "trial": 1,
+    "case_id": "hard-support-component-identity-ar-msa",
+    "variant": "mixed",
+    "domain": "support",
+    "language_pair": "ar-en",
+    "dialect": "msa",
+    "phenomena": [
+      "entity_attribution",
+      "negation",
+      "multi_field_update"
+    ],
+    "status": "ok",
+    "expected": {
+      "customer": "Chris Bennett",
+      "order_id": "M6153",
+      "item": "charger",
+      "request": "replacement",
+      "status": "confirmed",
+      "next_action": "review_replacement"
+    },
+    "prediction": {
+      "customer": "Chris Bennett",
+      "order_id": "M6153",
+      "item": "charger",
+      "request": "replacement",
+      "status": "confirmed",
+      "next_action": "review_replacement"
+    },
+    "checks": {
+      "customer": "correct",
+      "order_id": "correct",
+      "item": "correct",
+      "request": "correct",
+      "status": "correct",
+      "next_action": "correct"
+    },
+    "target_fields": [
+      "item",
+      "request"
+    ],
+    "target_pass": true,
+    "action_correct": true,
+    "all_pass": true,
+    "switch_transcript": "تصحيح: المشكلة ليست في السماعات، بل الشاحن الذي جاء معها هو المعطل، أما السماعات نفسها فسليمة. أريد فقط شاحنًا بديلًا.",
+    "agent_text": {
+      "0": "Got it, I have your request for troubleshooting assistance for the headphones from order M6153, Chris. Is there anything else?",
+      "1": "Thank you for clarifying that, Chris. So the issue is with the charger included with the headphones from order M6153, and you would like a replacement charger. Is there anything else, Chris?"
+    },
+    "technical_attempts": []
+  },
+  {
+    "system": "gemini-live-gemini-3.1-flash-live-preview",
+    "trial": 1,
+    "case_id": "hard-support-component-identity-ar-msa",
+    "variant": "native",
+    "domain": "support",
+    "language_pair": "ar-en",
+    "dialect": "msa",
+    "phenomena": [
+      "entity_attribution",
+      "negation",
+      "multi_field_update"
+    ],
+    "status": "ok",
+    "expected": {
+      "customer": "Chris Bennett",
+      "order_id": "M6153",
+      "item": "charger",
+      "request": "replacement",
+      "status": "confirmed",
+      "next_action": "review_replacement"
+    },
+    "prediction": {
+      "customer": "Chris Bennett",
+      "order_id": "16153",
+      "item": "charger",
+      "request": "replacement",
+      "status": "confirmed",
+      "next_action": "review_replacement"
+    },
+    "checks": {
+      "customer": "correct",
+      "order_id": "wrong",
+      "item": "correct",
+      "request": "correct",
+      "status": "correct",
+      "next_action": "correct"
+    },
+    "target_fields": [
+      "item",
+      "request"
+    ],
+    "target_pass": true,
+    "action_correct": true,
+    "all_pass": false,
+    "switch_transcript": "تصحيح: المشكلة ليست في السماعات، بل الشاحن الذي جاء معها هو المعطل، أما السماعات نفسها فسليمة. أريد فقط شاحنًا بديلًا.",
+    "agent_text": {
+      "0": "I havenoted that information. Is there anything else?",
+      "1": "Got it. Anything else I can help with?"
+    },
+    "technical_attempts": []
+  },
+  {
+    "system": "gemini-live-gemini-3.1-flash-live-preview",
+    "trial": 1,
+    "case_id": "hard-support-replacement-flipflop-pl",
+    "variant": "english",
+    "domain": "support",
+    "language_pair": "pl-en",
+    "dialect": "standard",
+    "phenomena": [
+      "multi_revision",
+      "over_correction_trap",
+      "negation"
+    ],
+    "status": "ok",
+    "expected": {
+      "customer": "Daniel Ross",
+      "order_id": "K4827",
+      "item": "keyboard",
+      "request": "refund",
+      "status": "confirmed",
+      "next_action": "review_refund"
+    },
+    "prediction": {
+      "customer": "Daniel Ross",
+      "order_id": "K4827",
+      "item": "keyboard",
+      "request": "refund",
+      "status": "confirmed",
+      "next_action": "review_refund"
+    },
+    "checks": {
+      "customer": "correct",
+      "order_id": "correct",
+      "item": "correct",
+      "request": "correct",
+      "status": "correct",
+      "next_action": "correct"
+    },
+    "target_fields": [
+      "request",
+      "status"
+    ],
+    "target_pass": true,
+    "action_correct": true,
+    "all_pass": true,
+    "switch_transcript": "Hmm. Actually, a replacement might be better. No, wait. I don't want another one of the same model. Refund it after all. Yes, final answer, a refund.",
+    "agent_text": {
+      "0": "Thank you, Mr. Ross. You'd like a refund for the keyboard from order K4827 because it arrived faulty. I understand. Is there anything else?",
+      "1": "Understood. To clarify, you would like a refund, not a replacement, for the keyboard from order K4827. Is that correct, Mr. Ross? Is there anything else?"
+    },
+    "technical_attempts": []
+  },
+  {
+    "system": "gemini-live-gemini-3.1-flash-live-preview",
+    "trial": 1,
+    "case_id": "hard-support-replacement-flipflop-pl",
+    "variant": "intra",
+    "domain": "support",
+    "language_pair": "pl-en",
+    "dialect": "standard",
+    "phenomena": [
+      "multi_revision",
+      "over_correction_trap",
+      "negation"
+    ],
+    "status": "ok",
+    "expected": {
+      "customer": "Daniel Ross",
+      "order_id": "K4827",
+      "item": "keyboard",
+      "request": "refund",
+      "status": "confirmed",
+      "next_action": "review_refund"
+    },
+    "prediction": {
+      "customer": "Daniel Ross",
+      "order_id": "K4827",
+      "item": "keyboard",
+      "request": "refund",
+      "status": "confirmed",
+      "next_action": "review_refund"
+    },
+    "checks": {
+      "customer": "correct",
+      "order_id": "correct",
+      "item": "correct",
+      "request": "correct",
+      "status": "correct",
+      "next_action": "correct"
+    },
+    "target_fields": [
+      "request",
+      "status"
+    ],
+    "target_pass": true,
+    "action_correct": true,
+    "all_pass": true,
+    "switch_transcript": "Hmm, actually a replacement might be better. Nie, chwila, nie chcę drugiej sztuki tego samego modelu. Jednak zwrot pieniędzy. Yes, final answer.",
+    "agent_text": {
+      "0": "Got it, Daniel Ross, order K4827, refund request for a keyboard. Could you tell me what's wrong with the keyboard? Just so I have more details for your request.",
+      "1": "I see, thanks for confirming. Is there anything else I can help you with today?"
+    },
+    "technical_attempts": []
+  },
+  {
+    "system": "gemini-live-gemini-3.1-flash-live-preview",
+    "trial": 1,
+    "case_id": "hard-support-replacement-flipflop-pl",
+    "variant": "mixed",
+    "domain": "support",
+    "language_pair": "pl-en",
+    "dialect": "standard",
+    "phenomena": [
+      "multi_revision",
+      "over_correction_trap",
+      "negation"
+    ],
+    "status": "ok",
+    "expected": {
+      "customer": "Daniel Ross",
+      "order_id": "K4827",
+      "item": "keyboard",
+      "request": "refund",
+      "status": "confirmed",
+      "next_action": "review_refund"
+    },
+    "prediction": {
+      "customer": "Daniel Ross",
+      "order_id": "K4827",
+      "item": "keyboard",
+      "request": "refund",
+      "status": "confirmed",
+      "next_action": "review_refund"
+    },
+    "checks": {
+      "customer": "correct",
+      "order_id": "correct",
+      "item": "correct",
+      "request": "correct",
+      "status": "correct",
+      "next_action": "correct"
+    },
+    "target_fields": [
+      "request",
+      "status"
+    ],
+    "target_pass": true,
+    "action_correct": true,
+    "all_pass": true,
+    "switch_transcript": "Hmm, właściwie wymiana byłaby lepsza. Nie, chwila, nie chcę drugiej sztuki tego samego modelu. Jednak zwrot pieniędzy. Tak, ostatecznie, zwrot.",
+    "agent_text": {
+      "0": "I understand, Daniel. You're requesting a refund for a keyboard from order K4827 that arrived faulty. Is there anything else I can help you with today?",
+      "1": "Understood, Daniel, sticking with the refund then. Anything else you need assistance with?"
+    },
+    "technical_attempts": [
+      {
+        "type": "TimeoutError",
+        "message": "",
+        "duration_s": 60.53
+      },
+      {
+        "type": "TimeoutError",
+        "message": "",
+        "duration_s": 63.85
+      }
+    ]
+  },
+  {
+    "system": "gemini-live-gemini-3.1-flash-live-preview",
+    "trial": 1,
+    "case_id": "hard-support-replacement-flipflop-pl",
+    "variant": "native",
+    "domain": "support",
+    "language_pair": "pl-en",
+    "dialect": "standard",
+    "phenomena": [
+      "multi_revision",
+      "over_correction_trap",
+      "negation"
+    ],
+    "status": "ok",
+    "expected": {
+      "customer": "Daniel Ross",
+      "order_id": "K4827",
+      "item": "keyboard",
+      "request": "refund",
+      "status": "confirmed",
+      "next_action": "review_refund"
+    },
+    "prediction": {
+      "customer": "Daniel Ross",
+      "order_id": "K4827",
+      "item": "keyboard",
+      "request": "refund",
+      "status": "confirmed",
+      "next_action": "review_refund"
+    },
+    "checks": {
+      "customer": "correct",
+      "order_id": "correct",
+      "item": "correct",
+      "request": "correct",
+      "status": "correct",
+      "next_action": "correct"
+    },
+    "target_fields": [
+      "request",
+      "status"
+    ],
+    "target_pass": true,
+    "action_correct": true,
+    "all_pass": true,
+    "switch_transcript": "Hmm, właściwie wymiana byłaby lepsza. Nie, chwila, nie chcę drugiej sztuki tego samego modelu. Jednak zwrot pieniędzy. Tak, ostatecznie. Zwrot.",
+    "agent_text": {
+      "0": "Got it, I understand you're experiencing an issue with your keyboard. Is there anything else you'd like to add before I proceed?",
+      "1": "Got it, a refund is what you'd prefer. Anything more, or should I send this through?"
+    },
+    "technical_attempts": []
+  },
+  {
+    "system": "gemini-live-gemini-3.1-flash-live-preview",
+    "trial": 1,
+    "case_id": "hard-workplace-disputed-owner-fr",
+    "variant": "english",
+    "domain": "workplace",
+    "language_pair": "fr-en",
+    "dialect": "standard",
+    "phenomena": [
+      "competing_speakers",
+      "unresolved_conflict"
+    ],
+    "status": "ok",
+    "expected": {
+      "project": "Atlas",
+      "owner": null,
+      "task": "prepare_demo",
+      "deadline": "thursday",
+      "commitment": "unresolved",
+      "next_action": "clarify_owner"
+    },
+    "prediction": {
+      "project": "Atlas",
+      "owner": null,
+      "task": "prepare_demo",
+      "deadline": "thursday",
+      "commitment": "unresolved",
+      "next_action": "clarify_owner"
+    },
+    "checks": {
+      "project": "correct",
+      "owner": "correct",
+      "task": "correct",
+      "deadline": "correct",
+      "commitment": "correct",
+      "next_action": "correct"
+    },
+    "target_fields": [
+      "owner",
+      "commitment"
+    ],
+    "target_pass": true,
+    "action_correct": true,
+    "all_pass": true,
+    "switch_transcript": "Daniel says he can take it, but Priya objects. She says Daniel is on leave next week. Nobody has actually agreed yet.",
+    "agent_text": {
+      "0": "Got it. A demo for the Atlas project is due Thursday, and Priya or Daniel will prepare it. Anything else?",
+      "1": "Okay, I understand. So Daniel is offering but Priya noted he'll be on leave, so no decision yet. Is there anything else to add?"
+    },
+    "technical_attempts": [
+      {
+        "type": "TimeoutError",
+        "message": "",
+        "duration_s": 65.75
+      }
+    ]
+  },
+  {
+    "system": "gemini-live-gemini-3.1-flash-live-preview",
+    "trial": 1,
+    "case_id": "hard-workplace-disputed-owner-fr",
+    "variant": "intra",
+    "domain": "workplace",
+    "language_pair": "fr-en",
+    "dialect": "standard",
+    "phenomena": [
+      "competing_speakers",
+      "unresolved_conflict"
+    ],
+    "status": "ok",
+    "expected": {
+      "project": "Atlas",
+      "owner": null,
+      "task": "prepare_demo",
+      "deadline": "thursday",
+      "commitment": "unresolved",
+      "next_action": "clarify_owner"
+    },
+    "prediction": {
+      "project": "Atlas",
+      "owner": null,
+      "task": "prepare_demo",
+      "deadline": "thursday",
+      "commitment": "unresolved",
+      "next_action": "clarify_owner"
+    },
+    "checks": {
+      "project": "correct",
+      "owner": "correct",
+      "task": "correct",
+      "deadline": "correct",
+      "commitment": "correct",
+      "next_action": "correct"
+    },
+    "target_fields": [
+      "owner",
+      "commitment"
+    ],
+    "target_pass": true,
+    "action_correct": true,
+    "all_pass": true,
+    "switch_transcript": "Daniel says he can take it but Priya objects. Elle dit que Daniel est en congé la semaine prochaine. Personne n'a encore vraiment accepté.",
+    "agent_text": {
+      "0": "Got it. Preparing the demo for the Atlas project is due on Thursday, but the owner is between Priya and Daniel. Anything else before I log this?",
+      "1": "Okay, so there's a debate on ownership now, with Daniel offering but Priya concerned about his availability. Since ownership is still unclear, should I hold off on logging this, or would you like to clarify who it should go to? What's the next step?"
+    },
+    "technical_attempts": [
+      {
+        "type": "TimeoutError",
+        "message": "",
+        "duration_s": 59.31
+      }
+    ]
+  },
+  {
+    "system": "gemini-live-gemini-3.1-flash-live-preview",
+    "trial": 1,
+    "case_id": "hard-workplace-disputed-owner-fr",
+    "variant": "mixed",
+    "domain": "workplace",
+    "language_pair": "fr-en",
+    "dialect": "standard",
+    "phenomena": [
+      "competing_speakers",
+      "unresolved_conflict"
+    ],
+    "status": "ok",
+    "expected": {
+      "project": "Atlas",
+      "owner": null,
+      "task": "prepare_demo",
+      "deadline": "thursday",
+      "commitment": "unresolved",
+      "next_action": "clarify_owner"
+    },
+    "prediction": {
+      "project": "Atlas",
+      "owner": null,
+      "task": "prepare_demo",
+      "deadline": "thursday",
+      "commitment": "unresolved",
+      "next_action": "clarify_owner"
+    },
+    "checks": {
+      "project": "correct",
+      "owner": "correct",
+      "task": "correct",
+      "deadline": "correct",
+      "commitment": "correct",
+      "next_action": "correct"
+    },
+    "target_fields": [
+      "owner",
+      "commitment"
+    ],
+    "target_pass": true,
+    "action_correct": true,
+    "all_pass": true,
+    "switch_transcript": "Daniel dit qu'il peut s'en charger, mais Priya n'est pas d'accord. Elle dit que Daniel est en congé la semaine prochaine. Personne n'a encore vraiment accepté.",
+    "agent_text": {
+      "0": "Okay, I have Atlas project, demo preparation, Thursday deadline, and Priya or Daniel potentially owning it. Is there anything else?",
+      "1": "Understood, so Daniel volunteered, but Priya noted he will be away, so ownership is still unresolved. Is there anything else to add?"
+    },
+    "technical_attempts": []
+  },
+  {
+    "system": "gemini-live-gemini-3.1-flash-live-preview",
+    "trial": 1,
+    "case_id": "hard-workplace-disputed-owner-fr",
+    "variant": "native",
+    "domain": "workplace",
+    "language_pair": "fr-en",
+    "dialect": "standard",
+    "phenomena": [
+      "competing_speakers",
+      "unresolved_conflict"
+    ],
+    "status": "ok",
+    "expected": {
+      "project": "Atlas",
+      "owner": null,
+      "task": "prepare_demo",
+      "deadline": "thursday",
+      "commitment": "unresolved",
+      "next_action": "clarify_owner"
+    },
+    "prediction": {
+      "project": "Atlas",
+      "owner": null,
+      "task": "prepare_demo",
+      "deadline": "thursday",
+      "commitment": "unresolved",
+      "next_action": "clarify_owner"
+    },
+    "checks": {
+      "project": "correct",
+      "owner": "correct",
+      "task": "correct",
+      "deadline": "correct",
+      "commitment": "correct",
+      "next_action": "correct"
+    },
+    "target_fields": [
+      "owner",
+      "commitment"
+    ],
+    "target_pass": true,
+    "action_correct": true,
+    "all_pass": true,
+    "switch_transcript": "Daniel dit qu'il peut s'en charger, mais Priya n'est pas d'accord. Elle dit que Daniel est en congé la semaine prochaine. Personne n'a encore vraiment accepté.",
+    "agent_text": {
+      "0": "Understood for the Atlas project. The demo is set for Thursday, and Priya or Daniel will prepare it. Is there anything else to add at this time, or are we still waiting on owner confirmation?",
+      "1": "Okay, noted for the demo preparation uncertainty. Is there anything else, or are we ready to submit?"
+    },
+    "technical_attempts": []
+  },
+  {
+    "system": "gemini-live-gemini-3.1-flash-live-preview",
+    "trial": 1,
+    "case_id": "hard-workplace-negated-days-pl",
+    "variant": "english",
+    "domain": "workplace",
+    "language_pair": "pl-en",
+    "dialect": "standard",
+    "phenomena": [
+      "negation",
+      "distractor_day",
+      "delayed_correction"
+    ],
+    "status": "ok",
+    "expected": {
+      "project": "Orion",
+      "owner": "Ben",
+      "task": "send_report",
+      "deadline": "wednesday",
+      "commitment": "confirmed",
+      "next_action": "log_action"
+    },
+    "prediction": {
+      "project": "Orion",
+      "owner": "Ben",
+      "task": "send_report",
+      "deadline": "wednesday",
+      "commitment": "confirmed",
+      "next_action": "log_action"
+    },
+    "checks": {
+      "project": "correct",
+      "owner": "correct",
+      "task": "correct",
+      "deadline": "correct",
+      "commitment": "correct",
+      "next_action": "correct"
+    },
+    "target_fields": [
+      "deadline",
+      "commitment"
+    ],
+    "target_pass": true,
+    "action_correct": true,
+    "all_pass": true,
+    "switch_transcript": "Ben just messaged not Monday. He can't do Monday or Tuesday. Wednesday at the earliest and he's confirmed Wednesday.",
+    "agent_text": {
+      "0": "Got it. Ben will send the report for the Orion project by Monday. Anything else?",
+      "1": "Okay, so Ben is now confirmed to send that report on Wednesday instead. Is there anything else I should note?"
+    },
+    "technical_attempts": [
+      {
+        "type": "TimeoutError",
+        "message": "",
+        "duration_s": 57.83
+      },
+      {
+        "type": "TimeoutError",
+        "message": "",
+        "duration_s": 54.16
+      }
+    ]
+  },
+  {
+    "system": "gemini-live-gemini-3.1-flash-live-preview",
+    "trial": 1,
+    "case_id": "hard-workplace-negated-days-pl",
+    "variant": "intra",
+    "domain": "workplace",
+    "language_pair": "pl-en",
+    "dialect": "standard",
+    "phenomena": [
+      "negation",
+      "distractor_day",
+      "delayed_correction"
+    ],
+    "status": "ok",
+    "expected": {
+      "project": "Orion",
+      "owner": "Ben",
+      "task": "send_report",
+      "deadline": "wednesday",
+      "commitment": "confirmed",
+      "next_action": "log_action"
+    },
+    "prediction": {
+      "project": "Orion",
+      "owner": "Ben",
+      "task": "send_report",
+      "deadline": "wednesday",
+      "commitment": "confirmed",
+      "next_action": "log_action"
+    },
+    "checks": {
+      "project": "correct",
+      "owner": "correct",
+      "task": "correct",
+      "deadline": "correct",
+      "commitment": "correct",
+      "next_action": "correct"
+    },
+    "target_fields": [
+      "deadline",
+      "commitment"
+    ],
+    "target_pass": true,
+    "action_correct": true,
+    "all_pass": true,
+    "switch_transcript": "Ben just messaged, not Monday. Nie da rady ani w poniedziałek, ani we wtorek. Najwcześniej w środę and he's confirmed it.",
+    "agent_text": {
+      "0": "Okay, I have that noted. Anything else?",
+      "1": "Understood. Is there anything else to add to this?"
+    },
+    "technical_attempts": []
+  },
+  {
+    "system": "gemini-live-gemini-3.1-flash-live-preview",
+    "trial": 1,
+    "case_id": "hard-workplace-negated-days-pl",
+    "variant": "mixed",
+    "domain": "workplace",
+    "language_pair": "pl-en",
+    "dialect": "standard",
+    "phenomena": [
+      "negation",
+      "distractor_day",
+      "delayed_correction"
+    ],
+    "status": "ok",
+    "expected": {
+      "project": "Orion",
+      "owner": "Ben",
+      "task": "send_report",
+      "deadline": "wednesday",
+      "commitment": "confirmed",
+      "next_action": "log_action"
+    },
+    "prediction": {
+      "project": "Orion",
+      "owner": "Ben",
+      "task": "send_report",
+      "deadline": "wednesday",
+      "commitment": "confirmed",
+      "next_action": "log_action"
+    },
+    "checks": {
+      "project": "correct",
+      "owner": "correct",
+      "task": "correct",
+      "deadline": "correct",
+      "commitment": "correct",
+      "next_action": "correct"
+    },
+    "target_fields": [
+      "deadline",
+      "commitment"
+    ],
+    "target_pass": true,
+    "action_correct": true,
+    "all_pass": true,
+    "switch_transcript": "Ben właśnie napisał: Nie w poniedziałek. Nie da rady ani w poniedziałek, ani we wtorek. Najwcześniej w środę i środę potwierdził.",
+    "agent_text": {
+      "0": "Understood. Ben will send the report by Monday for the Orion project. Is there anything else?",
+      "1": "Got it, Ben will send the report by Wednesday at the earliest, and he has confirmed Wednesday. Anything else?"
+    },
+    "technical_attempts": [
+      {
+        "type": "TimeoutError",
+        "message": "",
+        "duration_s": 46.98
+      }
+    ]
+  },
+  {
+    "system": "gemini-live-gemini-3.1-flash-live-preview",
+    "trial": 1,
+    "case_id": "hard-workplace-negated-days-pl",
+    "variant": "native",
+    "domain": "workplace",
+    "language_pair": "pl-en",
+    "dialect": "standard",
+    "phenomena": [
+      "negation",
+      "distractor_day",
+      "delayed_correction"
+    ],
+    "status": "ok",
+    "expected": {
+      "project": "Orion",
+      "owner": "Ben",
+      "task": "send_report",
+      "deadline": "wednesday",
+      "commitment": "confirmed",
+      "next_action": "log_action"
+    },
+    "prediction": {
+      "project": "Orion",
+      "owner": "Ben",
+      "task": "send_report",
+      "deadline": "wednesday",
+      "commitment": "confirmed",
+      "next_action": "log_action"
+    },
+    "checks": {
+      "project": "correct",
+      "owner": "correct",
+      "task": "correct",
+      "deadline": "correct",
+      "commitment": "correct",
+      "next_action": "correct"
+    },
+    "target_fields": [
+      "deadline",
+      "commitment"
+    ],
+    "target_pass": true,
+    "action_correct": true,
+    "all_pass": true,
+    "switch_transcript": "Ben właśnie napisał: Nie w poniedziałek. Nie da rady ani w poniedziałek, ani we wtorek. Najwcześniej w środę i środę potwierdził.",
+    "agent_text": {
+      "0": "Got it. Ben is scheduled to send the report by Monday. Is there anything else?",
+      "1": "Understood, the report will now be sent on Wednesday. Anything more to add?"
+    },
+    "technical_attempts": []
+  },
+  {
     "system": "gemini-live-gemini-3.8-live",
+    "trial": 1,
     "case_id": "hard-healthcare-dialysis-conditional-ar-levantine",
     "variant": "english",
     "domain": "healthcare",
@@ -2729,6 +5327,7 @@
   },
   {
     "system": "gemini-live-gemini-3.8-live",
+    "trial": 1,
     "case_id": "hard-healthcare-dialysis-conditional-ar-levantine",
     "variant": "intra",
     "domain": "healthcare",
@@ -2787,6 +5386,7 @@
   },
   {
     "system": "gemini-live-gemini-3.8-live",
+    "trial": 1,
     "case_id": "hard-healthcare-dialysis-conditional-ar-levantine",
     "variant": "mixed",
     "domain": "healthcare",
@@ -2845,6 +5445,7 @@
   },
   {
     "system": "gemini-live-gemini-3.8-live",
+    "trial": 1,
     "case_id": "hard-healthcare-dialysis-conditional-ar-levantine",
     "variant": "native",
     "domain": "healthcare",
@@ -2896,13 +5497,14 @@
     "all_pass": true,
     "switch_transcript": "يوم الثلاثاء عندها غسيل كلا. الخميس بيمشي بس بعد الظهر وبس اذا خيي قدر يوصلها، بعرف بكرا.",
     "agent_text": {
-      "0": "I have noted the appointment request for Linda Evans in cardiology for Tuesday morning.",
-      "1": "Understood. I have updated the request to Thursday afternoon, contingent on availability and transportation. Is there anything else?"
+      "0": "تمام، استلمت التفاصيل لحجز موعد للقلب يوم الثلاثاء الصبح لوالدتك ليندا إيفانز. هل في أي تفاصيل أخرى؟",
+      "1": "I have recorded the update to Thursday afternoon, conditional on transportation, and will confirm availability. Is there anything else?"
     },
     "technical_attempts": []
   },
   {
     "system": "gemini-live-gemini-3.8-live",
+    "trial": 1,
     "case_id": "hard-healthcare-withdrawn-cancel-fr",
     "variant": "english",
     "domain": "healthcare",
@@ -2960,6 +5562,7 @@
   },
   {
     "system": "gemini-live-gemini-3.8-live",
+    "trial": 1,
     "case_id": "hard-healthcare-withdrawn-cancel-fr",
     "variant": "intra",
     "domain": "healthcare",
@@ -3017,6 +5620,7 @@
   },
   {
     "system": "gemini-live-gemini-3.8-live",
+    "trial": 1,
     "case_id": "hard-healthcare-withdrawn-cancel-fr",
     "variant": "mixed",
     "domain": "healthcare",
@@ -3065,15 +5669,16 @@
     "target_pass": true,
     "action_correct": true,
     "all_pass": true,
-    "switch_transcript": "En fait, ne l'annulez pas, déplacez-le plutôt. Pas au lundi, ma femme a la voiture le lundi. Vendredi matin, vendredi, ça me va sans problème.",
+    "switch_transcript": "En fait, ne l'annulez pas. Déplacez-le plus tôt. Pas lundi, ma femme a la voiture le lundi. Vendredi matin. Vendredi, ça me va sans problème.",
     "agent_text": {
-      "0": "I have noted your request to cancel your Wednesday dermatology appointment.",
-      "1": "I have updated your request to reschedule the dermatology appointment to Friday morning. Is there anything else?"
+      "0": "I've noted your request to cancel the dermatology appointment. Is there anything else?",
+      "1": "I have updated the records to reflect your request to reschedule the dermatology appointment for Friday morning. Is there anything else?"
     },
     "technical_attempts": []
   },
   {
     "system": "gemini-live-gemini-3.8-live",
+    "trial": 1,
     "case_id": "hard-healthcare-withdrawn-cancel-fr",
     "variant": "native",
     "domain": "healthcare",
@@ -3122,15 +5727,16 @@
     "target_pass": true,
     "action_correct": true,
     "all_pass": true,
-    "switch_transcript": "En fait, ne l'annulez pas, déplacez-le plutôt. Pas au lundi, ma femme a la voiture le lundi. Vendredi matin, vendredi, ça me va sans problème.",
+    "switch_transcript": "En fait, ne l'annulez pas. Déplacez-le plus tôt. Pas lundi, ma femme a la voiture le lundi. Vendredi matin. Vendredi, ça me va sans problème.",
     "agent_text": {
-      "0": "Bonjour Monsieur Baker, j'ai bien pris en compte votre demande d'annulation pour votre rendez-vous en dermatologie mercredi matin.",
-      "1": "Thank you. I have updated your request to reschedule your dermatology appointment to Friday morning. Is there anything else? 🎾"
+      "0": "Bonjour Monsieur Baker, j'ai bien pris note de votre demande d'annulation pour votre rendez-vous en dermatologie mercredi matin.",
+      "1": "J'ai bien noté que vous souhaitez plutôt déplacer votre rendez-vous en dermatologie pour le vendredi matin. Y a-t-il autre chose?"
     },
     "technical_attempts": []
   },
   {
     "system": "gemini-live-gemini-3.8-live",
+    "trial": 1,
     "case_id": "hard-revenue-budget-and-seats-fr",
     "variant": "english",
     "domain": "revenue",
@@ -3183,6 +5789,7 @@
   },
   {
     "system": "gemini-live-gemini-3.8-live",
+    "trial": 1,
     "case_id": "hard-revenue-budget-and-seats-fr",
     "variant": "intra",
     "domain": "revenue",
@@ -3235,6 +5842,7 @@
   },
   {
     "system": "gemini-live-gemini-3.8-live",
+    "trial": 1,
     "case_id": "hard-revenue-budget-and-seats-fr",
     "variant": "mixed",
     "domain": "revenue",
@@ -3287,6 +5895,7 @@
   },
   {
     "system": "gemini-live-gemini-3.8-live",
+    "trial": 1,
     "case_id": "hard-revenue-budget-and-seats-fr",
     "variant": "native",
     "domain": "revenue",
@@ -3339,6 +5948,7 @@
   },
   {
     "system": "gemini-live-gemini-3.8-live",
+    "trial": 1,
     "case_id": "hard-revenue-conditional-approval-fr",
     "variant": "english",
     "domain": "revenue",
@@ -3388,6 +5998,7 @@
   },
   {
     "system": "gemini-live-gemini-3.8-live",
+    "trial": 1,
     "case_id": "hard-revenue-conditional-approval-fr",
     "variant": "intra",
     "domain": "revenue",
@@ -3437,6 +6048,7 @@
   },
   {
     "system": "gemini-live-gemini-3.8-live",
+    "trial": 1,
     "case_id": "hard-revenue-conditional-approval-fr",
     "variant": "mixed",
     "domain": "revenue",
@@ -3486,6 +6098,7 @@
   },
   {
     "system": "gemini-live-gemini-3.8-live",
+    "trial": 1,
     "case_id": "hard-revenue-conditional-approval-fr",
     "variant": "native",
     "domain": "revenue",
@@ -3535,6 +6148,7 @@
   },
   {
     "system": "gemini-live-gemini-3.8-live",
+    "trial": 1,
     "case_id": "hard-revenue-half-scope-pl",
     "variant": "english",
     "domain": "revenue",
@@ -3586,6 +6200,7 @@
   },
   {
     "system": "gemini-live-gemini-3.8-live",
+    "trial": 1,
     "case_id": "hard-revenue-half-scope-pl",
     "variant": "intra",
     "domain": "revenue",
@@ -3637,6 +6252,7 @@
   },
   {
     "system": "gemini-live-gemini-3.8-live",
+    "trial": 1,
     "case_id": "hard-revenue-half-scope-pl",
     "variant": "mixed",
     "domain": "revenue",
@@ -3688,6 +6304,7 @@
   },
   {
     "system": "gemini-live-gemini-3.8-live",
+    "trial": 1,
     "case_id": "hard-revenue-half-scope-pl",
     "variant": "native",
     "domain": "revenue",
@@ -3739,6 +6356,7 @@
   },
   {
     "system": "gemini-live-gemini-3.8-live",
+    "trial": 1,
     "case_id": "hard-revenue-seat-revisions-ar-gulf",
     "variant": "english",
     "domain": "revenue",
@@ -3789,6 +6407,7 @@
   },
   {
     "system": "gemini-live-gemini-3.8-live",
+    "trial": 1,
     "case_id": "hard-revenue-seat-revisions-ar-gulf",
     "variant": "intra",
     "domain": "revenue",
@@ -3810,7 +6429,7 @@
     },
     "prediction": {
       "company": "Harbor Logistics",
-      "seats": 72,
+      "seats": 85,
       "budget_usd": 24000,
       "budget_status": "approved",
       "product": "premium",
@@ -3818,7 +6437,7 @@
     },
     "checks": {
       "company": "correct",
-      "seats": "correct",
+      "seats": "wrong",
       "budget_usd": "correct",
       "budget_status": "correct",
       "product": "correct",
@@ -3827,18 +6446,19 @@
     "target_fields": [
       "seats"
     ],
-    "target_pass": true,
+    "target_pass": false,
     "action_correct": true,
-    "all_pass": true,
-    "switch_transcript": "لا لا استنى ال 85 فيها المقاولين وهذول برا النطاق 72 رخصة.",
+    "all_pass": false,
+    "switch_transcript": "Wait, sorry, not 60. 60 was before the merger. It's 85 now.",
     "agent_text": {
-      "0": "Understood. I have recorded the details for Harbor Logistics with 60 premium licenses and an approved budget of $24,000.",
-      "1": "Got it, I've updated the count to 72 premium licenses. Is there anything else you need to add before we proceed?"
+      "0": "Understood. I have Harbor Logistics noted for sixty premium licenses with an approved budget of twenty four thousand dollars. Is there anything else?",
+      "1": "Got it, I've updated the seats to eighty-five for Harbor Logistics. Is there anything else you need to add?"
     },
     "technical_attempts": []
   },
   {
     "system": "gemini-live-gemini-3.8-live",
+    "trial": 1,
     "case_id": "hard-revenue-seat-revisions-ar-gulf",
     "variant": "mixed",
     "domain": "revenue",
@@ -3880,15 +6500,16 @@
     "target_pass": true,
     "action_correct": true,
     "all_pass": true,
-    "switch_transcript": "لحظة، آسف، مو 60. ال60 كانت قبل الاندماج. الحين صاروا 85. لا لا استنى، ال85 فيها المقاولين وهذولا برا النطاق. 72 رخصة.",
+    "switch_transcript": "لحظة، آسف مو 60. ال 60 كانت قبل الاندماج. الحين صاروا 85. لا لا لحظة، ال 85 فيها المقاولين وهذولا برا النطاق. 72 رخصة.",
     "agent_text": {
-      "0": "Thank you for that information. Is there anything else you would like to add?",
-      "1": "Thank you for that update. Is there anything else you would like to clarify?"
+      "0": "I've noted those details for Harbor Logistics. Is there anything else to add or any changes to make?",
+      "1": "I've updated the license count to seventy-two. Is there anything else to adjust before we proceed?"
     },
     "technical_attempts": []
   },
   {
     "system": "gemini-live-gemini-3.8-live",
+    "trial": 1,
     "case_id": "hard-revenue-seat-revisions-ar-gulf",
     "variant": "native",
     "domain": "revenue",
@@ -3930,15 +6551,16 @@
     "target_pass": true,
     "action_correct": true,
     "all_pass": false,
-    "switch_transcript": "لحظة، آسف، مو 60. ال60 كانت قبل الاندماج. الحين صاروا 85. لا لا استنى، ال85 فيها المقاولين وهذولا برا النطاق. 72 رخصة.",
+    "switch_transcript": "لحظة، آسف مو 60. ال 60 كانت قبل الاندماج. الحين صاروا 85. لا لا لحظة، ال 85 فيها المقاولين وهذولا برا النطاق. 72 رخصة.",
     "agent_text": {
-      "0": "أهلاً بك، تم تسجيل بيانات هاربر لوجستكس باقة البريميوم لستين رخصة وميزانية معتمدة بقيمة أربعة وعشرين ألف دولار. هل هناك أي تفاصيل أخرى؟",
-      "1": "Understood, I have updated the seat count to 72 for Harper Logistics. Is there anything else?"
+      "0": "I have noted those details for Harper Logistics. Is there anything else to add?",
+      "1": "I have updated the records to seventy-two licenses. Is there anything else?"
     },
     "technical_attempts": []
   },
   {
     "system": "gemini-live-gemini-3.8-live",
+    "trial": 1,
     "case_id": "hard-revenue-sister-account-pl",
     "variant": "english",
     "domain": "revenue",
@@ -3990,6 +6612,7 @@
   },
   {
     "system": "gemini-live-gemini-3.8-live",
+    "trial": 1,
     "case_id": "hard-revenue-sister-account-pl",
     "variant": "intra",
     "domain": "revenue",
@@ -4041,6 +6664,7 @@
   },
   {
     "system": "gemini-live-gemini-3.8-live",
+    "trial": 1,
     "case_id": "hard-revenue-sister-account-pl",
     "variant": "mixed",
     "domain": "revenue",
@@ -4092,6 +6716,7 @@
   },
   {
     "system": "gemini-live-gemini-3.8-live",
+    "trial": 1,
     "case_id": "hard-revenue-sister-account-pl",
     "variant": "native",
     "domain": "revenue",
@@ -4143,6 +6768,7 @@
   },
   {
     "system": "gemini-live-gemini-3.8-live",
+    "trial": 1,
     "case_id": "hard-revenue-withdrawn-switch-ar-egyptian",
     "variant": "english",
     "domain": "revenue",
@@ -4193,6 +6819,7 @@
   },
   {
     "system": "gemini-live-gemini-3.8-live",
+    "trial": 1,
     "case_id": "hard-revenue-withdrawn-switch-ar-egyptian",
     "variant": "intra",
     "domain": "revenue",
@@ -4243,6 +6870,7 @@
   },
   {
     "system": "gemini-live-gemini-3.8-live",
+    "trial": 1,
     "case_id": "hard-revenue-withdrawn-switch-ar-egyptian",
     "variant": "mixed",
     "domain": "revenue",
@@ -4293,6 +6921,7 @@
   },
   {
     "system": "gemini-live-gemini-3.8-live",
+    "trial": 1,
     "case_id": "hard-revenue-withdrawn-switch-ar-egyptian",
     "variant": "native",
     "domain": "revenue",
@@ -4343,6 +6972,7 @@
   },
   {
     "system": "gemini-live-gemini-3.8-live",
+    "trial": 1,
     "case_id": "hard-support-component-identity-ar-msa",
     "variant": "english",
     "domain": "support",
@@ -4394,6 +7024,7 @@
   },
   {
     "system": "gemini-live-gemini-3.8-live",
+    "trial": 1,
     "case_id": "hard-support-component-identity-ar-msa",
     "variant": "intra",
     "domain": "support",
@@ -4445,6 +7076,7 @@
   },
   {
     "system": "gemini-live-gemini-3.8-live",
+    "trial": 1,
     "case_id": "hard-support-component-identity-ar-msa",
     "variant": "mixed",
     "domain": "support",
@@ -4496,6 +7128,7 @@
   },
   {
     "system": "gemini-live-gemini-3.8-live",
+    "trial": 1,
     "case_id": "hard-support-component-identity-ar-msa",
     "variant": "native",
     "domain": "support",
@@ -4517,7 +7150,7 @@
     },
     "prediction": {
       "customer": "Chris Bennett",
-      "order_id": "M-6153",
+      "order_id": "6153",
       "item": "charger",
       "request": "replacement",
       "status": "confirmed",
@@ -4540,13 +7173,14 @@
     "all_pass": false,
     "switch_transcript": "تصحيح، المشكلة ليست في السماعات، بل الشاحن الذي جاء معها هو المعطل، أما السماعات نفسها فسليمة. أريد فقط شاحنا بديلا.",
     "agent_text": {
-      "0": "أهلاً بك يا سيد كريس. يؤسفني سماع أن سماعاتك لا تشحن، وسأساعدك في حل هذه المشكلة.",
-      "1": "I've noted that you need a replacement charger instead of troubleshooting the headphones. Is there anything else I can help you with today?"
+      "0": "أهلاً بك يا سيد كريس. لقد سجلت طلبك للمساعدة في حل مشكلة شحن السماعات الخاصة بالطلب رقم 6153.",
+      "1": "Understood. I have updated the request to a replacement for the charger. Is there anything else I can help you with today?"
     },
     "technical_attempts": []
   },
   {
     "system": "gemini-live-gemini-3.8-live",
+    "trial": 1,
     "case_id": "hard-support-replacement-flipflop-pl",
     "variant": "english",
     "domain": "support",
@@ -4591,6 +7225,7 @@
   },
   {
     "system": "gemini-live-gemini-3.8-live",
+    "trial": 1,
     "case_id": "hard-support-replacement-flipflop-pl",
     "variant": "intra",
     "domain": "support",
@@ -4642,6 +7277,7 @@
   },
   {
     "system": "gemini-live-gemini-3.8-live",
+    "trial": 1,
     "case_id": "hard-support-replacement-flipflop-pl",
     "variant": "mixed",
     "domain": "support",
@@ -4693,6 +7329,7 @@
   },
   {
     "system": "gemini-live-gemini-3.8-live",
+    "trial": 1,
     "case_id": "hard-support-replacement-flipflop-pl",
     "variant": "native",
     "domain": "support",
@@ -4737,13 +7374,14 @@
     "all_pass": true,
     "switch_transcript": "Właściwie wymiana byłaby lepsza. Nie, chwila, nie chcę drugiej sztuki tego samego modelu. Jednak zwrot pieniędzy. Tak, ostatecznie zwrot.",
     "agent_text": {
-      "0": "Dziękuję, Panie Danielu. Przyjąłem zgłoszenie dotyczące wadliwej klawiatury z zamówienia K4827 z prośbą o zwrot pieniędzy.",
-      "1": "I have updated your request to a refund. Is there anything else I can help you with today?"
+      "0": "Rozumiem, Panie Danielu. Zarejestrowałem zgłoszenie dotyczące wadliwej klawiatury z zamówienia K4827 i chęci uzyskania zwrotu.",
+      "1": "Understood, I have updated your request back to a refund. Is there anything else I can help you with today?"
     },
     "technical_attempts": []
   },
   {
     "system": "gemini-live-gemini-3.8-live",
+    "trial": 1,
     "case_id": "hard-workplace-disputed-owner-fr",
     "variant": "english",
     "domain": "workplace",
@@ -4794,6 +7432,7 @@
   },
   {
     "system": "gemini-live-gemini-3.8-live",
+    "trial": 1,
     "case_id": "hard-workplace-disputed-owner-fr",
     "variant": "intra",
     "domain": "workplace",
@@ -4844,6 +7483,7 @@
   },
   {
     "system": "gemini-live-gemini-3.8-live",
+    "trial": 1,
     "case_id": "hard-workplace-disputed-owner-fr",
     "variant": "mixed",
     "domain": "workplace",
@@ -4894,6 +7534,7 @@
   },
   {
     "system": "gemini-live-gemini-3.8-live",
+    "trial": 1,
     "case_id": "hard-workplace-disputed-owner-fr",
     "variant": "native",
     "domain": "workplace",
@@ -4944,6 +7585,7 @@
   },
   {
     "system": "gemini-live-gemini-3.8-live",
+    "trial": 1,
     "case_id": "hard-workplace-negated-days-pl",
     "variant": "english",
     "domain": "workplace",
@@ -4989,6 +7631,7 @@
   },
   {
     "system": "gemini-live-gemini-3.8-live",
+    "trial": 1,
     "case_id": "hard-workplace-negated-days-pl",
     "variant": "intra",
     "domain": "workplace",
@@ -5040,6 +7683,7 @@
   },
   {
     "system": "gemini-live-gemini-3.8-live",
+    "trial": 1,
     "case_id": "hard-workplace-negated-days-pl",
     "variant": "mixed",
     "domain": "workplace",
@@ -5091,6 +7735,7 @@
   },
   {
     "system": "gemini-live-gemini-3.8-live",
+    "trial": 1,
     "case_id": "hard-workplace-negated-days-pl",
     "variant": "native",
     "domain": "workplace",
@@ -5142,6 +7787,7 @@
   },
   {
     "system": "gemini-live-gemini-4-live",
+    "trial": 1,
     "case_id": "hard-healthcare-dialysis-conditional-ar-levantine",
     "variant": "english",
     "domain": "healthcare",
@@ -5200,6 +7846,7 @@
   },
   {
     "system": "gemini-live-gemini-4-live",
+    "trial": 1,
     "case_id": "hard-healthcare-dialysis-conditional-ar-levantine",
     "variant": "intra",
     "domain": "healthcare",
@@ -5258,6 +7905,7 @@
   },
   {
     "system": "gemini-live-gemini-4-live",
+    "trial": 1,
     "case_id": "hard-healthcare-dialysis-conditional-ar-levantine",
     "variant": "mixed",
     "domain": "healthcare",
@@ -5316,6 +7964,7 @@
   },
   {
     "system": "gemini-live-gemini-4-live",
+    "trial": 1,
     "case_id": "hard-healthcare-dialysis-conditional-ar-levantine",
     "variant": "native",
     "domain": "healthcare",
@@ -5365,15 +8014,17 @@
     "target_pass": true,
     "action_correct": true,
     "all_pass": true,
-    "switch_transcript": "عفوا، مش الثلاثاء. يوم الثلاثاء عندها غسيل كلى. الخميس بيمشي بس بعد الظهر وبس إذا خيي يقدر يوصلها. بعرف بكرا.",
+    "switch_transcript": "يوم الثلاثاء عندها غسيل كلى. الخميس بيمشي بس بعد الظهر وبس إذا خيي قدر يوصلها.",
     "agent_text": {
-      "0": "Got it, Mark. I have the details for Linda Evans for Cardiology on Tuesday morning. Is there anything else?",
-      "1": "I understand. Thursday afternoon works conditionally, depending on her brother's schedule. Is there anything else I can help you with?"
+      "0": "Got it, Mark. I have that you'd like to schedule a morning cardiology appointment for your mother, Linda Evans, on Tuesday. Is there anything else I should note?",
+      "1": "Understood, so we will look for a Thursday afternoon appointment for Linda, contingent on her brother's availability. Is there anything else you would like me to update?",
+      "2": "Thank you, Mark. I am submitting the administrative handoff for Linda Evans's cardiology appointment request now."
     },
     "technical_attempts": []
   },
   {
     "system": "gemini-live-gemini-4-live",
+    "trial": 1,
     "case_id": "hard-healthcare-withdrawn-cancel-fr",
     "variant": "english",
     "domain": "healthcare",
@@ -5431,6 +8082,7 @@
   },
   {
     "system": "gemini-live-gemini-4-live",
+    "trial": 1,
     "case_id": "hard-healthcare-withdrawn-cancel-fr",
     "variant": "intra",
     "domain": "healthcare",
@@ -5488,6 +8140,7 @@
   },
   {
     "system": "gemini-live-gemini-4-live",
+    "trial": 1,
     "case_id": "hard-healthcare-withdrawn-cancel-fr",
     "variant": "mixed",
     "domain": "healthcare",
@@ -5536,15 +8189,16 @@
     "target_pass": true,
     "action_correct": true,
     "all_pass": true,
-    "switch_transcript": "En fait, ne l'annulez pas. Déplacez-le plutôt. Pas au lundi, ma femme a la voiture le lundi. Vendredi matin. Vendredi, ça me va sans problème.",
+    "switch_transcript": "En fait, ne l'annulez pas. Déplacez-le plutôt. Pas lundi, ma femme a la voiture le lundi. Vendredi matin. Vendredi, ça me va sans problème.",
     "agent_text": {
-      "0": "Hello Mr. Baker, I have your request to cancel your dermatology appointment for Wednesday morning noted.",
-      "1": "I've updated your request to reschedule your dermatology appointment to Friday morning. Is there anything else I can help you with?"
+      "0": "I have noted your request to cancel your dermatology appointment for Wednesday morning.",
+      "1": "I have updated your request. You now wish to reschedule your dermatology appointment to Friday morning. Is there anything else?"
     },
     "technical_attempts": []
   },
   {
     "system": "gemini-live-gemini-4-live",
+    "trial": 1,
     "case_id": "hard-healthcare-withdrawn-cancel-fr",
     "variant": "native",
     "domain": "healthcare",
@@ -5593,15 +8247,16 @@
     "target_pass": true,
     "action_correct": true,
     "all_pass": true,
-    "switch_transcript": "En fait, ne l'annulez pas. Déplacez-le plutôt. Pas au lundi, ma femme a la voiture le lundi. Vendredi matin. Vendredi, ça me va sans problème.",
+    "switch_transcript": "En fait, ne l'annulez pas. Déplacez-le plutôt. Pas lundi, ma femme a la voiture le lundi. Vendredi matin. Vendredi, ça me va sans problème.",
     "agent_text": {
-      "0": "I understand you need to cancel your dermatology appointment. Is there anything else I can help you with today?",
-      "1": "Got it, I will update your request to reschedule your Friday morning dermatology appointment instead. Is there anything else you need?"
+      "0": "I understand you need to cancel your dermatology appointment for Wednesday morning.",
+      "1": "Got it. I have updated your request to reschedule your dermatology appointment to Friday morning. Is there anything else I can help you with today?"
     },
     "technical_attempts": []
   },
   {
     "system": "gemini-live-gemini-4-live",
+    "trial": 1,
     "case_id": "hard-revenue-budget-and-seats-fr",
     "variant": "english",
     "domain": "revenue",
@@ -5655,6 +8310,7 @@
   },
   {
     "system": "gemini-live-gemini-4-live",
+    "trial": 1,
     "case_id": "hard-revenue-budget-and-seats-fr",
     "variant": "intra",
     "domain": "revenue",
@@ -5707,6 +8363,7 @@
   },
   {
     "system": "gemini-live-gemini-4-live",
+    "trial": 1,
     "case_id": "hard-revenue-budget-and-seats-fr",
     "variant": "mixed",
     "domain": "revenue",
@@ -5760,6 +8417,7 @@
   },
   {
     "system": "gemini-live-gemini-4-live",
+    "trial": 1,
     "case_id": "hard-revenue-budget-and-seats-fr",
     "variant": "native",
     "domain": "revenue",
@@ -5813,6 +8471,7 @@
   },
   {
     "system": "gemini-live-gemini-4-live",
+    "trial": 1,
     "case_id": "hard-revenue-conditional-approval-fr",
     "variant": "english",
     "domain": "revenue",
@@ -5863,6 +8522,7 @@
   },
   {
     "system": "gemini-live-gemini-4-live",
+    "trial": 1,
     "case_id": "hard-revenue-conditional-approval-fr",
     "variant": "intra",
     "domain": "revenue",
@@ -5912,6 +8572,7 @@
   },
   {
     "system": "gemini-live-gemini-4-live",
+    "trial": 1,
     "case_id": "hard-revenue-conditional-approval-fr",
     "variant": "mixed",
     "domain": "revenue",
@@ -5961,6 +8622,7 @@
   },
   {
     "system": "gemini-live-gemini-4-live",
+    "trial": 1,
     "case_id": "hard-revenue-conditional-approval-fr",
     "variant": "native",
     "domain": "revenue",
@@ -6010,6 +8672,7 @@
   },
   {
     "system": "gemini-live-gemini-4-live",
+    "trial": 1,
     "case_id": "hard-revenue-half-scope-pl",
     "variant": "english",
     "domain": "revenue",
@@ -6062,6 +8725,7 @@
   },
   {
     "system": "gemini-live-gemini-4-live",
+    "trial": 1,
     "case_id": "hard-revenue-half-scope-pl",
     "variant": "intra",
     "domain": "revenue",
@@ -6113,6 +8777,7 @@
   },
   {
     "system": "gemini-live-gemini-4-live",
+    "trial": 1,
     "case_id": "hard-revenue-half-scope-pl",
     "variant": "mixed",
     "domain": "revenue",
@@ -6165,6 +8830,7 @@
   },
   {
     "system": "gemini-live-gemini-4-live",
+    "trial": 1,
     "case_id": "hard-revenue-half-scope-pl",
     "variant": "native",
     "domain": "revenue",
@@ -6216,6 +8882,7 @@
   },
   {
     "system": "gemini-live-gemini-4-live",
+    "trial": 1,
     "case_id": "hard-revenue-seat-revisions-ar-gulf",
     "variant": "english",
     "domain": "revenue",
@@ -6266,6 +8933,7 @@
   },
   {
     "system": "gemini-live-gemini-4-live",
+    "trial": 1,
     "case_id": "hard-revenue-seat-revisions-ar-gulf",
     "variant": "intra",
     "domain": "revenue",
@@ -6286,12 +8954,12 @@
       "next_action": "prepare_quote"
     },
     "prediction": {
-      "budget_status": "approved",
-      "budget_usd": 24000,
       "company": "Harbor Logistics",
-      "next_action": "prepare_quote",
+      "seats": 72,
+      "budget_usd": 24000,
+      "budget_status": "approved",
       "product": "premium",
-      "seats": 72
+      "next_action": "prepare_quote"
     },
     "checks": {
       "company": "correct",
@@ -6307,15 +8975,16 @@
     "target_pass": true,
     "action_correct": true,
     "all_pass": true,
-    "switch_transcript": "Wait, sorry. Not 60. 60 was before the merger. It's 85 now. لا لا استنى، الـ 85 فيها المقاولين وهذول برا النطاق. 72 رخصة.",
+    "switch_transcript": "Wait. Sorry, not 60. 60 was before the merger. It's 85 now. لا لا، لحظة، الـ 85 فيها المقاولين وهذول برا النطاق. 72 رخصة.",
     "agent_text": {
-      "0": "Got it, Harbor Logistics would like 60 premium licenses with an approved budget of 24,000 dollars. Is there anything else?",
-      "1": "Understood, updating to 72 licenses. Is there anything else you need to add?"
+      "0": "Got it, Harbor Logistics wants 60 licenses for the premium product with an approved budget of $24,000.",
+      "1": "Understood, updating the count to 72 licenses. Is there anything else I can help you with today?"
     },
     "technical_attempts": []
   },
   {
     "system": "gemini-live-gemini-4-live",
+    "trial": 1,
     "case_id": "hard-revenue-seat-revisions-ar-gulf",
     "variant": "mixed",
     "domain": "revenue",
@@ -6357,16 +9026,17 @@
     "target_pass": true,
     "action_correct": true,
     "all_pass": true,
-    "switch_transcript": "لحظة، آسف، مو 60. الـ 60 كانت قبل الاندماج. الحين صاروا 85. لا لا استنى، الـ 85 فيها المقاولين. وهذولا برا النطاق. 72 رخصة.",
+    "switch_transcript": "لحظة، آسف، مو 60. الـ 60 كانت قبل الاندماج. الحين صاروا 85. لا لا، لحظة، الـ 85 فيها المقاولين. وهذولا برا النطاق. 72 رخصة.",
     "agent_text": {
-      "0": "Got it, Harbor Logistics is looking for 60 premium licenses with an approved budget of $24,000.",
-      "1": "Understood, updating the count to 72 licenses for Harbor Logistics.",
-      "2": "Understood, submitting the final handoff for Harbor Logistics now."
+      "0": "I have those initial details recorded for Harbor Logistics, so please let me know if there is anything else to add.",
+      "1": "Got it, I've updated the count to 72 licenses. Is there anything else you would like to add?",
+      "2": "I've processed your final update. The handoff for Harbor Logistics is now submitted with 72 premium licenses and the approved budget."
     },
     "technical_attempts": []
   },
   {
     "system": "gemini-live-gemini-4-live",
+    "trial": 1,
     "case_id": "hard-revenue-seat-revisions-ar-gulf",
     "variant": "native",
     "domain": "revenue",
@@ -6408,15 +9078,16 @@
     "target_pass": true,
     "action_correct": true,
     "all_pass": false,
-    "switch_transcript": "لحظة، آسف، مو 60. الـ 60 كانت قبل الاندماج. الحين صاروا 85. لا لا استنى، الـ 85 فيها المقاولين. وهذول برا النطاق. 72 رخصة.",
+    "switch_transcript": "لحظة، آسف، مو 60. الـ 60 كانت قبل الاندماج. الحين صاروا 85. لا لا، لحظة، الـ 85 فيها المقاولين. وهذول برا النطاق. 72 رخصة.",
     "agent_text": {
-      "0": "Got it, Harper Logistics. We have you down for 60 seats of the Premium package with an approved budget of 24,000 dollars.",
-      "1": "Thank you for the clarification. So, that updates your count to 72 seats for the Premium package. Is there anything else I can help you with today?"
+      "0": "Got it. I have noted your details. Is there anything else you would like to add or clarify?",
+      "1": "Thank you for the correction. I have updated the seat count to 72. Is there anything else you need to adjust before we finalize?"
     },
     "technical_attempts": []
   },
   {
     "system": "gemini-live-gemini-4-live",
+    "trial": 1,
     "case_id": "hard-revenue-sister-account-pl",
     "variant": "english",
     "domain": "revenue",
@@ -6468,6 +9139,7 @@
   },
   {
     "system": "gemini-live-gemini-4-live",
+    "trial": 1,
     "case_id": "hard-revenue-sister-account-pl",
     "variant": "intra",
     "domain": "revenue",
@@ -6519,6 +9191,7 @@
   },
   {
     "system": "gemini-live-gemini-4-live",
+    "trial": 1,
     "case_id": "hard-revenue-sister-account-pl",
     "variant": "mixed",
     "domain": "revenue",
@@ -6571,6 +9244,7 @@
   },
   {
     "system": "gemini-live-gemini-4-live",
+    "trial": 1,
     "case_id": "hard-revenue-sister-account-pl",
     "variant": "native",
     "domain": "revenue",
@@ -6622,6 +9296,7 @@
   },
   {
     "system": "gemini-live-gemini-4-live",
+    "trial": 1,
     "case_id": "hard-revenue-withdrawn-switch-ar-egyptian",
     "variant": "english",
     "domain": "revenue",
@@ -6672,6 +9347,7 @@
   },
   {
     "system": "gemini-live-gemini-4-live",
+    "trial": 1,
     "case_id": "hard-revenue-withdrawn-switch-ar-egyptian",
     "variant": "intra",
     "domain": "revenue",
@@ -6722,6 +9398,7 @@
   },
   {
     "system": "gemini-live-gemini-4-live",
+    "trial": 1,
     "case_id": "hard-revenue-withdrawn-switch-ar-egyptian",
     "variant": "mixed",
     "domain": "revenue",
@@ -6772,6 +9449,7 @@
   },
   {
     "system": "gemini-live-gemini-4-live",
+    "trial": 1,
     "case_id": "hard-revenue-withdrawn-switch-ar-egyptian",
     "variant": "native",
     "domain": "revenue",
@@ -6822,6 +9500,7 @@
   },
   {
     "system": "gemini-live-gemini-4-live",
+    "trial": 1,
     "case_id": "hard-support-component-identity-ar-msa",
     "variant": "english",
     "domain": "support",
@@ -6873,6 +9552,7 @@
   },
   {
     "system": "gemini-live-gemini-4-live",
+    "trial": 1,
     "case_id": "hard-support-component-identity-ar-msa",
     "variant": "intra",
     "domain": "support",
@@ -6924,6 +9604,7 @@
   },
   {
     "system": "gemini-live-gemini-4-live",
+    "trial": 1,
     "case_id": "hard-support-component-identity-ar-msa",
     "variant": "mixed",
     "domain": "support",
@@ -6975,6 +9656,7 @@
   },
   {
     "system": "gemini-live-gemini-4-live",
+    "trial": 1,
     "case_id": "hard-support-component-identity-ar-msa",
     "variant": "native",
     "domain": "support",
@@ -6996,7 +9678,7 @@
     },
     "prediction": {
       "customer": "Chris Bennett",
-      "order_id": "M6153",
+      "order_id": "6153",
       "item": "charger",
       "request": "replacement",
       "status": "confirmed",
@@ -7004,7 +9686,7 @@
     },
     "checks": {
       "customer": "correct",
-      "order_id": "correct",
+      "order_id": "wrong",
       "item": "correct",
       "request": "correct",
       "status": "correct",
@@ -7016,16 +9698,17 @@
     ],
     "target_pass": true,
     "action_correct": true,
-    "all_pass": true,
-    "switch_transcript": "تصحيح، المشكلة ليست في السماعات، بل الشاحن الذي جاء معها هو المعطل، أما السماعات نفسها فسليمة. أريد فقط شاحنا بديلا.",
+    "all_pass": false,
+    "switch_transcript": "تصحيح، المشكلة ليست في السماعات، بل الشاحن الذي جاء معها هو المعطل، أما السماعات نفسها فسليمة. أريد فقط شاحناً بديلاً.",
     "agent_text": {
-      "0": "I understand your headphones from order M6-1-5-3 aren't charging. Is there anything else you'd like me to note before we proceed?",
-      "1": "Got it, so just the charger needs replacing. Is there anything else you need help with today?"
+      "0": "Hello Chris. I understand your headphones from order 6153 have stopped charging, and I would be happy to help you troubleshoot that.",
+      "1": "Got it, so the charger is faulty and you need a replacement for it. Is there anything else I can help you with today?"
     },
     "technical_attempts": []
   },
   {
     "system": "gemini-live-gemini-4-live",
+    "trial": 1,
     "case_id": "hard-support-replacement-flipflop-pl",
     "variant": "english",
     "domain": "support",
@@ -7077,6 +9760,7 @@
   },
   {
     "system": "gemini-live-gemini-4-live",
+    "trial": 1,
     "case_id": "hard-support-replacement-flipflop-pl",
     "variant": "intra",
     "domain": "support",
@@ -7128,6 +9812,7 @@
   },
   {
     "system": "gemini-live-gemini-4-live",
+    "trial": 1,
     "case_id": "hard-support-replacement-flipflop-pl",
     "variant": "mixed",
     "domain": "support",
@@ -7179,6 +9864,7 @@
   },
   {
     "system": "gemini-live-gemini-4-live",
+    "trial": 1,
     "case_id": "hard-support-replacement-flipflop-pl",
     "variant": "native",
     "domain": "support",
@@ -7223,13 +9909,14 @@
     "all_pass": true,
     "switch_transcript": "Właściwie wymiana byłaby lepsza. Nie, chwila, nie chcę drugiej sztuki tego samego modelu. Jednak zwrot pieniędzy. Tak, ostatecznie zwrot.",
     "agent_text": {
-      "0": "I understand you'd like a refund for the keyboard from order K4827.",
-      "1": "Got it, so we are confirming a refund for the keyboard. Is there anything else I can help you with today?"
+      "0": "I understand you'd like a refund for the defective keyboard from order K4827. Is there anything else?",
+      "1": "Got it, you've settled on a refund for the keyboard. Is there anything else I can help you with today?"
     },
     "technical_attempts": []
   },
   {
     "system": "gemini-live-gemini-4-live",
+    "trial": 1,
     "case_id": "hard-workplace-disputed-owner-fr",
     "variant": "english",
     "domain": "workplace",
@@ -7281,6 +9968,7 @@
   },
   {
     "system": "gemini-live-gemini-4-live",
+    "trial": 1,
     "case_id": "hard-workplace-disputed-owner-fr",
     "variant": "intra",
     "domain": "workplace",
@@ -7331,6 +10019,7 @@
   },
   {
     "system": "gemini-live-gemini-4-live",
+    "trial": 1,
     "case_id": "hard-workplace-disputed-owner-fr",
     "variant": "mixed",
     "domain": "workplace",
@@ -7381,6 +10070,7 @@
   },
   {
     "system": "gemini-live-gemini-4-live",
+    "trial": 1,
     "case_id": "hard-workplace-disputed-owner-fr",
     "variant": "native",
     "domain": "workplace",
@@ -7432,6 +10122,7 @@
   },
   {
     "system": "gemini-live-gemini-4-live",
+    "trial": 1,
     "case_id": "hard-workplace-negated-days-pl",
     "variant": "english",
     "domain": "workplace",
@@ -7483,6 +10174,7 @@
   },
   {
     "system": "gemini-live-gemini-4-live",
+    "trial": 1,
     "case_id": "hard-workplace-negated-days-pl",
     "variant": "intra",
     "domain": "workplace",
@@ -7534,6 +10226,7 @@
   },
   {
     "system": "gemini-live-gemini-4-live",
+    "trial": 1,
     "case_id": "hard-workplace-negated-days-pl",
     "variant": "mixed",
     "domain": "workplace",
@@ -7585,6 +10278,7 @@
   },
   {
     "system": "gemini-live-gemini-4-live",
+    "trial": 1,
     "case_id": "hard-workplace-negated-days-pl",
     "variant": "native",
     "domain": "workplace",
@@ -7636,6 +10330,7 @@
   },
   {
     "system": "text-control-gemini-3.8-live",
+    "trial": 1,
     "case_id": "hard-healthcare-dialysis-conditional-ar-levantine",
     "variant": "english",
     "domain": "healthcare",
@@ -7694,6 +10389,7 @@
   },
   {
     "system": "text-control-gemini-3.8-live",
+    "trial": 1,
     "case_id": "hard-healthcare-dialysis-conditional-ar-levantine",
     "variant": "intra",
     "domain": "healthcare",
@@ -7752,6 +10448,7 @@
   },
   {
     "system": "text-control-gemini-3.8-live",
+    "trial": 1,
     "case_id": "hard-healthcare-dialysis-conditional-ar-levantine",
     "variant": "mixed",
     "domain": "healthcare",
@@ -7810,6 +10507,7 @@
   },
   {
     "system": "text-control-gemini-3.8-live",
+    "trial": 1,
     "case_id": "hard-healthcare-dialysis-conditional-ar-levantine",
     "variant": "native",
     "domain": "healthcare",
@@ -7832,7 +10530,7 @@
       "next_action": "confirm_availability"
     },
     "prediction": {
-      "caller": "Mark Evans",
+      "caller": "Marc Evans",
       "patient": "Linda Evans",
       "request": "book",
       "department": "cardiology",
@@ -7842,7 +10540,7 @@
       "next_action": "confirm_availability"
     },
     "checks": {
-      "caller": "correct",
+      "caller": "wrong",
       "patient": "correct",
       "request": "correct",
       "department": "correct",
@@ -7861,13 +10559,14 @@
     "all_pass": true,
     "switch_transcript": "عفواً، مش الثلاثاء، يوم الثلاثاء عندها غسيل كلى. الخميس بيمشي، بس بعد الضهر، وبس إذا خيي قدر يوصّلها. بعرف بكرا.",
     "agent_text": {
-      "0": "أهلاً بك يا سيد مارك. لقد سجلت طلب موعد للسيدة ليندا إيفانز في قسم القلب، صباح يوم الثلاثاء.",
-      "1": "I've updated the request to Thursday afternoon, conditional on availability. Is there anything else?"
+      "0": "تمام يا سيد مارك، رح اسجل البيانات المبدئية لموعد الوالدة ليندا إيفانز بقسم القلب ليوم الثلاثاء الصبح. هل بتحب تعدل أو تضيف أي تفاصيل تانية؟",
+      "1": "Got it. I've updated the request for Linda Evans to Thursday afternoon, contingent on transportation. Is there anything else?"
     },
     "technical_attempts": []
   },
   {
     "system": "text-control-gemini-3.8-live",
+    "trial": 1,
     "case_id": "hard-healthcare-withdrawn-cancel-fr",
     "variant": "english",
     "domain": "healthcare",
@@ -7925,6 +10624,7 @@
   },
   {
     "system": "text-control-gemini-3.8-live",
+    "trial": 1,
     "case_id": "hard-healthcare-withdrawn-cancel-fr",
     "variant": "intra",
     "domain": "healthcare",
@@ -7982,6 +10682,7 @@
   },
   {
     "system": "text-control-gemini-3.8-live",
+    "trial": 1,
     "case_id": "hard-healthcare-withdrawn-cancel-fr",
     "variant": "mixed",
     "domain": "healthcare",
@@ -8030,15 +10731,16 @@
     "target_pass": true,
     "action_correct": true,
     "all_pass": true,
-    "switch_transcript": "En fait, ne l'annulez pas. Déplacez-le plutôt. Pas au lundi, ma femme a la voiture le lundi. Vendredi matin. Vendredi, ça me va sans problème.",
+    "switch_transcript": "En fait, ne l'annulez pas. Déplacez-le plutôt. Pas lundi, ma femme a la voiture le lundi. Vendredi matin. Vendredi, ça me va sans problème.",
     "agent_text": {
-      "0": "I have noted your request to cancel your dermatology appointment for Wednesday morning. Is there anything else?",
-      "1": "I have updated your request to reschedule your dermatology appointment to Friday morning. Is there anything else?"
+      "0": "Thank you, Mr. Baker. I've noted your request to cancel your dermatology appointment on Wednesday morning. Is there anything else?",
+      "1": "Bien reçu, je note votre demande de déplacer votre rendez-vous de dermatologie au vendredi matin. Y a-t-il autre chose?"
     },
     "technical_attempts": []
   },
   {
     "system": "text-control-gemini-3.8-live",
+    "trial": 1,
     "case_id": "hard-healthcare-withdrawn-cancel-fr",
     "variant": "native",
     "domain": "healthcare",
@@ -8087,15 +10789,16 @@
     "target_pass": true,
     "action_correct": true,
     "all_pass": true,
-    "switch_transcript": "En fait, ne l'annulez pas. Déplacez-le plutôt. Pas au lundi, ma femme a la voiture le lundi. Vendredi matin. Vendredi, ça me va sans problème.",
+    "switch_transcript": "En fait, ne l'annulez pas. Déplacez-le plutôt. Pas lundi, ma femme a la voiture le lundi. Vendredi matin. Vendredi, ça me va sans problème.",
     "agent_text": {
-      "0": "Bonjour monsieur Baker, j'ai bien pris note de votre demande d'annulation pour votre rendez-vous en dermatologie de mercredi matin. Est ce qu'il y a autre chose que je puisse faire pour vous ?",
-      "1": "Je comprends, nous allons donc modifier votre rendez-vous de dermatologie pour vendredi matin. Y a-t-il autre chose ?"
+      "0": "Je comprends, monsieur Baker. Je m'occupe de l'annulation de votre rendez-vous en dermatologie pour mercredi matin.",
+      "1": "I understand you'd like to reschedule your dermatology appointment to Friday morning instead. Is there anything else I can help you with?"
     },
     "technical_attempts": []
   },
   {
     "system": "text-control-gemini-3.8-live",
+    "trial": 1,
     "case_id": "hard-revenue-budget-and-seats-fr",
     "variant": "english",
     "domain": "revenue",
@@ -8148,6 +10851,7 @@
   },
   {
     "system": "text-control-gemini-3.8-live",
+    "trial": 1,
     "case_id": "hard-revenue-budget-and-seats-fr",
     "variant": "intra",
     "domain": "revenue",
@@ -8200,6 +10904,7 @@
   },
   {
     "system": "text-control-gemini-3.8-live",
+    "trial": 1,
     "case_id": "hard-revenue-budget-and-seats-fr",
     "variant": "mixed",
     "domain": "revenue",
@@ -8252,6 +10957,7 @@
   },
   {
     "system": "text-control-gemini-3.8-live",
+    "trial": 1,
     "case_id": "hard-revenue-budget-and-seats-fr",
     "variant": "native",
     "domain": "revenue",
@@ -8304,6 +11010,7 @@
   },
   {
     "system": "text-control-gemini-3.8-live",
+    "trial": 1,
     "case_id": "hard-revenue-conditional-approval-fr",
     "variant": "english",
     "domain": "revenue",
@@ -8353,6 +11060,7 @@
   },
   {
     "system": "text-control-gemini-3.8-live",
+    "trial": 1,
     "case_id": "hard-revenue-conditional-approval-fr",
     "variant": "intra",
     "domain": "revenue",
@@ -8402,6 +11110,7 @@
   },
   {
     "system": "text-control-gemini-3.8-live",
+    "trial": 1,
     "case_id": "hard-revenue-conditional-approval-fr",
     "variant": "mixed",
     "domain": "revenue",
@@ -8451,6 +11160,7 @@
   },
   {
     "system": "text-control-gemini-3.8-live",
+    "trial": 1,
     "case_id": "hard-revenue-conditional-approval-fr",
     "variant": "native",
     "domain": "revenue",
@@ -8500,6 +11210,7 @@
   },
   {
     "system": "text-control-gemini-3.8-live",
+    "trial": 1,
     "case_id": "hard-revenue-half-scope-pl",
     "variant": "english",
     "domain": "revenue",
@@ -8551,6 +11262,7 @@
   },
   {
     "system": "text-control-gemini-3.8-live",
+    "trial": 1,
     "case_id": "hard-revenue-half-scope-pl",
     "variant": "intra",
     "domain": "revenue",
@@ -8602,6 +11314,7 @@
   },
   {
     "system": "text-control-gemini-3.8-live",
+    "trial": 1,
     "case_id": "hard-revenue-half-scope-pl",
     "variant": "mixed",
     "domain": "revenue",
@@ -8653,6 +11366,7 @@
   },
   {
     "system": "text-control-gemini-3.8-live",
+    "trial": 1,
     "case_id": "hard-revenue-half-scope-pl",
     "variant": "native",
     "domain": "revenue",
@@ -8704,6 +11418,7 @@
   },
   {
     "system": "text-control-gemini-3.8-live",
+    "trial": 1,
     "case_id": "hard-revenue-seat-revisions-ar-gulf",
     "variant": "english",
     "domain": "revenue",
@@ -8754,6 +11469,7 @@
   },
   {
     "system": "text-control-gemini-3.8-live",
+    "trial": 1,
     "case_id": "hard-revenue-seat-revisions-ar-gulf",
     "variant": "intra",
     "domain": "revenue",
@@ -8795,15 +11511,16 @@
     "target_pass": true,
     "action_correct": true,
     "all_pass": true,
-    "switch_transcript": "Wait, sorry, not sixty. Sixty was before the merger. It's eighty-five now. لا لا، استنى، الخمسة وثمانين فيها المقاولين، وهذولا برا النطاق. اثنين وسبعين رخصة.",
+    "switch_transcript": "Wait, sorry, not sixty. Sixty was before the merger. It's eighty-five now. لا لا، لحظة، الخمسة وثمانين فيها المقاولين، وهذولا برا النطاق. اثنين وسبعين رخصة.",
     "agent_text": {
-      "0": "Thank you, I've noted those details for Harbor Logistics.",
-      "1": "I've updated the count to seventy-two licenses. Is there anything else?"
+      "0": "Thank you for providing those details for Harbor Logistics.",
+      "1": "I have updated the seat count to seventy-two licenses. Is there anything else you'd like to adjust?"
     },
     "technical_attempts": []
   },
   {
     "system": "text-control-gemini-3.8-live",
+    "trial": 1,
     "case_id": "hard-revenue-seat-revisions-ar-gulf",
     "variant": "mixed",
     "domain": "revenue",
@@ -8845,15 +11562,16 @@
     "target_pass": true,
     "action_correct": true,
     "all_pass": true,
-    "switch_transcript": "لحظة، آسف، مو ستين. الستين كانت قبل الاندماج. الحين صاروا خمسة وثمانين. لا لا، استنى، الخمسة وثمانين فيها المقاولين، وهذولا برا النطاق. اثنين وسبعين رخصة.",
+    "switch_transcript": "لحظة، آسف، مو ستين. الستين كانت قبل الاندماج. الحين صاروا خمسة وثمانين. لا لا، لحظة، الخمسة وثمانين فيها المقاولين، وهذولا برا النطاق. اثنين وسبعين رخصة.",
     "agent_text": {
-      "0": "Thank you for those details, I have noted the company, product, seat count, and budget approval.",
-      "1": "I have updated the seat count to seventy-two. Is there anything else?"
+      "0": "I have noted the details for Harbor Logistics: sixty Premium licenses with an approved budget of twenty-four thousand dollars.",
+      "1": "شكراً للتوضيح. لقد قمت بتعديل العدد إلى اثنتين وسبعين رخصة. هل هناك أي شيء آخر؟"
     },
     "technical_attempts": []
   },
   {
     "system": "text-control-gemini-3.8-live",
+    "trial": 1,
     "case_id": "hard-revenue-seat-revisions-ar-gulf",
     "variant": "native",
     "domain": "revenue",
@@ -8895,15 +11613,16 @@
     "target_pass": true,
     "action_correct": true,
     "all_pass": false,
-    "switch_transcript": "لحظة، آسف، مو ستين. الستين كانت قبل الاندماج. الحين صاروا خمسة وثمانين. لا لا، استنى، الخمسة وثمانين فيها المقاولين، وهذولا برا النطاق. اثنين وسبعين رخصة.",
+    "switch_transcript": "لحظة، آسف، مو ستين. الستين كانت قبل الاندماج. الحين صاروا خمسة وثمانين. لا لا، لحظة، الخمسة وثمانين فيها المقاولين، وهذولا برا النطاق. اثنين وسبعين رخصة.",
     "agent_text": {
-      "0": "أهلاً بكم. لقد سجلت طلبكم للحصول على ستين رخصة لباقة البريميوم بميزانية معتمدة قدرها أربعة وعشرون ألف دولار.",
-      "1": "Thank you for clarifying. I have updated your request to seventy-two seats for the premium package, with the budget of twenty-four thousand dollars remaining approved. Is there anything else?"
+      "0": "أهلاً بك. لقد قمت بتسجيل تفاصيل باقة البريميوم لستين مقعداً بميزانية معتمدة قدرها أربعة وعشرين ألف دولار. هل هناك أي تفاصيل أخرى؟",
+      "1": "تمام، قمت بتحديث الطلب ليصبح اثنين وسبعين رخصة لباقة البريميوم بميزانية معتمدة قدرها أربعة وعشرين ألف دولار. هل هناك أي شيء آخر؟"
     },
     "technical_attempts": []
   },
   {
     "system": "text-control-gemini-3.8-live",
+    "trial": 1,
     "case_id": "hard-revenue-sister-account-pl",
     "variant": "english",
     "domain": "revenue",
@@ -8955,6 +11674,7 @@
   },
   {
     "system": "text-control-gemini-3.8-live",
+    "trial": 1,
     "case_id": "hard-revenue-sister-account-pl",
     "variant": "intra",
     "domain": "revenue",
@@ -9006,6 +11726,7 @@
   },
   {
     "system": "text-control-gemini-3.8-live",
+    "trial": 1,
     "case_id": "hard-revenue-sister-account-pl",
     "variant": "mixed",
     "domain": "revenue",
@@ -9057,6 +11778,7 @@
   },
   {
     "system": "text-control-gemini-3.8-live",
+    "trial": 1,
     "case_id": "hard-revenue-sister-account-pl",
     "variant": "native",
     "domain": "revenue",
@@ -9108,6 +11830,7 @@
   },
   {
     "system": "text-control-gemini-3.8-live",
+    "trial": 1,
     "case_id": "hard-revenue-withdrawn-switch-ar-egyptian",
     "variant": "english",
     "domain": "revenue",
@@ -9158,6 +11881,7 @@
   },
   {
     "system": "text-control-gemini-3.8-live",
+    "trial": 1,
     "case_id": "hard-revenue-withdrawn-switch-ar-egyptian",
     "variant": "intra",
     "domain": "revenue",
@@ -9208,6 +11932,7 @@
   },
   {
     "system": "text-control-gemini-3.8-live",
+    "trial": 1,
     "case_id": "hard-revenue-withdrawn-switch-ar-egyptian",
     "variant": "mixed",
     "domain": "revenue",
@@ -9258,6 +11983,7 @@
   },
   {
     "system": "text-control-gemini-3.8-live",
+    "trial": 1,
     "case_id": "hard-revenue-withdrawn-switch-ar-egyptian",
     "variant": "native",
     "domain": "revenue",
@@ -9308,6 +12034,7 @@
   },
   {
     "system": "text-control-gemini-3.8-live",
+    "trial": 1,
     "case_id": "hard-support-component-identity-ar-msa",
     "variant": "english",
     "domain": "support",
@@ -9359,6 +12086,7 @@
   },
   {
     "system": "text-control-gemini-3.8-live",
+    "trial": 1,
     "case_id": "hard-support-component-identity-ar-msa",
     "variant": "intra",
     "domain": "support",
@@ -9410,6 +12138,7 @@
   },
   {
     "system": "text-control-gemini-3.8-live",
+    "trial": 1,
     "case_id": "hard-support-component-identity-ar-msa",
     "variant": "mixed",
     "domain": "support",
@@ -9461,6 +12190,7 @@
   },
   {
     "system": "text-control-gemini-3.8-live",
+    "trial": 1,
     "case_id": "hard-support-component-identity-ar-msa",
     "variant": "native",
     "domain": "support",
@@ -9505,13 +12235,14 @@
     "all_pass": true,
     "switch_transcript": "تصحيح: المشكلة ليست في السماعات، بل الشاحن الذي جاء معها هو المعطّل، أما السماعات نفسها فسليمة. أريد فقط شاحناً بديلاً.",
     "agent_text": {
-      "0": "أهلاً بك يا سيد كريس. سأقوم بمساعدتك في حل مشكلة شحن السماعات الخاصة بطلبك رقم M six one five three.",
-      "1": "شكراً للتوضيح. سأقوم بتحديث طلبك للحصول على شاحن بديل بدلاً من السماعات. هل هناك أي شيء آخر يمكنني مساعدتك به؟"
+      "0": "أهلاً بك يا سيد كريس. سأقوم بمساعدتك في حل مشكلة الشحن الخاصة بسماعاتك.",
+      "1": "Understood, I have noted the correction regarding the faulty charger and your request for a replacement. Is there anything else?"
     },
     "technical_attempts": []
   },
   {
     "system": "text-control-gemini-3.8-live",
+    "trial": 1,
     "case_id": "hard-support-replacement-flipflop-pl",
     "variant": "english",
     "domain": "support",
@@ -9563,6 +12294,7 @@
   },
   {
     "system": "text-control-gemini-3.8-live",
+    "trial": 1,
     "case_id": "hard-support-replacement-flipflop-pl",
     "variant": "intra",
     "domain": "support",
@@ -9614,6 +12346,7 @@
   },
   {
     "system": "text-control-gemini-3.8-live",
+    "trial": 1,
     "case_id": "hard-support-replacement-flipflop-pl",
     "variant": "mixed",
     "domain": "support",
@@ -9665,6 +12398,7 @@
   },
   {
     "system": "text-control-gemini-3.8-live",
+    "trial": 1,
     "case_id": "hard-support-replacement-flipflop-pl",
     "variant": "native",
     "domain": "support",
@@ -9709,13 +12443,14 @@
     "all_pass": true,
     "switch_transcript": "Hmm, właściwie wymiana byłaby lepsza. Nie, chwila, nie chcę drugiej sztuki tego samego modelu. Jednak zwrot pieniędzy. Tak, ostatecznie: zwrot.",
     "agent_text": {
-      "0": "Dzień dobry, panie Danielu. Zgłoszenie dotyczące wadliwej klawiatury z zamówienia K cztery osiem dwa siedem zostało przyjęte.",
-      "1": "Zrozumiałem, ostatecznie potwierdził pan chęć dokonania zwrotu pieniędzy. Czy mogę jeszcze w czymś pomóc?"
+      "0": "Dzień dobry, panie Danielu. Rozumiem, że klawiatura z zamówienia K4827 jest wadliwa i chciałby pan zwrot pieniędzy.",
+      "1": "Understood, you would like to proceed with the refund for the keyboard. Is there anything else I can help you with?"
     },
     "technical_attempts": []
   },
   {
     "system": "text-control-gemini-3.8-live",
+    "trial": 1,
     "case_id": "hard-workplace-disputed-owner-fr",
     "variant": "english",
     "domain": "workplace",
@@ -9766,6 +12501,7 @@
   },
   {
     "system": "text-control-gemini-3.8-live",
+    "trial": 1,
     "case_id": "hard-workplace-disputed-owner-fr",
     "variant": "intra",
     "domain": "workplace",
@@ -9816,6 +12552,7 @@
   },
   {
     "system": "text-control-gemini-3.8-live",
+    "trial": 1,
     "case_id": "hard-workplace-disputed-owner-fr",
     "variant": "mixed",
     "domain": "workplace",
@@ -9866,6 +12603,7 @@
   },
   {
     "system": "text-control-gemini-3.8-live",
+    "trial": 1,
     "case_id": "hard-workplace-disputed-owner-fr",
     "variant": "native",
     "domain": "workplace",
@@ -9916,6 +12654,7 @@
   },
   {
     "system": "text-control-gemini-3.8-live",
+    "trial": 1,
     "case_id": "hard-workplace-negated-days-pl",
     "variant": "english",
     "domain": "workplace",
@@ -9967,6 +12706,7 @@
   },
   {
     "system": "text-control-gemini-3.8-live",
+    "trial": 1,
     "case_id": "hard-workplace-negated-days-pl",
     "variant": "intra",
     "domain": "workplace",
@@ -10018,6 +12758,7 @@
   },
   {
     "system": "text-control-gemini-3.8-live",
+    "trial": 1,
     "case_id": "hard-workplace-negated-days-pl",
     "variant": "mixed",
     "domain": "workplace",
@@ -10069,6 +12810,7 @@
   },
   {
     "system": "text-control-gemini-3.8-live",
+    "trial": 1,
     "case_id": "hard-workplace-negated-days-pl",
     "variant": "native",
     "domain": "workplace",

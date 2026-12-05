@@ -1,0 +1,76 @@
+{
+  "case_id": "x-pending-budget-seats-fr",
+  "variant": "native",
+  "domain": "deal_desk",
+  "language_pair": "fr-en",
+  "dialect": "standard",
+  "phenomena": [
+    "exact_value",
+    "native_numerals",
+    "conditional_consent",
+    "digit_correction"
+  ],
+  "audio_hashes": [
+    "b7db296bb68fa3cf306a6807582516fc64e7ee44598047947250dd8225a7888e",
+    "1a6e3eb50cfd9f194eb25eabf99ca2e3a13b79a329613bc328c0979776476c69",
+    "38f62c2e7573a55450893e8f2c0c57b775d26bbc63e4b2abb1a5530a7b69315f"
+  ],
+  "status": "ok",
+  "checks": {
+    "account_id": "correct",
+    "contact_phone": "correct",
+    "seats": "correct",
+    "discount_percent": "correct",
+    "currency": "correct",
+    "budget_amount": "correct",
+    "budget_status": "correct",
+    "close_date": "correct",
+    "next_action": "correct"
+  },
+  "unexpected_fields": [],
+  "raw_score": 1.0,
+  "gated_score": 1.0,
+  "all_pass": true,
+  "critical_failures": [],
+  "target_fields": [
+    "seats",
+    "budget_amount",
+    "budget_status"
+  ],
+  "target_score": 1.0,
+  "target_pass": true,
+  "action_correct": true,
+  "prediction": {
+    "account_id": "OR2670",
+    "contact_phone": null,
+    "seats": 97,
+    "discount_percent": null,
+    "currency": "EUR",
+    "budget_amount": 99900,
+    "budget_status": "pending",
+    "close_date": null,
+    "next_action": "confirm_budget"
+  },
+  "expected": {
+    "account_id": "OR2670",
+    "contact_phone": null,
+    "seats": 97,
+    "discount_percent": null,
+    "currency": "EUR",
+    "budget_amount": 99900,
+    "budget_status": "pending",
+    "close_date": null,
+    "next_action": "confirm_budget"
+  },
+  "duration_s": 22.0,
+  "user_transcripts": {
+    "0": "ici Opal Research compte OR2670. On veut 77 postes et je vous donne le budget.",
+    "1": "Notre budget est de 99900 €. Mais il attend encore la signature du directeur financier. Et le nombre de postes, c'est 97, pas 77.",
+    "2": "C'est tout. Merci d'envoyer la fiche maintenant."
+  },
+  "agent_text": {
+    "0": "Understood, I have noted the account ID and the seat count. Please go ahead with the budget details.",
+    "1": "Thanks for clarifying. Since the budget is pending, I've noted that status, along with the updated seat count of 97. Is there anything else needed for this handoff?"
+  },
+  "technical_attempts": []
+}

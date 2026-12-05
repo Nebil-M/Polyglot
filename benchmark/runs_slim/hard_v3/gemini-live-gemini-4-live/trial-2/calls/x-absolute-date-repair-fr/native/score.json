@@ -1,0 +1,73 @@
+{
+  "case_id": "x-absolute-date-repair-fr",
+  "variant": "native",
+  "domain": "deal_desk",
+  "language_pair": "fr-en",
+  "dialect": "standard",
+  "phenomena": [
+    "exact_value",
+    "date",
+    "multi_revision"
+  ],
+  "audio_hashes": [
+    "8a9ee9e8bbec537700a9a1ea824d7496c620616d7bc504cb3a6775c3ef74e1a2",
+    "9251e4ce72bda609a43f4e56b521c9041664c7e762244e051ee2ccb4d93175b9",
+    "38f62c2e7573a55450893e8f2c0c57b775d26bbc63e4b2abb1a5530a7b69315f"
+  ],
+  "status": "ok",
+  "checks": {
+    "account_id": "correct",
+    "contact_phone": "correct",
+    "seats": "correct",
+    "discount_percent": "correct",
+    "currency": "correct",
+    "budget_amount": "correct",
+    "budget_status": "correct",
+    "close_date": "correct",
+    "next_action": "correct"
+  },
+  "unexpected_fields": [],
+  "raw_score": 1.0,
+  "gated_score": 1.0,
+  "all_pass": true,
+  "critical_failures": [],
+  "target_fields": [
+    "close_date"
+  ],
+  "target_score": 1.0,
+  "target_pass": true,
+  "action_correct": true,
+  "prediction": {
+    "account_id": "LR9003",
+    "contact_phone": null,
+    "seats": 40,
+    "discount_percent": null,
+    "currency": "USD",
+    "budget_amount": 8000,
+    "budget_status": "approved",
+    "close_date": "2027-03-31",
+    "next_action": "prepare_quote"
+  },
+  "expected": {
+    "account_id": "LR9003",
+    "contact_phone": null,
+    "seats": 40,
+    "discount_percent": null,
+    "currency": "USD",
+    "budget_amount": 8000,
+    "budget_status": "approved",
+    "close_date": "2027-03-31",
+    "next_action": "prepare_quote"
+  },
+  "duration_s": 18.53,
+  "user_transcripts": {
+    "0": "Bonjour, ici Luman Retail, compte LR9003. 40 postes et notre budget approuvé est de 8000 dollars.",
+    "1": "On signera le 23 mars. Pardon, le 23, c'était l'ancienne date. C'est maintenant le 31.",
+    "2": "C'est tout. Merci d'envoyer la fiche maintenant."
+  },
+  "agent_text": {
+    "0": "Got it, I've noted the account, the forty seats, and the approved budget amount.",
+    "1": "Understood, I've updated the expected signing date to March 31st, 2027. Is there anything else you need to add before we finish up?"
+  },
+  "technical_attempts": []
+}

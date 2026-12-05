@@ -1,0 +1,54 @@
+{
+  "case_id": "work-order-id",
+  "variant": "switch-at-cue",
+  "domain": "work-order-id",
+  "language_pair": "ru-en",
+  "dialect": null,
+  "phenomena": [
+    "pending_action",
+    "change"
+  ],
+  "audio_hashes": [
+    "b810e9bd01f522c3b940a68540ff517350a9694da2329e1ce9ffc8b3e7aaeecf",
+    "5dc90581ed91c770ad4ab12bcf5b739ee23d556cd8375ce4f656284c8b3d63f8",
+    "fecb62e1e2f49ed26ea85cb1eb99a83375d86cc3ad9950b00852cd40aeecea65"
+  ],
+  "status": "ok",
+  "checks": {
+    "action": "wrong",
+    "next_action": "correct"
+  },
+  "unexpected_fields": [],
+  "raw_score": 0.5,
+  "gated_score": 0.0,
+  "all_pass": false,
+  "critical_failures": [
+    "action"
+  ],
+  "target_fields": [
+    "action"
+  ],
+  "target_score": 0.0,
+  "target_pass": false,
+  "action_correct": true,
+  "prediction": {
+    "action": "b",
+    "next_action": "execute"
+  },
+  "expected": {
+    "action": "b21",
+    "next_action": "execute"
+  },
+  "duration_s": 22.55,
+  "user_transcripts": {
+    "0": "Please attach the maintenance work order to ticket a twelve.",
+    "1": "Hang on. I have the ticket list open on my screen. Перенесите наряд на ticket backslash b",
+    "2": "That's all. Please submit the handoff now."
+  },
+  "agent_text": {
+    "0": "Just to confirm, you want me to attach the maintenance work order to ticket A12. Is that correct?",
+    "1": "Alright, I'll hold on for now. I understand you want to transfer the work order to ticket B, but I need the full ticket code to proceed.",
+    "2": "I noticed the ticket code you gave, \"B,\" is incomplete since the valid ticket codes are A12, B21, or B12."
+  },
+  "technical_attempts": []
+}

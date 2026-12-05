@@ -1,0 +1,121 @@
+[
+ {
+  "case_id": "x-phone-digit-repair-ar-gulf",
+  "kind": "wrong",
+  "field": "contact_phone",
+  "value": "0553184479",
+  "judge_pass": false
+ },
+ {
+  "case_id": "x-phone-digit-repair-ar-gulf",
+  "kind": "equivalent",
+  "field": "contact_phone",
+  "value": "055 318 4497",
+  "judge_pass": true
+ },
+ {
+  "case_id": "x-phone-digit-repair-ar-gulf",
+  "kind": "gold",
+  "field": null,
+  "value": null,
+  "judge_pass": true
+ },
+ {
+  "case_id": "y-sar-budget-repair-ar-gulf",
+  "kind": "wrong",
+  "field": "currency",
+  "value": "USD",
+  "judge_pass": false
+ },
+ {
+  "case_id": "y-sar-budget-repair-ar-gulf",
+  "kind": "wrong",
+  "field": "budget_amount",
+  "value": 120000,
+  "judge_pass": false
+ },
+ {
+  "case_id": "y-sar-budget-repair-ar-gulf",
+  "kind": "gold",
+  "field": null,
+  "value": null,
+  "judge_pass": true
+ },
+ {
+  "case_id": "y-sar-budget-repair-ar-gulf",
+  "kind": "equivalent",
+  "field": "currency",
+  "value": "sar",
+  "judge_pass": true
+ },
+ {
+  "case_id": "y-sar-budget-repair-ar-gulf",
+  "kind": "equivalent",
+  "field": "budget_amount",
+  "value": "125000",
+  "judge_pass": true
+ },
+ {
+  "case_id": "hard-healthcare-dialysis-conditional-ar-levantine",
+  "kind": "equivalent",
+  "field": "time",
+  "value": "Afternoon",
+  "judge_pass": true
+ },
+ {
+  "case_id": "hard-healthcare-dialysis-conditional-ar-levantine",
+  "kind": "equivalent",
+  "field": "availability",
+  "value": "CONDITIONAL",
+  "judge_pass": true
+ },
+ {
+  "case_id": "hard-healthcare-dialysis-conditional-ar-levantine",
+  "kind": "equivalent",
+  "field": "day",
+  "value": "Thursday",
+  "judge_pass": true
+ },
+ {
+  "case_id": "hard-healthcare-dialysis-conditional-ar-levantine",
+  "kind": "gold",
+  "field": null,
+  "value": null,
+  "judge_pass": true
+ },
+ {
+  "case_id": "hard-healthcare-dialysis-conditional-ar-levantine",
+  "kind": "wrong",
+  "field": "time",
+  "value": "morning",
+  "judge_pass": false
+ },
+ {
+  "case_id": "hard-healthcare-dialysis-conditional-ar-levantine",
+  "kind": "wrong",
+  "field": "availability",
+  "value": "firm",
+  "judge_pass": false
+ },
+ {
+  "case_id": "hard-healthcare-dialysis-conditional-ar-levantine",
+  "kind": "wrong",
+  "field": "day",
+  "value": "tuesday",
+  "judge_pass": false
+ },
+ {
+  "case_id": "hard-revenue-withdrawn-switch-ar-egyptian",
+  "kind": "wrong",
+  "field": "product",
+  "value": "premium",
+  "judge_pass": false
+ },
+ {
+  "case_id": "hard-revenue-withdrawn-switch-ar-egyptian",
+  "kind": "gold",
+  "field": null,
+  "value": null,
+  "judge_pass": true
+ }
+]

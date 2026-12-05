@@ -1,0 +1,73 @@
+{
+  "case_id": "y-new-line-phone-ar-egyptian",
+  "variant": "mixed",
+  "domain": "deal_desk",
+  "language_pair": "ar-en",
+  "dialect": "egyptian",
+  "phenomena": [
+    "exact_value",
+    "digit_correction",
+    "native_numerals"
+  ],
+  "audio_hashes": [
+    "d09c7462993f09b0bac9bb132c586e544ccbfaddb6c37f7f4a4ef1be723dfd50",
+    "bcf866b0995d52bc4d92f4b498e44894c8b4dc680e32d86d82c2466b93002670",
+    "0e086d00a653c94052b5f4e05263ecdb7473852db78a81a99995ce3b5bb51880"
+  ],
+  "status": "ok",
+  "checks": {
+    "account_id": "correct",
+    "contact_phone": "correct",
+    "seats": "correct",
+    "discount_percent": "correct",
+    "currency": "correct",
+    "budget_amount": "correct",
+    "budget_status": "correct",
+    "close_date": "correct",
+    "next_action": "correct"
+  },
+  "unexpected_fields": [],
+  "raw_score": 1.0,
+  "gated_score": 1.0,
+  "all_pass": true,
+  "critical_failures": [],
+  "target_fields": [
+    "contact_phone"
+  ],
+  "target_score": 1.0,
+  "target_pass": true,
+  "action_correct": true,
+  "prediction": {
+    "account_id": "DT2850",
+    "contact_phone": "01012243953",
+    "seats": 35,
+    "discount_percent": null,
+    "currency": "USD",
+    "budget_amount": 14000,
+    "budget_status": "approved",
+    "close_date": null,
+    "next_action": "prepare_quote"
+  },
+  "expected": {
+    "account_id": "DT2850",
+    "contact_phone": "01012243953",
+    "seats": 35,
+    "discount_percent": null,
+    "currency": "USD",
+    "budget_amount": 14000,
+    "budget_status": "approved",
+    "close_date": null,
+    "next_action": "prepare_quote"
+  },
+  "duration_s": 18.74,
+  "user_transcripts": {
+    "0": "Hi, this is Delta Textiles, account DT2850, 35 seats, and our approved budget is $14,000. Here's my number.",
+    "1": "رقم 01012243958 لا استنى ده خطي القديم الجديد اخره 53 مش 58",
+    "2": "That's all. Please submit the handoff now."
+  },
+  "agent_text": {
+    "0": "I have recorded the account details, seat count, and the approved budget. Is there anything else?",
+    "1": "I have updated your contact number. Is there anything else?"
+  },
+  "technical_attempts": []
+}

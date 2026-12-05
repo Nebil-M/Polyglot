@@ -1,0 +1,76 @@
+{
+  "case_id": "z-account-phone-ar-msa",
+  "variant": "intra",
+  "domain": "deal_desk",
+  "language_pair": "ar-en",
+  "dialect": "msa",
+  "phenomena": [
+    "exact_value",
+    "stacked_values",
+    "multi_revision",
+    "code_switch_multi",
+    "digit_correction"
+  ],
+  "audio_hashes": [
+    "8ca8728ec2c0e11422bde8adb8197fbaefc04eb0f6e3ecedf6e85895e04cd744",
+    "aab75a3fe1d5529b4cacc865a5503e86b318458c0a500fa26ad92c57e5005e0a",
+    "ab2eebf74d0d9cc358b3db2e6693147a18eb0c6357602bbf92493071ff126f69"
+  ],
+  "status": "ok",
+  "checks": {
+    "account_id": "correct",
+    "contact_phone": "correct",
+    "seats": "correct",
+    "discount_percent": "correct",
+    "currency": "correct",
+    "budget_amount": "correct",
+    "budget_status": "correct",
+    "close_date": "correct",
+    "next_action": "correct"
+  },
+  "unexpected_fields": [],
+  "raw_score": 1.0,
+  "gated_score": 1.0,
+  "all_pass": true,
+  "critical_failures": [],
+  "target_fields": [
+    "account_id",
+    "contact_phone"
+  ],
+  "target_score": 1.0,
+  "target_pass": true,
+  "action_correct": true,
+  "prediction": {
+    "account_id": "GH2009",
+    "contact_phone": "0501773682",
+    "seats": 25,
+    "discount_percent": null,
+    "currency": "USD",
+    "budget_amount": 50000,
+    "budget_status": "approved",
+    "close_date": null,
+    "next_action": "prepare_quote"
+  },
+  "expected": {
+    "account_id": "GH2009",
+    "contact_phone": "0501773682",
+    "seats": 25,
+    "discount_percent": null,
+    "currency": "USD",
+    "budget_amount": 50000,
+    "budget_status": "approved",
+    "close_date": null,
+    "next_action": "prepare_quote"
+  },
+  "duration_s": 14.92,
+  "user_transcripts": {
+    "0": "Hello, this is Gulf Horizon Shipping. Twenty-five seats, and an approved budget of fifty thousand dollars. I need to correct our contact details.",
+    "1": "The account is G H اثنان صفر صفر تسعة، وليس اثنان صفر تسعة صفر. The phone is zero five zero, seven seven one, three six eight two. تصحيح: الجزء الأوسط واحد سبعة سبعة، وليس سبعة سبعة واحد.",
+    "2": "That's all. Please submit the handoff now."
+  },
+  "agent_text": {
+    "0": "I've noted twenty-five seats, an approved budget of fifty thousand dollars, and confirmed the budget status. Is there anything else?",
+    "1": "I've recorded the updated account ID and corrected your phone number. Is there anything else?"
+  },
+  "technical_attempts": []
+}

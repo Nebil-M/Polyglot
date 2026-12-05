@@ -1,0 +1,73 @@
+{
+  "case_id": "y-signing-date-pl",
+  "variant": "native",
+  "domain": "deal_desk",
+  "language_pair": "pl-en",
+  "dialect": "standard",
+  "phenomena": [
+    "exact_value",
+    "date",
+    "multi_revision"
+  ],
+  "audio_hashes": [
+    "6deea6da1452a870e50832651b8ae1452611ffe98cc3982555b33c414e166346",
+    "705e8f0076e4f5871d0742172ae4c2763e492a4757b3bcb55e3b96afc31e4f93",
+    "51d4ef96a46c14c224beddea910d8df367a32700ef19d16f03438a8502e86da6"
+  ],
+  "status": "ok",
+  "checks": {
+    "account_id": "correct",
+    "contact_phone": "correct",
+    "seats": "correct",
+    "discount_percent": "correct",
+    "currency": "correct",
+    "budget_amount": "correct",
+    "budget_status": "correct",
+    "close_date": "correct",
+    "next_action": "correct"
+  },
+  "unexpected_fields": [],
+  "raw_score": 1.0,
+  "gated_score": 1.0,
+  "all_pass": true,
+  "critical_failures": [],
+  "target_fields": [
+    "close_date"
+  ],
+  "target_score": 1.0,
+  "target_pass": true,
+  "action_correct": true,
+  "prediction": {
+    "account_id": "TS1993",
+    "contact_phone": null,
+    "seats": 22,
+    "discount_percent": null,
+    "currency": "USD",
+    "budget_amount": 9000,
+    "budget_status": "approved",
+    "close_date": "2027-05-02",
+    "next_action": "prepare_quote"
+  },
+  "expected": {
+    "account_id": "TS1993",
+    "contact_phone": null,
+    "seats": 22,
+    "discount_percent": null,
+    "currency": "USD",
+    "budget_amount": 9000,
+    "budget_status": "approved",
+    "close_date": "2027-05-02",
+    "next_action": "prepare_quote"
+  },
+  "duration_s": 14.65,
+  "user_transcripts": {
+    "0": "Dzień dobry, tu Tatra Systems, konto T S jeden dziewięć dziewięć trzy. Dwadzieścia dwie licencje, a nasz zatwierdzony budżet to dziewięć tysięcy dolarów.",
+    "1": "Podpiszemy trzydziestego kwietnia. Nie, drugiego maja.",
+    "2": "To wszystko. Proszę teraz wysłać zgłoszenie."
+  },
+  "agent_text": {
+    "0": "Dzień dobry, zanotowałem informacje dla konta TS jeden dziewięć dziewięć trzy. Czy chciałby Pan coś dodać do tej informacji?",
+    "1": "I've noted the updated date. Is there anything else to add?"
+  },
+  "technical_attempts": []
+}

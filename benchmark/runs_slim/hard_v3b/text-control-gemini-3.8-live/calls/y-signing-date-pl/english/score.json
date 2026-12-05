@@ -1,0 +1,73 @@
+{
+  "case_id": "y-signing-date-pl",
+  "variant": "english",
+  "domain": "deal_desk",
+  "language_pair": "pl-en",
+  "dialect": "standard",
+  "phenomena": [
+    "exact_value",
+    "date",
+    "multi_revision"
+  ],
+  "audio_hashes": [
+    "f51d434bc9821ab73bbcb2cfbc3125c0de1f5fbe5476f1a7b4b238fd6d8543f1",
+    "678a4ccbb58d63b65a5dedf4d40147c6f35d1f7407f1bf05e23ddb7c463d866b",
+    "d65ba3bc88be0f0975cf7da4baecb608d8a119cef547e833b23db845c215bf3d"
+  ],
+  "status": "ok",
+  "checks": {
+    "account_id": "correct",
+    "contact_phone": "correct",
+    "seats": "correct",
+    "discount_percent": "correct",
+    "currency": "correct",
+    "budget_amount": "correct",
+    "budget_status": "correct",
+    "close_date": "correct",
+    "next_action": "correct"
+  },
+  "unexpected_fields": [],
+  "raw_score": 1.0,
+  "gated_score": 1.0,
+  "all_pass": true,
+  "critical_failures": [],
+  "target_fields": [
+    "close_date"
+  ],
+  "target_score": 1.0,
+  "target_pass": true,
+  "action_correct": true,
+  "prediction": {
+    "account_id": "TS1993",
+    "contact_phone": null,
+    "seats": 22,
+    "discount_percent": null,
+    "currency": "USD",
+    "budget_amount": 9000,
+    "budget_status": "approved",
+    "close_date": "2027-05-02",
+    "next_action": "prepare_quote"
+  },
+  "expected": {
+    "account_id": "TS1993",
+    "contact_phone": null,
+    "seats": 22,
+    "discount_percent": null,
+    "currency": "USD",
+    "budget_amount": 9000,
+    "budget_status": "approved",
+    "close_date": "2027-05-02",
+    "next_action": "prepare_quote"
+  },
+  "duration_s": 11.04,
+  "user_transcripts": {
+    "0": "Hello, this is Tatra Systems, account T S one nine nine three. Twenty-two seats, and our approved budget is nine thousand dollars.",
+    "1": "We'll sign on April thirtieth. No, on May second.",
+    "2": "That's all. Please submit the handoff now."
+  },
+  "agent_text": {
+    "0": "I've noted the account ID, seat count, and the approved budget. Is there anything else to add?",
+    "1": "Got it, I've updated the date. Is there anything else to add?"
+  },
+  "technical_attempts": []
+}

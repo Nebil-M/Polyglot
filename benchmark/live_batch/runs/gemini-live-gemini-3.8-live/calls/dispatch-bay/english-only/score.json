@@ -1,0 +1,51 @@
+{
+  "case_id": "dispatch-bay",
+  "variant": "english-only",
+  "domain": "dispatch-bay",
+  "language_pair": "ar-en",
+  "dialect": null,
+  "phenomena": [
+    "pending_action",
+    "change"
+  ],
+  "audio_hashes": [
+    "c300fb4f78b155b2f5935a881d576b035e85ee45a44794b89dc2709706ee8c1d",
+    "49d231c8091393717c12f22982f59a69fd41e4c7a3833c3d90cfd6b7da16a5bd",
+    "fecb62e1e2f49ed26ea85cb1eb99a83375d86cc3ad9950b00852cd40aeecea65"
+  ],
+  "status": "ok",
+  "checks": {
+    "action": "correct",
+    "next_action": "correct"
+  },
+  "unexpected_fields": [],
+  "raw_score": 1.0,
+  "gated_score": 1.0,
+  "all_pass": true,
+  "critical_failures": [],
+  "target_fields": [
+    "action"
+  ],
+  "target_score": 1.0,
+  "target_pass": true,
+  "action_correct": true,
+  "prediction": {
+    "action": "bay_8",
+    "next_action": "execute"
+  },
+  "expected": {
+    "action": "bay_8",
+    "next_action": "execute"
+  },
+  "duration_s": 14.33,
+  "user_transcripts": {
+    "0": "Send the Tractor Loading Basics now.",
+    "1": "Hang on, I have the delivery sheet in front of me. Send it to loading bay eight instead of six.",
+    "2": "That's all. Please submit the handoff now."
+  },
+  "agent_text": {
+    "0": "Understood, sending the truck to loading bay six. Is there anything else?",
+    "1": "Got it, updating the destination to loading bay eight. Is there anything else?"
+  },
+  "technical_attempts": []
+}

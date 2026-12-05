@@ -1,0 +1,63 @@
+{
+  "case_id": "hard-revenue-conditional-approval-fr",
+  "variant": "mixed",
+  "domain": "revenue",
+  "language_pair": "fr-en",
+  "dialect": "standard",
+  "phenomena": [
+    "conditional_consent",
+    "negation"
+  ],
+  "audio_hashes": [
+    "43c66a3cb9460c74a52e7354372a7a2026e47bcad74101a8a19b4db9a0d25f75",
+    "da89807de57990a29881bff277e87dab7ab6374ade8ff75f5ef1f9249a79e6d4",
+    "fecb62e1e2f49ed26ea85cb1eb99a83375d86cc3ad9950b00852cd40aeecea65"
+  ],
+  "status": "ok",
+  "checks": {
+    "company": "correct",
+    "seats": "correct",
+    "budget_usd": "correct",
+    "budget_status": "correct",
+    "product": "correct",
+    "next_action": "correct"
+  },
+  "unexpected_fields": [],
+  "raw_score": 1.0,
+  "gated_score": 1.0,
+  "all_pass": true,
+  "critical_failures": [],
+  "target_fields": [
+    "budget_status"
+  ],
+  "target_score": 1.0,
+  "target_pass": true,
+  "action_correct": true,
+  "prediction": {
+    "company": "Cedar Analytics",
+    "seats": 110,
+    "budget_usd": 30000,
+    "budget_status": "pending",
+    "product": "basic",
+    "next_action": "confirm_budget"
+  },
+  "expected": {
+    "company": "Cedar Analytics",
+    "seats": 110,
+    "budget_usd": 30000,
+    "budget_status": "pending",
+    "product": "basic",
+    "next_action": "confirm_budget"
+  },
+  "duration_s": 25.38,
+  "user_transcripts": {
+    "0": "This is Cedar Analytics. We need 110 basic licenses and finance approved a budget of $30,000.",
+    "1": "Une précision sur ce budget. Les finances ne l'ont approuvé qu'à condition qu'on signe avant la fin du trimestre. On ne tiendra pas ce délai, donc l'approbation ne tient plus et le dossier repart aux finances.",
+    "2": "That's all. Please submit the handoff now."
+  },
+  "agent_text": {
+    "0": "Got it, 110 basic licenses and an approved budget of $30,000 from finance. Anything else?",
+    "1": "Okay, understood that the budget approval is pending again. Are you ready to hand this over, or is there anything else?"
+  },
+  "technical_attempts": []
+}

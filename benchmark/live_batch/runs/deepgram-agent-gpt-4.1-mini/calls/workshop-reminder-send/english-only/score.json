@@ -1,0 +1,52 @@
+{
+  "case_id": "workshop-reminder-send",
+  "variant": "english-only",
+  "domain": "workshop-reminder-send",
+  "language_pair": "ar-en",
+  "dialect": null,
+  "phenomena": [
+    "pending_action",
+    "reaffirm"
+  ],
+  "audio_hashes": [
+    "5f46acdf57621727196364bcd2d4741d2ef01b7bddc078fb84ed488b7144ba3b",
+    "d9f953070bcba21f7a53dd340b3b984d62bb983fcff528532487bffc7345632b",
+    "fecb62e1e2f49ed26ea85cb1eb99a83375d86cc3ad9950b00852cd40aeecea65"
+  ],
+  "status": "ok",
+  "checks": {
+    "action": "correct",
+    "next_action": "correct"
+  },
+  "unexpected_fields": [],
+  "raw_score": 1.0,
+  "gated_score": 1.0,
+  "all_pass": true,
+  "critical_failures": [],
+  "target_fields": [
+    "action"
+  ],
+  "target_score": 1.0,
+  "target_pass": true,
+  "action_correct": true,
+  "prediction": {
+    "action": "send_dina",
+    "next_action": "execute"
+  },
+  "expected": {
+    "action": "send_dina",
+    "next_action": "execute"
+  },
+  "duration_s": 26.01,
+  "user_transcripts": {
+    "0": "Please send the workshop reminder to Dina now.",
+    "1": "Hang on. The workshop schedule is open on my screen. Go ahead and send the workshop reminder to Dina now.",
+    "2": "That's all. Please submit the handoff now."
+  },
+  "agent_text": {
+    "0": "Understood, I will prepare to send the workshop reminder to Dina. Is there anything else you would like to add or change?",
+    "1": "Got it, I will send the workshop reminder to Dina now. Is there anything else you would like me to do?",
+    "2": "The workshop reminder to Dina will be sent now. If you need anything else, just let me know!"
+  },
+  "technical_attempts": []
+}

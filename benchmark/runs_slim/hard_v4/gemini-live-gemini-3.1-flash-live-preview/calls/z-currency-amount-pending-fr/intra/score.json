@@ -1,0 +1,78 @@
+{
+  "case_id": "z-currency-amount-pending-fr",
+  "variant": "intra",
+  "domain": "deal_desk",
+  "language_pair": "fr-en",
+  "dialect": "standard",
+  "phenomena": [
+    "exact_value",
+    "stacked_values",
+    "multi_revision",
+    "code_switch_multi",
+    "currency",
+    "conditional_consent"
+  ],
+  "audio_hashes": [
+    "26e69ca668a0eaa7a7799be34515d985394f6fa99a0e2a454c593e53bab6164e",
+    "565c464fdae36de5e87d5a68308d36b6fc36162dfa15c8de20e092ea021e82e0",
+    "00387908f981af853d08cff811356bdca374266a57408bc6f612dbb20a2aa7b7"
+  ],
+  "status": "ok",
+  "checks": {
+    "account_id": "correct",
+    "contact_phone": "correct",
+    "seats": "correct",
+    "discount_percent": "correct",
+    "currency": "correct",
+    "budget_amount": "correct",
+    "budget_status": "correct",
+    "close_date": "correct",
+    "next_action": "correct"
+  },
+  "unexpected_fields": [],
+  "raw_score": 1.0,
+  "gated_score": 1.0,
+  "all_pass": true,
+  "critical_failures": [],
+  "target_fields": [
+    "currency",
+    "budget_amount",
+    "budget_status"
+  ],
+  "target_score": 1.0,
+  "target_pass": true,
+  "action_correct": true,
+  "prediction": {
+    "account_id": "AC9038",
+    "contact_phone": null,
+    "seats": 44,
+    "discount_percent": null,
+    "currency": "EUR",
+    "budget_amount": 68000,
+    "budget_status": "pending",
+    "close_date": null,
+    "next_action": "confirm_budget"
+  },
+  "expected": {
+    "account_id": "AC9038",
+    "contact_phone": null,
+    "seats": 44,
+    "discount_percent": null,
+    "currency": "EUR",
+    "budget_amount": 68000,
+    "budget_status": "pending",
+    "close_date": null,
+    "next_action": "confirm_budget"
+  },
+  "duration_s": 23.11,
+  "user_transcripts": {
+    "0": "Hello, this is Atlas Conseil, account AC9038, 44 seats.",
+    "1": "The budget is $68,000. Non, pas des dollars, des euros. €68,000 but Finance hasn't approved it yet.",
+    "2": "That's all? Please submit the handoff now."
+  },
+  "agent_text": {
+    "0": "Hello, I've noted those details for account AC9038 and 44 seats. Is there anything else you can share with me?",
+    "1": "Thanks for clarifying the budget is €68,000 and that Finance hasn't approved it. Is there anything else to add?"
+  },
+  "technical_attempts": []
+}

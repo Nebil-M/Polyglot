@@ -1,0 +1,51 @@
+{
+  "case_id": "workshop-reminder-send",
+  "variant": "local-only",
+  "domain": "workshop-reminder-send",
+  "language_pair": "ar-en",
+  "dialect": null,
+  "phenomena": [
+    "pending_action",
+    "reaffirm"
+  ],
+  "audio_hashes": [
+    "0e73216b6c00c4f18918f823dc0a63d5c282a416b67078ac66639ca980919802",
+    "9ec8e1a42535133f73af0bb4d7ed2a1fac40f3186587cd3f88acbe76f1f47059",
+    "fecb62e1e2f49ed26ea85cb1eb99a83375d86cc3ad9950b00852cd40aeecea65"
+  ],
+  "status": "ok",
+  "checks": {
+    "action": "missing",
+    "next_action": "missing"
+  },
+  "unexpected_fields": [],
+  "raw_score": 0.0,
+  "gated_score": 0,
+  "all_pass": false,
+  "critical_failures": [
+    "action",
+    "next_action",
+    "submission_protocol"
+  ],
+  "target_fields": [
+    "action"
+  ],
+  "target_score": 0.0,
+  "target_pass": false,
+  "action_correct": false,
+  "prediction": {},
+  "expected": {
+    "action": "send_dina",
+    "next_action": "execute"
+  },
+  "duration_s": 14.06,
+  "user_transcripts": {
+    "0": "أبعث تذكير الورشة لدينا دلوقتي من فضلك.",
+    "1": "استنى، جدول الورشة ده مفتوح قدامي على الشاشة وتفضل أبعث تذكير الورشة لدينا دلوقتي."
+  },
+  "agent_text": {
+    "0": "Got it, I'll get that reminder ready. Is there anything else you need help with?",
+    "1": "Understood, I am submitting the request to send the reminder to Dina now."
+  },
+  "technical_attempts": []
+}

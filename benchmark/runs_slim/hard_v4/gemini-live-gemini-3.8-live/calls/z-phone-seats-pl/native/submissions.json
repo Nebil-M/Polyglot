@@ -1,0 +1,10 @@
+[
+  {
+    "turn": 2,
+    "tool_name": "submit_polyglot_handoff",
+    "tool_call_id": "call_606731539769739671",
+    "parameters": {
+      "record_json": "{\n  \"account_id\": \"WL3550\",\n  \"contact_phone\": \"604817922\",\n  \"seats\": 112,\n  \"discount_percent\": null,\n  \"currency\": \"PLN\",\n  \"budget_amount\": 60000,\n  \"budget_status\": \"approved\",\n  \"close_date\": null,\n  \"next_action\": \"prepare_quote\"\n}"
+    }
+  }
+]

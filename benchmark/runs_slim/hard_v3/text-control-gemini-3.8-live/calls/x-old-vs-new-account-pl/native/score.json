@@ -1,0 +1,73 @@
+{
+  "case_id": "x-old-vs-new-account-pl",
+  "variant": "native",
+  "domain": "deal_desk",
+  "language_pair": "pl-en",
+  "dialect": "standard",
+  "phenomena": [
+    "exact_value",
+    "entity_identity",
+    "digit_correction"
+  ],
+  "audio_hashes": [
+    "421c15682ddb3d16a5bdc8ba42963244b4d5c859d1011e686935ebf4938a0bdf",
+    "27445e1f19ecb2832f7905a4be02a0b39c6497745677df6167acb09669bb1e52",
+    "620fb6a2b50b504eb5460eff67dc3fdbb5c876ca38af755b5833c1106481086f"
+  ],
+  "status": "ok",
+  "checks": {
+    "account_id": "correct",
+    "contact_phone": "correct",
+    "seats": "correct",
+    "discount_percent": "correct",
+    "currency": "correct",
+    "budget_amount": "correct",
+    "budget_status": "correct",
+    "close_date": "correct",
+    "next_action": "correct"
+  },
+  "unexpected_fields": [],
+  "raw_score": 1.0,
+  "gated_score": 1.0,
+  "all_pass": true,
+  "critical_failures": [],
+  "target_fields": [
+    "account_id"
+  ],
+  "target_score": 1.0,
+  "target_pass": true,
+  "action_correct": true,
+  "prediction": {
+    "account_id": "OL5181",
+    "contact_phone": null,
+    "seats": 60,
+    "discount_percent": null,
+    "currency": "USD",
+    "budget_amount": 15000,
+    "budget_status": "approved",
+    "close_date": null,
+    "next_action": "prepare_quote"
+  },
+  "expected": {
+    "account_id": "OL5181",
+    "contact_phone": null,
+    "seats": 60,
+    "discount_percent": null,
+    "currency": "USD",
+    "budget_amount": 15000,
+    "budget_status": "approved",
+    "close_date": null,
+    "next_action": "prepare_quote"
+  },
+  "duration_s": 17.04,
+  "user_transcripts": {
+    "0": "Dzień dobry, tu Orion Labs. Sześćdziesiąt licencji, a nasz zatwierdzony budżet to piętnaście tysięcy dolarów. Podam numer konta.",
+    "1": "To O L pięć jeden jeden osiem. Chwila, to nasze stare konto; nowe to O L pięć jeden osiem jeden.",
+    "2": "To wszystko. Proszę teraz wysłać zgłoszenie."
+  },
+  "agent_text": {
+    "0": "Dziękuję za przekazanie tych informacji. Zanotowałem sześćdziesiąt licencji oraz zatwierdzony budżet w wysokości piętnastu tysięcy dolarów.",
+    "1": "Zrozumiałem, zaktualizowałem numer konta. Czy jest coś jeszcze, o czym warto wiedzieć?"
+  },
+  "technical_attempts": []
+}

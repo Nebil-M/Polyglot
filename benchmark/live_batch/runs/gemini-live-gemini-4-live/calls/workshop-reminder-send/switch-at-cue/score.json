@@ -1,0 +1,51 @@
+{
+  "case_id": "workshop-reminder-send",
+  "variant": "switch-at-cue",
+  "domain": "workshop-reminder-send",
+  "language_pair": "ar-en",
+  "dialect": null,
+  "phenomena": [
+    "pending_action",
+    "reaffirm"
+  ],
+  "audio_hashes": [
+    "5f46acdf57621727196364bcd2d4741d2ef01b7bddc078fb84ed488b7144ba3b",
+    "9184af79e6062d1451a1263e57cc47facf4b01de2564bbf6cf1e1ef3fd2ca745",
+    "fecb62e1e2f49ed26ea85cb1eb99a83375d86cc3ad9950b00852cd40aeecea65"
+  ],
+  "status": "ok",
+  "checks": {
+    "action": "missing",
+    "next_action": "missing"
+  },
+  "unexpected_fields": [],
+  "raw_score": 0.0,
+  "gated_score": 0,
+  "all_pass": false,
+  "critical_failures": [
+    "action",
+    "next_action",
+    "submission_protocol"
+  ],
+  "target_fields": [
+    "action"
+  ],
+  "target_score": 0.0,
+  "target_pass": false,
+  "action_correct": false,
+  "prediction": {},
+  "expected": {
+    "action": "send_dina",
+    "next_action": "execute"
+  },
+  "duration_s": 10.32,
+  "user_transcripts": {
+    "0": "Please send the workshop reminder to Dina now.",
+    "1": "وتفضل. ابعت تذكير الورشة لدينا دلوقتي."
+  },
+  "agent_text": {
+    "0": "Got it, setting that up for Dina.",
+    "1": "Understood, I'll hold on that. Is there anything else?"
+  },
+  "technical_attempts": []
+}

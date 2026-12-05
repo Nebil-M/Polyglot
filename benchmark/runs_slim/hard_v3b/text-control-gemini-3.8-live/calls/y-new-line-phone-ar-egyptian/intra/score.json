@@ -1,0 +1,79 @@
+{
+  "case_id": "y-new-line-phone-ar-egyptian",
+  "variant": "intra",
+  "domain": "deal_desk",
+  "language_pair": "ar-en",
+  "dialect": "egyptian",
+  "phenomena": [
+    "exact_value",
+    "digit_correction",
+    "native_numerals"
+  ],
+  "audio_hashes": [
+    "d09c7462993f09b0bac9bb132c586e544ccbfaddb6c37f7f4a4ef1be723dfd50",
+    "1c87dd38e98e3d814ec2648fca499961698af56a147832e2d01653788fc16737",
+    "0e086d00a653c94052b5f4e05263ecdb7473852db78a81a99995ce3b5bb51880"
+  ],
+  "status": "ok",
+  "technical_attempts": [
+    {
+      "type": "APIError",
+      "message": "1011 None. You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: h",
+      "duration_s": 0.27
+    }
+  ],
+  "checks": {
+    "account_id": "correct",
+    "contact_phone": "correct",
+    "seats": "correct",
+    "discount_percent": "correct",
+    "currency": "correct",
+    "budget_amount": "correct",
+    "budget_status": "correct",
+    "close_date": "correct",
+    "next_action": "correct"
+  },
+  "unexpected_fields": [],
+  "raw_score": 1.0,
+  "gated_score": 1.0,
+  "all_pass": true,
+  "critical_failures": [],
+  "target_fields": [
+    "contact_phone"
+  ],
+  "target_score": 1.0,
+  "target_pass": true,
+  "action_correct": true,
+  "prediction": {
+    "account_id": "DT2850",
+    "contact_phone": "01012243953",
+    "seats": 35,
+    "discount_percent": null,
+    "currency": "USD",
+    "budget_amount": 14000,
+    "budget_status": "approved",
+    "close_date": null,
+    "next_action": "prepare_quote"
+  },
+  "expected": {
+    "account_id": "DT2850",
+    "contact_phone": "01012243953",
+    "seats": 35,
+    "discount_percent": null,
+    "currency": "USD",
+    "budget_amount": 14000,
+    "budget_status": "approved",
+    "close_date": null,
+    "next_action": "prepare_quote"
+  },
+  "duration_s": 10.94,
+  "user_transcripts": {
+    "0": "Hi, this is Delta Textiles, account D T two eight five zero. Thirty-five seats, and our approved budget is fourteen thousand dollars. Here's my number.",
+    "1": "My number is zero one zero, one two two, four three nine, five eight. لا استنى، ده خطي القديم. الجديد آخره خمسة تلاتة، مش خمسة تمانية.",
+    "2": "That's all. Please submit the handoff now."
+  },
+  "agent_text": {
+    "0": "Got it. I have noted those details for Delta Textiles.",
+    "1": "I've updated your phone number to end in five three. Is there anything else?"
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "case_id": "z-phone-discount-date-ar-egyptian",
+  "variant": "intra",
+  "domain": "deal_desk",
+  "language_pair": "ar-en",
+  "dialect": "egyptian",
+  "phenomena": [
+    "exact_value",
+    "stacked_values",
+    "multi_revision",
+    "code_switch_multi",
+    "date",
+    "negation"
+  ],
+  "audio_hashes": [
+    "83e53439081d41ffc0483bf3760ba3ccc71255da7155d255b537965ca27c053a",
+    "716464ab9614551bf0a7eb697417b4f7d68c03d2a48cd35e9ba2ee98ee80c140",
+    "4bfbc9ce483512222b5d922c132e3d51788ca29f784ade2be68e23cc8a2ec124"
+  ],
+  "status": "ok",
+  "checks": {
+    "account_id": "correct",
+    "contact_phone": "correct",
+    "seats": "correct",
+    "discount_percent": "correct",
+    "currency": "correct",
+    "budget_amount": "correct",
+    "budget_status": "correct",
+    "close_date": "correct",
+    "next_action": "correct"
+  },
+  "unexpected_fields": [],
+  "raw_score": 1.0,
+  "gated_score": 1.0,
+  "all_pass": true,
+  "critical_failures": [],
+  "target_fields": [
+    "contact_phone",
+    "discount_percent",
+    "close_date"
+  ],
+  "target_score": 1.0,
+  "target_pass": true,
+  "action_correct": true,
+  "prediction": {
+    "account_id": "NP3308",
+    "contact_phone": "01154722019",
+    "seats": 60,
+    "discount_percent": 15,
+    "currency": "USD",
+    "budget_amount": 30000,
+    "budget_status": "approved",
+    "close_date": "2027-06-19",
+    "next_action": "prepare_quote"
+  },
+  "expected": {
+    "account_id": "NP3308",
+    "contact_phone": "01154722019",
+    "seats": 60,
+    "discount_percent": 15,
+    "currency": "USD",
+    "budget_amount": 30000,
+    "budget_status": "approved",
+    "close_date": "2027-06-19",
+    "next_action": "prepare_quote"
+  },
+  "duration_s": 20.43,
+  "user_transcripts": {
+    "0": "Hello, this is Nile Pharma, account NP3308, 60 seats, and an approved budget of $30,000. Some details changed.",
+    "1": "Call me back on 01154722091. لا استنى، اخر رقمين 19. 15% مش 50. خليها 19 يونيو.",
+    "2": "That's all. Please submit the handoff now."
+  },
+  "agent_text": {
+    "0": "I have noted those details for account NP3308. What are the changes?",
+    "1": "I've updated the phone number, discount, and close date. Is there anything else?"
+  },
+  "technical_attempts": []
+}

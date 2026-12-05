@@ -1,0 +1,80 @@
+{
+  "case_id": "x-egp-budget-discount-ar-egyptian",
+  "variant": "native",
+  "domain": "deal_desk",
+  "language_pair": "ar-en",
+  "dialect": "egyptian",
+  "phenomena": [
+    "exact_value",
+    "currency",
+    "native_numerals",
+    "negation"
+  ],
+  "audio_hashes": [
+    "dc2585089d9695446826428d37718045e599ccd03cdc1a7187f44b70e75e8537",
+    "3e3d01f033b8eae0401d97a4a51b69b9221975825863ef01212f36ae31870b6b",
+    "3b9800c3172acbda3a11454892d55134e97c103cdc00451532337c7f4a5868ba"
+  ],
+  "status": "ok",
+  "checks": {
+    "account_id": "wrong",
+    "contact_phone": "correct",
+    "seats": "correct",
+    "discount_percent": "correct",
+    "currency": "correct",
+    "budget_amount": "wrong",
+    "budget_status": "correct",
+    "close_date": "correct",
+    "next_action": "correct"
+  },
+  "unexpected_fields": [],
+  "raw_score": 0.7777777777777778,
+  "gated_score": 0.0,
+  "all_pass": false,
+  "critical_failures": [
+    "account_id",
+    "budget_amount"
+  ],
+  "target_fields": [
+    "currency",
+    "budget_amount",
+    "discount_percent"
+  ],
+  "target_score": 0.6666666666666666,
+  "target_pass": false,
+  "action_correct": true,
+  "prediction": {
+    "account_id": "ان اف33618",
+    "contact_phone": null,
+    "seats": 60,
+    "discount_percent": 12,
+    "currency": "EGP",
+    "budget_amount": 2501000,
+    "budget_status": "approved",
+    "close_date": null,
+    "next_action": "prepare_quote"
+  },
+  "expected": {
+    "account_id": "NF3318",
+    "contact_phone": null,
+    "seats": 60,
+    "discount_percent": 12,
+    "currency": "EGP",
+    "budget_amount": 250000,
+    "budget_status": "approved",
+    "close_date": null,
+    "next_action": "prepare_quote"
+  },
+  "duration_s": 68.49,
+  "user_transcripts": {
+    "0": "معك نايل فودز الحساب ان اف 3 3 18 محتاجين 60 مستخدم خليني ااكد لك الميزانيه",
+    "1": "الميزاني المعتمده ميزان 250 1000 جنيه مصري مش دولار واحنا متوقعين خصم 12%",
+    "2": "هو ده كل حاجه لو سمحت بعت الطلب دلوقتي"
+  },
+  "agent_text": {
+    "0": "Understood, the account is نايل فودز with account ID \"ان اف 3 3 18\" and the initial request is for 60 seats. The budget is to be confirmed. Is there anything else you'd like to add or correct before I proceed?",
+    "1": "Got it, the approved budget is 250,1000 EGP (Egyptian Pounds), with an expected discount of 12%. Just to clarify, is the budget amount 250,1000 or is it 250,000 or 1,000? Could you please confirm the exact budget amount in EGP? Is there anything else?",
+    "2": "تم إرسال الطلب بالبيانات التي زودتني بها. إذا احتجت أي مساعدة إضافية، لا تتردد في التواصل معي. يوم موفق!"
+  },
+  "technical_attempts": []
+}

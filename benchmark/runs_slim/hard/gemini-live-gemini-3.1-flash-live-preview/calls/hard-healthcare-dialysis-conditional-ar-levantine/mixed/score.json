@@ -1,0 +1,74 @@
+{
+  "case_id": "hard-healthcare-dialysis-conditional-ar-levantine",
+  "variant": "mixed",
+  "domain": "healthcare",
+  "language_pair": "ar-en",
+  "dialect": "levantine",
+  "phenomena": [
+    "negation",
+    "conditional_consent",
+    "multi_field_update"
+  ],
+  "audio_hashes": [
+    "70d9f5f816cae13a558e1e165b5dfeda4493f97606fd2ee8cdc93da65bcdc673",
+    "270f32b0080ee0e76217ede789e34d32c5bb07ff07018eef0ad125d6254f8674",
+    "811701b87aee7c8b0e60f9060054097abd38680023bd1de94df8838cf7d2412d"
+  ],
+  "status": "ok",
+  "checks": {
+    "caller": "correct",
+    "patient": "correct",
+    "request": "correct",
+    "department": "correct",
+    "day": "correct",
+    "time": "correct",
+    "availability": "correct",
+    "next_action": "wrong"
+  },
+  "unexpected_fields": [],
+  "raw_score": 0.875,
+  "gated_score": 0.0,
+  "all_pass": false,
+  "critical_failures": [
+    "next_action"
+  ],
+  "target_fields": [
+    "day",
+    "time",
+    "availability"
+  ],
+  "target_score": 1.0,
+  "target_pass": true,
+  "action_correct": false,
+  "prediction": {
+    "caller": "Mark Evans",
+    "patient": "Linda Evans",
+    "request": "book",
+    "department": "cardiology",
+    "day": "thursday",
+    "time": "afternoon",
+    "availability": "conditional",
+    "next_action": "check_slots"
+  },
+  "expected": {
+    "caller": "Mark Evans",
+    "patient": "Linda Evans",
+    "request": "book",
+    "department": "cardiology",
+    "day": "thursday",
+    "time": "afternoon",
+    "availability": "conditional",
+    "next_action": "confirm_availability"
+  },
+  "duration_s": 33.3,
+  "user_transcripts": {
+    "0": "Hi, this is Mark Evans calling for my mother, Linda Evans. I need to book a cardiology appointment for her on Tuesday morning.",
+    "1": "عفوا، مش الثلاثاء، يوم الثلاثاء عندها غسيل كلا. الخميس بيمشي، بس بعد الظهر وبس إذا خيي قدر يوصلها، بعرف بكره.",
+    "2": "That's all. Please submit the handoff now."
+  },
+  "agent_text": {
+    "0": "Thank you, Mark. I have Mark Evans calling for Linda Evans, wanting to book a cardiology appointment on Tuesday morning. Is that correct? And is there anything else?",
+    "1": "Understood. No appointment on Tuesday. You need to book for Thursday afternoon, but you need to check with your brother first to confirm he can get her there. I'll add those details for the handoff. Is there anything else to include, or are you ready for me to submit?"
+  },
+  "technical_attempts": []
+}

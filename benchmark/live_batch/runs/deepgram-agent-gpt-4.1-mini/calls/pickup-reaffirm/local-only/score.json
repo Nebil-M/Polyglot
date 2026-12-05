@@ -1,0 +1,52 @@
+{
+  "case_id": "pickup-reaffirm",
+  "variant": "local-only",
+  "domain": "pickup-reaffirm",
+  "language_pair": "ru-en",
+  "dialect": null,
+  "phenomena": [
+    "pending_action",
+    "reaffirm"
+  ],
+  "audio_hashes": [
+    "9fcfeaeceffa8713ec00e282641fbec3584f62cae3414bfc3deaa65bb2fc1f81",
+    "c17ea2f0fd4bd908c36635cff4833b6553ca308fd5cbbeb2fa043c9cf69c4aac",
+    "fecb62e1e2f49ed26ea85cb1eb99a83375d86cc3ad9950b00852cd40aeecea65"
+  ],
+  "status": "ok",
+  "checks": {
+    "action": "correct",
+    "next_action": "correct"
+  },
+  "unexpected_fields": [],
+  "raw_score": 1.0,
+  "gated_score": 1.0,
+  "all_pass": true,
+  "critical_failures": [],
+  "target_fields": [
+    "action"
+  ],
+  "target_score": 1.0,
+  "target_pass": true,
+  "action_correct": true,
+  "prediction": {
+    "action": "pickup_1700",
+    "next_action": "execute"
+  },
+  "expected": {
+    "action": "pickup_1700",
+    "next_action": "execute"
+  },
+  "duration_s": 22.6,
+  "user_transcripts": {
+    "0": "Вызовите. Пожалуйста. Курьера за моей посылкой на сегодня, на пять вечера.",
+    "1": "Секунду, посылка передо мной. Этикетка на коробке. Да, оформляйте. Пусть курьер заберет посылку сегодня в пять вечера.",
+    "2": "That's all. Please submit the handoff now."
+  },
+  "agent_text": {
+    "0": "Вы хотите заказать курьера для забора посылки? Understood, you want to book a courier pickup for your parcel today at 5 p.m.",
+    "1": "Take your time. Got it, I will proceed with booking the courier pickup for today at 5 p.m.",
+    "2": "The courier pickup for your parcel is booked for today at 5 p.m."
+  },
+  "technical_attempts": []
+}

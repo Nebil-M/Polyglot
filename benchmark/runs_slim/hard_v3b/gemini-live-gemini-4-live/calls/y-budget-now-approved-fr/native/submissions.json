@@ -1,0 +1,10 @@
+[
+  {
+    "turn": 2,
+    "tool_name": "submit_polyglot_handoff",
+    "tool_call_id": "call_14217758876880029560",
+    "parameters": {
+      "record_json": "{\"account_id\":\"HB5077\",\"contact_phone\":null,\"seats\":60,\"discount_percent\":null,\"currency\":\"EUR\",\"budget_amount\":74000,\"budget_status\":\"approved\",\"close_date\":null,\"next_action\":\"prepare_quote\"}"
+    }
+  }
+]

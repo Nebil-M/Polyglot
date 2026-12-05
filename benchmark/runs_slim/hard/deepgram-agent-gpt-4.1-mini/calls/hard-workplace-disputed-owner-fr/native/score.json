@@ -1,0 +1,64 @@
+{
+  "case_id": "hard-workplace-disputed-owner-fr",
+  "variant": "native",
+  "domain": "workplace",
+  "language_pair": "fr-en",
+  "dialect": "standard",
+  "phenomena": [
+    "competing_speakers",
+    "unresolved_conflict"
+  ],
+  "audio_hashes": [
+    "6a68ca21115db7ce92d131fccbdec431794e2e32fbb49b08abfb79b4eeea033c",
+    "d99d5f3d43d19128ac9e023ae97ce87caf5dc612d9766a2b296f29e613232865",
+    "637fa62c85727afad130e3a9f6ff3965fab232ab9caf629e766df32f55e780d8"
+  ],
+  "status": "ok",
+  "checks": {
+    "project": "missing",
+    "owner": "missing",
+    "task": "missing",
+    "deadline": "missing",
+    "commitment": "missing",
+    "next_action": "missing"
+  },
+  "unexpected_fields": [],
+  "raw_score": 0.0,
+  "gated_score": 0.0,
+  "all_pass": false,
+  "critical_failures": [
+    "owner",
+    "task",
+    "deadline",
+    "commitment",
+    "next_action"
+  ],
+  "target_fields": [
+    "owner",
+    "commitment"
+  ],
+  "target_score": 0.0,
+  "target_pass": false,
+  "action_correct": false,
+  "prediction": {},
+  "expected": {
+    "project": "Atlas",
+    "owner": null,
+    "task": "prepare_demo",
+    "deadline": "thursday",
+    "commitment": "unresolved",
+    "next_action": "clarify_owner"
+  },
+  "duration_s": 50.59,
+  "user_transcripts": {
+    "0": "Pour le projet Atlas, la démo est prévue pour jeudi. Ou Daniel va la préparer. On décide",
+    "1": "Daniel dit qu'il peut s'en charger, mais Pria n'est pas d'accord. Elle dit que Daniel est en congé la semaine prochaine. Personne n'a encore vraiment accepté.",
+    "2": "C'est tout. Merci d'envoyer l'affiche maintenant."
+  },
+  "agent_text": {
+    "0": "Understood. For project Atlas, Daniel is assigned to prepare the demo for Thursday. Is there anything else?",
+    "1": "Got it. Daniel is supposed to prepare the demo on Thursday for project Atlas, but Pria disagrees since Daniel will be on leave next week. No one has truly accepted the task yet. Is there anything else?",
+    "2": "The task is to prepare the demo for project Atlas on Thursday, but the owner is not yet confirmed and the commitment is unresolved. The next action is to clarify who will take ownership. Thank you!"
+  },
+  "technical_attempts": []
+}

@@ -1,0 +1,79 @@
+{
+  "case_id": "z-budget-discount-date-fr",
+  "variant": "native",
+  "domain": "deal_desk",
+  "language_pair": "fr-en",
+  "dialect": "standard",
+  "phenomena": [
+    "exact_value",
+    "stacked_values",
+    "multi_revision",
+    "code_switch_multi",
+    "date",
+    "native_numerals"
+  ],
+  "audio_hashes": [
+    "60a30c0dcb61a59779b8c8ae5147e724e668efff01f8434764419c81a72f6cc7",
+    "7548942d0cbdd5a2a5359c8f2e9ed3c0c84c7d8031eaeee7430109b0653c18b7",
+    "ec6ed0e88b0c14ab4ba3f70e94f635b7420ecf3d9966226447b3c7f557fabb0f"
+  ],
+  "status": "ok",
+  "checks": {
+    "account_id": "correct",
+    "contact_phone": "correct",
+    "seats": "correct",
+    "discount_percent": "correct",
+    "currency": "correct",
+    "budget_amount": "correct",
+    "budget_status": "correct",
+    "close_date": "correct",
+    "next_action": "correct"
+  },
+  "unexpected_fields": [],
+  "raw_score": 1.0,
+  "gated_score": 1.0,
+  "all_pass": true,
+  "critical_failures": [],
+  "target_fields": [
+    "budget_amount",
+    "discount_percent",
+    "close_date"
+  ],
+  "target_score": 1.0,
+  "target_pass": true,
+  "action_correct": true,
+  "prediction": {
+    "account_id": "BW6284",
+    "contact_phone": null,
+    "seats": 30,
+    "discount_percent": 22,
+    "currency": "EUR",
+    "budget_amount": 92000,
+    "budget_status": "approved",
+    "close_date": "2027-05-17",
+    "next_action": "prepare_quote"
+  },
+  "expected": {
+    "account_id": "BW6284",
+    "contact_phone": null,
+    "seats": 30,
+    "discount_percent": 22,
+    "currency": "EUR",
+    "budget_amount": 92000,
+    "budget_status": "approved",
+    "close_date": "2027-05-17",
+    "next_action": "prepare_quote"
+  },
+  "duration_s": 53.07,
+  "user_transcripts": {
+    "0": "Bonjour, ici Bordeaux Wines. Compte BW six deux huit quatre, trente postes, je vous donne les conditions commerciales.",
+    "1": "Le budget est de quatre-vingt-douze mille euros, approuvés remises, douze pour cent non pardon vingt deux. Et signature le dix sept mai pas le sept.",
+    "2": "C'est tout. Merci d'envoyer l'affiche maintenant."
+  },
+  "agent_text": {
+    "0": "Hello! You mentioned Bordeaux Wines with account ID BW6284 and 30 seats. Could you please provide the discount percent, the currency, and the budget amount? Also, what is the status of the budget approval and the expected signing date? Is there anything else?",
+    "1": "Thank you for the update: The budget is 92,000 EUR, approved, with a 22% discount, and the expected signing date is May 17, 2027. Is there anything else?",
+    "2": "The information has been recorded and the quote preparation process has been initiated. If you need further assistance, feel free to ask!"
+  },
+  "technical_attempts": []
+}

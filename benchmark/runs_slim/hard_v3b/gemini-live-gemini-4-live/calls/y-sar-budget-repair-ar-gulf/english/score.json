@@ -1,0 +1,75 @@
+{
+  "case_id": "y-sar-budget-repair-ar-gulf",
+  "variant": "english",
+  "domain": "deal_desk",
+  "language_pair": "ar-en",
+  "dialect": "gulf",
+  "phenomena": [
+    "exact_value",
+    "currency",
+    "native_numerals",
+    "digit_correction"
+  ],
+  "audio_hashes": [
+    "82a21d599e79aa5ccd8cca3de843ad1ddc7898314779eedf9ab2eef18a47825d",
+    "0b62549942290cbcbd5c7b7509684d6fa27663fcdf6b5df68439a732c97f921d",
+    "5d3f366d177645bbc6b41976aa3cf8eecd34a341fcc8f2abbcae6688d3ee6108"
+  ],
+  "status": "ok",
+  "checks": {
+    "account_id": "correct",
+    "contact_phone": "correct",
+    "seats": "correct",
+    "discount_percent": "correct",
+    "currency": "correct",
+    "budget_amount": "correct",
+    "budget_status": "correct",
+    "close_date": "correct",
+    "next_action": "correct"
+  },
+  "unexpected_fields": [],
+  "raw_score": 1.0,
+  "gated_score": 1.0,
+  "all_pass": true,
+  "critical_failures": [],
+  "target_fields": [
+    "budget_amount",
+    "currency"
+  ],
+  "target_score": 1.0,
+  "target_pass": true,
+  "action_correct": true,
+  "prediction": {
+    "account_id": "DE4119",
+    "contact_phone": null,
+    "seats": 55,
+    "discount_percent": null,
+    "currency": "SAR",
+    "budget_amount": 125000,
+    "budget_status": "approved",
+    "close_date": null,
+    "next_action": "prepare_quote"
+  },
+  "expected": {
+    "account_id": "DE4119",
+    "contact_phone": null,
+    "seats": 55,
+    "discount_percent": null,
+    "currency": "SAR",
+    "budget_amount": 125000,
+    "budget_status": "approved",
+    "close_date": null,
+    "next_action": "prepare_quote"
+  },
+  "duration_s": 19.22,
+  "user_transcripts": {
+    "0": "Hi, this is June Energy. Account DE4119. 55 seats. And the budget is approved. Let me give you the budget.",
+    "1": "Our budget is 120,000 riyals. Sorry, 125,000. Saudi riyals.",
+    "2": "That's all. Please submit the handoff now."
+  },
+  "agent_text": {
+    "0": "I've noted the account, 55 seats, and the approved status. Please go ahead with the budget details.",
+    "1": "Got it, 125,000 Saudi Riyals, approved. Is there anything else I can help you with today?"
+  },
+  "technical_attempts": []
+}

@@ -1,0 +1,80 @@
+{
+  "case_id": "z-phone-discount-date-ar-egyptian",
+  "variant": "native",
+  "domain": "deal_desk",
+  "language_pair": "ar-en",
+  "dialect": "egyptian",
+  "phenomena": [
+    "exact_value",
+    "stacked_values",
+    "multi_revision",
+    "code_switch_multi",
+    "date",
+    "negation"
+  ],
+  "audio_hashes": [
+    "9957ed6751a7a579749d72d8d4843c4c05e492bfab7fbb05f95fb9a7b1912b50",
+    "a620b03a326bcd1fcb1df908343b1a97b859726a03c3dfa22de7b5d60b4d9237",
+    "46ecb0f98704b628bd86a503d9e57454a8b33bb1e3dca2fa5149b9f891389f60"
+  ],
+  "status": "ok",
+  "checks": {
+    "account_id": "correct",
+    "contact_phone": "correct",
+    "seats": "correct",
+    "discount_percent": "correct",
+    "currency": "correct",
+    "budget_amount": "correct",
+    "budget_status": "correct",
+    "close_date": "wrong",
+    "next_action": "correct"
+  },
+  "unexpected_fields": [],
+  "raw_score": 0.8888888888888888,
+  "gated_score": 0.0,
+  "all_pass": false,
+  "critical_failures": [
+    "close_date"
+  ],
+  "target_fields": [
+    "contact_phone",
+    "discount_percent",
+    "close_date"
+  ],
+  "target_score": 0.6666666666666666,
+  "target_pass": false,
+  "action_correct": true,
+  "prediction": {
+    "account_id": "NP3308",
+    "contact_phone": "01154722019",
+    "seats": 60,
+    "discount_percent": 15,
+    "currency": "USD",
+    "budget_amount": 30000,
+    "budget_status": "approved",
+    "close_date": "2027-06-09",
+    "next_action": "prepare_quote"
+  },
+  "expected": {
+    "account_id": "NP3308",
+    "contact_phone": "01154722019",
+    "seats": 60,
+    "discount_percent": 15,
+    "currency": "USD",
+    "budget_amount": 30000,
+    "budget_status": "approved",
+    "close_date": "2027-06-19",
+    "next_action": "prepare_quote"
+  },
+  "duration_s": 18.04,
+  "user_transcripts": {
+    "0": "أهلاً، معاك نايل فارما، الحساب NP3308، 60 مستخدم، والميزانية المعتمدة 30,000 دولار، في تفاصيل اتغيرت.",
+    "1": "كلمني على 01154722019، الخصم 15%، وهنمضي يوم 9 يونيو.",
+    "2": "هو ده كل حاجة، لو سمحت ابعت الطلب دلوقتي."
+  },
+  "agent_text": {
+    "0": "Got it, I have the initial details. Please go ahead and share the updated information.",
+    "1": "Thank you for the updates. Is there anything else you would like to add or change before we proceed?"
+  },
+  "technical_attempts": []
+}

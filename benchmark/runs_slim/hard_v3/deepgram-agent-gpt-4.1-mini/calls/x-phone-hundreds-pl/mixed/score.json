@@ -1,0 +1,78 @@
+{
+  "case_id": "x-phone-hundreds-pl",
+  "variant": "mixed",
+  "domain": "deal_desk",
+  "language_pair": "pl-en",
+  "dialect": "standard",
+  "phenomena": [
+    "exact_value",
+    "digit_correction",
+    "native_numerals"
+  ],
+  "audio_hashes": [
+    "fadae3c6ca83dee6bc2cd09ea2bd17fa741d5fa62bef606852a61b51294a7d0c",
+    "04bb2d94121ac0221da7d4d948e749fea166aaf0cc898e835189a66d6ebf295b",
+    "fa3618783a8908087d974fe925eb3ae85978e1cc86202192e5fbcbafb09345c7"
+  ],
+  "status": "ok",
+  "checks": {
+    "account_id": "correct",
+    "contact_phone": "wrong",
+    "seats": "correct",
+    "discount_percent": "correct",
+    "currency": "wrong",
+    "budget_amount": "correct",
+    "budget_status": "correct",
+    "close_date": "correct",
+    "next_action": "wrong"
+  },
+  "unexpected_fields": [],
+  "raw_score": 0.6666666666666666,
+  "gated_score": 0.0,
+  "all_pass": false,
+  "critical_failures": [
+    "contact_phone",
+    "currency",
+    "next_action"
+  ],
+  "target_fields": [
+    "contact_phone"
+  ],
+  "target_score": 0.0,
+  "target_pass": false,
+  "action_correct": false,
+  "prediction": {
+    "account_id": "BH6031",
+    "contact_phone": "612345076",
+    "seats": 70,
+    "discount_percent": null,
+    "currency": null,
+    "budget_amount": 21000,
+    "budget_status": "approved",
+    "close_date": null,
+    "next_action": "clarify"
+  },
+  "expected": {
+    "account_id": "BH6031",
+    "contact_phone": "612340576",
+    "seats": 70,
+    "discount_percent": null,
+    "currency": "PLN",
+    "budget_amount": 21000,
+    "budget_status": "approved",
+    "close_date": null,
+    "next_action": "prepare_quote"
+  },
+  "duration_s": 69.85,
+  "user_transcripts": {
+    "0": "Hi. This is Birchwood Health. Account b h six zero three one. Seventy seats, and our approved budget is twenty one thousand's Here's my callback number.",
+    "1": "Sześćset dwanaście. Trzysta czterdzieści, pięćset sześćdziesiąt siedem. Nie nie pięćset sześćdziesiąt siedem tylko pięćset siedemdziesiąt sześć",
+    "2": "That's all. Please submit the handoff now."
+  },
+  "agent_text": {
+    "0": "Thanks for the details from Birchwood Health, account BH6031. You mentioned 70 seats and an approved budget of 21,000, and you also provided a callback number. Could you please specify the currency of the budget and provide the callback phone number? Also, do you have an expected signing date? Is there anything else I should know?",
+    "1": "Thank you for the callback number correction to 612345076. You mentioned the budget amount of 21,000, but could you please clarify the currency? Also, do you have an expected signing date? Is there anything else I should note?",
+    "2": "The handoff is submitted with the details you provided. Note that the currency for the budget was not specified, so I marked it as needing clarification. If you have any more updates, just let me know!"
+  },
+  "technical_attempts": []
+}

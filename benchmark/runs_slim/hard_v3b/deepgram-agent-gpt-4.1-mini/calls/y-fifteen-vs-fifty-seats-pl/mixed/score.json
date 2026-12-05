@@ -1,0 +1,78 @@
+{
+  "case_id": "y-fifteen-vs-fifty-seats-pl",
+  "variant": "mixed",
+  "domain": "deal_desk",
+  "language_pair": "pl-en",
+  "dialect": "standard",
+  "phenomena": [
+    "exact_value",
+    "minimal_pair",
+    "digit_correction",
+    "native_numerals"
+  ],
+  "audio_hashes": [
+    "96cc9efee20e0179a69ee1f530418ab136863d3b76a06a13316633dbfa223d3b",
+    "7696ec6427550f234401f4548eac942f250acbb1008a3eb91831d88964af3283",
+    "d65ba3bc88be0f0975cf7da4baecb608d8a119cef547e833b23db845c215bf3d"
+  ],
+  "status": "ok",
+  "checks": {
+    "account_id": "correct",
+    "contact_phone": "correct",
+    "seats": "correct",
+    "discount_percent": "correct",
+    "currency": "wrong",
+    "budget_amount": "correct",
+    "budget_status": "correct",
+    "close_date": "correct",
+    "next_action": "wrong"
+  },
+  "unexpected_fields": [],
+  "raw_score": 0.7777777777777778,
+  "gated_score": 0.0,
+  "all_pass": false,
+  "critical_failures": [
+    "currency",
+    "next_action"
+  ],
+  "target_fields": [
+    "seats"
+  ],
+  "target_score": 1.0,
+  "target_pass": true,
+  "action_correct": false,
+  "prediction": {
+    "account_id": "bf7044",
+    "contact_phone": null,
+    "seats": 115,
+    "discount_percent": null,
+    "currency": null,
+    "budget_amount": 30000,
+    "budget_status": "approved",
+    "close_date": null,
+    "next_action": "clarify"
+  },
+  "expected": {
+    "account_id": "BF7044",
+    "contact_phone": null,
+    "seats": 115,
+    "discount_percent": null,
+    "currency": "PLN",
+    "budget_amount": 30000,
+    "budget_status": "approved",
+    "close_date": null,
+    "next_action": "prepare_quote"
+  },
+  "duration_s": 75.91,
+  "user_transcripts": {
+    "0": "Hello. This is Baltic Foods, account b f seven zero four four. Our approved budget is thirty thousand zilotis.",
+    "1": "Potrzebujemy sto pięćdziesiąt licencji. Nie, przepraszam, sto piętnastu.",
+    "2": "That's all. Please submit the handoff now."
+  },
+  "agent_text": {
+    "0": "Thank you for the information. You mentioned the account as Baltic Foods with account ID \"b f seven zero four four\" and an approved budget of thirty thousand \"zilotis.\" Could you please confirm the correct account ID format (letters and digits only, without spaces) and clarify the currency since \"zilotis\" is not among the known currencies (USD, EUR, PLN, SAR, AED, EGP)? Is it possibly PLN or another currency? Also, please provide the number of seats you need. Is there anything else?",
+    "1": "Understood. You need one hundred fifteen seats. Could you confirm the currency for the budget, and is the budget of thirty thousand approved? Also, could you please provide the account ID with letters and digits only, no spaces? Anything else?",
+    "2": "I have submitted the handoff with the details provided: account ID bf7044, 115 seats, an approved budget of 30,000 with an unspecified currency."
+  },
+  "technical_attempts": []
+}

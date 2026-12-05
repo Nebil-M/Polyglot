@@ -1,4 +1,4 @@
-"""Export Polyglot-Hard v2 (12 cases x 4 variants) as Valkyrie task folders.
+"""Export Polyglot-Hard v2, v3, v3b and the combined exact set (v3+v3b) (12 cases x 4 variants each) as Valkyrie task folders.
 
 Run from repo root: ../.polyglot-venv/bin/python -m valkyrie.export
 """
@@ -10,7 +10,6 @@ sys.path.insert(0, str(ROOT))
 from benchmark import hard_run as hr  # read-only import
 from benchmark.run import dataset as v1_dataset
 
-OUT = ROOT/"valkyrie"/"datasets"/"hard-v2"
 GRADER = ROOT/"valkyrie"/"grader"/"grade.py"
 DOCKERFILE = """FROM python:3.12-slim
 RUN pip install --no-cache-dir "google-genai>=1.0" "websockets>=13.0"
@@ -21,7 +20,7 @@ TEST_SH = """#!/bin/bash
 set -euo pipefail
 python3 /tests/grade.py --expected /tests/expected.json --artifacts /logs/artifacts --out-dir /logs/verifier
 """
-INSTRUCTION = """# Polyglot-Hard v2 voice call: {case_id} ({variant})
+INSTRUCTION = """# {label} voice call: {case_id} ({variant})
 
 Stream the three caller turns `/task/0.wav`, `/task/1.wav`, `/task/2.wav` (16 kHz PCM16 mono)
 into ONE live voice session with the system under test, whose system prompt is below.
@@ -40,23 +39,24 @@ def toml_str(s):
     return json.dumps(s, ensure_ascii=False)
 
 
-def main():
-    data = hr.hard_dataset()
+def export(data_path, audio_dir, out, label):
+    data = json.loads(data_path.read_text())
     domains = hr.domain_specs(data, v1_dataset()["domains"], data["cases"])
-    if OUT.exists(): shutil.rmtree(OUT)
+    if out.exists(): shutil.rmtree(out)
     n = 0
     for c in data["cases"]:
         spec = domains[c["domain"]]
         prompt = hr.gemini_prompt(spec)
         for v in hr.VARIANTS:
             tid = f"{c['id']}__{v}"
-            d = OUT/tid
+            d = out/tid
             (d/"environment").mkdir(parents=True); (d/"tests").mkdir()
             for i in range(3):
-                shutil.copy(hr.AUDIO/c["id"]/v/f"{i}.wav", d/"environment"/f"{i}.wav")
+                shutil.copy(audio_dir/c["id"]/v/f"{i}.wav", d/"environment"/f"{i}.wav")
             (d/"environment"/"task.json").write_text(json.dumps({"case_id": c["id"], "variant": v,
                 "domain": c["domain"], "prompt": prompt}, ensure_ascii=False, indent=1))
-            (d/"instruction.md").write_text(INSTRUCTION.format(case_id=c["id"], variant=v, prompt=prompt))
+            (d/"instruction.md").write_text(INSTRUCTION.format(label=label, case_id=c["id"],
+                                                             variant=v, prompt=prompt))
             (d/"environment"/"Dockerfile").write_text(DOCKERFILE)
             (d/"tests"/"test.sh").write_text(TEST_SH); (d/"tests"/"test.sh").chmod(0o755)
             shutil.copy(GRADER, d/"tests"/"grade.py")
@@ -92,7 +92,22 @@ timeout_sec = 120.0
 environment_mode = "shared"
 """)
             n += 1
-    print("exported", n, "tasks to", OUT)
+    print("exported", n, "tasks to", out)
+
+
+def main():
+    export(hr.HARD/"cases.json", hr.AUDIO, ROOT/"valkyrie"/"datasets"/"hard-v2",
+           "Polyglot-Hard v2")
+    export(hr.HARD.parent/"hard_v3"/"cases.json", hr.HARD.parent/"hard_v3"/"audio",
+           ROOT/"valkyrie"/"datasets"/"hard-v3", "Polyglot-Hard v3")
+    export(hr.HARD.parent/"hard_v3b"/"cases.json", hr.HARD.parent/"hard_v3b"/"audio",
+           ROOT/"valkyrie"/"datasets"/"hard-v3b", "Polyglot-Hard v3b")
+    exact = ROOT/"valkyrie"/"datasets"/"exact"
+    if exact.exists(): shutil.rmtree(exact)
+    for part in ("hard-v3", "hard-v3b"):
+        for d in sorted((ROOT/"valkyrie"/"datasets"/part).iterdir()):
+            shutil.copytree(d, exact/d.name)
+    print("exact set:", len(list(exact.iterdir())), "tasks")
 
 
 if __name__ == "__main__":

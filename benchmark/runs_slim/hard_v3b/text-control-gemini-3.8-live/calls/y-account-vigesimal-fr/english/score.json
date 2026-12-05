@@ -1,0 +1,74 @@
+{
+  "case_id": "y-account-vigesimal-fr",
+  "variant": "english",
+  "domain": "deal_desk",
+  "language_pair": "fr-en",
+  "dialect": "standard",
+  "phenomena": [
+    "exact_value",
+    "entity_identity",
+    "digit_correction",
+    "native_numerals"
+  ],
+  "audio_hashes": [
+    "cd931cd78d201510d00cddd41b9b8dbda3d119f40f19edbb6400d8e4daaef611",
+    "617a6aa8d39cb51c53b524b81b653f52ef1246a6764f5d11dd484773003f5f85",
+    "d8a347e74f6001473dc2bb4e7e16f238cb83435b9945c5d270f655a8906bb491"
+  ],
+  "status": "ok",
+  "checks": {
+    "account_id": "correct",
+    "contact_phone": "correct",
+    "seats": "correct",
+    "discount_percent": "correct",
+    "currency": "correct",
+    "budget_amount": "correct",
+    "budget_status": "correct",
+    "close_date": "correct",
+    "next_action": "correct"
+  },
+  "unexpected_fields": [],
+  "raw_score": 1.0,
+  "gated_score": 1.0,
+  "all_pass": true,
+  "critical_failures": [],
+  "target_fields": [
+    "account_id"
+  ],
+  "target_score": 1.0,
+  "target_pass": true,
+  "action_correct": true,
+  "prediction": {
+    "account_id": "QR9765",
+    "contact_phone": null,
+    "seats": 45,
+    "discount_percent": null,
+    "currency": "EUR",
+    "budget_amount": 18000,
+    "budget_status": "approved",
+    "close_date": null,
+    "next_action": "prepare_quote"
+  },
+  "expected": {
+    "account_id": "QR9765",
+    "contact_phone": null,
+    "seats": 45,
+    "discount_percent": null,
+    "currency": "EUR",
+    "budget_amount": 18000,
+    "budget_status": "approved",
+    "close_date": null,
+    "next_action": "prepare_quote"
+  },
+  "duration_s": 10.95,
+  "user_transcripts": {
+    "0": "Hello, this is Mistral Logistics. Forty-five seats, and an approved budget of eighteen thousand euros. Let me read you the account number.",
+    "1": "The account is Q R ninety-seven seventy-five. Sorry: ninety-seven sixty-five.",
+    "2": "That's all. Please submit the handoff now."
+  },
+  "agent_text": {
+    "0": "I have noted forty-five seats and an approved budget of eighteen thousand euros.",
+    "1": "Thank you, I've updated the account number. Is there anything else to add?"
+  },
+  "technical_attempts": []
+}

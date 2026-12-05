@@ -1,0 +1,10 @@
+[
+  {
+    "turn": 2,
+    "tool_name": "submit_polyglot_handoff",
+    "tool_call_id": "fc_3705510279500149731",
+    "parameters": {
+      "record_json": "{\"account_id\": \"AC90384\", \"contact_phone\": null, \"seats\": 44, \"discount_percent\": null, \"currency\": \"EUR\", \"budget_amount\": 68000, \"budget_status\": \"pending\", \"close_date\": null, \"next_action\": \"confirm_budget\"}"
+    }
+  }
+]

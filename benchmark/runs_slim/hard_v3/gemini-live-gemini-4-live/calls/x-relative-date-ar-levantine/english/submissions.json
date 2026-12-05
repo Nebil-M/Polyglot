@@ -1,0 +1,10 @@
+[
+  {
+    "turn": 2,
+    "tool_name": "submit_polyglot_handoff",
+    "tool_call_id": "call_7423882830477136164",
+    "parameters": {
+      "record_json": "{\"account_id\":\"CA5501\",\"contact_phone\":null,\"seats\":30,\"discount_percent\":null,\"currency\":\"USD\",\"budget_amount\":9000,\"budget_status\":\"approved\",\"close_date\":\"2026-12-08\",\"next_action\":\"prepare_quote\"}"
+    }
+  }
+]

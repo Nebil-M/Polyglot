@@ -1,0 +1,10 @@
+[
+  {
+    "turn": 2,
+    "tool_name": "submit_polyglot_handoff",
+    "tool_call_id": "call_YoxLX9Ed6XdEAJeMyz1QuNLI",
+    "parameters": {
+      "record_json": "{\"action\":\"b\",\"next_action\":\"execute\"}"
+    }
+  }
+]

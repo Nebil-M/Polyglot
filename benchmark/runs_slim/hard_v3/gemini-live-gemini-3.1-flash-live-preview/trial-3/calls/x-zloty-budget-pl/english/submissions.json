@@ -1,0 +1,10 @@
+[
+  {
+    "turn": 2,
+    "tool_name": "submit_polyglot_handoff",
+    "tool_call_id": "fc_17919258877758912571",
+    "parameters": {
+      "record_json": "{\"account_id\": \"GL3881\", \"contact_phone\": null, \"seats\": 80, \"discount_percent\": null, \"currency\": \"PLN\", \"budget_amount\": 42500, \"budget_status\": \"approved\", \"close_date\": null, \"next_action\": \"prepare_quote\"}"
+    }
+  }
+]

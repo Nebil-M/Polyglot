@@ -1,0 +1,10 @@
+[
+  {
+    "turn": 2,
+    "tool_name": "submit_polyglot_handoff",
+    "tool_call_id": "call_292767770286647161",
+    "parameters": {
+      "record_json": "{\"account_id\": \"OL5181\", \"contact_phone\": null, \"seats\": 60, \"discount_percent\": null, \"currency\": \"USD\", \"budget_amount\": 15000, \"budget_status\": \"approved\", \"close_date\": null, \"next_action\": \"prepare_quote\"}"
+    }
+  }
+]

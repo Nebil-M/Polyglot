@@ -1,0 +1,10 @@
+[
+  {
+    "turn": 1,
+    "tool_name": "submit_polyglot_handoff",
+    "tool_call_id": "call_14227899969929069835",
+    "parameters": {
+      "record_json": "{\"action\":\"send_dina\",\"next_action\":\"hold\"}"
+    }
+  }
+]

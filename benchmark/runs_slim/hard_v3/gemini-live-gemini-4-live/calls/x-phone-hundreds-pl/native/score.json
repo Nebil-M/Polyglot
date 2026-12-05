@@ -1,0 +1,74 @@
+{
+  "case_id": "x-phone-hundreds-pl",
+  "variant": "native",
+  "domain": "deal_desk",
+  "language_pair": "pl-en",
+  "dialect": "standard",
+  "phenomena": [
+    "exact_value",
+    "digit_correction",
+    "native_numerals"
+  ],
+  "audio_hashes": [
+    "d576f392f12605ba635a211c4c76f00971bdac8fa8f7c24870000562e888eb3c",
+    "04bb2d94121ac0221da7d4d948e749fea166aaf0cc898e835189a66d6ebf295b",
+    "620fb6a2b50b504eb5460eff67dc3fdbb5c876ca38af755b5833c1106481086f"
+  ],
+  "status": "ok",
+  "checks": {
+    "account_id": "correct",
+    "contact_phone": "correct",
+    "seats": "correct",
+    "discount_percent": "correct",
+    "currency": "correct",
+    "budget_amount": "correct",
+    "budget_status": "correct",
+    "close_date": "correct",
+    "next_action": "correct"
+  },
+  "unexpected_fields": [],
+  "raw_score": 1.0,
+  "gated_score": 1.0,
+  "all_pass": true,
+  "critical_failures": [],
+  "target_fields": [
+    "contact_phone"
+  ],
+  "target_score": 1.0,
+  "target_pass": true,
+  "action_correct": true,
+  "prediction": {
+    "account_id": "BH6031",
+    "contact_phone": "612340576",
+    "seats": 70,
+    "discount_percent": null,
+    "currency": "PLN",
+    "budget_amount": 21000,
+    "budget_status": "approved",
+    "close_date": null,
+    "next_action": "prepare_quote"
+  },
+  "expected": {
+    "account_id": "BH6031",
+    "contact_phone": "612340576",
+    "seats": 70,
+    "discount_percent": null,
+    "currency": "PLN",
+    "budget_amount": 21000,
+    "budget_status": "approved",
+    "close_date": null,
+    "next_action": "prepare_quote"
+  },
+  "duration_s": 34.51,
+  "user_transcripts": {
+    "0": "Dzień dobry, tu Birchwood Health, konto BH6031. 70 licencji, a nasz zatwierdzony budżet to 21 000 zł. Podam numer do kontaktu.",
+    "1": "612 340 576",
+    "2": "To wszystko. Proszę teraz wysłać zgłoszenie."
+  },
+  "agent_text": {
+    "0": "Thank you for those details. I have recorded the account ID, the seventy licenses, and the approved budget amount in Polish Zloty. Please go ahead with any corrections or additional information.",
+    "1": "Thanks for the correction. I have updated your callback number to the correct digits. Is there anything else you would like to add or update before we proceed?",
+    "2": "Got it, I am submitting the handoff now with account BH6031, seventy licenses, and the approved budget in PLN for your review."
+  },
+  "technical_attempts": []
+}

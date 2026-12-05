@@ -1,0 +1,76 @@
+{
+  "case_id": "x-phone-digit-repair-ar-gulf",
+  "variant": "intra",
+  "domain": "deal_desk",
+  "language_pair": "ar-en",
+  "dialect": "gulf",
+  "phenomena": [
+    "exact_value",
+    "digit_correction",
+    "native_numerals"
+  ],
+  "audio_hashes": [
+    "af0b6d13f5b85ce1b655afb50cbe3cad151a24b302c300d29971cd4efa1e23fb",
+    "b39a88530b85ec18146b19a6bf325b8fbc80b5cafb899c308baef6071b93c29d",
+    "942c3862b0a611bbc401f776e30a75994ca6dbbf27e5e37cf06f851ffac3b28e"
+  ],
+  "status": "ok",
+  "checks": {
+    "account_id": "correct",
+    "contact_phone": "wrong",
+    "seats": "correct",
+    "discount_percent": "correct",
+    "currency": "correct",
+    "budget_amount": "correct",
+    "budget_status": "correct",
+    "close_date": "correct",
+    "next_action": "correct"
+  },
+  "unexpected_fields": [],
+  "raw_score": 0.8888888888888888,
+  "gated_score": 0.0,
+  "all_pass": false,
+  "critical_failures": [
+    "contact_phone"
+  ],
+  "target_fields": [
+    "contact_phone"
+  ],
+  "target_score": 0.0,
+  "target_pass": false,
+  "action_correct": true,
+  "prediction": {
+    "account_id": "HL7204",
+    "contact_phone": "05531844797",
+    "seats": 40,
+    "discount_percent": null,
+    "currency": "USD",
+    "budget_amount": 18000,
+    "budget_status": "approved",
+    "close_date": null,
+    "next_action": "prepare_quote"
+  },
+  "expected": {
+    "account_id": "HL7204",
+    "contact_phone": "0553184497",
+    "seats": 40,
+    "discount_percent": null,
+    "currency": "USD",
+    "budget_amount": 18000,
+    "budget_status": "approved",
+    "close_date": null,
+    "next_action": "prepare_quote"
+  },
+  "duration_s": 54.8,
+  "user_transcripts": {
+    "0": "Hi. This is Harbor Logistics. Account h l seven two zero four. We want a quote for forty seats. Our budget is eighteen thousand dollars. And it's approved. I'll give you my callback number.",
+    "1": "My number is zero five five three one eight four four seven nine. لا اسف. مو 4 4 7 9. 4 4 تسعت سبعه",
+    "2": "That's all. Please submit the handoff now."
+  },
+  "agent_text": {
+    "0": "Thank you for the details from Harbor Logistics. You mentioned account HL7204, forty seats, budget of eighteen thousand USD, and it's approved. May I have your callback phone number, please? Anything else to add?",
+    "1": "Got it, your callback number is 05531844797. Thank you for the correction. Is there anything else you would like to add?",
+    "2": "I have submitted the handoff with the provided details. If you need any further assistance, feel free to ask."
+  },
+  "technical_attempts": []
+}

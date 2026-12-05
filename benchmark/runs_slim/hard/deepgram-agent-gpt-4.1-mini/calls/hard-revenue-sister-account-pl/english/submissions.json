@@ -1,0 +1,10 @@
+[
+  {
+    "turn": 2,
+    "tool_name": "submit_polyglot_handoff",
+    "tool_call_id": "call_rNiED9md0sacCLEeCJyFBToJ",
+    "parameters": {
+      "record_json": "{\"company\":\"Birchwood Health\",\"seats\":68,\"budget_usd\":40000,\"budget_status\":\"approved\",\"product\":\"premium\",\"next_action\":\"prepare_quote\"}"
+    }
+  }
+]

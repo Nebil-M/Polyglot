@@ -1,0 +1,81 @@
+{
+  "case_id": "z-phone-discount-date-ar-egyptian",
+  "variant": "mixed",
+  "domain": "deal_desk",
+  "language_pair": "ar-en",
+  "dialect": "egyptian",
+  "phenomena": [
+    "exact_value",
+    "stacked_values",
+    "multi_revision",
+    "code_switch_multi",
+    "date",
+    "negation"
+  ],
+  "audio_hashes": [
+    "83e53439081d41ffc0483bf3760ba3ccc71255da7155d255b537965ca27c053a",
+    "a620b03a326bcd1fcb1df908343b1a97b859726a03c3dfa22de7b5d60b4d9237",
+    "4bfbc9ce483512222b5d922c132e3d51788ca29f784ade2be68e23cc8a2ec124"
+  ],
+  "status": "ok",
+  "checks": {
+    "account_id": "correct",
+    "contact_phone": "wrong",
+    "seats": "correct",
+    "discount_percent": "correct",
+    "currency": "correct",
+    "budget_amount": "correct",
+    "budget_status": "correct",
+    "close_date": "correct",
+    "next_action": "correct"
+  },
+  "unexpected_fields": [],
+  "raw_score": 0.8888888888888888,
+  "gated_score": 0.0,
+  "all_pass": false,
+  "critical_failures": [
+    "contact_phone"
+  ],
+  "target_fields": [
+    "contact_phone",
+    "discount_percent",
+    "close_date"
+  ],
+  "target_score": 0.6666666666666666,
+  "target_pass": false,
+  "action_correct": true,
+  "prediction": {
+    "account_id": "NP3308",
+    "contact_phone": "01154722091",
+    "seats": 60,
+    "discount_percent": 15,
+    "currency": "USD",
+    "budget_amount": 30000,
+    "budget_status": "approved",
+    "close_date": "2027-06-19",
+    "next_action": "prepare_quote"
+  },
+  "expected": {
+    "account_id": "NP3308",
+    "contact_phone": "01154722019",
+    "seats": 60,
+    "discount_percent": 15,
+    "currency": "USD",
+    "budget_amount": 30000,
+    "budget_status": "approved",
+    "close_date": "2027-06-19",
+    "next_action": "prepare_quote"
+  },
+  "duration_s": 62.62,
+  "user_transcripts": {
+    "0": "Hello. This is Niall Pharma. Account n p three three zero eight. Sixty seats, and an approved budget of thirty thousand dollars. Some details changed.",
+    "1": "كلمني علي 0 1 1 5 4 7 2 2 0 9 1 لاستني اخر رقمين 1 تسعي الخصم 15% مش خمسين وهنضم يوم 9 يونيو خليها 19 يونيو",
+    "2": "That's all. Please submit the handoff now."
+  },
+  "agent_text": {
+    "0": "Hello! Thanks for the details from Niall Pharma, account NP3308, with 60 seats and an approved budget of $30,000. Could you please tell me what details have changed?",
+    "1": "Thank you for the update. The callback phone number is 01154722091, the discount is 15% (not 50%), and the expected signing date should be June 19, 2027. Is there anything else?",
+    "2": "The handoff has been submitted with the updated information. If you need any more assistance, feel free to ask!"
+  },
+  "technical_attempts": []
+}

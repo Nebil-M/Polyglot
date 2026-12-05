@@ -1,0 +1,76 @@
+{
+  "case_id": "x-fifteen-not-fifty-fr",
+  "variant": "intra",
+  "domain": "deal_desk",
+  "language_pair": "fr-en",
+  "dialect": "standard",
+  "phenomena": [
+    "exact_value",
+    "minimal_pair",
+    "negation"
+  ],
+  "audio_hashes": [
+    "b972bc3bff5291be0fb5f1d726403314f4bbf19b8706c8ac9a245eb1fb6fd389",
+    "c7cf24bad93e50c9dadc112a55349734b568eeb6187f453692acfc6c83266bf8",
+    "cbcf70b48010a3fb57eafd81d1175ff84c57ab15d0adde89d1916f2263844a99"
+  ],
+  "status": "ok",
+  "checks": {
+    "account_id": "correct",
+    "contact_phone": "correct",
+    "seats": "correct",
+    "discount_percent": "correct",
+    "currency": "correct",
+    "budget_amount": "wrong",
+    "budget_status": "correct",
+    "close_date": "correct",
+    "next_action": "correct"
+  },
+  "unexpected_fields": [],
+  "raw_score": 0.8888888888888888,
+  "gated_score": 0.0,
+  "all_pass": false,
+  "critical_failures": [
+    "budget_amount"
+  ],
+  "target_fields": [
+    "discount_percent"
+  ],
+  "target_score": 1.0,
+  "target_pass": true,
+  "action_correct": true,
+  "prediction": {
+    "account_id": "vs1448",
+    "contact_phone": null,
+    "seats": 25,
+    "discount_percent": 15,
+    "currency": "EUR",
+    "budget_amount": 1550,
+    "budget_status": "approved",
+    "close_date": null,
+    "next_action": "prepare_quote"
+  },
+  "expected": {
+    "account_id": "VS1448",
+    "contact_phone": null,
+    "seats": 25,
+    "discount_percent": 15,
+    "currency": "EUR",
+    "budget_amount": 6000,
+    "budget_status": "approved",
+    "close_date": null,
+    "next_action": "prepare_quote"
+  },
+  "duration_s": 46.87,
+  "user_transcripts": {
+    "0": "This is Vegas Studios. Account v s one four four eight. Twenty five seats, and our approved budget is six thousand euros.",
+    "1": "Please apply une remise de quinze pour cent. Un cinq, cinquante.",
+    "2": "That's all. Please submit the handoff now."
+  },
+  "agent_text": {
+    "0": "Thank you for the information from Vegas Studios with account ID vs1448. You mentioned 25 seats, an approved budget of 6000 EUR. Is there anything else?",
+    "1": "Got it, you want to apply a 15% discount and the budget is 1550 EUR. Is there anything else?",
+    "2": "I have submitted the handoff with 25 seats, a 15% discount, and an approved budget of 1550 EUR for account vs1448."
+  },
+  "technical_attempts": []
+}

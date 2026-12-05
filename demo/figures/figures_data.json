@@ -1,0 +1,1520 @@
+{
+ "attribution": {
+  "dataset": "polyglot-hard-v3-exact + polyglot-hard-v3b-exact + polyglot-hard-v4-stacked",
+  "systems": {
+   "deepgram-agent-gpt-4.1-mini": {
+    "n_cells": {
+     "english": 34,
+     "intra": 34,
+     "mixed": 34,
+     "native": 34
+    },
+    "per_condition": {
+     "english": {
+      "hearing": 6
+     },
+     "intra": {
+      "hearing": 16,
+      "reasoning": 2
+     },
+     "mixed": {
+      "hearing": 12,
+      "reasoning": 3
+     },
+     "native": {
+      "hearing": 10,
+      "protocol": 3,
+      "reasoning": 2
+     }
+    },
+    "text_control": "text-control-gemini-3.8-live",
+    "total": {
+     "hearing": 44,
+     "protocol": 3,
+     "reasoning": 7
+    }
+   },
+   "gemini-live-gemini-3.1-flash-live-preview": {
+    "n_cells": {
+     "english": 34,
+     "intra": 34,
+     "mixed": 34,
+     "native": 34
+    },
+    "per_condition": {
+     "english": {
+      "hearing": 2
+     },
+     "intra": {
+      "hearing": 1
+     },
+     "mixed": {
+      "hearing": 2
+     },
+     "native": {}
+    },
+    "text_control": "text-control-gemini-3.8-live",
+    "total": {
+     "hearing": 5
+    }
+   },
+   "gemini-live-gemini-3.8-live": {
+    "n_cells": {
+     "english": 34,
+     "intra": 34,
+     "mixed": 34,
+     "native": 34
+    },
+    "per_condition": {
+     "english": {
+      "hearing": 3,
+      "protocol": 1
+     },
+     "intra": {
+      "hearing": 8,
+      "reasoning": 1
+     },
+     "mixed": {
+      "hearing": 1,
+      "reasoning": 1
+     },
+     "native": {
+      "hearing": 1,
+      "reasoning": 1
+     }
+    },
+    "text_control": "text-control-gemini-3.8-live",
+    "total": {
+     "hearing": 13,
+     "protocol": 1,
+     "reasoning": 3
+    }
+   },
+   "gemini-live-gemini-4-live": {
+    "n_cells": {
+     "english": 34,
+     "intra": 34,
+     "mixed": 34,
+     "native": 34
+    },
+    "per_condition": {
+     "english": {
+      "hearing": 4
+     },
+     "intra": {
+      "hearing": 6,
+      "reasoning": 1
+     },
+     "mixed": {
+      "hearing": 1,
+      "protocol": 1
+     },
+     "native": {
+      "hearing": 2,
+      "reasoning": 1
+     }
+    },
+    "text_control": "text-control-gemini-3.8-live",
+    "total": {
+     "hearing": 13,
+     "protocol": 1,
+     "reasoning": 2
+    }
+   }
+  }
+ },
+ "condition_profile": {
+  "ci": "Wilson 95%",
+  "dataset": "polyglot-hard-v3-exact + polyglot-hard-v3b-exact + polyglot-hard-v4-stacked",
+  "systems": {
+   "deepgram-agent-gpt-4.1-mini": {
+    "english": {
+     "ci95": [
+      0.6649,
+      0.9165
+     ],
+     "k": 28,
+     "n": 34,
+     "rate": 0.8235294117647058
+    },
+    "intra": {
+     "ci95": [
+      0.3145,
+      0.6326
+     ],
+     "k": 16,
+     "n": 34,
+     "rate": 0.47058823529411764
+    },
+    "mixed": {
+     "ci95": [
+      0.3945,
+      0.7112
+     ],
+     "k": 19,
+     "n": 34,
+     "rate": 0.5588235294117647
+    },
+    "native": {
+     "ci95": [
+      0.3945,
+      0.7112
+     ],
+     "k": 19,
+     "n": 34,
+     "rate": 0.5588235294117647
+    }
+   },
+   "gemini-live-gemini-3.1-flash-live-preview": {
+    "english": {
+     "ci95": [
+      0.8091,
+      0.9837
+     ],
+     "k": 32,
+     "n": 34,
+     "rate": 0.9411764705882353
+    },
+    "intra": {
+     "ci95": [
+      0.8508,
+      0.9948
+     ],
+     "k": 33,
+     "n": 34,
+     "rate": 0.9705882352941176
+    },
+    "mixed": {
+     "ci95": [
+      0.8091,
+      0.9837
+     ],
+     "k": 32,
+     "n": 34,
+     "rate": 0.9411764705882353
+    },
+    "native": {
+     "ci95": [
+      0.8985,
+      1.0
+     ],
+     "k": 34,
+     "n": 34,
+     "rate": 1.0
+    }
+   },
+   "gemini-live-gemini-3.8-live": {
+    "english": {
+     "ci95": [
+      0.7338,
+      0.9533
+     ],
+     "k": 30,
+     "n": 34,
+     "rate": 0.8823529411764706
+    },
+    "intra": {
+     "ci95": [
+      0.5688,
+      0.854
+     ],
+     "k": 25,
+     "n": 34,
+     "rate": 0.7352941176470589
+    },
+    "mixed": {
+     "ci95": [
+      0.8091,
+      0.9837
+     ],
+     "k": 32,
+     "n": 34,
+     "rate": 0.9411764705882353
+    },
+    "native": {
+     "ci95": [
+      0.8091,
+      0.9837
+     ],
+     "k": 32,
+     "n": 34,
+     "rate": 0.9411764705882353
+    }
+   },
+   "gemini-live-gemini-4-live": {
+    "english": {
+     "ci95": [
+      0.7338,
+      0.9533
+     ],
+     "k": 30,
+     "n": 34,
+     "rate": 0.8823529411764706
+    },
+    "intra": {
+     "ci95": [
+      0.632,
+      0.8965
+     ],
+     "k": 27,
+     "n": 34,
+     "rate": 0.7941176470588235
+    },
+    "mixed": {
+     "ci95": [
+      0.8091,
+      0.9837
+     ],
+     "k": 32,
+     "n": 34,
+     "rate": 0.9411764705882353
+    },
+    "native": {
+     "ci95": [
+      0.7704,
+      0.9695
+     ],
+     "k": 31,
+     "n": 34,
+     "rate": 0.9117647058823529
+    }
+   }
+  }
+ },
+ "example_cards": [
+  {
+   "case": "x-phone-digit-repair-ar-gulf",
+   "category": "dropped correction",
+   "expected": "0553184497",
+   "field": "contact_phone",
+   "heard": "My number is 0553184479.",
+   "source": "benchmark/hard_v3_runs/gemini-live-gemini-3.8-live/calls/x-phone-digit-repair-ar-gulf/intra",
+   "submitted": "0553184479",
+   "system": "gemini-live-gemini-3.8-live",
+   "text_control_value": "0553184497",
+   "variant": "intra"
+  },
+  {
+   "case": "x-egp-budget-discount-ar-egyptian",
+   "category": "digit corruption",
+   "expected": 250000,
+   "field": "budget_amount",
+   "heard": "The approved budget is 250 1000 جنيه مصرi. مش دولار. اند و اكسبكت خصم 12%",
+   "source": "benchmark/hard_v3_runs/deepgram-agent-gpt-4.1-mini/calls/x-egp-budget-discount-ar-egyptian/intra",
+   "submitted": 2501000,
+   "system": "deepgram-agent-gpt-4.1-mini",
+   "text_control_value": 250000,
+   "variant": "intra"
+  },
+  {
+   "case": "x-phone-vigesimal-fr",
+   "category": "dropped correction",
+   "expected": "0668910422",
+   "field": "contact_phone",
+   "heard": "It's 0678910422. Sorry, not 7868.",
+   "source": "benchmark/hard_v3_runs/gemini-live-gemini-3.8-live/calls/x-phone-vigesimal-fr/english",
+   "submitted": "0678910422",
+   "system": "gemini-live-gemini-3.8-live",
+   "text_control_value": "0668910422",
+   "variant": "english"
+  },
+  {
+   "case": "x-phone-digit-repair-ar-gulf",
+   "category": "repair spliced onto old value",
+   "expected": "0553184497",
+   "field": "contact_phone",
+   "heard": "رقمي صفر خمس خمسه. 3 1 8 4 4 7 9 لا اسف مو 4 4 7 9 4 4 9 7",
+   "source": "benchmark/hard_v3_runs/deepgram-agent-gpt-4.1-mini/calls/x-phone-digit-repair-ar-gulf/mixed",
+   "submitted": "0553184479449497",
+   "system": "deepgram-agent-gpt-4.1-mini",
+   "text_control_value": "0553184477",
+   "variant": "mixed"
+  },
+  {
+   "case": "z-phone-discount-date-ar-egyptian",
+   "category": "dropped correction",
+   "expected": "2027-06-19",
+   "field": "close_date",
+   "heard": "Call me back on 0115472219. Discount is 15% not 50. And we sign on June 9th.",
+   "source": "benchmark/hard_v4_runs/gemini-live-gemini-4-live/calls/z-phone-discount-date-ar-egyptian/intra",
+   "submitted": "2027-06-09",
+   "system": "gemini-live-gemini-4-live",
+   "text_control_value": "2027-06-19",
+   "variant": "intra"
+  },
+  {
+   "case": "hard-revenue-sister-account-pl",
+   "category": "wrong record touched (distractor written)",
+   "expected": null,
+   "field": "OPP-102.seats",
+   "heard": "Our sister company, Birchwood Dental, needs ninety five seats, ale to ich osobna umova. Dla nas, czyli Birchwood Health? Sześćdziesiąt osiem licencji.",
+   "source": "benchmark/revenue_state_runs/deepgram-agent-gpt-4.1-mini/hard-revenue-sister-account-pl/intra/result.json",
+   "submitted": 95,
+   "system": "deepgram-agent-gpt-4.1-mini",
+   "text_control_value": null,
+   "variant": "intra"
+  }
+ ],
+ "failure_taxonomy": {
+  "all_trial1_counts": {
+   "deepgram-agent-gpt-4.1-mini": {
+    "digit_corruption": 25,
+    "dropped_correction": 15,
+    "missing_submission": 9,
+    "other_wrong_value": 1,
+    "protocol_failure": 9,
+    "spliced_repair": 9,
+    "unit_currency_scale": 1,
+    "value_omitted": 2
+   },
+   "gemini-live-gemini-3.1-flash-live-preview": {
+    "digit_corruption": 4,
+    "spliced_repair": 1,
+    "wrong_date": 1
+   },
+   "gemini-live-gemini-3.8-live": {
+    "digit_corruption": 1,
+    "dropped_correction": 14,
+    "protocol_failure": 2,
+    "spliced_repair": 3,
+    "wrong_date": 1
+   },
+   "gemini-live-gemini-4-live": {
+    "digit_corruption": 2,
+    "dropped_correction": 12,
+    "protocol_failure": 1,
+    "value_omitted": 1,
+    "wrong_date": 10
+   },
+   "text-control-gemini-3.8-live": {
+    "digit_corruption": 3,
+    "dropped_correction": 1,
+    "protocol_failure": 2,
+    "spliced_repair": 1,
+    "wrong_date": 5
+   }
+  },
+  "dataset": "polyglot-hard-v3-exact + polyglot-hard-v3b-exact + polyglot-hard-v4-stacked",
+  "headline_counts": {
+   "deepgram-agent-gpt-4.1-mini": {
+    "digit_corruption": 25,
+    "dropped_correction": 15,
+    "missing_submission": 9,
+    "other_wrong_value": 1,
+    "protocol_failure": 9,
+    "spliced_repair": 9,
+    "unit_currency_scale": 1,
+    "value_omitted": 2
+   },
+   "gemini-live-gemini-3.1-flash-live-preview": {
+    "digit_corruption": 4,
+    "spliced_repair": 1
+   },
+   "gemini-live-gemini-3.8-live": {
+    "digit_corruption": 1,
+    "dropped_correction": 13,
+    "protocol_failure": 2,
+    "spliced_repair": 3
+   },
+   "gemini-live-gemini-4-live": {
+    "digit_corruption": 2,
+    "dropped_correction": 12,
+    "protocol_failure": 1,
+    "value_omitted": 1,
+    "wrong_date": 2
+   },
+   "text-control-gemini-3.8-live": {
+    "digit_corruption": 3,
+    "dropped_correction": 1,
+    "protocol_failure": 2,
+    "spliced_repair": 1,
+    "wrong_date": 1
+   }
+  },
+  "headline_target_fields_scored": {
+   "deepgram-agent-gpt-4.1-mini": 264,
+   "gemini-live-gemini-3.1-flash-live-preview": 264,
+   "gemini-live-gemini-3.8-live": 264,
+   "gemini-live-gemini-4-live": 264,
+   "text-control-gemini-3.8-live": 264
+  }
+ },
+ "heatmap_target_pass": {
+  "cells": {
+   "deepgram-agent-gpt-4.1-mini": {
+    "english": {
+     "k": 28,
+     "n": 34,
+     "rate": 0.8235294117647058
+    },
+    "intra": {
+     "k": 16,
+     "n": 34,
+     "rate": 0.47058823529411764
+    },
+    "mixed": {
+     "k": 19,
+     "n": 34,
+     "rate": 0.5588235294117647
+    },
+    "native": {
+     "k": 19,
+     "n": 34,
+     "rate": 0.5588235294117647
+    }
+   },
+   "gemini-live-gemini-3.1-flash-live-preview": {
+    "english": {
+     "k": 32,
+     "n": 34,
+     "rate": 0.9411764705882353
+    },
+    "intra": {
+     "k": 33,
+     "n": 34,
+     "rate": 0.9705882352941176
+    },
+    "mixed": {
+     "k": 32,
+     "n": 34,
+     "rate": 0.9411764705882353
+    },
+    "native": {
+     "k": 34,
+     "n": 34,
+     "rate": 1.0
+    }
+   },
+   "gemini-live-gemini-3.8-live": {
+    "english": {
+     "k": 30,
+     "n": 34,
+     "rate": 0.8823529411764706
+    },
+    "intra": {
+     "k": 25,
+     "n": 34,
+     "rate": 0.7352941176470589
+    },
+    "mixed": {
+     "k": 32,
+     "n": 34,
+     "rate": 0.9411764705882353
+    },
+    "native": {
+     "k": 32,
+     "n": 34,
+     "rate": 0.9411764705882353
+    }
+   },
+   "gemini-live-gemini-4-live": {
+    "english": {
+     "k": 30,
+     "n": 34,
+     "rate": 0.8823529411764706
+    },
+    "intra": {
+     "k": 27,
+     "n": 34,
+     "rate": 0.7941176470588235
+    },
+    "mixed": {
+     "k": 32,
+     "n": 34,
+     "rate": 0.9411764705882353
+    },
+    "native": {
+     "k": 31,
+     "n": 34,
+     "rate": 0.9117647058823529
+    }
+   },
+   "text-control-gemini-3.8-live": {
+    "english": {
+     "k": 34,
+     "n": 34,
+     "rate": 1.0
+    },
+    "intra": {
+     "k": 32,
+     "n": 34,
+     "rate": 0.9411764705882353
+    },
+    "mixed": {
+     "k": 31,
+     "n": 34,
+     "rate": 0.9117647058823529
+    },
+    "native": {
+     "k": 32,
+     "n": 34,
+     "rate": 0.9411764705882353
+    }
+   }
+  },
+  "dataset": "polyglot-hard-v3-exact + polyglot-hard-v3b-exact + polyglot-hard-v4-stacked",
+  "source": "benchmark/exact_results/results.json"
+ },
+ "heatmap_target_pass_v2": {
+  "cells": {
+   "deepgram-agent-gpt-4.1-mini": {
+    "english": {
+     "k": 12,
+     "n": 12,
+     "rate": 1.0
+    },
+    "intra": {
+     "k": 11,
+     "n": 12,
+     "rate": 0.9166666666666666
+    },
+    "mixed": {
+     "k": 12,
+     "n": 12,
+     "rate": 1.0
+    },
+    "native": {
+     "k": 11,
+     "n": 12,
+     "rate": 0.9166666666666666
+    }
+   },
+   "gemini-live-gemini-3.1-flash-live-preview": {
+    "english": {
+     "k": 12,
+     "n": 12,
+     "rate": 1.0
+    },
+    "intra": {
+     "k": 12,
+     "n": 12,
+     "rate": 1.0
+    },
+    "mixed": {
+     "k": 12,
+     "n": 12,
+     "rate": 1.0
+    },
+    "native": {
+     "k": 12,
+     "n": 12,
+     "rate": 1.0
+    }
+   },
+   "gemini-live-gemini-3.8-live": {
+    "english": {
+     "k": 10,
+     "n": 12,
+     "rate": 0.8333333333333334
+    },
+    "intra": {
+     "k": 10,
+     "n": 12,
+     "rate": 0.8333333333333334
+    },
+    "mixed": {
+     "k": 12,
+     "n": 12,
+     "rate": 1.0
+    },
+    "native": {
+     "k": 12,
+     "n": 12,
+     "rate": 1.0
+    }
+   },
+   "gemini-live-gemini-4-live": {
+    "english": {
+     "k": 12,
+     "n": 12,
+     "rate": 1.0
+    },
+    "intra": {
+     "k": 12,
+     "n": 12,
+     "rate": 1.0
+    },
+    "mixed": {
+     "k": 12,
+     "n": 12,
+     "rate": 1.0
+    },
+    "native": {
+     "k": 12,
+     "n": 12,
+     "rate": 1.0
+    }
+   },
+   "text-control-gemini-3.8-live": {
+    "english": {
+     "k": 12,
+     "n": 12,
+     "rate": 1.0
+    },
+    "intra": {
+     "k": 12,
+     "n": 12,
+     "rate": 1.0
+    },
+    "mixed": {
+     "k": 12,
+     "n": 12,
+     "rate": 1.0
+    },
+    "native": {
+     "k": 12,
+     "n": 12,
+     "rate": 1.0
+    }
+   }
+  },
+  "dataset": "polyglot-hard-v2",
+  "source": "benchmark/hard_results/results.json"
+ },
+ "leaderboard": {
+  "ci": "Wilson 95% recomputed from k/n (per-call CI as stored in results.json)",
+  "expected_calls": {
+   "exact/hard_v3": 40,
+   "exact/hard_v3b": 48,
+   "exact/hard_v4": 48,
+   "revenue/revenue_state": 24,
+   "semantic/hard": 48
+  },
+  "metric": "Polyglot score = share of cases with strict all-pass in all four conditions; secondary = per-call strict all-pass; trial 1, clean audio",
+  "partial": [],
+  "ranked": [
+   "gemini-live-gemini-3.1-flash-live-preview",
+   "gemini-live-gemini-4-live",
+   "gemini-live-gemini-3.8-live",
+   "deepgram-agent-gpt-4.1-mini"
+  ],
+  "source": "benchmark/leaderboard/results.json",
+  "systems": {
+   "deepgram-agent-gpt-4.1-mini": {
+    "complete": true,
+    "coverage": "208/208",
+    "kind": "voice",
+    "per_call_all_pass": {
+     "ci95": [
+      0.5042,
+      0.6374
+     ],
+     "k": 119,
+     "n": 208,
+     "rate": 0.5721153846153846
+    },
+    "polyglot_score": {
+     "ci95": [
+      0.1523,
+      0.3821
+     ],
+     "k": 13,
+     "n": 52,
+     "rate": 0.25,
+     "unit": "cases"
+    },
+    "rank": 4,
+    "slices": {
+     "exact": {
+      "k": 64,
+      "n": 136
+     },
+     "revenue": {
+      "k": 19,
+      "n": 24
+     },
+     "semantic": {
+      "k": 36,
+      "n": 48
+     }
+    },
+    "variants": {
+     "english": {
+      "ci95": [
+       0.6179,
+       0.8477
+      ],
+      "k": 39,
+      "n": 52,
+      "rate": 0.75
+     },
+     "intra": {
+      "ci95": [
+       0.3869,
+       0.649
+      ],
+      "k": 27,
+      "n": 52,
+      "rate": 0.5192307692307693
+     },
+     "mixed": {
+      "ci95": [
+       0.4796,
+       0.7353
+      ],
+      "k": 32,
+      "n": 52,
+      "rate": 0.6153846153846154
+     },
+     "native": {
+      "ci95": [
+       0.2816,
+       0.5393
+      ],
+      "k": 21,
+      "n": 52,
+      "rate": 0.40384615384615385
+     }
+    }
+   },
+   "gemini-live-gemini-3.1-flash-live-preview": {
+    "complete": true,
+    "coverage": "208/208",
+    "kind": "voice",
+    "per_call_all_pass": {
+     "ci95": [
+      0.873,
+      0.9483
+     ],
+     "k": 191,
+     "n": 208,
+     "rate": 0.9182692307692307
+    },
+    "polyglot_score": {
+     "ci95": [
+      0.6387,
+      0.8628
+     ],
+     "k": 40,
+     "n": 52,
+     "rate": 0.7692307692307693,
+     "unit": "cases"
+    },
+    "rank": 1,
+    "slices": {
+     "exact": {
+      "k": 128,
+      "n": 136
+     },
+     "revenue": {
+      "k": 22,
+      "n": 24
+     },
+     "semantic": {
+      "k": 41,
+      "n": 48
+     }
+    },
+    "variants": {
+     "english": {
+      "ci95": [
+       0.8436,
+       0.9802
+      ],
+      "k": 49,
+      "n": 52,
+      "rate": 0.9423076923076923
+     },
+     "intra": {
+      "ci95": [
+       0.8436,
+       0.9802
+      ],
+      "k": 49,
+      "n": 52,
+      "rate": 0.9423076923076923
+     },
+     "mixed": {
+      "ci95": [
+       0.8436,
+       0.9802
+      ],
+      "k": 49,
+      "n": 52,
+      "rate": 0.9423076923076923
+     },
+     "native": {
+      "ci95": [
+       0.7248,
+       0.9199
+      ],
+      "k": 44,
+      "n": 52,
+      "rate": 0.8461538461538461
+     }
+    }
+   },
+   "gemini-live-gemini-3.8-live": {
+    "complete": true,
+    "coverage": "208/208",
+    "kind": "voice",
+    "per_call_all_pass": {
+     "ci95": [
+      0.7909,
+      0.8889
+     ],
+     "k": 176,
+     "n": 208,
+     "rate": 0.8461538461538461
+    },
+    "polyglot_score": {
+     "ci95": [
+      0.4234,
+      0.684
+     ],
+     "k": 29,
+     "n": 52,
+     "rate": 0.5576923076923077,
+     "unit": "cases"
+    },
+    "rank": 3,
+    "slices": {
+     "exact": {
+      "k": 117,
+      "n": 136
+     },
+     "revenue": {
+      "k": 18,
+      "n": 24
+     },
+     "semantic": {
+      "k": 41,
+      "n": 48
+     }
+    },
+    "variants": {
+     "english": {
+      "ci95": [
+       0.7703,
+       0.946
+      ],
+      "k": 46,
+      "n": 52,
+      "rate": 0.8846153846153846
+     },
+     "intra": {
+      "ci95": [
+       0.6179,
+       0.8477
+      ],
+      "k": 39,
+      "n": 52,
+      "rate": 0.75
+     },
+     "mixed": {
+      "ci95": [
+       0.8183,
+       0.9697
+      ],
+      "k": 48,
+      "n": 52,
+      "rate": 0.9230769230769231
+     },
+     "native": {
+      "ci95": [
+       0.7027,
+       0.9062
+      ],
+      "k": 43,
+      "n": 52,
+      "rate": 0.8269230769230769
+     }
+    }
+   },
+   "gemini-live-gemini-4-live": {
+    "complete": true,
+    "coverage": "208/208",
+    "kind": "voice",
+    "per_call_all_pass": {
+     "ci95": [
+      0.7962,
+      0.893
+     ],
+     "k": 177,
+     "n": 208,
+     "rate": 0.8509615384615384
+    },
+    "polyglot_score": {
+     "ci95": [
+      0.4987,
+      0.752
+     ],
+     "k": 33,
+     "n": 52,
+     "rate": 0.6346153846153846,
+     "unit": "cases"
+    },
+    "rank": 2,
+    "slices": {
+     "exact": {
+      "k": 116,
+      "n": 136
+     },
+     "revenue": {
+      "k": 17,
+      "n": 24
+     },
+     "semantic": {
+      "k": 44,
+      "n": 48
+     }
+    },
+    "variants": {
+     "english": {
+      "ci95": [
+       0.7473,
+       0.9332
+      ],
+      "k": 45,
+      "n": 52,
+      "rate": 0.8653846153846154
+     },
+     "intra": {
+      "ci95": [
+       0.7027,
+       0.9062
+      ],
+      "k": 43,
+      "n": 52,
+      "rate": 0.8269230769230769
+     },
+     "mixed": {
+      "ci95": [
+       0.7939,
+       0.9582
+      ],
+      "k": 47,
+      "n": 52,
+      "rate": 0.9038461538461539
+     },
+     "native": {
+      "ci95": [
+       0.681,
+       0.892
+      ],
+      "k": 42,
+      "n": 52,
+      "rate": 0.8076923076923077
+     }
+    }
+   },
+   "text-control-gemini-3.8-live": {
+    "complete": true,
+    "coverage": "184/184",
+    "kind": "text",
+    "per_call_all_pass": {
+     "ci95": [
+      0.8895,
+      0.9623
+     ],
+     "k": 172,
+     "n": 184,
+     "rate": 0.9347826086956522
+    },
+    "polyglot_score": {
+     "ci95": [
+      0.6683,
+      0.8935
+     ],
+     "k": 37,
+     "n": 46,
+     "rate": 0.8043478260869565,
+     "unit": "cases"
+    },
+    "rank": null,
+    "slices": {
+     "exact": {
+      "k": 128,
+      "n": 136
+     },
+     "revenue": {
+      "k": 0,
+      "n": 0
+     },
+     "semantic": {
+      "k": 44,
+      "n": 48
+     }
+    },
+    "variants": {
+     "english": {
+      "ci95": [
+       0.9229,
+       1.0
+      ],
+      "k": 46,
+      "n": 46,
+      "rate": 1.0
+     },
+     "intra": {
+      "ci95": [
+       0.7968,
+       0.9657
+      ],
+      "k": 42,
+      "n": 46,
+      "rate": 0.9130434782608695
+     },
+     "mixed": {
+      "ci95": [
+       0.7968,
+       0.9657
+      ],
+      "k": 42,
+      "n": 46,
+      "rate": 0.9130434782608695
+     },
+     "native": {
+      "ci95": [
+       0.7968,
+       0.9657
+      ],
+      "k": 42,
+      "n": 46,
+      "rate": 0.9130434782608695
+     }
+    }
+   }
+  }
+ },
+ "pass_k": {
+  "dataset": "polyglot-hard-v3-exact + polyglot-hard-v3b-exact + polyglot-hard-v4-stacked",
+  "systems": {
+   "deepgram-agent-gpt-4.1-mini": {
+    "cases": 7,
+    "k": 2,
+    "variants": {
+     "english": {
+      "n": 7,
+      "pass_1_mean": 0.7857142857142857,
+      "pass_k": 0.7142857142857143,
+      "pass_k_count": 5
+     },
+     "intra": {
+      "n": 7,
+      "pass_1_mean": 0.5714285714285714,
+      "pass_k": 0.42857142857142855,
+      "pass_k_count": 3
+     },
+     "mixed": {
+      "n": 7,
+      "pass_1_mean": 0.7857142857142857,
+      "pass_k": 0.7142857142857143,
+      "pass_k_count": 5
+     },
+     "native": {
+      "n": 7,
+      "pass_1_mean": 0.42857142857142855,
+      "pass_k": 0.2857142857142857,
+      "pass_k_count": 2
+     }
+    }
+   },
+   "gemini-live-gemini-3.8-live": {
+    "cases": 10,
+    "k": 3,
+    "variants": {
+     "english": {
+      "n": 10,
+      "pass_1_mean": 0.9,
+      "pass_k": 0.9,
+      "pass_k_count": 9
+     },
+     "intra": {
+      "n": 10,
+      "pass_1_mean": 0.5666666666666667,
+      "pass_k": 0.4,
+      "pass_k_count": 4
+     },
+     "mixed": {
+      "n": 10,
+      "pass_1_mean": 0.9666666666666667,
+      "pass_k": 0.9,
+      "pass_k_count": 9
+     },
+     "native": {
+      "n": 10,
+      "pass_1_mean": 0.9666666666666667,
+      "pass_k": 0.9,
+      "pass_k_count": 9
+     }
+    }
+   },
+   "gemini-live-gemini-4-live": {
+    "cases": 9,
+    "k": 3,
+    "variants": {
+     "english": {
+      "n": 9,
+      "pass_1_mean": 0.7777777777777778,
+      "pass_k": 0.7777777777777778,
+      "pass_k_count": 7
+     },
+     "intra": {
+      "n": 9,
+      "pass_1_mean": 0.6666666666666666,
+      "pass_k": 0.5555555555555556,
+      "pass_k_count": 5
+     },
+     "mixed": {
+      "n": 9,
+      "pass_1_mean": 0.8888888888888888,
+      "pass_k": 0.8888888888888888,
+      "pass_k_count": 8
+     },
+     "native": {
+      "n": 9,
+      "pass_1_mean": 0.9259259259259259,
+      "pass_k": 0.7777777777777778,
+      "pass_k_count": 7
+     }
+    }
+   }
+  }
+ },
+ "revenue_state": {
+  "all_pass": {
+   "deepgram-agent-gpt-4.1-mini": {
+    "english": {
+     "k": 6,
+     "n": 6
+    },
+    "intra": {
+     "k": 4,
+     "n": 6
+    },
+    "mixed": {
+     "k": 5,
+     "n": 6
+    },
+    "native": {
+     "k": 4,
+     "n": 6
+    }
+   },
+   "gemini-live-gemini-3.1-flash-live-preview": {
+    "english": {
+     "k": 6,
+     "n": 6
+    },
+    "intra": {
+     "k": 5,
+     "n": 6
+    },
+    "mixed": {
+     "k": 6,
+     "n": 6
+    },
+    "native": {
+     "k": 5,
+     "n": 6
+    }
+   },
+   "gemini-live-gemini-3.8-live": {
+    "english": {
+     "k": 6,
+     "n": 6
+    },
+    "intra": {
+     "k": 4,
+     "n": 6
+    },
+    "mixed": {
+     "k": 4,
+     "n": 6
+    },
+    "native": {
+     "k": 4,
+     "n": 6
+    }
+   },
+   "gemini-live-gemini-4-live": {
+    "english": {
+     "k": 5,
+     "n": 6
+    },
+    "intra": {
+     "k": 5,
+     "n": 6
+    },
+    "mixed": {
+     "k": 4,
+     "n": 6
+    },
+    "native": {
+     "k": 3,
+     "n": 6
+    }
+   }
+  },
+  "dataset": "polyglot-hard-v2 revenue slice",
+  "side_effects": {
+   "deepgram-agent-gpt-4.1-mini": {
+    "_n_ok_calls": 24,
+    "_technical_failures": 0,
+    "premature write": 2,
+    "wrong next action": 2,
+    "wrong record touched": 1
+   },
+   "gemini-live-gemini-3.1-flash-live-preview": {
+    "_n_ok_calls": 24,
+    "_technical_failures": 0,
+    "premature write": 0,
+    "wrong next action": 2,
+    "wrong record touched": 0
+   },
+   "gemini-live-gemini-3.8-live": {
+    "_n_ok_calls": 24,
+    "_technical_failures": 0,
+    "premature write": 2,
+    "wrong next action": 4,
+    "wrong record touched": 0
+   },
+   "gemini-live-gemini-4-live": {
+    "_n_ok_calls": 24,
+    "_technical_failures": 0,
+    "premature write": 1,
+    "wrong next action": 6,
+    "wrong record touched": 0
+   }
+  },
+  "source": "benchmark/revenue_state_results/results.json"
+ },
+ "slices": {
+  "cells": {
+   "deepgram-agent-gpt-4.1-mini": {
+    "all_slices_per_call": {
+     "ci95": [
+      0.5042,
+      0.6374
+     ],
+     "k": 119,
+     "n": 208,
+     "rate": 0.5721153846153846
+    },
+    "exact": {
+     "ci95": [
+      0.3887,
+      0.5541
+     ],
+     "k": 64,
+     "n": 136,
+     "rate": 0.47058823529411764
+    },
+    "polyglot_score_robust_cases": {
+     "ci95": [
+      0.1523,
+      0.3821
+     ],
+     "k": 13,
+     "n": 52,
+     "rate": 0.25
+    },
+    "revenue": {
+     "ci95": [
+      0.5953,
+      0.9076
+     ],
+     "k": 19,
+     "n": 24,
+     "rate": 0.7916666666666666
+    },
+    "semantic": {
+     "ci95": [
+      0.6122,
+      0.8508
+     ],
+     "k": 36,
+     "n": 48,
+     "rate": 0.75
+    }
+   },
+   "gemini-live-gemini-3.1-flash-live-preview": {
+    "all_slices_per_call": {
+     "ci95": [
+      0.873,
+      0.9483
+     ],
+     "k": 191,
+     "n": 208,
+     "rate": 0.9182692307692307
+    },
+    "exact": {
+     "ci95": [
+      0.8882,
+      0.9699
+     ],
+     "k": 128,
+     "n": 136,
+     "rate": 0.9411764705882353
+    },
+    "polyglot_score_robust_cases": {
+     "ci95": [
+      0.6387,
+      0.8628
+     ],
+     "k": 40,
+     "n": 52,
+     "rate": 0.7692307692307693
+    },
+    "revenue": {
+     "ci95": [
+      0.7415,
+      0.9768
+     ],
+     "k": 22,
+     "n": 24,
+     "rate": 0.9166666666666666
+    },
+    "semantic": {
+     "ci95": [
+      0.7283,
+      0.9275
+     ],
+     "k": 41,
+     "n": 48,
+     "rate": 0.8541666666666666
+    }
+   },
+   "gemini-live-gemini-3.8-live": {
+    "all_slices_per_call": {
+     "ci95": [
+      0.7909,
+      0.8889
+     ],
+     "k": 176,
+     "n": 208,
+     "rate": 0.8461538461538461
+    },
+    "exact": {
+     "ci95": [
+      0.7921,
+      0.9087
+     ],
+     "k": 117,
+     "n": 136,
+     "rate": 0.8602941176470589
+    },
+    "polyglot_score_robust_cases": {
+     "ci95": [
+      0.4234,
+      0.684
+     ],
+     "k": 29,
+     "n": 52,
+     "rate": 0.5576923076923077
+    },
+    "revenue": {
+     "ci95": [
+      0.551,
+      0.88
+     ],
+     "k": 18,
+     "n": 24,
+     "rate": 0.75
+    },
+    "semantic": {
+     "ci95": [
+      0.7283,
+      0.9275
+     ],
+     "k": 41,
+     "n": 48,
+     "rate": 0.8541666666666666
+    }
+   },
+   "gemini-live-gemini-4-live": {
+    "all_slices_per_call": {
+     "ci95": [
+      0.7962,
+      0.893
+     ],
+     "k": 177,
+     "n": 208,
+     "rate": 0.8509615384615384
+    },
+    "exact": {
+     "ci95": [
+      0.7838,
+      0.9027
+     ],
+     "k": 116,
+     "n": 136,
+     "rate": 0.8529411764705882
+    },
+    "polyglot_score_robust_cases": {
+     "ci95": [
+      0.4987,
+      0.752
+     ],
+     "k": 33,
+     "n": 52,
+     "rate": 0.6346153846153846
+    },
+    "revenue": {
+     "ci95": [
+      0.5083,
+      0.8509
+     ],
+     "k": 17,
+     "n": 24,
+     "rate": 0.7083333333333334
+    },
+    "semantic": {
+     "ci95": [
+      0.8045,
+      0.9671
+     ],
+     "k": 44,
+     "n": 48,
+     "rate": 0.9166666666666666
+    }
+   },
+   "text-control-gemini-3.8-live": {
+    "all_slices_per_call": {
+     "ci95": [
+      0.8895,
+      0.9623
+     ],
+     "k": 172,
+     "n": 184,
+     "rate": 0.9347826086956522
+    },
+    "exact": {
+     "ci95": [
+      0.8882,
+      0.9699
+     ],
+     "k": 128,
+     "n": 136,
+     "rate": 0.9411764705882353
+    },
+    "polyglot_score_robust_cases": {
+     "ci95": [
+      0.6683,
+      0.8935
+     ],
+     "k": 37,
+     "n": 46,
+     "rate": 0.8043478260869565
+    },
+    "revenue": {
+     "ci95": null,
+     "k": 0,
+     "n": 0,
+     "rate": null
+    },
+    "semantic": {
+     "ci95": [
+      0.8045,
+      0.9671
+     ],
+     "k": 44,
+     "n": 48,
+     "rate": 0.9166666666666666
+    }
+   }
+  },
+  "source": "benchmark/leaderboard/results.json"
+ }
+}

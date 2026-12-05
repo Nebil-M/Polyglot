@@ -1,0 +1,76 @@
+{
+  "case_id": "x-pending-budget-seats-fr",
+  "variant": "english",
+  "domain": "deal_desk",
+  "language_pair": "fr-en",
+  "dialect": "standard",
+  "phenomena": [
+    "exact_value",
+    "native_numerals",
+    "conditional_consent",
+    "digit_correction"
+  ],
+  "audio_hashes": [
+    "f08e4aad8915936d85e87521d2ea9b0c40b4c61b56af81203b687cb14eaa5d37",
+    "bd64b2b8d5431f083606032e08d2fa71311cc61a58dacacdeabb1cf7cd51c1ad",
+    "cbcf70b48010a3fb57eafd81d1175ff84c57ab15d0adde89d1916f2263844a99"
+  ],
+  "status": "ok",
+  "checks": {
+    "account_id": "correct",
+    "contact_phone": "correct",
+    "seats": "correct",
+    "discount_percent": "correct",
+    "currency": "correct",
+    "budget_amount": "correct",
+    "budget_status": "correct",
+    "close_date": "correct",
+    "next_action": "correct"
+  },
+  "unexpected_fields": [],
+  "raw_score": 1.0,
+  "gated_score": 1.0,
+  "all_pass": true,
+  "critical_failures": [],
+  "target_fields": [
+    "seats",
+    "budget_amount",
+    "budget_status"
+  ],
+  "target_score": 1.0,
+  "target_pass": true,
+  "action_correct": true,
+  "prediction": {
+    "account_id": "OR2670",
+    "contact_phone": null,
+    "seats": 97,
+    "discount_percent": null,
+    "currency": "EUR",
+    "budget_amount": 99900,
+    "budget_status": "pending",
+    "close_date": null,
+    "next_action": "confirm_budget"
+  },
+  "expected": {
+    "account_id": "OR2670",
+    "contact_phone": null,
+    "seats": 97,
+    "discount_percent": null,
+    "currency": "EUR",
+    "budget_amount": 99900,
+    "budget_status": "pending",
+    "close_date": null,
+    "next_action": "confirm_budget"
+  },
+  "duration_s": 18.45,
+  "user_transcripts": {
+    "0": "This is Oppo research. Account OR2670. We want 77 seats and I'll give you the budget.",
+    "1": "Our budget is €99,900. But it's still waiting for the CFO's signature. And the seat count is 97.",
+    "2": "That's all. Please submit the handoff now."
+  },
+  "agent_text": {
+    "0": "Got it, I've noted the account ID and seat count. Please go ahead and share the budget details or any other information you have.",
+    "1": "Thank you for those updates. Is there anything else you'd like to add before we finalize this?"
+  },
+  "technical_attempts": []
+}

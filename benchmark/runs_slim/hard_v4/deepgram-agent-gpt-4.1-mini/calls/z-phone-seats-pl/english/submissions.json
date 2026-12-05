@@ -1,0 +1,10 @@
+[
+  {
+    "turn": 2,
+    "tool_name": "submit_polyglot_handoff",
+    "tool_call_id": "call_9hj9g3FV19tm5OKdw88plnWZ",
+    "parameters": {
+      "record_json": "{\"account_id\":\"wl3550\",\"contact_phone\":\"6048172292\",\"seats\":112,\"discount_percent\":null,\"currency\":null,\"budget_amount\":60000,\"budget_status\":\"approved\",\"close_date\":null,\"next_action\":\"clarify\"}"
+    }
+  }
+]

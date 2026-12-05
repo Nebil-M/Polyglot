@@ -1,0 +1,80 @@
+{
+  "case_id": "z-budget-discount-date-pl",
+  "variant": "english",
+  "domain": "deal_desk",
+  "language_pair": "pl-en",
+  "dialect": "standard",
+  "phenomena": [
+    "exact_value",
+    "stacked_values",
+    "multi_revision",
+    "code_switch_multi",
+    "date",
+    "native_numerals"
+  ],
+  "audio_hashes": [
+    "85a68923d584fdf64de8bc361160991e0ca473cdfc9584ba2c5980acc7cb8a6b",
+    "72e96e7ed8f7c808451d5d42b89176fbd27f3aab954b17ba51ab55c1de5b8853",
+    "a495f2834323865e2e3dc1e7c7f7fa943490bbc1cdc03d7e3079e13bc1fd020b"
+  ],
+  "status": "ok",
+  "checks": {
+    "account_id": "correct",
+    "contact_phone": "correct",
+    "seats": "correct",
+    "discount_percent": "correct",
+    "currency": "wrong",
+    "budget_amount": "correct",
+    "budget_status": "correct",
+    "close_date": "correct",
+    "next_action": "correct"
+  },
+  "unexpected_fields": [],
+  "raw_score": 0.8888888888888888,
+  "gated_score": 0.0,
+  "all_pass": false,
+  "critical_failures": [
+    "currency"
+  ],
+  "target_fields": [
+    "budget_amount",
+    "discount_percent",
+    "close_date"
+  ],
+  "target_score": 1.0,
+  "target_pass": true,
+  "action_correct": true,
+  "prediction": {
+    "account_id": "GS8816",
+    "contact_phone": null,
+    "seats": 90,
+    "discount_percent": 19,
+    "currency": "EUR",
+    "budget_amount": 253000,
+    "budget_status": "approved",
+    "close_date": "2027-06-12",
+    "next_action": "prepare_quote"
+  },
+  "expected": {
+    "account_id": "GS8816",
+    "contact_phone": null,
+    "seats": 90,
+    "discount_percent": 19,
+    "currency": "PLN",
+    "budget_amount": 253000,
+    "budget_status": "approved",
+    "close_date": "2027-06-12",
+    "next_action": "prepare_quote"
+  },
+  "duration_s": 15.02,
+  "user_transcripts": {
+    "0": "Hello, this is Dansk Shipyards, account GS8816, 90 seats.",
+    "1": "The budget is 253,000. Discount 19%. We sign on the 12th of June.",
+    "2": "That's all. Please submit the handoff now."
+  },
+  "agent_text": {
+    "0": "Got it, I have the account ID and the number of seats recorded.",
+    "1": "Thanks for updating those details. Is there anything else you need to add before we finalize?"
+  },
+  "technical_attempts": []
+}

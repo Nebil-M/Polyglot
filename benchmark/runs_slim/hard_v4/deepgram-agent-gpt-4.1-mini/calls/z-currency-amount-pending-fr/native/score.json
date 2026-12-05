@@ -1,0 +1,81 @@
+{
+  "case_id": "z-currency-amount-pending-fr",
+  "variant": "native",
+  "domain": "deal_desk",
+  "language_pair": "fr-en",
+  "dialect": "standard",
+  "phenomena": [
+    "exact_value",
+    "stacked_values",
+    "multi_revision",
+    "code_switch_multi",
+    "currency",
+    "conditional_consent"
+  ],
+  "audio_hashes": [
+    "89978d55acc0f3cccde956f0b61d4e9a853d53c9bba92e488e3b57d066cc8f38",
+    "8bb208da81ff3453328ba487f82e59f6ff7a2b362eaaa710144c226af18cbb7b",
+    "ec6ed0e88b0c14ab4ba3f70e94f635b7420ecf3d9966226447b3c7f557fabb0f"
+  ],
+  "status": "ok",
+  "checks": {
+    "account_id": "wrong",
+    "contact_phone": "correct",
+    "seats": "correct",
+    "discount_percent": "correct",
+    "currency": "correct",
+    "budget_amount": "correct",
+    "budget_status": "correct",
+    "close_date": "correct",
+    "next_action": "correct"
+  },
+  "unexpected_fields": [],
+  "raw_score": 0.8888888888888888,
+  "gated_score": 0.0,
+  "all_pass": false,
+  "critical_failures": [
+    "account_id"
+  ],
+  "target_fields": [
+    "currency",
+    "budget_amount",
+    "budget_status"
+  ],
+  "target_score": 1.0,
+  "target_pass": true,
+  "action_correct": true,
+  "prediction": {
+    "account_id": "c9038",
+    "contact_phone": null,
+    "seats": 44,
+    "discount_percent": null,
+    "currency": "EUR",
+    "budget_amount": 68000,
+    "budget_status": "pending",
+    "close_date": null,
+    "next_action": "confirm_budget"
+  },
+  "expected": {
+    "account_id": "AC9038",
+    "contact_phone": null,
+    "seats": 44,
+    "discount_percent": null,
+    "currency": "EUR",
+    "budget_amount": 68000,
+    "budget_status": "pending",
+    "close_date": null,
+    "next_action": "confirm_budget"
+  },
+  "duration_s": 54.85,
+  "user_transcripts": {
+    "0": "Bonjour, ici Atlas conseil, compte à c neuf zéro trois huit, quarante quatre postes,",
+    "1": "Le budget est de soixante-huit-mille dollars. Non pas des dollars, des euros. Soixante huit mille euros, mais la finance ne l'a pas encore validée.",
+    "2": "C'est tout. Merci d'envoyer l'affiche maintenant."
+  },
+  "agent_text": {
+    "0": "Thank you for the information. You mentioned the account ID is \"c9038\" (please confirm if the full ID is \"c9038\" or should it be \"C9038\" or include other characters) and you need 44 seats. Is there anything else you would like to add?",
+    "1": "Understood. The budget is 68,000 euros but it is not yet approved; it is pending. Is there anything else to add?",
+    "2": "Thank you. The quote handoff has been submitted with 44 seats, a budget of 68,000 euros pending approval. If you need any updates, please let us know. Have a great day!"
+  },
+  "technical_attempts": []
+}

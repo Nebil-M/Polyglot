@@ -137,6 +137,47 @@ class HardTests(unittest.TestCase):
             import benchmark.hard_report as module
             for r in rows: self.assertIn("switch_transcript", rep.curated(r))
 
+    def test_name_normalization_and_accept(self):
+        base = {"status": "ok", "critical_failures": [], "unexpected_fields": [],
+                "expected": {"company": "Northwind Robotics", "seats": 90},
+                "prediction": {"company": "North Wind Robotics", "seats": 90},
+                "checks": {"company": "wrong", "seats": "correct"}}
+        self.assertTrue(rep.all_pass_normalized(base))
+        self.assertTrue(rep.all_pass_normalized(dict(base, prediction={"company": "northwind-robotics!", "seats": 90})))
+        self.assertFalse(rep.all_pass_normalized(dict(base, prediction={"company": "Harper Robotics", "seats": 90})))
+        mark = {"expected": {"caller": "Mark Evans"}, "prediction": {"caller": "Marc Evans"},
+                "checks": {"caller": "wrong"}, "status": "ok", "critical_failures": [], "unexpected_fields": []}
+        self.assertFalse(rep.all_pass_normalized(mark))
+        self.assertTrue(rep.all_pass_normalized(mark, {"caller": ["Marc Evans"]}))
+        self.assertFalse(rep.all_pass_normalized(dict(base, checks={"company": "wrong", "seats": "wrong"})))
+        self.assertFalse(rep.all_pass_normalized(dict(base, critical_failures=["submission_protocol"])))
+
+    def test_wilson(self):
+        from benchmark import leaderboard as lb
+        lo, hi = lb.wilson(8, 10)
+        self.assertAlmostEqual(lo, 0.4902, 3); self.assertAlmostEqual(hi, 0.9433, 3)
+        self.assertIsNone(lb.wilson(0, 0))
+        self.assertEqual(lb.wilson(0, 5)[0], 0.0)
+
+    def test_trials_and_reliability(self):
+        case = FIXTURE["cases"][0]
+        def row(variant, ok):
+            return {"case_id": case["id"], "variant": variant, "status": "ok", "domain": "revenue",
+                    "language_pair": "ar-en", "dialect": "gulf", "phenomena": case["phenomena"],
+                    "target_pass": ok, "action_correct": ok, "all_pass": ok, "raw_score": float(ok)}
+        with tempfile.TemporaryDirectory() as d:
+            runs = Path(d)
+            for trial, ok in ((1, True), (2, False)):
+                base = runs/"sys-a"/("calls" if trial == 1 else f"trial-{trial}/calls")
+                for v in hr.VARIANTS:
+                    folder = base/case["id"]/v; folder.mkdir(parents=True)
+                    (folder/"score.json").write_text(json.dumps(row(v, ok)))
+            rows = rep.collect(runs)
+            self.assertEqual(sorted({r["trial"] for r in rows}), [1, 2])
+            report = rep.build(rows)
+            self.assertIn("| sys-a | voice | english | 2 | 1 | 0.500 | 0.000 |", report)
+            self.assertIn("| sys-a | voice | english | 1 | 1.000 | 0.000 | 0 | 1.000 | 1.000 | 1.000 |", report)
+
 
 @unittest.skipUnless((hr.HARD/"cases.json").exists(), "benchmark/hard/cases.json not authored yet")
 class HardDatasetTests(unittest.TestCase):

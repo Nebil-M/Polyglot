@@ -1,0 +1,10 @@
+[
+  {
+    "turn": 2,
+    "tool_name": "submit_polyglot_handoff",
+    "tool_call_id": "call_11712445767640300923",
+    "parameters": {
+      "record_json": "{\"account_id\": \"CB7442\", \"contact_phone\": null, \"seats\": 77, \"discount_percent\": null, \"currency\": \"AED\", \"budget_amount\": 314000, \"budget_status\": \"pending\", \"close_date\": null, \"next_action\": \"confirm_budget\"}"
+    }
+  }
+]

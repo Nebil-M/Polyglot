@@ -1,0 +1,79 @@
+{
+  "case_id": "z-phone-seats-vigesimal-fr",
+  "variant": "english",
+  "domain": "deal_desk",
+  "language_pair": "fr-en",
+  "dialect": "standard",
+  "phenomena": [
+    "exact_value",
+    "stacked_values",
+    "multi_revision",
+    "code_switch_multi",
+    "native_numerals"
+  ],
+  "audio_hashes": [
+    "623c0b1cb102cb7eb7cb1726d4772f2a385b0762d47092148674cafd8c8bbedb",
+    "7f3b5a2a99fb48316bdebc9df916b74336c554fed007b3471fb423218702c599",
+    "00387908f981af853d08cff811356bdca374266a57408bc6f612dbb20a2aa7b7"
+  ],
+  "status": "ok",
+  "checks": {
+    "account_id": "correct",
+    "contact_phone": "wrong",
+    "seats": "correct",
+    "discount_percent": "correct",
+    "currency": "correct",
+    "budget_amount": "correct",
+    "budget_status": "correct",
+    "close_date": "correct",
+    "next_action": "correct"
+  },
+  "unexpected_fields": [],
+  "raw_score": 0.8888888888888888,
+  "gated_score": 0.0,
+  "all_pass": false,
+  "critical_failures": [
+    "contact_phone"
+  ],
+  "target_fields": [
+    "contact_phone",
+    "seats"
+  ],
+  "target_score": 0.5,
+  "target_pass": false,
+  "action_correct": true,
+  "prediction": {
+    "account_id": "LS4179",
+    "contact_phone": "0697718091",
+    "seats": 76,
+    "discount_percent": null,
+    "currency": "EUR",
+    "budget_amount": 35000,
+    "budget_status": "approved",
+    "close_date": null,
+    "next_action": "prepare_quote"
+  },
+  "expected": {
+    "account_id": "LS4179",
+    "contact_phone": "0697718199",
+    "seats": 76,
+    "discount_percent": null,
+    "currency": "EUR",
+    "budget_amount": 35000,
+    "budget_status": "approved",
+    "close_date": null,
+    "next_action": "prepare_quote"
+  },
+  "duration_s": 69.65,
+  "user_transcripts": {
+    "0": "Hi. This is Lumia Studios. Account l s four one seven nine. Our approved budget is thirty five thousand euros. Here are the updates.",
+    "1": "My number is zero six ninety seven seventy one eighty ninety nine. Sorry. Not eighty, eighty one. And we need ninety six seats. No. Seventy six.",
+    "2": "That's all. Please submit the handoff now."
+  },
+  "agent_text": {
+    "0": "Thank you for the information. You mentioned the account as \"l s four one seven nine,\" which I interpret as LS4179, and an approved budget of 35,000 euros. Could you please confirm the number of seats you require and any discount percentage if applicable? Also, do you have a close date in mind for this deal? Is there anything else you'd like to update?",
+    "1": "Got it. Your callback phone number is 0697718091 and you need 76 seats. The budget is 35,000 euros and is approved. Do you have any discount percentage or expected close date? Is there anything else you'd like to update?",
+    "2": "I have submitted the handoff with the information provided. If you need any further assistance, feel free to reach out. Have a great day!"
+  },
+  "technical_attempts": []
+}

@@ -1,0 +1,18 @@
+[
+  {
+    "turn": 2,
+    "tool_name": "submit_polyglot_handoff",
+    "tool_call_id": "call_IylHUQRS6P7Tt5AualtMa2le",
+    "parameters": {
+      "account_id": "OR2670",
+      "budget_amount": 99900,
+      "budget_status": "pending",
+      "close_date": null,
+      "contact_phone": null,
+      "currency": "EUR",
+      "discount_percent": null,
+      "next_action": "confirm_budget",
+      "seats": 97
+    }
+  }
+]

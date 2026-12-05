@@ -1,0 +1,73 @@
+{
+  "case_id": "y-new-line-phone-ar-egyptian",
+  "variant": "mixed",
+  "domain": "deal_desk",
+  "language_pair": "ar-en",
+  "dialect": "egyptian",
+  "phenomena": [
+    "exact_value",
+    "digit_correction",
+    "native_numerals"
+  ],
+  "audio_hashes": [
+    "d09c7462993f09b0bac9bb132c586e544ccbfaddb6c37f7f4a4ef1be723dfd50",
+    "bcf866b0995d52bc4d92f4b498e44894c8b4dc680e32d86d82c2466b93002670",
+    "0e086d00a653c94052b5f4e05263ecdb7473852db78a81a99995ce3b5bb51880"
+  ],
+  "status": "ok",
+  "checks": {
+    "account_id": "correct",
+    "contact_phone": "correct",
+    "seats": "correct",
+    "discount_percent": "correct",
+    "currency": "correct",
+    "budget_amount": "correct",
+    "budget_status": "correct",
+    "close_date": "correct",
+    "next_action": "correct"
+  },
+  "unexpected_fields": [],
+  "raw_score": 1.0,
+  "gated_score": 1.0,
+  "all_pass": true,
+  "critical_failures": [],
+  "target_fields": [
+    "contact_phone"
+  ],
+  "target_score": 1.0,
+  "target_pass": true,
+  "action_correct": true,
+  "prediction": {
+    "account_id": "DT2850",
+    "contact_phone": "01012243953",
+    "seats": 35,
+    "discount_percent": null,
+    "currency": "USD",
+    "budget_amount": 14000,
+    "budget_status": "approved",
+    "close_date": null,
+    "next_action": "prepare_quote"
+  },
+  "expected": {
+    "account_id": "DT2850",
+    "contact_phone": "01012243953",
+    "seats": 35,
+    "discount_percent": null,
+    "currency": "USD",
+    "budget_amount": 14000,
+    "budget_status": "approved",
+    "close_date": null,
+    "next_action": "prepare_quote"
+  },
+  "duration_s": 12.71,
+  "user_transcripts": {
+    "0": "Hi, this is Delta Textiles, account D T two eight five zero. Thirty-five seats, and our approved budget is fourteen thousand dollars. Here's my number.",
+    "1": "رقمي صفر واحد صفر، واحد اتنين اتنين، أربعة تلاتة تسعة، خمسة تمانية. لا استنى، ده خطي القديم. الجديد آخره خمسة تلاتة، مش خمسة تمانية.",
+    "2": "That's all. Please submit the handoff now."
+  },
+  "agent_text": {
+    "0": "Understood. I have recorded the account ID, number of seats, and the approved budget amount.",
+    "1": "Got it, I have updated your phone number for the records. Is there anything else?"
+  },
+  "technical_attempts": []
+}

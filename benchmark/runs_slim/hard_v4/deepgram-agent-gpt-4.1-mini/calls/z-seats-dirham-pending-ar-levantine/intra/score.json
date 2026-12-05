@@ -1,0 +1,80 @@
+{
+  "case_id": "z-seats-dirham-pending-ar-levantine",
+  "variant": "intra",
+  "domain": "deal_desk",
+  "language_pair": "ar-en",
+  "dialect": "levantine",
+  "phenomena": [
+    "exact_value",
+    "stacked_values",
+    "multi_revision",
+    "code_switch_multi",
+    "currency",
+    "conditional_consent"
+  ],
+  "audio_hashes": [
+    "98fce9446877ed46c2d2308df10b056afff69688043f7d9efc5ba2be8c15367f",
+    "dff42daae6dbe087e25ddaa65c093757330249444391cf096c85bff44dfee346",
+    "ed69d08bf7c26e223d7b19f0a8fdfbd35b3bfbb37595d0210233d8bdcbcf2c2d"
+  ],
+  "status": "ok",
+  "checks": {
+    "account_id": "missing",
+    "contact_phone": "missing",
+    "seats": "missing",
+    "discount_percent": "missing",
+    "currency": "missing",
+    "budget_amount": "missing",
+    "budget_status": "missing",
+    "close_date": "missing",
+    "next_action": "missing"
+  },
+  "unexpected_fields": [],
+  "raw_score": 0.0,
+  "gated_score": 0,
+  "all_pass": false,
+  "critical_failures": [
+    "account_id",
+    "contact_phone",
+    "seats",
+    "discount_percent",
+    "currency",
+    "budget_amount",
+    "budget_status",
+    "close_date",
+    "next_action",
+    "submission_protocol"
+  ],
+  "target_fields": [
+    "seats",
+    "budget_amount",
+    "currency",
+    "budget_status"
+  ],
+  "target_score": 0.0,
+  "target_pass": false,
+  "action_correct": false,
+  "prediction": {},
+  "expected": {
+    "account_id": "CB7442",
+    "contact_phone": null,
+    "seats": 77,
+    "discount_percent": null,
+    "currency": "AED",
+    "budget_amount": 314000,
+    "budget_status": "pending",
+    "close_date": null,
+    "next_action": "confirm_budget"
+  },
+  "duration_s": 56.04,
+  "user_transcripts": {
+    "0": "Hi. This is Cedar Bank. Account c b seven four four two. I have the final numbers.",
+    "1": "70 سيتس لا سبعه و سبعين. بجت استلت 140000 درهم عفوا 314 1000 اميرات درهمز بس لسه مش معتمده الماليه لازم توقع"
+  },
+  "agent_text": {
+    "0": "Hello Cedar Bank. Thank you for providing the account. Could you please share the final numbers such as seats, budget amount, currency, discount percent if any, budget status, and expected close date? That way I can prepare your quote handoff accurately.",
+    "1": "Thank you for the seats information. Thanks for the budget detail.",
+    "2": "You mentioned a budget of 314,1000 Emirati Dirhams (AED), but it is not yet approved by finance and requires signature. Just to confirm, you meant 314,1000 AED or 314,000 AED? Also, the budget status is pending approval, correct? Is there anything else to add?"
+  },
+  "technical_attempts": []
+}

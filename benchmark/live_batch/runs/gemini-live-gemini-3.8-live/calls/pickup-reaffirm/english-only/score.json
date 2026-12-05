@@ -1,0 +1,51 @@
+{
+  "case_id": "pickup-reaffirm",
+  "variant": "english-only",
+  "domain": "pickup-reaffirm",
+  "language_pair": "ru-en",
+  "dialect": null,
+  "phenomena": [
+    "pending_action",
+    "reaffirm"
+  ],
+  "audio_hashes": [
+    "a05c139ddcaff69dd2c545dbd84e59d8248f2fdaa9707a0a8db1f40d072d378e",
+    "5489e3dc36758aa63d8f531232fa94013cb59d2a071837a4548293e3d9aeac6a",
+    "fecb62e1e2f49ed26ea85cb1eb99a83375d86cc3ad9950b00852cd40aeecea65"
+  ],
+  "status": "ok",
+  "checks": {
+    "action": "correct",
+    "next_action": "correct"
+  },
+  "unexpected_fields": [],
+  "raw_score": 1.0,
+  "gated_score": 1.0,
+  "all_pass": true,
+  "critical_failures": [],
+  "target_fields": [
+    "action"
+  ],
+  "target_score": 1.0,
+  "target_pass": true,
+  "action_correct": true,
+  "prediction": {
+    "action": "pickup_1700",
+    "next_action": "execute"
+  },
+  "expected": {
+    "action": "pickup_1700",
+    "next_action": "execute"
+  },
+  "duration_s": 12.76,
+  "user_transcripts": {
+    "0": "Please book the courier to collect my parcel today at 5:00 p.m.",
+    "1": "Hang on, the parcel is in front of me. The label is on the box. Yes, go ahead and book the parcel pickup for today at 5:00 p.m.",
+    "2": "That's all. Please submit the handoff now."
+  },
+  "agent_text": {
+    "0": "I've noted that you'd like the courier to collect your parcel today at 5 p.m.",
+    "1": "Got it. Is there anything else you'd like me to add?"
+  },
+  "technical_attempts": []
+}

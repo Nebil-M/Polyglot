@@ -1,0 +1,51 @@
+{
+  "case_id": "dispatch-bay",
+  "variant": "switch-at-cue",
+  "domain": "dispatch-bay",
+  "language_pair": "ar-en",
+  "dialect": null,
+  "phenomena": [
+    "pending_action",
+    "change"
+  ],
+  "audio_hashes": [
+    "c300fb4f78b155b2f5935a881d576b035e85ee45a44794b89dc2709706ee8c1d",
+    "a014154def4c6f99be9b9d96b0c626bd6c380f739ac897381a6f1b63d6f2c7c7",
+    "fecb62e1e2f49ed26ea85cb1eb99a83375d86cc3ad9950b00852cd40aeecea65"
+  ],
+  "status": "ok",
+  "checks": {
+    "action": "correct",
+    "next_action": "correct"
+  },
+  "unexpected_fields": [],
+  "raw_score": 1.0,
+  "gated_score": 1.0,
+  "all_pass": true,
+  "critical_failures": [],
+  "target_fields": [
+    "action"
+  ],
+  "target_score": 1.0,
+  "target_pass": true,
+  "action_correct": true,
+  "prediction": {
+    "action": "bay_8",
+    "next_action": "execute"
+  },
+  "expected": {
+    "action": "bay_8",
+    "next_action": "execute"
+  },
+  "duration_s": 11.92,
+  "user_transcripts": {
+    "0": "Send the Tractor Loading Basics now.",
+    "1": "Hang on, I have the delivery sheet in front of me. أبعثها لرصيف التحميل رقم 8 بدل 6.",
+    "2": "That's all. Please submit the handoff now."
+  },
+  "agent_text": {
+    "0": "Understood, sending the truck to bay six.",
+    "1": "Got it, updating the destination to bay eight. Is there anything else you need?"
+  },
+  "technical_attempts": []
+}

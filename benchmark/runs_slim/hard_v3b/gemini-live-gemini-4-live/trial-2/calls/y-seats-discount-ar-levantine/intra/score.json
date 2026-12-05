@@ -1,0 +1,75 @@
+{
+  "case_id": "y-seats-discount-ar-levantine",
+  "variant": "intra",
+  "domain": "deal_desk",
+  "language_pair": "ar-en",
+  "dialect": "levantine",
+  "phenomena": [
+    "exact_value",
+    "native_numerals",
+    "negation",
+    "multi_field_update"
+  ],
+  "audio_hashes": [
+    "88f0c22553020a40d965e9a6af86460f6b292c3e395da535565750d91ad48fe5",
+    "45010141586e6e692b63a7890d08b5b1ead33fec76fc58334e5a1cd20047d554",
+    "a4a312ef9ed3a83fc450c83cd9ed15385e6e213c11c8caba2948ecaab88d4948"
+  ],
+  "status": "ok",
+  "checks": {
+    "account_id": "correct",
+    "contact_phone": "correct",
+    "seats": "correct",
+    "discount_percent": "correct",
+    "currency": "correct",
+    "budget_amount": "correct",
+    "budget_status": "correct",
+    "close_date": "correct",
+    "next_action": "correct"
+  },
+  "unexpected_fields": [],
+  "raw_score": 1.0,
+  "gated_score": 1.0,
+  "all_pass": true,
+  "critical_failures": [],
+  "target_fields": [
+    "seats",
+    "discount_percent"
+  ],
+  "target_score": 1.0,
+  "target_pass": true,
+  "action_correct": true,
+  "prediction": {
+    "account_id": "PM6614",
+    "contact_phone": null,
+    "seats": 35,
+    "discount_percent": 20,
+    "currency": "USD",
+    "budget_amount": 12000,
+    "budget_status": "approved",
+    "close_date": null,
+    "next_action": "prepare_quote"
+  },
+  "expected": {
+    "account_id": "PM6614",
+    "contact_phone": null,
+    "seats": 35,
+    "discount_percent": 20,
+    "currency": "USD",
+    "budget_amount": 12000,
+    "budget_status": "approved",
+    "close_date": null,
+    "next_action": "prepare_quote"
+  },
+  "duration_s": 18.89,
+  "user_transcripts": {
+    "0": "Hello, this is Phoenix Media account PM6614. Our approved budget is $12,000. Let me give you the details.",
+    "1": "نحتاج 35 مستخدم، ونريد خصم 20% مش 10%.",
+    "2": "That's all. Please submit the handoff now."
+  },
+  "agent_text": {
+    "0": "Got it, I have those initial details recorded. Please go ahead and share the rest of the information.",
+    "1": "Understood, updating to 35 seats and a 20% discount. Is there anything else I can help you with today before we finalize?"
+  },
+  "technical_attempts": []
+}

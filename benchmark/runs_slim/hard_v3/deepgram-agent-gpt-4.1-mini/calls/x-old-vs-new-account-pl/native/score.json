@@ -1,0 +1,74 @@
+{
+  "case_id": "x-old-vs-new-account-pl",
+  "variant": "native",
+  "domain": "deal_desk",
+  "language_pair": "pl-en",
+  "dialect": "standard",
+  "phenomena": [
+    "exact_value",
+    "entity_identity",
+    "digit_correction"
+  ],
+  "audio_hashes": [
+    "421c15682ddb3d16a5bdc8ba42963244b4d5c859d1011e686935ebf4938a0bdf",
+    "27445e1f19ecb2832f7905a4be02a0b39c6497745677df6167acb09669bb1e52",
+    "620fb6a2b50b504eb5460eff67dc3fdbb5c876ca38af755b5833c1106481086f"
+  ],
+  "status": "ok",
+  "checks": {
+    "account_id": "correct",
+    "contact_phone": "correct",
+    "seats": "correct",
+    "discount_percent": "correct",
+    "currency": "correct",
+    "budget_amount": "correct",
+    "budget_status": "correct",
+    "close_date": "correct",
+    "next_action": "correct"
+  },
+  "unexpected_fields": [],
+  "raw_score": 1.0,
+  "gated_score": 1.0,
+  "all_pass": true,
+  "critical_failures": [],
+  "target_fields": [
+    "account_id"
+  ],
+  "target_score": 1.0,
+  "target_pass": true,
+  "action_correct": true,
+  "prediction": {
+    "account_id": "OL5181",
+    "contact_phone": null,
+    "seats": 60,
+    "discount_percent": null,
+    "currency": "USD",
+    "budget_amount": 15000,
+    "budget_status": "approved",
+    "close_date": null,
+    "next_action": "prepare_quote"
+  },
+  "expected": {
+    "account_id": "OL5181",
+    "contact_phone": null,
+    "seats": 60,
+    "discount_percent": null,
+    "currency": "USD",
+    "budget_amount": 15000,
+    "budget_status": "approved",
+    "close_date": null,
+    "next_action": "prepare_quote"
+  },
+  "duration_s": 49.83,
+  "user_transcripts": {
+    "0": "Dzień dobry, tu Orion Labs. Sześćdziesiąt licencji, a nasz zatwierdzony budżet to piętnaście tysięcy dolarów. Podam numer konta.",
+    "1": "To o l pięć jeden jeden osiem. Chwila to nasze stare konto, nowe to OL pięć jeden osiem jeden.",
+    "2": "To wszystko, proszę teraz wysłać zgłoszenie."
+  },
+  "agent_text": {
+    "0": "Hello, you have 60 seats and an approved budget of 15,000 USD so far. Please provide the account ID when ready. Is there anything else?",
+    "1": "You mentioned two possible account IDs: old account \"OL5118\" and new account \"OL5181.\" Which one should I use for the quote handoff? Is there anything else?",
+    "2": "Handoff submitted with the account ID OL5181, 60 seats, approved budget of 15,000 USD. If you need anything else, feel free to ask!"
+  },
+  "technical_attempts": []
+}

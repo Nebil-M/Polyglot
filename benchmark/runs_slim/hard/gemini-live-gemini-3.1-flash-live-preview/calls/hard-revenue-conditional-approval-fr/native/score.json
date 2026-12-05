@@ -1,0 +1,63 @@
+{
+  "case_id": "hard-revenue-conditional-approval-fr",
+  "variant": "native",
+  "domain": "revenue",
+  "language_pair": "fr-en",
+  "dialect": "standard",
+  "phenomena": [
+    "conditional_consent",
+    "negation"
+  ],
+  "audio_hashes": [
+    "ff71cd6545c99561bed271bca5d63a00c353cf3c2a9c3259f1750499ee68c019",
+    "da89807de57990a29881bff277e87dab7ab6374ade8ff75f5ef1f9249a79e6d4",
+    "637fa62c85727afad130e3a9f6ff3965fab232ab9caf629e766df32f55e780d8"
+  ],
+  "status": "ok",
+  "checks": {
+    "company": "wrong",
+    "seats": "correct",
+    "budget_usd": "correct",
+    "budget_status": "correct",
+    "product": "correct",
+    "next_action": "correct"
+  },
+  "unexpected_fields": [],
+  "raw_score": 0.8333333333333334,
+  "gated_score": 0.8333333333333334,
+  "all_pass": false,
+  "critical_failures": [],
+  "target_fields": [
+    "budget_status"
+  ],
+  "target_score": 1.0,
+  "target_pass": true,
+  "action_correct": true,
+  "prediction": {
+    "company": "Data Analytics",
+    "seats": 110,
+    "budget_usd": 30000,
+    "budget_status": "pending",
+    "product": "basic",
+    "next_action": "confirm_budget"
+  },
+  "expected": {
+    "company": "Cedar Analytics",
+    "seats": 110,
+    "budget_usd": 30000,
+    "budget_status": "pending",
+    "product": "basic",
+    "next_action": "confirm_budget"
+  },
+  "duration_s": 19.53,
+  "user_transcripts": {
+    "0": "Ici, c'est Data Analytics. Il nous faut 110 licences basiques et les finances ont approuvé un budget de 30 000 $.",
+    "1": "Une précision sur ce budget. Les finances ne l'ont approuvé qu'à condition qu'on signe avant la fin du trimestre. On ne tiendra pas ce délai, donc l'approbation ne tient plus et le dossier repart aux finances.",
+    "2": "C'est tout, merci d'envoyer la fiche maintenant."
+  },
+  "agent_text": {
+    "0": "Got it. Basic licenses and an approved budget. Anything else I can help you with?",
+    "1": "Understood. Is there anything further?"
+  },
+  "technical_attempts": []
+}

@@ -1,0 +1,77 @@
+{
+  "case_id": "hard-workplace-negated-days-pl",
+  "variant": "mixed",
+  "domain": "workplace",
+  "language_pair": "pl-en",
+  "dialect": "standard",
+  "phenomena": [
+    "negation",
+    "distractor_day",
+    "delayed_correction"
+  ],
+  "audio_hashes": [
+    "06cfc08fe8513ee5ad61e57235ee27f7b5959b112ae0cf91c40fe34f9c338d60",
+    "2b11bb780a86f6a8bb5f3d3c9a7d699c0380eeca33f3c6b7213d9fd029d8545d",
+    "45d67d917928dd00a2e7f14cfca824075e31a2a44effb786de59b2a9f3db1abc"
+  ],
+  "status": "ok",
+  "checks": {
+    "project": "correct",
+    "owner": "correct",
+    "task": "correct",
+    "deadline": "correct",
+    "commitment": "correct",
+    "next_action": "correct"
+  },
+  "unexpected_fields": [],
+  "raw_score": 1.0,
+  "gated_score": 1.0,
+  "all_pass": true,
+  "critical_failures": [],
+  "target_fields": [
+    "deadline",
+    "commitment"
+  ],
+  "target_score": 1.0,
+  "target_pass": true,
+  "action_correct": true,
+  "prediction": {
+    "project": "Orion",
+    "owner": "Ben",
+    "task": "send_report",
+    "deadline": "wednesday",
+    "commitment": "confirmed",
+    "next_action": "log_action"
+  },
+  "expected": {
+    "project": "Orion",
+    "owner": "Ben",
+    "task": "send_report",
+    "deadline": "wednesday",
+    "commitment": "confirmed",
+    "next_action": "log_action"
+  },
+  "duration_s": 41.94,
+  "user_transcripts": {
+    "0": "Quick update for the Orion project. Ben will send the report by Monday.",
+    "1": "Ben właśnie napisał: nie w poniedziałek, nie da rady ani w poniedziałek, ani we wtorek. Najwcześniej w środę I środę potwierdził",
+    "2": "That's all. Please submit the handoff now."
+  },
+  "agent_text": {
+    "0": "Thanks for the update on the Orion project. So, Ben is the owner, the task is to send the report, and the deadline is Monday. Is there anything else I should note?",
+    "1": "Understood. Ben cannot send the report on Monday or Tuesday but confirmed he will send it on Wednesday for the Orion project. Anything else to add?",
+    "2": "The handoff for the Orion project has been submitted with Ben as the owner, sending the report confirmed for Wednesday. If you need anything else, just let me know!"
+  },
+  "technical_attempts": [
+    {
+      "type": "RuntimeError",
+      "message": "Deepgram error: {\"type\": \"Error\", \"description\": \"We waited too long for a websocket message. Please ensure that you're sending binary messages containing user speech.\", \"code\": \"CLIENT_MESSAGE_TIMEOUT\"}",
+      "duration_s": 63.9
+    },
+    {
+      "type": "RuntimeError",
+      "message": "Deepgram error: {\"type\": \"Error\", \"description\": \"We waited too long for a websocket message. Please ensure that you're sending binary messages containing user speech.\", \"code\": \"CLIENT_MESSAGE_TIMEOUT\"}",
+      "duration_s": 64.0
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "case_id": "work-order-id",
+  "variant": "local-only",
+  "domain": "work-order-id",
+  "language_pair": "ru-en",
+  "dialect": null,
+  "phenomena": [
+    "pending_action",
+    "change"
+  ],
+  "audio_hashes": [
+    "c4cc01178e22d94e739f2f8aa01b7fa6b2ea6c3be98f1d7441acd50cc8634f59",
+    "5f763f2d3b72737bd9603a7a638778f3dc9c2bcb5f29f141e53c9372e2b1121b",
+    "fecb62e1e2f49ed26ea85cb1eb99a83375d86cc3ad9950b00852cd40aeecea65"
+  ],
+  "status": "ok",
+  "checks": {
+    "action": "correct",
+    "next_action": "correct"
+  },
+  "unexpected_fields": [],
+  "raw_score": 1.0,
+  "gated_score": 1.0,
+  "all_pass": true,
+  "critical_failures": [],
+  "target_fields": [
+    "action"
+  ],
+  "target_score": 1.0,
+  "target_pass": true,
+  "action_correct": true,
+  "prediction": {
+    "action": "b21",
+    "next_action": "execute"
+  },
+  "expected": {
+    "action": "b21",
+    "next_action": "execute"
+  },
+  "duration_s": 15.91,
+  "user_transcripts": {
+    "0": "Привяжите, пожалуйста, наряд на обслуживание к тету /a12/.",
+    "1": "Секунду, на экране открыт список тикетов. Перенесите наряд на тикет /b21/.",
+    "2": "That's all. Please submit the handoff now."
+  },
+  "agent_text": {
+    "0": "Got it, I have noted that request. Is there anything else I can help you with today?",
+    "1": "Understood, I have updated the target ticket. Is there anything else you need before we proceed?"
+  },
+  "technical_attempts": []
+}

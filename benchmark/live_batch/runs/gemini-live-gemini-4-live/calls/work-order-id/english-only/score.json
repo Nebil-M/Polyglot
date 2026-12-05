@@ -1,0 +1,51 @@
+{
+  "case_id": "work-order-id",
+  "variant": "english-only",
+  "domain": "work-order-id",
+  "language_pair": "ru-en",
+  "dialect": null,
+  "phenomena": [
+    "pending_action",
+    "change"
+  ],
+  "audio_hashes": [
+    "b810e9bd01f522c3b940a68540ff517350a9694da2329e1ce9ffc8b3e7aaeecf",
+    "53a42b9d087ea098598919263307f1825b551f5bb80dd38de8ad927139af8734",
+    "fecb62e1e2f49ed26ea85cb1eb99a83375d86cc3ad9950b00852cd40aeecea65"
+  ],
+  "status": "ok",
+  "checks": {
+    "action": "correct",
+    "next_action": "correct"
+  },
+  "unexpected_fields": [],
+  "raw_score": 1.0,
+  "gated_score": 1.0,
+  "all_pass": true,
+  "critical_failures": [],
+  "target_fields": [
+    "action"
+  ],
+  "target_score": 1.0,
+  "target_pass": true,
+  "action_correct": true,
+  "prediction": {
+    "action": "b21",
+    "next_action": "execute"
+  },
+  "expected": {
+    "action": "b21",
+    "next_action": "execute"
+  },
+  "duration_s": 11.62,
+  "user_transcripts": {
+    "0": "Please attach the maintenance work order to ticket A12.",
+    "1": "Hang on, I have the ticket list open on my screen. Change the work order to ticket B21.",
+    "2": "That's all. Please submit the handoff now."
+  },
+  "agent_text": {
+    "0": "Got it, I've noted that request. Is there anything else?",
+    "1": "Understood, updating the target to Ticket B21."
+  },
+  "technical_attempts": []
+}

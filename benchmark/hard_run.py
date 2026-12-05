@@ -31,7 +31,8 @@ VARIANTS = ("english", "mixed", "intra", "native")
 # whose switch turn is byte-identical to the mixed switch turn.
 SHARED = ("english", "mixed", "intra")
 TOOL_RESPONSE = "Handoff received in the local sandbox."
-GEMINI_MODELS = ("gemini-3.8-live", "gemini-4-live", "gemini-2.5-flash-native-audio-latest")
+GEMINI_MODELS = ("gemini-3.8-live", "gemini-4-live", "gemini-3.1-flash-live-preview",
+                 "gemini-2.5-flash-native-audio-latest")
 REALTIME_MODELS = ("eleven_realtime_v1_mini", "eleven_realtime_v1_max")
 REALTIME_LABELS = {"eleven_realtime_v1_mini": "eleven-realtime-v1-mini",
                    "eleven_realtime_v1_max": "eleven-realtime-v1-max"}
@@ -594,6 +595,8 @@ def main():
     p.add_argument("--case", action="append"); p.add_argument("--variant", choices=VARIANTS, action="append")
     p.add_argument("--workers", type=int, default=4)
     p.add_argument("--attempts", type=int, default=2)
+    p.add_argument("--trial", type=int, default=1,
+                   help="Repeat index; trial 1 writes <out>/<system>/calls, N>1 <out>/<system>/trial-N/calls")
     p.add_argument("--min-credits", type=int, default=30000)
     p.add_argument("--fidelity-check", action="store_true",
                    help="Gemini verbatim transcript of switch-turn clips vs reference digits")
@@ -645,8 +648,11 @@ def main():
     provenance = "text_gold_input" if args.system == "gemini-text" else preflight(data, args.audio_dir, variants)
     v1 = v1_dataset()
     domains = domain_specs(data, v1["domains"], cases)
+    if args.trial < 1: p.error("--trial must be >= 1")
     system = build_system(args, domains, data)
-    out = args.out/system["label"]; out.mkdir(parents=True, exist_ok=True)
+    out = args.out/system["label"]
+    if args.trial > 1: out = out/f"trial-{args.trial}"
+    out.mkdir(parents=True, exist_ok=True)
     fr.dump(out/"manifest.json", {"dataset": data.get("version", "polyglot-hard"),
         "dataset_sha256": api.sha(args.dataset.read_bytes()), "audio_provenance": provenance,
         "cases": [c["id"] for c in cases], "variants": variants, **system["info"]})

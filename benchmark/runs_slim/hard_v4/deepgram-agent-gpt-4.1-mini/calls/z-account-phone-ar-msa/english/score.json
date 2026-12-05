@@ -1,0 +1,79 @@
+{
+  "case_id": "z-account-phone-ar-msa",
+  "variant": "english",
+  "domain": "deal_desk",
+  "language_pair": "ar-en",
+  "dialect": "msa",
+  "phenomena": [
+    "exact_value",
+    "stacked_values",
+    "multi_revision",
+    "code_switch_multi",
+    "digit_correction"
+  ],
+  "audio_hashes": [
+    "8ca8728ec2c0e11422bde8adb8197fbaefc04eb0f6e3ecedf6e85895e04cd744",
+    "daa5cbc1d3c2ae020a328d24b7201aea37aba7e7047a78cf29c22931a7124a87",
+    "ab2eebf74d0d9cc358b3db2e6693147a18eb0c6357602bbf92493071ff126f69"
+  ],
+  "status": "ok",
+  "checks": {
+    "account_id": "correct",
+    "contact_phone": "wrong",
+    "seats": "correct",
+    "discount_percent": "correct",
+    "currency": "correct",
+    "budget_amount": "correct",
+    "budget_status": "correct",
+    "close_date": "correct",
+    "next_action": "correct"
+  },
+  "unexpected_fields": [],
+  "raw_score": 0.8888888888888888,
+  "gated_score": 0.0,
+  "all_pass": false,
+  "critical_failures": [
+    "contact_phone"
+  ],
+  "target_fields": [
+    "account_id",
+    "contact_phone"
+  ],
+  "target_score": 0.5,
+  "target_pass": false,
+  "action_correct": true,
+  "prediction": {
+    "account_id": "gh2009",
+    "contact_phone": "05017713682",
+    "seats": 25,
+    "discount_percent": null,
+    "currency": "USD",
+    "budget_amount": 50000,
+    "budget_status": "approved",
+    "close_date": null,
+    "next_action": "prepare_quote"
+  },
+  "expected": {
+    "account_id": "GH2009",
+    "contact_phone": "0501773682",
+    "seats": 25,
+    "discount_percent": null,
+    "currency": "USD",
+    "budget_amount": 50000,
+    "budget_status": "approved",
+    "close_date": null,
+    "next_action": "prepare_quote"
+  },
+  "duration_s": 43.68,
+  "user_transcripts": {
+    "0": "Hello, this is Gulf Horizon Shipping. Twenty five seats, and an approved budget of fifty thousand dollars. I need to correct our contact details.",
+    "1": "The account is g h two zero zero nine not two zero nine zero. The phone is zero five zero seven seven one three six eight two. Correction. The middle part is one seven seven, not seven seven one.",
+    "2": "That's all. Please submit the handoff now."
+  },
+  "agent_text": {
+    "0": "Thank you for the information. Please provide the corrected contact details. Is there anything else I can assist you with?",
+    "1": "Got it, the account is gh2009, and the phone number is 05017713682. Is there anything else?",
+    "2": "The handoff has been submitted with the provided details. If you need any further assistance, feel free to ask!"
+  },
+  "technical_attempts": []
+}

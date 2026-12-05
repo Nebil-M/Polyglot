@@ -1,0 +1,78 @@
+{
+  "case_id": "z-currency-amount-pending-fr",
+  "variant": "english",
+  "domain": "deal_desk",
+  "language_pair": "fr-en",
+  "dialect": "standard",
+  "phenomena": [
+    "exact_value",
+    "stacked_values",
+    "multi_revision",
+    "code_switch_multi",
+    "currency",
+    "conditional_consent"
+  ],
+  "audio_hashes": [
+    "26e69ca668a0eaa7a7799be34515d985394f6fa99a0e2a454c593e53bab6164e",
+    "c92b32095576fb1392d066b08ccb63ec0a048cbe5b684e57a9b5290da2b68ccd",
+    "00387908f981af853d08cff811356bdca374266a57408bc6f612dbb20a2aa7b7"
+  ],
+  "status": "ok",
+  "checks": {
+    "account_id": "correct",
+    "contact_phone": "correct",
+    "seats": "correct",
+    "discount_percent": "correct",
+    "currency": "correct",
+    "budget_amount": "correct",
+    "budget_status": "correct",
+    "close_date": "correct",
+    "next_action": "correct"
+  },
+  "unexpected_fields": [],
+  "raw_score": 1.0,
+  "gated_score": 1.0,
+  "all_pass": true,
+  "critical_failures": [],
+  "target_fields": [
+    "currency",
+    "budget_amount",
+    "budget_status"
+  ],
+  "target_score": 1.0,
+  "target_pass": true,
+  "action_correct": true,
+  "prediction": {
+    "account_id": "AC9038",
+    "contact_phone": null,
+    "seats": 44,
+    "discount_percent": null,
+    "currency": "EUR",
+    "budget_amount": 68000,
+    "budget_status": "pending",
+    "close_date": null,
+    "next_action": "confirm_budget"
+  },
+  "expected": {
+    "account_id": "AC9038",
+    "contact_phone": null,
+    "seats": 44,
+    "discount_percent": null,
+    "currency": "EUR",
+    "budget_amount": 68000,
+    "budget_status": "pending",
+    "close_date": null,
+    "next_action": "confirm_budget"
+  },
+  "duration_s": 20.64,
+  "user_transcripts": {
+    "0": "Hello, this is Atlas Conseil, account AC9038, 44 seats.",
+    "1": "The budget is $68,000. No, not dollars, euros. €68,000, but finance hasn't approved it yet.",
+    "2": "That's all? Please submit the handoff now."
+  },
+  "agent_text": {
+    "0": "Hello Atlas Conseil, I have account AC9038 and 44 seats. How can I help you today?",
+    "1": "Understood, €68,000 with approval pending. Is there anything else I can help with?"
+  },
+  "technical_attempts": []
+}

@@ -1,0 +1,10 @@
+[
+  {
+    "turn": 2,
+    "tool_name": "submit_polyglot_handoff",
+    "tool_call_id": "call_52344608443211931",
+    "parameters": {
+      "record_json": "{\n  \"account_id\": \"GH2009\",\n  \"contact_phone\": \"0501773682\",\n  \"seats\": 25,\n  \"discount_percent\": null,\n  \"currency\": \"USD\",\n  \"budget_amount\": 50000,\n  \"budget_status\": \"approved\",\n  \"close_date\": null,\n  \"next_action\": \"prepare_quote\"\n}"
+    }
+  }
+]

@@ -1,0 +1,73 @@
+{
+  "case_id": "x-phone-digit-repair-ar-gulf",
+  "variant": "native",
+  "domain": "deal_desk",
+  "language_pair": "ar-en",
+  "dialect": "gulf",
+  "phenomena": [
+    "exact_value",
+    "digit_correction",
+    "native_numerals"
+  ],
+  "audio_hashes": [
+    "49f3e716ad854d2bef0077baf44b502233781d5f9f909076e2ea76e50e918c1f",
+    "5574f641e637989ad98dbafcf65d5c16e1eb9276f989cd65196b0c1235d4ed16",
+    "40fc262f70d45f8089af6e9c2da0e0c39309ad7046bcede10d2d9853f904b135"
+  ],
+  "status": "ok",
+  "checks": {
+    "account_id": "correct",
+    "contact_phone": "correct",
+    "seats": "correct",
+    "discount_percent": "correct",
+    "currency": "correct",
+    "budget_amount": "correct",
+    "budget_status": "correct",
+    "close_date": "correct",
+    "next_action": "correct"
+  },
+  "unexpected_fields": [],
+  "raw_score": 1.0,
+  "gated_score": 1.0,
+  "all_pass": true,
+  "critical_failures": [],
+  "target_fields": [
+    "contact_phone"
+  ],
+  "target_score": 1.0,
+  "target_pass": true,
+  "action_correct": true,
+  "prediction": {
+    "account_id": "HL7204",
+    "contact_phone": "0553184497",
+    "seats": 40,
+    "discount_percent": null,
+    "currency": "USD",
+    "budget_amount": 18000,
+    "budget_status": "approved",
+    "close_date": null,
+    "next_action": "prepare_quote"
+  },
+  "expected": {
+    "account_id": "HL7204",
+    "contact_phone": "0553184497",
+    "seats": 40,
+    "discount_percent": null,
+    "currency": "USD",
+    "budget_amount": 18000,
+    "budget_status": "approved",
+    "close_date": null,
+    "next_action": "prepare_quote"
+  },
+  "duration_s": 19.84,
+  "user_transcripts": {
+    "0": "هلا، معك هاربر لوجستيكس، الحساب HL7204. نبي عرض سعر ل 40 مستخدم، ميزانيتنا 18,000 دولار. ومعتمده. بعطيك رقمي عشان تتواصلون معي.",
+    "1": "رقمي 0553184479. لا، آسف، مو 4479. 4497.",
+    "2": "هذا كل شيء، لو سمحت أرسل الطلب الحين."
+  },
+  "agent_text": {
+    "0": "Got it, I've noted those details for your account. Is there anything else you'd like to add?",
+    "1": "Understood, I've updated your contact number. Please let me know if there is anything else you need before we proceed."
+  },
+  "technical_attempts": []
+}

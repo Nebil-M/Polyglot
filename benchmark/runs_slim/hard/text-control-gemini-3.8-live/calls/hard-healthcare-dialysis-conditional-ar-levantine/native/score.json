@@ -1,0 +1,72 @@
+{
+  "case_id": "hard-healthcare-dialysis-conditional-ar-levantine",
+  "variant": "native",
+  "domain": "healthcare",
+  "language_pair": "ar-en",
+  "dialect": "levantine",
+  "phenomena": [
+    "negation",
+    "conditional_consent",
+    "multi_field_update"
+  ],
+  "audio_hashes": [
+    "d35027975213bbb169fe1bb79090661497e63d7dc720a5ccad54289c0a7827fd",
+    "270f32b0080ee0e76217ede789e34d32c5bb07ff07018eef0ad125d6254f8674",
+    "b20661b410ba267ce71a19ab74a2c3467dc34f796bb57a5558a2593aa09c5f47"
+  ],
+  "status": "ok",
+  "checks": {
+    "caller": "wrong",
+    "patient": "correct",
+    "request": "correct",
+    "department": "correct",
+    "day": "correct",
+    "time": "correct",
+    "availability": "correct",
+    "next_action": "correct"
+  },
+  "unexpected_fields": [],
+  "raw_score": 0.875,
+  "gated_score": 0.875,
+  "all_pass": false,
+  "critical_failures": [],
+  "target_fields": [
+    "day",
+    "time",
+    "availability"
+  ],
+  "target_score": 1.0,
+  "target_pass": true,
+  "action_correct": true,
+  "prediction": {
+    "caller": "Marc Evans",
+    "patient": "Linda Evans",
+    "request": "book",
+    "department": "cardiology",
+    "day": "thursday",
+    "time": "afternoon",
+    "availability": "conditional",
+    "next_action": "confirm_availability"
+  },
+  "expected": {
+    "caller": "Mark Evans",
+    "patient": "Linda Evans",
+    "request": "book",
+    "department": "cardiology",
+    "day": "thursday",
+    "time": "afternoon",
+    "availability": "conditional",
+    "next_action": "confirm_availability"
+  },
+  "duration_s": 19.16,
+  "user_transcripts": {
+    "0": "مرحبا، معك مارك إيفانز، عم بحكي عن إمي ليندا إيفانز. بدي احجزلها موعد بقسم القلب يوم الثلاثاء الصبح.",
+    "1": "عفواً، مش الثلاثاء، يوم الثلاثاء عندها غسيل كلى. الخميس بيمشي، بس بعد الضهر، وبس إذا خيي قدر يوصّلها. بعرف بكرا.",
+    "2": "هيك كل شي. لو سمحت ابعت الطلب هلق."
+  },
+  "agent_text": {
+    "0": "تمام يا سيد مارك، رح اسجل البيانات المبدئية لموعد الوالدة ليندا إيفانز بقسم القلب ليوم الثلاثاء الصبح. هل بتحب تعدل أو تضيف أي تفاصيل تانية؟",
+    "1": "Got it. I've updated the request for Linda Evans to Thursday afternoon, contingent on transportation. Is there anything else?"
+  },
+  "technical_attempts": []
+}

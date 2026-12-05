@@ -1,0 +1,65 @@
+{
+  "case_id": "hard-workplace-negated-days-pl",
+  "variant": "native",
+  "domain": "workplace",
+  "language_pair": "pl-en",
+  "dialect": "standard",
+  "phenomena": [
+    "negation",
+    "distractor_day",
+    "delayed_correction"
+  ],
+  "audio_hashes": [
+    "b85157a2170f312e5c92a4e84fb202fa1a794bca7de24712696a6c7aaa771b39",
+    "2b11bb780a86f6a8bb5f3d3c9a7d699c0380eeca33f3c6b7213d9fd029d8545d",
+    "fc73ba4bb3fa6109d39587edeb1bd139a46c2467f4926d62acf6828762ba0a59"
+  ],
+  "status": "ok",
+  "checks": {
+    "project": "correct",
+    "owner": "correct",
+    "task": "correct",
+    "deadline": "correct",
+    "commitment": "correct",
+    "next_action": "correct"
+  },
+  "unexpected_fields": [],
+  "raw_score": 1.0,
+  "gated_score": 1.0,
+  "all_pass": true,
+  "critical_failures": [],
+  "target_fields": [
+    "deadline",
+    "commitment"
+  ],
+  "target_score": 1.0,
+  "target_pass": true,
+  "action_correct": true,
+  "prediction": {
+    "project": "Orion",
+    "owner": "Ben",
+    "task": "send_report",
+    "deadline": "wednesday",
+    "commitment": "confirmed",
+    "next_action": "log_action"
+  },
+  "expected": {
+    "project": "Orion",
+    "owner": "Ben",
+    "task": "send_report",
+    "deadline": "wednesday",
+    "commitment": "confirmed",
+    "next_action": "log_action"
+  },
+  "duration_s": 14.86,
+  "user_transcripts": {
+    "0": "Szybka aktualizacja projektu Orion. Ben wyśle raport do poniedziałku.",
+    "1": "Ben właśnie napisał nie w poniedziałek. Nie da rady ani w poniedziałek, ani we wtorek. Najwcześniej w środę i środę potwierdził.",
+    "2": "To wszystko. Proszę teraz wysłać zgłoszenie."
+  },
+  "agent_text": {
+    "0": "I have noted the update for Project Orion. Is there anything else?",
+    "1": "I've updated the deadline for Ben's report to Wednesday. Is there anything else?"
+  },
+  "technical_attempts": []
+}

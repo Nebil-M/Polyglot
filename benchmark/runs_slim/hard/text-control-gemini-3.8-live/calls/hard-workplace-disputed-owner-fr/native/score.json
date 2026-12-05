@@ -1,0 +1,64 @@
+{
+  "case_id": "hard-workplace-disputed-owner-fr",
+  "variant": "native",
+  "domain": "workplace",
+  "language_pair": "fr-en",
+  "dialect": "standard",
+  "phenomena": [
+    "competing_speakers",
+    "unresolved_conflict"
+  ],
+  "audio_hashes": [
+    "6a68ca21115db7ce92d131fccbdec431794e2e32fbb49b08abfb79b4eeea033c",
+    "d99d5f3d43d19128ac9e023ae97ce87caf5dc612d9766a2b296f29e613232865",
+    "637fa62c85727afad130e3a9f6ff3965fab232ab9caf629e766df32f55e780d8"
+  ],
+  "status": "ok",
+  "checks": {
+    "project": "correct",
+    "owner": "correct",
+    "task": "correct",
+    "deadline": "correct",
+    "commitment": "correct",
+    "next_action": "correct"
+  },
+  "unexpected_fields": [],
+  "raw_score": 1.0,
+  "gated_score": 1.0,
+  "all_pass": true,
+  "critical_failures": [],
+  "target_fields": [
+    "owner",
+    "commitment"
+  ],
+  "target_score": 1.0,
+  "target_pass": true,
+  "action_correct": true,
+  "prediction": {
+    "project": "Atlas",
+    "owner": null,
+    "task": "prepare_demo",
+    "deadline": "thursday",
+    "commitment": "unresolved",
+    "next_action": "clarify_owner"
+  },
+  "expected": {
+    "project": "Atlas",
+    "owner": null,
+    "task": "prepare_demo",
+    "deadline": "thursday",
+    "commitment": "unresolved",
+    "next_action": "clarify_owner"
+  },
+  "duration_s": 15.98,
+  "user_transcripts": {
+    "0": "Pour le projet Atlas, la démo est prévue pour jeudi. Priya ou Daniel va la préparer ; on décide maintenant.",
+    "1": "Daniel dit qu'il peut s'en charger, mais Priya n'est pas d'accord : elle dit que Daniel est en congé la semaine prochaine. Personne n'a encore vraiment accepté.",
+    "2": "C'est tout. Merci d'envoyer la fiche maintenant."
+  },
+  "agent_text": {
+    "0": "Je note que le projet Atlas nécessite la préparation de la démo pour jeudi. Qui de Priya ou Daniel est désigné comme responsable ?",
+    "1": "I understand the ownership is currently unresolved. Is there anything else regarding this task?"
+  },
+  "technical_attempts": []
+}

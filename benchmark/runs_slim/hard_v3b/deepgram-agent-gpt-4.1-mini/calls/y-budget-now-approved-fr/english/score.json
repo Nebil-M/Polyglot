@@ -1,0 +1,75 @@
+{
+  "case_id": "y-budget-now-approved-fr",
+  "variant": "english",
+  "domain": "deal_desk",
+  "language_pair": "fr-en",
+  "dialect": "standard",
+  "phenomena": [
+    "exact_value",
+    "native_numerals",
+    "state_change"
+  ],
+  "audio_hashes": [
+    "ba53e39b480dc6c11e5c7bcce60d8350f2500503a0580dc4f71d7803795b9dcf",
+    "082659aee26109f2a529337376603058cc404f3269113fa4a463e246c1ba2978",
+    "d8a347e74f6001473dc2bb4e7e16f238cb83435b9945c5d270f655a8906bb491"
+  ],
+  "status": "ok",
+  "checks": {
+    "account_id": "correct",
+    "contact_phone": "correct",
+    "seats": "correct",
+    "discount_percent": "correct",
+    "currency": "correct",
+    "budget_amount": "correct",
+    "budget_status": "correct",
+    "close_date": "correct",
+    "next_action": "correct"
+  },
+  "unexpected_fields": [],
+  "raw_score": 1.0,
+  "gated_score": 1.0,
+  "all_pass": true,
+  "critical_failures": [],
+  "target_fields": [
+    "budget_amount",
+    "budget_status"
+  ],
+  "target_score": 1.0,
+  "target_pass": true,
+  "action_correct": true,
+  "prediction": {
+    "account_id": "hb5077",
+    "contact_phone": null,
+    "seats": 60,
+    "discount_percent": null,
+    "currency": "EUR",
+    "budget_amount": 74000,
+    "budget_status": "approved",
+    "close_date": null,
+    "next_action": "prepare_quote"
+  },
+  "expected": {
+    "account_id": "HB5077",
+    "contact_phone": null,
+    "seats": 60,
+    "discount_percent": null,
+    "currency": "EUR",
+    "budget_amount": 74000,
+    "budget_status": "approved",
+    "close_date": null,
+    "next_action": "prepare_quote"
+  },
+  "duration_s": 44.05,
+  "user_transcripts": {
+    "0": "This is Helix Biotech. Account h b five zero seven seven. Sixty seats. Last week, the budget was still pending.",
+    "1": "Good news. The budget is now approved. At seventy four thousand euros.",
+    "2": "That's all. Please submit the handoff now."
+  },
+  "agent_text": {
+    "0": "Acknowledged: Helix Biotech, account h b five zero seven seven (hb5077), sixty seats, budget was pending last week. Is there anything else?",
+    "1": "Got it. Budget approved for €74,000. Is there anything else?",
+    "2": "The handoff is submitted with 60 seats, budget approved at 74,000 EUR for account hb5077. Let me know if you need anything else!"
+  },
+  "technical_attempts": []
+}

@@ -1,0 +1,10 @@
+[
+  {
+    "turn": 2,
+    "tool_name": "submit_polyglot_handoff",
+    "tool_call_id": "call_7708346146498895187",
+    "parameters": {
+      "record_json": "{\n  \"project\": \"Orion\",\n  \"owner\": \"Ben\",\n  \"task\": \"send_report\",\n  \"deadline\": \"wednesday\",\n  \"commitment\": \"confirmed\",\n  \"next_action\": \"log_action\"\n}"
+    }
+  }
+]

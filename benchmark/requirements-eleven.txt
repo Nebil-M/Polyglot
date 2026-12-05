@@ -1,1 +1,7 @@
 websockets>=14,<16
+# Figures (benchmark/make_figures.py). matplotlib 3.9.2 has no wheels for the
+# Python 3.14 venv; 3.10.9 is the final patch release of the stable 3.10 line.
+matplotlib==3.10.9
+# Arabic shaping + RTL ordering for matplotlib text in example cards.
+arabic-reshaper==3.0.0
+python-bidi==0.6.7

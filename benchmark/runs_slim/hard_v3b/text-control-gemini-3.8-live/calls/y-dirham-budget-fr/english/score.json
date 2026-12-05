@@ -1,0 +1,74 @@
+{
+  "case_id": "y-dirham-budget-fr",
+  "variant": "english",
+  "domain": "deal_desk",
+  "language_pair": "fr-en",
+  "dialect": "standard",
+  "phenomena": [
+    "exact_value",
+    "currency",
+    "negation"
+  ],
+  "audio_hashes": [
+    "79d3cec1c23eee99556d57b8fdf38cdd16232db8369a1a6815d123ecdd6ddde8",
+    "2faa07ec3635ed141fa2d8ae14edfec7a7f0d502737f8996e018c3c53772229f",
+    "d8a347e74f6001473dc2bb4e7e16f238cb83435b9945c5d270f655a8906bb491"
+  ],
+  "status": "ok",
+  "checks": {
+    "account_id": "correct",
+    "contact_phone": "correct",
+    "seats": "correct",
+    "discount_percent": "correct",
+    "currency": "correct",
+    "budget_amount": "correct",
+    "budget_status": "correct",
+    "close_date": "correct",
+    "next_action": "correct"
+  },
+  "unexpected_fields": [],
+  "raw_score": 1.0,
+  "gated_score": 1.0,
+  "all_pass": true,
+  "critical_failures": [],
+  "target_fields": [
+    "currency",
+    "budget_amount"
+  ],
+  "target_score": 1.0,
+  "target_pass": true,
+  "action_correct": true,
+  "prediction": {
+    "account_id": "SE8820",
+    "contact_phone": null,
+    "seats": 20,
+    "discount_percent": null,
+    "currency": "AED",
+    "budget_amount": 40000,
+    "budget_status": "approved",
+    "close_date": null,
+    "next_action": "prepare_quote"
+  },
+  "expected": {
+    "account_id": "SE8820",
+    "contact_phone": null,
+    "seats": 20,
+    "discount_percent": null,
+    "currency": "AED",
+    "budget_amount": 40000,
+    "budget_status": "approved",
+    "close_date": null,
+    "next_action": "prepare_quote"
+  },
+  "duration_s": 11.0,
+  "user_transcripts": {
+    "0": "Hi, this is Sable Events, account S E eight eight two zero. Twenty seats, and the budget is approved.",
+    "1": "The budget is forty thousand dirhams. Emirati dirhams, not euros.",
+    "2": "That's all. Please submit the handoff now."
+  },
+  "agent_text": {
+    "0": "I have noted the account and the seat count. Please let me know the budget amount and currency.",
+    "1": "I have recorded the budget amount and currency. Is there anything else?"
+  },
+  "technical_attempts": []
+}

@@ -1,0 +1,10 @@
+[
+  {
+    "turn": 2,
+    "tool_name": "submit_polyglot_handoff",
+    "tool_call_id": "call_11679750500675670862",
+    "parameters": {
+      "record_json": "{\"budget_status\": \"pending\", \"budget_usd\": 30000, \"company\": \"Cedar Analytics\", \"next_action\": \"confirm_budget\", \"product\": \"basic\", \"seats\": 110}"
+    }
+  }
+]

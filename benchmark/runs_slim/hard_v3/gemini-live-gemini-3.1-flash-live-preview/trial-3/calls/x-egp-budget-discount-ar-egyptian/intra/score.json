@@ -1,0 +1,76 @@
+{
+  "case_id": "x-egp-budget-discount-ar-egyptian",
+  "variant": "intra",
+  "domain": "deal_desk",
+  "language_pair": "ar-en",
+  "dialect": "egyptian",
+  "phenomena": [
+    "exact_value",
+    "currency",
+    "native_numerals",
+    "negation"
+  ],
+  "audio_hashes": [
+    "ae43774ae57409089e47f6fa5b8648d29344df91fa2c7d48440c24274f3fea72",
+    "3db383d39dfd4dc2449b6acf1fc018536824881de0a34d28f535c8a96c52a2f1",
+    "1a9aa668b08eb0ca4ab232399b8c37e6f9786d23054ede2d255b3b2e28511d2e"
+  ],
+  "status": "ok",
+  "checks": {
+    "account_id": "correct",
+    "contact_phone": "correct",
+    "seats": "correct",
+    "discount_percent": "correct",
+    "currency": "correct",
+    "budget_amount": "correct",
+    "budget_status": "correct",
+    "close_date": "correct",
+    "next_action": "correct"
+  },
+  "unexpected_fields": [],
+  "raw_score": 1.0,
+  "gated_score": 1.0,
+  "all_pass": true,
+  "critical_failures": [],
+  "target_fields": [
+    "currency",
+    "budget_amount",
+    "discount_percent"
+  ],
+  "target_score": 1.0,
+  "target_pass": true,
+  "action_correct": true,
+  "prediction": {
+    "account_id": "NF3318",
+    "contact_phone": null,
+    "seats": 60,
+    "discount_percent": 12,
+    "currency": "EGP",
+    "budget_amount": 250000,
+    "budget_status": "approved",
+    "close_date": null,
+    "next_action": "prepare_quote"
+  },
+  "expected": {
+    "account_id": "NF3318",
+    "contact_phone": null,
+    "seats": 60,
+    "discount_percent": 12,
+    "currency": "EGP",
+    "budget_amount": 250000,
+    "budget_status": "approved",
+    "close_date": null,
+    "next_action": "prepare_quote"
+  },
+  "duration_s": 15.45,
+  "user_transcripts": {
+    "0": "This is Nile Foods, account NF3318. We need 60 seats. Let me confirm the budget for you.",
+    "1": "The approved budget is 250,000 جنيه مصري, not dollar, and we expect 12%",
+    "2": "That's all. Please submit the handoff now."
+  },
+  "agent_text": {
+    "0": "Thank you for providing that information. Is there anything else?",
+    "1": "Got it, thanks. Anything else I can help with?"
+  },
+  "technical_attempts": []
+}

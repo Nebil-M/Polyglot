@@ -1,0 +1,10 @@
+[
+  {
+    "turn": 2,
+    "tool_name": "submit_polyglot_handoff",
+    "tool_call_id": "call_eT4w6P5dKG3h4T72a81kn2fY",
+    "parameters": {
+      "record_json": "{\"account_id\":\"vs1448\",\"contact_phone\":null,\"seats\":25,\"discount_percent\":15,\"currency\":\"EUR\",\"budget_amount\":6000,\"budget_status\":\"approved\",\"close_date\":null,\"next_action\":\"prepare_quote\"}"
+    }
+  }
+]

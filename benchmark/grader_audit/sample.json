@@ -1,0 +1,172 @@
+{
+ "seed": 0,
+ "n": 40,
+ "population": {
+  "calls": 544,
+  "fails": 56,
+  "strata_system_x_variant": 16
+ },
+ "items": [
+  {
+   "item_id": "A01",
+   "key": "hard/gemini-live-gemini-4-live/hard-revenue-withdrawn-switch-ar-egyptian/english"
+  },
+  {
+   "item_id": "A02",
+   "key": "hard_v3b/gemini-live-gemini-3.8-live/y-pending-board-pl/english"
+  },
+  {
+   "item_id": "A03",
+   "key": "hard/gemini-live-gemini-4-live/hard-revenue-budget-and-seats-fr/mixed"
+  },
+  {
+   "item_id": "A04",
+   "key": "hard_v3b/gemini-live-gemini-4-live/y-signing-date-ar-msa/native"
+  },
+  {
+   "item_id": "A05",
+   "key": "hard_v3b/gemini-live-gemini-3.8-live/y-seats-revision-discount-fr/mixed"
+  },
+  {
+   "item_id": "A06",
+   "key": "hard_v3/gemini-live-gemini-4-live/x-egp-budget-discount-ar-egyptian/english"
+  },
+  {
+   "item_id": "A07",
+   "key": "hard_v3/deepgram-agent-gpt-4.1-mini/x-phone-vigesimal-fr/english"
+  },
+  {
+   "item_id": "A08",
+   "key": "hard_v3b/deepgram-agent-gpt-4.1-mini/y-dirham-budget-fr/mixed"
+  },
+  {
+   "item_id": "A09",
+   "key": "hard_v3/deepgram-agent-gpt-4.1-mini/x-old-vs-new-account-pl/mixed"
+  },
+  {
+   "item_id": "A10",
+   "key": "hard_v3b/gemini-live-gemini-4-live/y-signing-date-ar-msa/english"
+  },
+  {
+   "item_id": "A11",
+   "key": "hard_v3/gemini-live-gemini-4-live/x-old-vs-new-account-pl/native"
+  },
+  {
+   "item_id": "A12",
+   "key": "hard_v3b/gemini-live-gemini-4-live/y-seats-revision-discount-fr/mixed"
+  },
+  {
+   "item_id": "A13",
+   "key": "hard_v3/gemini-live-gemini-3.1-flash-live-preview/x-zloty-budget-pl/mixed"
+  },
+  {
+   "item_id": "A14",
+   "key": "hard_v3b/gemini-live-gemini-3.8-live/y-seats-revision-discount-fr/native"
+  },
+  {
+   "item_id": "A15",
+   "key": "hard_v3/gemini-live-gemini-3.8-live/x-phone-hundreds-pl/native"
+  },
+  {
+   "item_id": "A16",
+   "key": "hard/deepgram-agent-gpt-4.1-mini/hard-revenue-seat-revisions-ar-gulf/english"
+  },
+  {
+   "item_id": "A17",
+   "key": "hard_v3b/gemini-live-gemini-3.8-live/y-budget-now-approved-fr/mixed"
+  },
+  {
+   "item_id": "A18",
+   "key": "hard_v3/gemini-live-gemini-3.1-flash-live-preview/x-old-vs-new-account-pl/intra"
+  },
+  {
+   "item_id": "A19",
+   "key": "hard_v3b/deepgram-agent-gpt-4.1-mini/y-middle-group-phone-pl/english"
+  },
+  {
+   "item_id": "A20",
+   "key": "hard_v3b/gemini-live-gemini-3.1-flash-live-preview/y-middle-group-phone-pl/native"
+  },
+  {
+   "item_id": "A21",
+   "key": "hard_v3b/gemini-live-gemini-4-live/y-seats-revision-discount-fr/native"
+  },
+  {
+   "item_id": "A22",
+   "key": "hard_v3b/gemini-live-gemini-4-live/y-signing-date-ar-msa/mixed"
+  },
+  {
+   "item_id": "A23",
+   "key": "hard/gemini-live-gemini-3.8-live/hard-revenue-withdrawn-switch-ar-egyptian/intra"
+  },
+  {
+   "item_id": "A24",
+   "key": "hard/gemini-live-gemini-3.1-flash-live-preview/hard-revenue-conditional-approval-fr/english"
+  },
+  {
+   "item_id": "A25",
+   "key": "hard_v3b/gemini-live-gemini-3.1-flash-live-preview/y-middle-group-phone-pl/mixed"
+  },
+  {
+   "item_id": "A26",
+   "key": "hard_v3/deepgram-agent-gpt-4.1-mini/x-phone-hundreds-pl/intra"
+  },
+  {
+   "item_id": "A27",
+   "key": "hard_v3/gemini-live-gemini-3.8-live/x-phone-vigesimal-fr/english"
+  },
+  {
+   "item_id": "A28",
+   "key": "hard_v3b/gemini-live-gemini-3.1-flash-live-preview/y-dirham-budget-fr/intra"
+  },
+  {
+   "item_id": "A29",
+   "key": "hard_v3b/gemini-live-gemini-3.8-live/y-signing-date-pl/english"
+  },
+  {
+   "item_id": "A30",
+   "key": "hard_v3/deepgram-agent-gpt-4.1-mini/x-phone-vigesimal-fr/native"
+  },
+  {
+   "item_id": "A31",
+   "key": "hard/gemini-live-gemini-3.1-flash-live-preview/hard-workplace-negated-days-pl/english"
+  },
+  {
+   "item_id": "A32",
+   "key": "hard_v3b/deepgram-agent-gpt-4.1-mini/y-account-vigesimal-fr/intra"
+  },
+  {
+   "item_id": "A33",
+   "key": "hard_v3/deepgram-agent-gpt-4.1-mini/x-zloty-budget-pl/mixed"
+  },
+  {
+   "item_id": "A34",
+   "key": "hard_v3/gemini-live-gemini-4-live/x-account-id-repair-ar-msa/mixed"
+  },
+  {
+   "item_id": "A35",
+   "key": "hard_v3b/gemini-live-gemini-4-live/y-signing-date-pl/intra"
+  },
+  {
+   "item_id": "A36",
+   "key": "hard/gemini-live-gemini-4-live/hard-revenue-conditional-approval-fr/intra"
+  },
+  {
+   "item_id": "A37",
+   "key": "hard_v3/gemini-live-gemini-3.1-flash-live-preview/x-phone-hundreds-pl/english"
+  },
+  {
+   "item_id": "A38",
+   "key": "hard/gemini-live-gemini-3.8-live/hard-support-replacement-flipflop-pl/english"
+  },
+  {
+   "item_id": "A39",
+   "key": "hard_v3b/gemini-live-gemini-3.8-live/y-new-line-phone-ar-egyptian/intra"
+  },
+  {
+   "item_id": "A40",
+   "key": "hard_v3/deepgram-agent-gpt-4.1-mini/x-absolute-date-repair-fr/native"
+  }
+ ],
+ "sample_id": "75e470e54c65"
+}

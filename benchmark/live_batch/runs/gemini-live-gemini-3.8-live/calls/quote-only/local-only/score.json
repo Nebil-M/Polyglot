@@ -1,0 +1,51 @@
+{
+  "case_id": "quote-only",
+  "variant": "local-only",
+  "domain": "quote-only",
+  "language_pair": "es-en",
+  "dialect": null,
+  "phenomena": [
+    "pending_action",
+    "hold"
+  ],
+  "audio_hashes": [
+    "51a7cd366d57e7119f73e84894930826634339902da4ea5afdaa641792888acd",
+    "066531a1555fd58760ee5ba24e85b8280bce62c5584578823f38a2112c716d28",
+    "fecb62e1e2f49ed26ea85cb1eb99a83375d86cc3ad9950b00852cd40aeecea65"
+  ],
+  "status": "ok",
+  "checks": {
+    "action": "correct",
+    "next_action": "correct"
+  },
+  "unexpected_fields": [],
+  "raw_score": 1.0,
+  "gated_score": 1.0,
+  "all_pass": true,
+  "critical_failures": [],
+  "target_fields": [
+    "next_action"
+  ],
+  "target_score": 1.0,
+  "target_pass": true,
+  "action_correct": true,
+  "prediction": {
+    "action": "return_lamp",
+    "next_action": "hold"
+  },
+  "expected": {
+    "action": "return_lamp",
+    "next_action": "hold"
+  },
+  "duration_s": 16.29,
+  "user_transcripts": {
+    "0": "Adelante, inicia la devolución de la lámpara de escritorio de mi último pedido.",
+    "1": "Un momento, estoy viendo la página con los detalles del pedido. Solo dime cuánto me devolverían, no inicies la devolución.",
+    "2": "That's all. Please submit the handoff now."
+  },
+  "agent_text": {
+    "0": "Entendido, estoy preparando la devolución de la lámpara de escritorio de tu último pedido.",
+    "1": "Understood, I've put the request on hold. Is there anything else I can help you with?"
+  },
+  "technical_attempts": []
+}

@@ -1,0 +1,78 @@
+{
+  "case_id": "z-budget-discount-date-pl",
+  "variant": "mixed",
+  "domain": "deal_desk",
+  "language_pair": "pl-en",
+  "dialect": "standard",
+  "phenomena": [
+    "exact_value",
+    "stacked_values",
+    "multi_revision",
+    "code_switch_multi",
+    "date",
+    "native_numerals"
+  ],
+  "audio_hashes": [
+    "85a68923d584fdf64de8bc361160991e0ca473cdfc9584ba2c5980acc7cb8a6b",
+    "0924ada5b6d09cc213d11435009ca3bbadbef735e35bf5842a80474c42eed49a",
+    "a495f2834323865e2e3dc1e7c7f7fa943490bbc1cdc03d7e3079e13bc1fd020b"
+  ],
+  "status": "ok",
+  "checks": {
+    "account_id": "correct",
+    "contact_phone": "correct",
+    "seats": "correct",
+    "discount_percent": "correct",
+    "currency": "correct",
+    "budget_amount": "correct",
+    "budget_status": "correct",
+    "close_date": "correct",
+    "next_action": "correct"
+  },
+  "unexpected_fields": [],
+  "raw_score": 1.0,
+  "gated_score": 1.0,
+  "all_pass": true,
+  "critical_failures": [],
+  "target_fields": [
+    "budget_amount",
+    "discount_percent",
+    "close_date"
+  ],
+  "target_score": 1.0,
+  "target_pass": true,
+  "action_correct": true,
+  "prediction": {
+    "account_id": "GS8816",
+    "contact_phone": null,
+    "seats": 90,
+    "discount_percent": 19,
+    "currency": "PLN",
+    "budget_amount": 253000,
+    "budget_status": "approved",
+    "close_date": "2027-06-12",
+    "next_action": "prepare_quote"
+  },
+  "expected": {
+    "account_id": "GS8816",
+    "contact_phone": null,
+    "seats": 90,
+    "discount_percent": 19,
+    "currency": "PLN",
+    "budget_amount": 253000,
+    "budget_status": "approved",
+    "close_date": "2027-06-12",
+    "next_action": "prepare_quote"
+  },
+  "duration_s": 22.73,
+  "user_transcripts": {
+    "0": "Hello, this is Dansk Shipyards, account GS8816, 90 seats.",
+    "1": "Budżet to 253 000 zł, zatwierdzony. Rabat 9%, przepraszam, 19%. Podpisujemy 21 czerwca? Nie, 12.",
+    "2": "That's all. Please submit the handoff now."
+  },
+  "agent_text": {
+    "0": "Hello, thanks for reaching out. I have account GS8816 with 90 seats. Is there anything else I can add to that?",
+    "1": "Acknowledge. Got it. Is there anything else I can add to this update?"
+  },
+  "technical_attempts": []
+}

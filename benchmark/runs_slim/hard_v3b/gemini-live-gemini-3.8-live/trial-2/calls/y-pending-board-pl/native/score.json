@@ -1,0 +1,74 @@
+{
+  "case_id": "y-pending-board-pl",
+  "variant": "native",
+  "domain": "deal_desk",
+  "language_pair": "pl-en",
+  "dialect": "standard",
+  "phenomena": [
+    "exact_value",
+    "native_numerals",
+    "conditional_consent"
+  ],
+  "audio_hashes": [
+    "43dd7cf9f39e8e2a45c44a747d5285579f58405b412bee5ddc221adfd544ac8c",
+    "c1b92577a1709d6da06c3305725d10a3134647891b4f0f9911ecc79e64d98829",
+    "51d4ef96a46c14c224beddea910d8df367a32700ef19d16f03438a8502e86da6"
+  ],
+  "status": "ok",
+  "checks": {
+    "account_id": "correct",
+    "contact_phone": "correct",
+    "seats": "correct",
+    "discount_percent": "correct",
+    "currency": "correct",
+    "budget_amount": "correct",
+    "budget_status": "correct",
+    "close_date": "correct",
+    "next_action": "correct"
+  },
+  "unexpected_fields": [],
+  "raw_score": 1.0,
+  "gated_score": 1.0,
+  "all_pass": true,
+  "critical_failures": [],
+  "target_fields": [
+    "budget_amount",
+    "budget_status"
+  ],
+  "target_score": 1.0,
+  "target_pass": true,
+  "action_correct": true,
+  "prediction": {
+    "account_id": "AI4601",
+    "contact_phone": null,
+    "seats": 40,
+    "discount_percent": null,
+    "currency": "PLN",
+    "budget_amount": 87000,
+    "budget_status": "pending",
+    "close_date": null,
+    "next_action": "confirm_budget"
+  },
+  "expected": {
+    "account_id": "AI4601",
+    "contact_phone": null,
+    "seats": 40,
+    "discount_percent": null,
+    "currency": "PLN",
+    "budget_amount": 87000,
+    "budget_status": "pending",
+    "close_date": null,
+    "next_action": "confirm_budget"
+  },
+  "duration_s": 16.25,
+  "user_transcripts": {
+    "0": "Two-Amber Insurance konto A i 4601 potrzebujemy 40 licencji.",
+    "1": "Budżet to 87 000 zł, ale zarząd jeszcze go nie zatwierdził.",
+    "2": "To wszystko. Proszę teraz wysłać zgłoszenie."
+  },
+  "agent_text": {
+    "0": "I have recorded the account ID and the requirement for 40 licenses. Is there anything else?",
+    "1": "I have recorded the budget details and its pending status. Is there anything else?"
+  },
+  "technical_attempts": []
+}

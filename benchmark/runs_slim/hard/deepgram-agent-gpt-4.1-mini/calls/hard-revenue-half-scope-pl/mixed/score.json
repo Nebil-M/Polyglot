@@ -1,0 +1,77 @@
+{
+  "case_id": "hard-revenue-half-scope-pl",
+  "variant": "mixed",
+  "domain": "revenue",
+  "language_pair": "pl-en",
+  "dialect": "standard",
+  "phenomena": [
+    "delayed_correction",
+    "arithmetic_reference",
+    "multi_field_update"
+  ],
+  "audio_hashes": [
+    "1f51f4d3fc2c6f099551ef2271827b6042186002610c4847797492f8c63485f8",
+    "09f056f27ba128812dbf75a00ca32a1d29f3d455bc4a553d1ecbd9d1af0fb54a",
+    "45d67d917928dd00a2e7f14cfca824075e31a2a44effb786de59b2a9f3db1abc"
+  ],
+  "status": "ok",
+  "checks": {
+    "company": "wrong",
+    "seats": "correct",
+    "budget_usd": "correct",
+    "budget_status": "correct",
+    "product": "correct",
+    "next_action": "correct"
+  },
+  "unexpected_fields": [],
+  "raw_score": 0.8333333333333334,
+  "gated_score": 0.8333333333333334,
+  "all_pass": false,
+  "critical_failures": [],
+  "target_fields": [
+    "seats",
+    "budget_status"
+  ],
+  "target_score": 1.0,
+  "target_pass": true,
+  "action_correct": true,
+  "prediction": {
+    "company": "GRANTED INSURANCE",
+    "seats": 60,
+    "budget_usd": 36000,
+    "budget_status": "approved",
+    "product": "premium",
+    "next_action": "prepare_quote"
+  },
+  "expected": {
+    "company": "Granite Insurance",
+    "seats": 60,
+    "budget_usd": 36000,
+    "budget_status": "approved",
+    "product": "premium",
+    "next_action": "prepare_quote"
+  },
+  "duration_s": 60.29,
+  "user_transcripts": {
+    "0": "THIS IS GRANTED INSURANCE need one hundred and twenty premium licenses. Our budget of thirty six thousand dollars is still waiting for approval.",
+    "1": "Dwie zmiany. Budżet został zatwierdzony dziś rano, a te sto dwadzieścia, które podałem, ty to cała Zaczynamy tylko oddziału szkód, czyli dokładnie od połowy tego. Zostajemy przy premium.",
+    "2": "That's all. Please submit the handoff now."
+  },
+  "agent_text": {
+    "0": "Thanks for sharing that you need 120 premium licenses and that the budget of $36,000 is pending approval. Is there anything else you would like to add or clarify?",
+    "1": "Understood, the budget of $36,000 was approved this morning, and the 120 licenses are for the premium product. However, you want to start with only half of that quantity, 60 licenses, for the claims department. Is there anything else?",
+    "2": "I have submitted the handoff with the details for 60 premium licenses, approved budget of $36,000 for GRANTED INSURANCE, starting with the claims department. If anything else comes up, feel free to reach out!"
+  },
+  "technical_attempts": [
+    {
+      "type": "RuntimeError",
+      "message": "Deepgram error: {\"type\": \"Error\", \"description\": \"We waited too long for a websocket message. Please ensure that you're sending binary messages containing user speech.\", \"code\": \"CLIENT_MESSAGE_TIMEOUT\"}",
+      "duration_s": 96.63
+    },
+    {
+      "type": "RuntimeError",
+      "message": "Deepgram error: {\"type\": \"Error\", \"description\": \"We waited too long for a websocket message. Please ensure that you're sending binary messages containing user speech.\", \"code\": \"CLIENT_MESSAGE_TIMEOUT\"}",
+      "duration_s": 92.83
+    }
+  ]
+}

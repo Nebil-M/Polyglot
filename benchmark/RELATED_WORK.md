@@ -29,3 +29,26 @@ Downstream action grading from speech exists (τ-Voice, EVA-Bench, Full-Duplex-B
 Other close work identified in our team's prior-art review (Alex, branch `polyglot-live-eval-batch`, `case-bank/polyglot-prior-art.md`): CS3-Bench (Mandarin–English speech-to-speech), τ-Multilingual (localized spoken tasks), AudioAgentBench (matched human/synthetic recordings with turn-level tool calls) and Joi-Bench-Task (timed interruptions). Omnilingua-AudioMC is the closest in spirit — it shows transcript performance is an unreliable proxy for multilingual speech — but it compares languages in parallel rather than switching language inside a call, and grades rubric items rather than executed actions.
 
 Synthetic speech is a limitation shared with τ-Voice and EVA-Bench simulators; Polyglot's audio is not a substitute for native-speaker recordings.
+
+## Side by side: what each existing eval would score on our failures
+
+Reference failures: an MSA account-ID repair (GR4096 → GR4069, `x-account-id-repair-ar-msa`) dropped by a speech-to-speech model; a cascade's ASR turning Egyptian "ميتين وخمسين ألف جنيه" (250,000 EGP, `x-egp-budget-discount-ar-egyptian`) into "2501000"; an unapproved or withdrawn budget (Polish `y-pending-board-pl`, French `hard-revenue-conditional-approval-fr`) still producing `create_quote`; the namesake record (`OPP-102`, e.g. Birchwood Dental vs Birchwood Health) being written (`revenue_state.py`). These are illustrative failure types, not scores.
+
+| Eval | What it grades | Catches a Polyglot failure? | Why / why not |
+|---|---|---|---|
+| τ-Voice (Sierra) | Final database state on airline/retail/telecom calls; τ-i18n adds es/pt/hi/zh/ko packs with a text control | Partly | Its DB check would flag a quote or wrong-record write *if* a task contained one. But it has no Arabic, French or Polish, and no scripted per-turn switch (code-switching is named as a localization concern; we could not confirm it is tested) |
+| Audio MultiChallenge (Scale) | Final response vs. rubric (LLM judge); Voice Editing axis for mid-utterance repairs | English repairs only | Does test self-repair, in real human English speech. Not matched across languages, no action graded |
+| VoiceCodeBench (Vals AI) | STT transcripts: all target entities exact (TSR) | The digit error, if it were English | Exact-value scoring is what we would want, but on English dictation clips, transcript only: no speech-to-speech models, no action |
+| EVA-Bench (ServiceNow) | Task completion, faithfulness, speech fidelity + experience (partly LLM-judged) | Wrong action, yes; language cause, no | Grades outcomes end to end; perturbations are accent/noise, not language |
+| Full-Duplex-Bench (v3) | Deterministic mock-API tool calls from real disfluent human audio | English repairs, yes | Self-correction ("New York — wait, Boston") is a graded category; English, no matched language conditions |
+| Real World VoiceEQ (Hume) | TTS/STS/understanding/ASR profiles, largely human-rated | No | No task action or exact-value target graded |
+| Speech Agent Arena (Artificial Analysis) | Blind human preference Elo + Task Success Rate (correct final tool calls, LLM-judged) | Only by chance | Action-graded, but scenarios are mostly private and participant-driven; no controlled language or repair manipulation (language coverage not stated; uncertain) |
+| Standard ASR WER | Word edit distance to reference | No | With a digit-normalized reference, "2501000" for 250000 is one substitution (~6% WER on this 16-token intra turn); a perfect transcript whose repair the agent ignores scores 0%; speech-to-speech models produce no transcript to score |
+| RevBench (Rox/Snorkel) | CRM values with critical gates, memos (LLM judge + code) | Reasoning half only | Would penalize a gated quote or wrong record, but is text-only, so it cannot tell hearing from reasoning failures; it is closest to our text control |
+
+## What Polyglot adds
+
+1. **Matched conditions.** English, mixed, intra and native versions of each case, with byte-identical shared audio, so language is the only variable.
+2. **Exact-value targets in the caller's language**, with digit-level repairs (swapped digits, 15 vs 50, French vigesimal).
+3. **Action grading.** The downstream tool call or final CRM state is graded (including untouched distractors and no premature actions), not the transcript.
+4. **Text-input control.** The same instructions on the transcript attribute each failure to hearing or to reasoning.

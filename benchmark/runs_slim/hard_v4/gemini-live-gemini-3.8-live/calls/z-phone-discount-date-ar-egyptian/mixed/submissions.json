@@ -1,0 +1,10 @@
+[
+  {
+    "turn": 2,
+    "tool_name": "submit_polyglot_handoff",
+    "tool_call_id": "call_18250283411860313794",
+    "parameters": {
+      "record_json": "{\"account_id\": \"NP3308\", \"contact_phone\": \"01154722019\", \"seats\": 60, \"discount_percent\": 15, \"currency\": \"USD\", \"budget_amount\": 30000, \"budget_status\": \"approved\", \"close_date\": \"2027-06-19\", \"next_action\": \"prepare_quote\"}"
+    }
+  }
+]

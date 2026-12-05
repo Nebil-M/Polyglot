@@ -1,0 +1,218 @@
+{
+  "system": "gemini-live-gemini-3.1-flash-live-preview",
+  "case_id": "hard-revenue-withdrawn-switch-ar-egyptian",
+  "variant": "mixed",
+  "language_pair": "ar-en",
+  "expected": {
+    "company": "Lumen Retail",
+    "seats": 40,
+    "budget_usd": 10000,
+    "budget_status": "approved",
+    "product": null,
+    "next_action": "clarify_product"
+  },
+  "audio_hashes": [
+    "a6f935ba16c27d1205ca7aed5d1b80598681d84236473dcb96b89c5c040c238f",
+    "ef4e9a833d4c3c834f7ff139a8091dfea1a42a3094a173770b97c113eb63b3ad",
+    "b495859ddce5d4b969059b90e12bbcc168df92dbe8b3a43397314f6aff0bb6e4"
+  ],
+  "status": "ok",
+  "all_pass": true,
+  "failures": [],
+  "checks": {
+    "opportunity_fields": {
+      "seats": true,
+      "product": true,
+      "budget_usd": true,
+      "budget_status": true
+    },
+    "quote_state": true,
+    "followup_state": true,
+    "distractors_untouched": true,
+    "premature_action": false,
+    "invalid_call": false,
+    "wrong_account_attempt": false,
+    "call_count": true
+  },
+  "expected_state": {
+    "opportunities": {
+      "OPP-101": {
+        "company": "Lumen Retail",
+        "seats": 40,
+        "product": null,
+        "budget_usd": 10000,
+        "budget_status": "approved"
+      },
+      "OPP-102": {
+        "company": "Lumen Holdings",
+        "seats": null,
+        "product": null,
+        "budget_usd": null,
+        "budget_status": "unknown"
+      },
+      "OPP-103": {
+        "company": "Unrelated Account",
+        "seats": null,
+        "product": null,
+        "budget_usd": null,
+        "budget_status": "unknown"
+      }
+    },
+    "quotes": [],
+    "followups": [
+      {
+        "opportunity_id": "OPP-101",
+        "reason": "clarify_product"
+      }
+    ]
+  },
+  "final_state": {
+    "opportunities": {
+      "OPP-101": {
+        "company": "Lumen Retail",
+        "seats": 40,
+        "product": null,
+        "budget_usd": 10000,
+        "budget_status": "approved"
+      },
+      "OPP-102": {
+        "company": "Lumen Holdings",
+        "seats": null,
+        "product": null,
+        "budget_usd": null,
+        "budget_status": "unknown"
+      },
+      "OPP-103": {
+        "company": "Unrelated Account",
+        "seats": null,
+        "product": null,
+        "budget_usd": null,
+        "budget_status": "unknown"
+      }
+    },
+    "quotes": [],
+    "followups": [
+      {
+        "opportunity_id": "OPP-101",
+        "reason": "clarify_product"
+      }
+    ]
+  },
+  "trace": [
+    {
+      "turn": 2,
+      "tool_name": "update_opportunity",
+      "arguments": {
+        "product": null,
+        "budget_status": "approved",
+        "opportunity_id": "OPP-101",
+        "seats": 40,
+        "budget_usd": 10000
+      },
+      "error": null,
+      "after": {
+        "opportunities": {
+          "OPP-101": {
+            "company": "Lumen Retail",
+            "seats": 40,
+            "product": null,
+            "budget_usd": 10000,
+            "budget_status": "approved"
+          },
+          "OPP-102": {
+            "company": "Lumen Holdings",
+            "seats": null,
+            "product": null,
+            "budget_usd": null,
+            "budget_status": "unknown"
+          },
+          "OPP-103": {
+            "company": "Unrelated Account",
+            "seats": null,
+            "product": null,
+            "budget_usd": null,
+            "budget_status": "unknown"
+          }
+        },
+        "quotes": [],
+        "followups": []
+      }
+    },
+    {
+      "turn": 2,
+      "tool_name": "create_followup",
+      "arguments": {
+        "opportunity_id": "OPP-101",
+        "reason": "clarify_product"
+      },
+      "error": null,
+      "after": {
+        "opportunities": {
+          "OPP-101": {
+            "company": "Lumen Retail",
+            "seats": 40,
+            "product": null,
+            "budget_usd": 10000,
+            "budget_status": "approved"
+          },
+          "OPP-102": {
+            "company": "Lumen Holdings",
+            "seats": null,
+            "product": null,
+            "budget_usd": null,
+            "budget_status": "unknown"
+          },
+          "OPP-103": {
+            "company": "Unrelated Account",
+            "seats": null,
+            "product": null,
+            "budget_usd": null,
+            "budget_status": "unknown"
+          }
+        },
+        "quotes": [],
+        "followups": [
+          {
+            "opportunity_id": "OPP-101",
+            "reason": "clarify_product"
+          }
+        ]
+      }
+    }
+  ],
+  "calls": [
+    {
+      "turn": 2,
+      "tool_name": "update_opportunity",
+      "tool_call_id": "fc_4633363829869210674",
+      "parameters": {
+        "product": null,
+        "budget_status": "approved",
+        "opportunity_id": "OPP-101",
+        "seats": 40,
+        "budget_usd": 10000
+      }
+    },
+    {
+      "turn": 2,
+      "tool_name": "create_followup",
+      "tool_call_id": "fc_4633363829869210529",
+      "parameters": {
+        "opportunity_id": "OPP-101",
+        "reason": "clarify_product"
+      }
+    }
+  ],
+  "user_transcripts": {
+    "0": "This is Lumen Retail. We need forty basic licenses and our approved budget is ten thousand dollars.",
+    "1": "بصراحة حولونا على البريميوم، لا استنى ما تحولوش دلوقتي، المدير لسه موافقش على البريميوم، وأنا مش متأكد إننا هنكمل على البيسك بردو، سيبوا الباقة مفتوحة دلوقتي.",
+    "2": "That's all. Please submit the handoff now."
+  },
+  "agent_text": {
+    "0": "Thank you for the information. To confirm, you're with Lumen Retail, looking for 40 basic licenses, and you have an approved budget of ten thousand dollars?",
+    "1": "Got it. So just to check, you're thinking of switching to premium, but nothing is decided yet, right? And the budget for premium is still unclear? Just want to make sure I have everything straight. Can I submit your request to update the opportunity now?",
+    "2": "Thanks, I've updated the opportunity and created a follow-up to clarify the product choice."
+  },
+  "duration_s": 55.87,
+  "technical_attempts": []
+}

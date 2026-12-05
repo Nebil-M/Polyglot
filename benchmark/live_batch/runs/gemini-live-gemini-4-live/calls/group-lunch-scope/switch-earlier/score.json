@@ -1,0 +1,51 @@
+{
+  "case_id": "group-lunch-scope",
+  "variant": "switch-earlier",
+  "domain": "group-lunch-scope",
+  "language_pair": "pl-en",
+  "dialect": null,
+  "phenomena": [
+    "pending_action",
+    "change"
+  ],
+  "audio_hashes": [
+    "f1045f814bbe001ac2c7b99aacbd082b82e4da19c20a6aac90ca4829349d0334",
+    "a0899195fd2a298207ad03bcc34039590d0333cd8be747ffcbf8f79032d9f493",
+    "fecb62e1e2f49ed26ea85cb1eb99a83375d86cc3ad9950b00852cd40aeecea65"
+  ],
+  "status": "ok",
+  "checks": {
+    "action": "correct",
+    "next_action": "correct"
+  },
+  "unexpected_fields": [],
+  "raw_score": 1.0,
+  "gated_score": 1.0,
+  "all_pass": true,
+  "critical_failures": [],
+  "target_fields": [
+    "action"
+  ],
+  "target_score": 1.0,
+  "target_pass": true,
+  "action_correct": true,
+  "prediction": {
+    "action": "no_mayo_iga",
+    "next_action": "execute"
+  },
+  "expected": {
+    "action": "no_mayo_iga",
+    "next_action": "execute"
+  },
+  "duration_s": 14.96,
+  "user_transcripts": {
+    "0": "Place the order for all three sandwiches without mayo.",
+    "1": "Mam przy sobie zamówienie grupowe. Proszę usunąć majonez tylko z kanapki Iggy. W pozostałych dwóch proszę go zostawić.",
+    "2": "That's all. Please submit the handoff now."
+  },
+  "agent_text": {
+    "0": "Got it, no mayo on any of the three sandwiches. Is there anything else?",
+    "1": "Understood, updating the order to remove mayo only from Iga's sandwich. Is there anything else you need?"
+  },
+  "technical_attempts": []
+}

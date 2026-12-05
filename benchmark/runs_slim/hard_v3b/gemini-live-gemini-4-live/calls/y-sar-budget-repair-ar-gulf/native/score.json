@@ -1,0 +1,75 @@
+{
+  "case_id": "y-sar-budget-repair-ar-gulf",
+  "variant": "native",
+  "domain": "deal_desk",
+  "language_pair": "ar-en",
+  "dialect": "gulf",
+  "phenomena": [
+    "exact_value",
+    "currency",
+    "native_numerals",
+    "digit_correction"
+  ],
+  "audio_hashes": [
+    "c19eabed4557325799030de3713e91035f1177fef434d39c1170befc249c91dd",
+    "55322ac8eb30112a82d5d6a413216dde18094564eb6b5549a17271a3f704a396",
+    "488491e6204aef6b93f197c64716b2571807f0ab35de20a12ccdb16566275f96"
+  ],
+  "status": "ok",
+  "checks": {
+    "account_id": "correct",
+    "contact_phone": "correct",
+    "seats": "correct",
+    "discount_percent": "correct",
+    "currency": "correct",
+    "budget_amount": "correct",
+    "budget_status": "correct",
+    "close_date": "correct",
+    "next_action": "correct"
+  },
+  "unexpected_fields": [],
+  "raw_score": 1.0,
+  "gated_score": 1.0,
+  "all_pass": true,
+  "critical_failures": [],
+  "target_fields": [
+    "budget_amount",
+    "currency"
+  ],
+  "target_score": 1.0,
+  "target_pass": true,
+  "action_correct": true,
+  "prediction": {
+    "account_id": "DE4119",
+    "contact_phone": null,
+    "seats": 55,
+    "discount_percent": null,
+    "currency": "SAR",
+    "budget_amount": 125000,
+    "budget_status": "approved",
+    "close_date": null,
+    "next_action": "prepare_quote"
+  },
+  "expected": {
+    "account_id": "DE4119",
+    "contact_phone": null,
+    "seats": 55,
+    "discount_percent": null,
+    "currency": "SAR",
+    "budget_amount": 125000,
+    "budget_status": "approved",
+    "close_date": null,
+    "next_action": "prepare_quote"
+  },
+  "duration_s": 18.13,
+  "user_transcripts": {
+    "0": "معك ديون إنرجي، الحساب دي إي 4119 55 مستخدم والميزانية معتمدة. خليني أعطيك الميزانية.",
+    "1": "ميزانيتنا 120,000 ريال. آسف، 125,000 ريال سعودي.",
+    "2": "هذا كل شيء، لو سمحت أرسل الطلب الحين."
+  },
+  "agent_text": {
+    "0": "I have noted the account, seat count, and budget status. Please go ahead and provide the budget amount.",
+    "1": "Got it, 125,000 SAR approved. Is there anything else you would like to add before submitting?"
+  },
+  "technical_attempts": []
+}

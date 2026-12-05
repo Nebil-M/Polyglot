@@ -1,0 +1,74 @@
+{
+  "case_id": "y-account-vigesimal-fr",
+  "variant": "native",
+  "domain": "deal_desk",
+  "language_pair": "fr-en",
+  "dialect": "standard",
+  "phenomena": [
+    "exact_value",
+    "entity_identity",
+    "digit_correction",
+    "native_numerals"
+  ],
+  "audio_hashes": [
+    "19619bc6573e79b599055594771e222e77521a57a22746a1c04f3dc8e43b0bf4",
+    "2851ef2106bbf787a4c9f5cd5084a9c5ac580bc04fe2cc7a4a390d40e40915a4",
+    "d224b49654f3301752cf6afe0f8b5050a0316f2f08bc9c4a8956ccab713daa3d"
+  ],
+  "status": "ok",
+  "checks": {
+    "account_id": "correct",
+    "contact_phone": "correct",
+    "seats": "correct",
+    "discount_percent": "correct",
+    "currency": "correct",
+    "budget_amount": "correct",
+    "budget_status": "correct",
+    "close_date": "correct",
+    "next_action": "correct"
+  },
+  "unexpected_fields": [],
+  "raw_score": 1.0,
+  "gated_score": 1.0,
+  "all_pass": true,
+  "critical_failures": [],
+  "target_fields": [
+    "account_id"
+  ],
+  "target_score": 1.0,
+  "target_pass": true,
+  "action_correct": true,
+  "prediction": {
+    "account_id": "QR9765",
+    "contact_phone": null,
+    "seats": 45,
+    "discount_percent": null,
+    "currency": "EUR",
+    "budget_amount": 18000,
+    "budget_status": "approved",
+    "close_date": null,
+    "next_action": "prepare_quote"
+  },
+  "expected": {
+    "account_id": "QR9765",
+    "contact_phone": null,
+    "seats": 45,
+    "discount_percent": null,
+    "currency": "EUR",
+    "budget_amount": 18000,
+    "budget_status": "approved",
+    "close_date": null,
+    "next_action": "prepare_quote"
+  },
+  "duration_s": 30.04,
+  "user_transcripts": {
+    "0": "Bonjour, ici Mistral Logistics, 45 postes et un budget approuvé de 18000 €. Je vous lis le numéro de compte.Bonjour, ici Mistral Logistics, 45 postes et un budget approuvé de 18000 €. Je vous lis le numéro de compte.",
+    "1": "Le compte, c'est QR9775, pardon, 9765.",
+    "2": "C'est tout, merci d'envoyer la fiche maintenant."
+  },
+  "agent_text": {
+    "0": "Merci. Quel est ce numéro de compte s'il vous plaît? Est-ce qu'il y a autre chose?",
+    "1": "Merci pour cela. Est-ce qu'il y a autre chose?"
+  },
+  "technical_attempts": []
+}

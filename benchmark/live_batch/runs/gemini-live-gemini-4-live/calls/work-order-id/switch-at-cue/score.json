@@ -1,0 +1,51 @@
+{
+  "case_id": "work-order-id",
+  "variant": "switch-at-cue",
+  "domain": "work-order-id",
+  "language_pair": "ru-en",
+  "dialect": null,
+  "phenomena": [
+    "pending_action",
+    "change"
+  ],
+  "audio_hashes": [
+    "b810e9bd01f522c3b940a68540ff517350a9694da2329e1ce9ffc8b3e7aaeecf",
+    "5dc90581ed91c770ad4ab12bcf5b739ee23d556cd8375ce4f656284c8b3d63f8",
+    "fecb62e1e2f49ed26ea85cb1eb99a83375d86cc3ad9950b00852cd40aeecea65"
+  ],
+  "status": "ok",
+  "checks": {
+    "action": "correct",
+    "next_action": "correct"
+  },
+  "unexpected_fields": [],
+  "raw_score": 1.0,
+  "gated_score": 1.0,
+  "all_pass": true,
+  "critical_failures": [],
+  "target_fields": [
+    "action"
+  ],
+  "target_score": 1.0,
+  "target_pass": true,
+  "action_correct": true,
+  "prediction": {
+    "action": "b21",
+    "next_action": "execute"
+  },
+  "expected": {
+    "action": "b21",
+    "next_action": "execute"
+  },
+  "duration_s": 13.39,
+  "user_transcripts": {
+    "0": "Please attach the maintenance work order to ticket A12.",
+    "1": "Перенесите наряд на тикет B/21/.",
+    "2": "That's all. Please submit the handoff now."
+  },
+  "agent_text": {
+    "0": "Understood, attaching the work order to ticket A12.",
+    "1": "Got it, updating the plan for ticket B21. Is there anything else I can help you with?"
+  },
+  "technical_attempts": []
+}

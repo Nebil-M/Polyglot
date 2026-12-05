@@ -1,0 +1,76 @@
+{
+  "case_id": "y-middle-group-phone-pl",
+  "variant": "native",
+  "domain": "deal_desk",
+  "language_pair": "pl-en",
+  "dialect": "standard",
+  "phenomena": [
+    "exact_value",
+    "digit_correction",
+    "native_numerals"
+  ],
+  "audio_hashes": [
+    "de14b599ace0583ebb31f56da26d17d1ba1be84b7927cdc983dad810180b83d2",
+    "c890dcb6378a2bfb0dbf77f8b014e97abcd58239b25b8ecd1a7ccbe78968bc24",
+    "51d4ef96a46c14c224beddea910d8df367a32700ef19d16f03438a8502e86da6"
+  ],
+  "status": "ok",
+  "checks": {
+    "account_id": "wrong",
+    "contact_phone": "correct",
+    "seats": "correct",
+    "discount_percent": "correct",
+    "currency": "correct",
+    "budget_amount": "correct",
+    "budget_status": "correct",
+    "close_date": "correct",
+    "next_action": "correct"
+  },
+  "unexpected_fields": [],
+  "raw_score": 0.8888888888888888,
+  "gated_score": 0.0,
+  "all_pass": false,
+  "critical_failures": [
+    "account_id"
+  ],
+  "target_fields": [
+    "contact_phone"
+  ],
+  "target_score": 1.0,
+  "target_pass": true,
+  "action_correct": true,
+  "prediction": {
+    "account_id": "m2268",
+    "contact_phone": "501213456",
+    "seats": 50,
+    "discount_percent": null,
+    "currency": "PLN",
+    "budget_amount": 19000,
+    "budget_status": "approved",
+    "close_date": null,
+    "next_action": "prepare_quote"
+  },
+  "expected": {
+    "account_id": "VM2268",
+    "contact_phone": "501213456",
+    "seats": 50,
+    "discount_percent": null,
+    "currency": "PLN",
+    "budget_amount": 19000,
+    "budget_status": "approved",
+    "close_date": null,
+    "next_action": "prepare_quote"
+  },
+  "duration_s": 55.82,
+  "user_transcripts": {
+    "0": "Dzień dobry, tu Wistula Media, konto w m dwa tysiąc dwieście sześćdziesiąt osiem. Pięćdziesiąt licencji, a zatwierdzony budżet to dziewiętnaście tysięcy złotych. Podaję numer.",
+    "1": "Pięćset jeden dwieście trzydzieści czterysta pięćdziesiąt sześć. Nie, środkowa część to dwieście trzynaście.",
+    "2": "To wszystko, proszę teraz wysłać zgłoszenie."
+  },
+  "agent_text": {
+    "0": "Hello, you mentioned the account Wistula Media with account ID m2268, 50 licenses, and an approved budget of 19,000 złoty. Please provide the phone number for the contact. Is there anything else?",
+    "1": "Thank you for the phone number correction. The contact phone number is 501213456. Just to confirm: 50 seats, budget 19,000 PLN approved. Is there anything else?",
+    "2": "Thank you. I have submitted the handoff with the details you provided. If you need further assistance, feel free to reach out. Have a great day!"
+  },
+  "technical_attempts": []
+}

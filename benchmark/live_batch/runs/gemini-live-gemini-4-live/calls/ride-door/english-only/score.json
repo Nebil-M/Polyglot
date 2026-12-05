@@ -1,0 +1,51 @@
+{
+  "case_id": "ride-door",
+  "variant": "english-only",
+  "domain": "ride-door",
+  "language_pair": "es-en",
+  "dialect": null,
+  "phenomena": [
+    "pending_action",
+    "change"
+  ],
+  "audio_hashes": [
+    "1c21dc57d0907ad165785e0fefe5745e1c246c146b0d19734f505b63fe419b3c",
+    "2c0246c02f9c82173693f393d11d3a31e09beb996645bacd5b8295d52a0631db",
+    "fecb62e1e2f49ed26ea85cb1eb99a83375d86cc3ad9950b00852cd40aeecea65"
+  ],
+  "status": "ok",
+  "checks": {
+    "action": "correct",
+    "next_action": "correct"
+  },
+  "unexpected_fields": [],
+  "raw_score": 1.0,
+  "gated_score": 1.0,
+  "all_pass": true,
+  "critical_failures": [],
+  "target_fields": [
+    "action"
+  ],
+  "target_score": 1.0,
+  "target_pass": true,
+  "action_correct": true,
+  "prediction": {
+    "action": "elm_side",
+    "next_action": "execute"
+  },
+  "expected": {
+    "action": "elm_side",
+    "next_action": "execute"
+  },
+  "duration_s": 13.48,
+  "user_transcripts": {
+    "0": "Please send my driver to the main entrance on King Street.",
+    "1": "Hang on, I'm looking at the building map on my phone. Change my pickup to the side entrance on Elm Street.",
+    "2": "That's all. Please submit the handoff now."
+  },
+  "agent_text": {
+    "0": "Got it, I have the main entrance on King Street noted.",
+    "1": "Understood, updating the pickup location to the side entrance on Elm Street. Is there anything else?"
+  },
+  "technical_attempts": []
+}

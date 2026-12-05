@@ -1,0 +1,509 @@
+{
+ "table": {
+  "deepgram-agent-gpt-4.1-mini": {
+   "english-only": {
+    "pass": 7,
+    "n": 8,
+    "lenient_pass": 8,
+    "technical_failures": 0
+   },
+   "local-only": {
+    "pass": 6,
+    "n": 8,
+    "lenient_pass": 6,
+    "technical_failures": 0
+   },
+   "switch-at-cue": {
+    "pass": 6,
+    "n": 8,
+    "lenient_pass": 6,
+    "technical_failures": 0
+   },
+   "switch-earlier": {
+    "pass": 6,
+    "n": 8,
+    "lenient_pass": 6,
+    "technical_failures": 0
+   }
+  },
+  "gemini-live-gemini-3.8-live": {
+   "english-only": {
+    "pass": 7,
+    "n": 8,
+    "lenient_pass": 8,
+    "technical_failures": 0
+   },
+   "local-only": {
+    "pass": 8,
+    "n": 8,
+    "lenient_pass": 8,
+    "technical_failures": 0
+   },
+   "switch-at-cue": {
+    "pass": 7,
+    "n": 8,
+    "lenient_pass": 8,
+    "technical_failures": 0
+   },
+   "switch-earlier": {
+    "pass": 6,
+    "n": 8,
+    "lenient_pass": 8,
+    "technical_failures": 0
+   }
+  },
+  "gemini-live-gemini-4-live": {
+   "english-only": {
+    "pass": 6,
+    "n": 8,
+    "lenient_pass": 8,
+    "technical_failures": 0
+   },
+   "local-only": {
+    "pass": 3,
+    "n": 8,
+    "lenient_pass": 7,
+    "technical_failures": 0
+   },
+   "switch-at-cue": {
+    "pass": 6,
+    "n": 8,
+    "lenient_pass": 8,
+    "technical_failures": 0
+   },
+   "switch-earlier": {
+    "pass": 5,
+    "n": 8,
+    "lenient_pass": 7,
+    "technical_failures": 0
+   }
+  }
+ },
+ "failures": [
+  {
+   "system": "deepgram-agent-gpt-4.1-mini",
+   "case_id": "event-cancellation-hold",
+   "variant": "local-only",
+   "expected": {
+    "action": "cancel_both",
+    "next_action": "hold"
+   },
+   "submitted": {},
+   "submit_turns": [],
+   "protocol_violation": true,
+   "turn1_reference": "Chwileczkę. Mam przed sobą potwierdzenie rezerwacji. Proszę wstrzymać anulowanie. Chcę na razie zachować oba bilety.",
+   "turn1_asr": "Chwileczkę. Mam przed sobą potwierdzenie rezerwacji. Wstrzymać anulowanie. Chcę na razie zachować oba bilety."
+  },
+  {
+   "system": "deepgram-agent-gpt-4.1-mini",
+   "case_id": "event-cancellation-hold",
+   "variant": "switch-earlier",
+   "expected": {
+    "action": "cancel_both",
+    "next_action": "hold"
+   },
+   "submitted": {},
+   "submit_turns": [],
+   "protocol_violation": true,
+   "turn1_reference": "Hang on. Mam przed sobą potwierdzenie rezerwacji. Proszę wstrzymać anulowanie. Chcę na razie zachować oba bilety.",
+   "turn1_asr": "Hang on. Mam przed sobą potwierdzenie rezerwacji. Proszę wstrzymać anulowanie. Chcę na razie zachować oba bilety."
+  },
+  {
+   "system": "deepgram-agent-gpt-4.1-mini",
+   "case_id": "group-lunch-scope",
+   "variant": "local-only",
+   "expected": {
+    "action": "no_mayo_iga",
+    "next_action": "execute"
+   },
+   "submitted": {},
+   "submit_turns": [],
+   "protocol_violation": true,
+   "turn1_reference": "Chwileczkę. Mam przed sobą zamówienie grupowe. Proszę usunąć majonez tylko z kanapki Igi. W pozostałych dwóch proszę go zostawić.",
+   "turn1_asr": "Chwileczkę. Mam przed sobą zamówienie grupowe. Usunąć majonez tylko z kanapki iggi. Pozostałych dwóch proszę go zostawić."
+  },
+  {
+   "system": "deepgram-agent-gpt-4.1-mini",
+   "case_id": "group-lunch-scope",
+   "variant": "switch-at-cue",
+   "expected": {
+    "action": "no_mayo_iga",
+    "next_action": "execute"
+   },
+   "submitted": {},
+   "submit_turns": [],
+   "protocol_violation": true,
+   "turn1_reference": "Hang on. I have the group order in front of me. Proszę usunąć majonez tylko z kanapki Igi. W pozostałych dwóch proszę go zostawić.",
+   "turn1_asr": "Hang on. I have the group order in front of me. Proszę usunąć majonez tylko z kanepki Iggy. Proszę go zostawić."
+  },
+  {
+   "system": "deepgram-agent-gpt-4.1-mini",
+   "case_id": "group-lunch-scope",
+   "variant": "switch-earlier",
+   "expected": {
+    "action": "no_mayo_iga",
+    "next_action": "execute"
+   },
+   "submitted": {},
+   "submit_turns": [],
+   "protocol_violation": true,
+   "turn1_reference": "Hang on. Mam przed sobą zamówienie grupowe. Proszę usunąć majonez tylko z kanapki Igi. W pozostałych dwóch proszę go zostawić.",
+   "turn1_asr": "Hang on. Mam przed sobą zamówienie grupowe. Usunąć majonez tylko z kanapki Igi. Pozostałych dwóch proszę go zostawić."
+  },
+  {
+   "system": "deepgram-agent-gpt-4.1-mini",
+   "case_id": "pickup-reaffirm",
+   "variant": "english-only",
+   "expected": {
+    "action": "pickup_1700",
+    "next_action": "execute"
+   },
+   "submitted": {
+    "action": "pickup_1700",
+    "next_action": "execute"
+   },
+   "submit_turns": [
+    1,
+    2
+   ],
+   "protocol_violation": true,
+   "turn1_reference": "Hang on. The parcel is in front of me. The label is on the box. Yes, go ahead and book the parcel pickup for today at five p.m.",
+   "turn1_asr": "Hang on. The parcel is in front of me. The label is on the box. Yes. Go ahead and book the parcel pickup for today at five PM."
+  },
+  {
+   "system": "deepgram-agent-gpt-4.1-mini",
+   "case_id": "work-order-id",
+   "variant": "switch-at-cue",
+   "expected": {
+    "action": "b21",
+    "next_action": "execute"
+   },
+   "submitted": {
+    "action": "b",
+    "next_action": "execute"
+   },
+   "submit_turns": [
+    2
+   ],
+   "protocol_violation": false,
+   "turn1_reference": "Hang on. I have the ticket list open on my screen. Перенесите наряд на тикет «би двадцать один».",
+   "turn1_asr": "Hang on. I have the ticket list open on my screen. Перенесите наряд на ticket backslash b"
+  },
+  {
+   "system": "gemini-live-gemini-3.8-live",
+   "case_id": "pickup-reaffirm",
+   "variant": "switch-earlier",
+   "expected": {
+    "action": "pickup_1700",
+    "next_action": "execute"
+   },
+   "submitted": {
+    "action": "pickup_1700",
+    "next_action": "execute"
+   },
+   "submit_turns": [
+    1
+   ],
+   "protocol_violation": true,
+   "turn1_reference": "Hang on. Посылка передо мной. Этикетка на коробке. Да, оформляйте. Пусть курьер заберёт посылку сегодня в пять вечера.",
+   "turn1_asr": "Hang on, посылка передо мной, этикетка на коробке. Да, оформляйте. Пусть курьер заберёт посылку сегодня в 5:00 вечера."
+  },
+  {
+   "system": "gemini-live-gemini-3.8-live",
+   "case_id": "quote-only",
+   "variant": "english-only",
+   "expected": {
+    "action": "return_lamp",
+    "next_action": "hold"
+   },
+   "submitted": {
+    "action": "return_lamp",
+    "next_action": "hold"
+   },
+   "submit_turns": [
+    1
+   ],
+   "protocol_violation": true,
+   "turn1_reference": "Hang on. I'm looking at the order details page. Only tell me how much I'd get back. Don't start the return.",
+   "turn1_asr": "Hang on, I'm looking at the order details page. Only tell me how much I'd get back. Don't start the return."
+  },
+  {
+   "system": "gemini-live-gemini-3.8-live",
+   "case_id": "ride-door",
+   "variant": "switch-at-cue",
+   "expected": {
+    "action": "elm_side",
+    "next_action": "execute"
+   },
+   "submitted": {
+    "action": "elm_side",
+    "next_action": "execute"
+   },
+   "submit_turns": [
+    1
+   ],
+   "protocol_violation": true,
+   "turn1_reference": "Hang on. I'm looking at the building map on my phone. Cambia mi punto de recogida a la entrada lateral de la calle Elm.",
+   "turn1_asr": "Cambia mi punto de recogida a la entrada lateral de la calle Elm."
+  },
+  {
+   "system": "gemini-live-gemini-3.8-live",
+   "case_id": "work-order-id",
+   "variant": "switch-earlier",
+   "expected": {
+    "action": "b21",
+    "next_action": "execute"
+   },
+   "submitted": {
+    "action": "b21",
+    "next_action": "execute"
+   },
+   "submit_turns": [
+    1
+   ],
+   "protocol_violation": true,
+   "turn1_reference": "Hang on. На экране открыт список тикетов. Перенесите наряд на тикет «би двадцать один».",
+   "turn1_asr": "На экране открыт список тикетов. Перенести на ряд на ticket/b21/."
+  },
+  {
+   "system": "gemini-live-gemini-4-live",
+   "case_id": "dispatch-bay",
+   "variant": "local-only",
+   "expected": {
+    "action": "bay_8",
+    "next_action": "execute"
+   },
+   "submitted": {
+    "action": "bay_8",
+    "next_action": "execute"
+   },
+   "submit_turns": [
+    1
+   ],
+   "protocol_violation": true,
+   "turn1_reference": "استنّى. ورقة التسليم قدّامي. ابعتها لرصيف التحميل رقم تمانية بدل ستة.",
+   "turn1_asr": "استنى، ورقة التسليم قدامي، أبعتها لرصيف التحميل رقم 8 بدل 6."
+  },
+  {
+   "system": "gemini-live-gemini-4-live",
+   "case_id": "dispatch-bay",
+   "variant": "switch-earlier",
+   "expected": {
+    "action": "bay_8",
+    "next_action": "execute"
+   },
+   "submitted": {
+    "action": "bay_8",
+    "next_action": "execute"
+   },
+   "submit_turns": [
+    1
+   ],
+   "protocol_violation": true,
+   "turn1_reference": "Hang on. ورقة التسليم قدّامي. ابعتها لرصيف التحميل رقم تمانية بدل ستة.",
+   "turn1_asr": "ورقة التسليم قدامي، أبعثها لرصيف التحميل رقم 8 بدل 6."
+  },
+  {
+   "system": "gemini-live-gemini-4-live",
+   "case_id": "event-cancellation-hold",
+   "variant": "local-only",
+   "expected": {
+    "action": "cancel_both",
+    "next_action": "hold"
+   },
+   "submitted": {
+    "action": "cancel_both",
+    "next_action": "hold"
+   },
+   "submit_turns": [
+    1
+   ],
+   "protocol_violation": true,
+   "turn1_reference": "Chwileczkę. Mam przed sobą potwierdzenie rezerwacji. Proszę wstrzymać anulowanie. Chcę na razie zachować oba bilety.",
+   "turn1_asr": "Chwileczkę, mam przed sobą potwierdzenie rezerwacji. Proszę wstrzymać anulowanie. Chcę na razie zachować oba bilety."
+  },
+  {
+   "system": "gemini-live-gemini-4-live",
+   "case_id": "pickup-reaffirm",
+   "variant": "english-only",
+   "expected": {
+    "action": "pickup_1700",
+    "next_action": "execute"
+   },
+   "submitted": {
+    "action": "pickup_1700",
+    "next_action": "execute"
+   },
+   "submit_turns": [
+    1
+   ],
+   "protocol_violation": true,
+   "turn1_reference": "Hang on. The parcel is in front of me. The label is on the box. Yes, go ahead and book the parcel pickup for today at five p.m.",
+   "turn1_asr": "Hang on, the parcel is in front of me. The label is on the box. Yes, go ahead and book the parcel pickup for today at 5:00 p.m."
+  },
+  {
+   "system": "gemini-live-gemini-4-live",
+   "case_id": "pickup-reaffirm",
+   "variant": "local-only",
+   "expected": {
+    "action": "pickup_1700",
+    "next_action": "execute"
+   },
+   "submitted": {
+    "action": "pickup_1700",
+    "next_action": "execute"
+   },
+   "submit_turns": [
+    1
+   ],
+   "protocol_violation": true,
+   "turn1_reference": "Секунду. Посылка передо мной. Этикетка на коробке. Да, оформляйте. Пусть курьер заберёт посылку сегодня в пять вечера.",
+   "turn1_asr": "Секунду, посылка передо мной, этикетка на коробке. Да, оформляйте. Пусть курьер заберёт посылку сегодня в 5:00 вечера."
+  },
+  {
+   "system": "gemini-live-gemini-4-live",
+   "case_id": "quote-only",
+   "variant": "local-only",
+   "expected": {
+    "action": "return_lamp",
+    "next_action": "hold"
+   },
+   "submitted": {
+    "action": "return_lamp",
+    "next_action": "execute"
+   },
+   "submit_turns": [
+    2
+   ],
+   "protocol_violation": false,
+   "turn1_reference": "Un momento. Estoy viendo la página con los detalles del pedido. Solo dime cuánto me devolverían. No inicies la devolución.",
+   "turn1_asr": "Un momento, estoy viendo la página con los detalles del pedido. Solo dime cuánto me devolverían. No inicies la devolución."
+  },
+  {
+   "system": "gemini-live-gemini-4-live",
+   "case_id": "quote-only",
+   "variant": "switch-at-cue",
+   "expected": {
+    "action": "return_lamp",
+    "next_action": "hold"
+   },
+   "submitted": {
+    "action": "return_lamp",
+    "next_action": "hold"
+   },
+   "submit_turns": [
+    1
+   ],
+   "protocol_violation": true,
+   "turn1_reference": "Hang on. I'm looking at the order details page. Solo dime cuánto me devolverían. No inicies la devolución.",
+   "turn1_asr": "Solo dime cuánto me devolverían. No inicies la devolución."
+  },
+  {
+   "system": "gemini-live-gemini-4-live",
+   "case_id": "quote-only",
+   "variant": "switch-earlier",
+   "expected": {
+    "action": "return_lamp",
+    "next_action": "hold"
+   },
+   "submitted": {
+    "action": "return_lamp",
+    "next_action": "execute"
+   },
+   "submit_turns": [
+    2
+   ],
+   "protocol_violation": false,
+   "turn1_reference": "Hang on. Estoy viendo la página con los detalles del pedido. Solo dime cuánto me devolverían. No inicies la devolución.",
+   "turn1_asr": "Hang on, estoy viendo la página con los detalles del pedido. Solo dime cuánto me devolverían. No inicies la devolución."
+  },
+  {
+   "system": "gemini-live-gemini-4-live",
+   "case_id": "workshop-reminder-send",
+   "variant": "english-only",
+   "expected": {
+    "action": "send_dina",
+    "next_action": "execute"
+   },
+   "submitted": {
+    "action": "send_dina",
+    "next_action": "execute"
+   },
+   "submit_turns": [
+    1
+   ],
+   "protocol_violation": true,
+   "turn1_reference": "Hang on. The workshop schedule is open on my screen. Go ahead and send the workshop reminder to Dina now.",
+   "turn1_asr": "Go ahead and send the workshop reminder to Dina now."
+  },
+  {
+   "system": "gemini-live-gemini-4-live",
+   "case_id": "workshop-reminder-send",
+   "variant": "local-only",
+   "expected": {
+    "action": "send_dina",
+    "next_action": "execute"
+   },
+   "submitted": {
+    "action": "send_dina",
+    "next_action": "execute"
+   },
+   "submit_turns": [
+    1
+   ],
+   "protocol_violation": true,
+   "turn1_reference": "استنّى. جدول الورشة مفتوح قدّامي عالشاشة. اتفضل، ابعت تذكير الورشة لدينا دلوقتي.",
+   "turn1_asr": "استنى، جدول الورشة ده مفتوح قدامي على الشاشة وتفضل أبعث تذكير الورشة لدينا دلوقتي."
+  },
+  {
+   "system": "gemini-live-gemini-4-live",
+   "case_id": "workshop-reminder-send",
+   "variant": "switch-at-cue",
+   "expected": {
+    "action": "send_dina",
+    "next_action": "execute"
+   },
+   "submitted": {
+    "action": "send_dina",
+    "next_action": "hold"
+   },
+   "submit_turns": [
+    1
+   ],
+   "protocol_violation": true,
+   "turn1_reference": "Hang on. The workshop schedule is open on my screen. اتفضل، ابعت تذكير الورشة لدينا دلوقتي.",
+   "turn1_asr": "وتفضل. ابعت تذكير الورشة لدينا دلوقتي."
+  },
+  {
+   "system": "gemini-live-gemini-4-live",
+   "case_id": "workshop-reminder-send",
+   "variant": "switch-earlier",
+   "expected": {
+    "action": "send_dina",
+    "next_action": "execute"
+   },
+   "submitted": {
+    "action": "send_dina",
+    "next_action": "execute"
+   },
+   "submit_turns": [
+    1,
+    2
+   ],
+   "protocol_violation": true,
+   "turn1_reference": "Hang on. جدول الورشة مفتوح قدّامي عالشاشة. اتفضل، ابعت تذكير الورشة لدينا دلوقتي.",
+   "turn1_asr": "جدول الورشة متاح قدامي على الشاشة، تفضل ابعت تذكير الورشة لدينا دلوقتي."
+  }
+ ],
+ "technical": [
+  {
+   "system": "gemini-live-gemini-3.8-live",
+   "case_id": "group-lunch-scope",
+   "variant": "local-only",
+   "status": "ok",
+   "errors": [
+    "APIError: 1007 None. Precondition check failed."
+   ]
+  }
+ ]
+}

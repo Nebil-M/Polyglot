@@ -1,0 +1,79 @@
+{
+  "case_id": "z-budget-discount-date-pl",
+  "variant": "mixed",
+  "domain": "deal_desk",
+  "language_pair": "pl-en",
+  "dialect": "standard",
+  "phenomena": [
+    "exact_value",
+    "stacked_values",
+    "multi_revision",
+    "code_switch_multi",
+    "date",
+    "native_numerals"
+  ],
+  "audio_hashes": [
+    "85a68923d584fdf64de8bc361160991e0ca473cdfc9584ba2c5980acc7cb8a6b",
+    "0924ada5b6d09cc213d11435009ca3bbadbef735e35bf5842a80474c42eed49a",
+    "a495f2834323865e2e3dc1e7c7f7fa943490bbc1cdc03d7e3079e13bc1fd020b"
+  ],
+  "status": "ok",
+  "checks": {
+    "account_id": "correct",
+    "contact_phone": "correct",
+    "seats": "correct",
+    "discount_percent": "correct",
+    "currency": "correct",
+    "budget_amount": "correct",
+    "budget_status": "correct",
+    "close_date": "correct",
+    "next_action": "correct"
+  },
+  "unexpected_fields": [],
+  "raw_score": 1.0,
+  "gated_score": 1.0,
+  "all_pass": true,
+  "critical_failures": [],
+  "target_fields": [
+    "budget_amount",
+    "discount_percent",
+    "close_date"
+  ],
+  "target_score": 1.0,
+  "target_pass": true,
+  "action_correct": true,
+  "prediction": {
+    "account_id": "gs8816",
+    "contact_phone": null,
+    "seats": 90,
+    "discount_percent": 19,
+    "currency": "PLN",
+    "budget_amount": 253000,
+    "budget_status": "approved",
+    "close_date": "2027-06-12",
+    "next_action": "prepare_quote"
+  },
+  "expected": {
+    "account_id": "GS8816",
+    "contact_phone": null,
+    "seats": 90,
+    "discount_percent": 19,
+    "currency": "PLN",
+    "budget_amount": 253000,
+    "budget_status": "approved",
+    "close_date": "2027-06-12",
+    "next_action": "prepare_quote"
+  },
+  "duration_s": 45.09,
+  "user_transcripts": {
+    "0": "Hello. This is Dansk Shipyards, account g s eight eight one six. Ninety seats.",
+    "1": "Budżet to dwieście pięćdziesiąt trzytysiące złotych. Zatwierdzony. Rabat, dziewięć procent, przepraszam, dziewiętnaście. Podpisujemy dwadzieścia jeden. Czerwca Nie, dwanaście.",
+    "2": "That's all. Please submit the handoff now."
+  },
+  "agent_text": {
+    "0": "Thank you for the information. You mentioned Dansk Shipyards with account ID g s eight eight one six and 90 seats. Is there anything else you would like to add?",
+    "1": "Thank you for the update. The budget is 253,000 PLN and it is approved. The discount is 19%. The closing date is June 12, 2027. Is there anything else?",
+    "2": "The handoff has been submitted with the provided details. If you need any further assistance, feel free to ask."
+  },
+  "technical_attempts": []
+}

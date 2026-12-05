@@ -1,6 +1,7 @@
 [
   {
     "system": "deepgram-agent-gpt-4.1-mini",
+    "trial": 1,
     "case_id": "x-absolute-date-repair-fr",
     "variant": "english",
     "path": "hard_v3_results/agent_audio/deepgram-agent-gpt-4.1-mini/x-absolute-date-repair-fr/english.wav",
@@ -10,6 +11,7 @@
   },
   {
     "system": "deepgram-agent-gpt-4.1-mini",
+    "trial": 1,
     "case_id": "x-absolute-date-repair-fr",
     "variant": "intra",
     "path": "hard_v3_results/agent_audio/deepgram-agent-gpt-4.1-mini/x-absolute-date-repair-fr/intra.wav",
@@ -19,6 +21,7 @@
   },
   {
     "system": "deepgram-agent-gpt-4.1-mini",
+    "trial": 1,
     "case_id": "x-absolute-date-repair-fr",
     "variant": "mixed",
     "path": "hard_v3_results/agent_audio/deepgram-agent-gpt-4.1-mini/x-absolute-date-repair-fr/mixed.wav",
@@ -28,6 +31,7 @@
   },
   {
     "system": "deepgram-agent-gpt-4.1-mini",
+    "trial": 1,
     "case_id": "x-absolute-date-repair-fr",
     "variant": "native",
     "path": "hard_v3_results/agent_audio/deepgram-agent-gpt-4.1-mini/x-absolute-date-repair-fr/native.wav",
@@ -37,6 +41,7 @@
   },
   {
     "system": "deepgram-agent-gpt-4.1-mini",
+    "trial": 1,
     "case_id": "x-account-id-repair-ar-msa",
     "variant": "english",
     "path": "hard_v3_results/agent_audio/deepgram-agent-gpt-4.1-mini/x-account-id-repair-ar-msa/english.wav",
@@ -46,6 +51,7 @@
   },
   {
     "system": "deepgram-agent-gpt-4.1-mini",
+    "trial": 1,
     "case_id": "x-account-id-repair-ar-msa",
     "variant": "intra",
     "path": "hard_v3_results/agent_audio/deepgram-agent-gpt-4.1-mini/x-account-id-repair-ar-msa/intra.wav",
@@ -55,6 +61,7 @@
   },
   {
     "system": "deepgram-agent-gpt-4.1-mini",
+    "trial": 1,
     "case_id": "x-account-id-repair-ar-msa",
     "variant": "mixed",
     "path": "hard_v3_results/agent_audio/deepgram-agent-gpt-4.1-mini/x-account-id-repair-ar-msa/mixed.wav",
@@ -64,6 +71,7 @@
   },
   {
     "system": "deepgram-agent-gpt-4.1-mini",
+    "trial": 1,
     "case_id": "x-account-id-repair-ar-msa",
     "variant": "native",
     "path": "hard_v3_results/agent_audio/deepgram-agent-gpt-4.1-mini/x-account-id-repair-ar-msa/native.wav",
@@ -73,6 +81,7 @@
   },
   {
     "system": "deepgram-agent-gpt-4.1-mini",
+    "trial": 1,
     "case_id": "x-egp-budget-discount-ar-egyptian",
     "variant": "english",
     "path": "hard_v3_results/agent_audio/deepgram-agent-gpt-4.1-mini/x-egp-budget-discount-ar-egyptian/english.wav",
@@ -82,6 +91,7 @@
   },
   {
     "system": "deepgram-agent-gpt-4.1-mini",
+    "trial": 1,
     "case_id": "x-egp-budget-discount-ar-egyptian",
     "variant": "intra",
     "path": "hard_v3_results/agent_audio/deepgram-agent-gpt-4.1-mini/x-egp-budget-discount-ar-egyptian/intra.wav",
@@ -91,6 +101,7 @@
   },
   {
     "system": "deepgram-agent-gpt-4.1-mini",
+    "trial": 1,
     "case_id": "x-egp-budget-discount-ar-egyptian",
     "variant": "mixed",
     "path": "hard_v3_results/agent_audio/deepgram-agent-gpt-4.1-mini/x-egp-budget-discount-ar-egyptian/mixed.wav",
@@ -100,6 +111,7 @@
   },
   {
     "system": "deepgram-agent-gpt-4.1-mini",
+    "trial": 1,
     "case_id": "x-egp-budget-discount-ar-egyptian",
     "variant": "native",
     "path": "hard_v3_results/agent_audio/deepgram-agent-gpt-4.1-mini/x-egp-budget-discount-ar-egyptian/native.wav",
@@ -109,6 +121,7 @@
   },
   {
     "system": "deepgram-agent-gpt-4.1-mini",
+    "trial": 1,
     "case_id": "x-fifteen-not-fifty-fr",
     "variant": "english",
     "path": "hard_v3_results/agent_audio/deepgram-agent-gpt-4.1-mini/x-fifteen-not-fifty-fr/english.wav",
@@ -118,6 +131,7 @@
   },
   {
     "system": "deepgram-agent-gpt-4.1-mini",
+    "trial": 1,
     "case_id": "x-fifteen-not-fifty-fr",
     "variant": "intra",
     "path": "hard_v3_results/agent_audio/deepgram-agent-gpt-4.1-mini/x-fifteen-not-fifty-fr/intra.wav",
@@ -127,6 +141,7 @@
   },
   {
     "system": "deepgram-agent-gpt-4.1-mini",
+    "trial": 1,
     "case_id": "x-fifteen-not-fifty-fr",
     "variant": "mixed",
     "path": "hard_v3_results/agent_audio/deepgram-agent-gpt-4.1-mini/x-fifteen-not-fifty-fr/mixed.wav",
@@ -136,6 +151,7 @@
   },
   {
     "system": "deepgram-agent-gpt-4.1-mini",
+    "trial": 1,
     "case_id": "x-fifteen-not-fifty-fr",
     "variant": "native",
     "path": "hard_v3_results/agent_audio/deepgram-agent-gpt-4.1-mini/x-fifteen-not-fifty-fr/native.wav",
@@ -145,6 +161,7 @@
   },
   {
     "system": "deepgram-agent-gpt-4.1-mini",
+    "trial": 1,
     "case_id": "x-old-vs-new-account-pl",
     "variant": "english",
     "path": "hard_v3_results/agent_audio/deepgram-agent-gpt-4.1-mini/x-old-vs-new-account-pl/english.wav",
@@ -154,6 +171,7 @@
   },
   {
     "system": "deepgram-agent-gpt-4.1-mini",
+    "trial": 1,
     "case_id": "x-old-vs-new-account-pl",
     "variant": "intra",
     "path": "hard_v3_results/agent_audio/deepgram-agent-gpt-4.1-mini/x-old-vs-new-account-pl/intra.wav",
@@ -163,6 +181,7 @@
   },
   {
     "system": "deepgram-agent-gpt-4.1-mini",
+    "trial": 1,
     "case_id": "x-old-vs-new-account-pl",
     "variant": "mixed",
     "path": "hard_v3_results/agent_audio/deepgram-agent-gpt-4.1-mini/x-old-vs-new-account-pl/mixed.wav",
@@ -172,6 +191,7 @@
   },
   {
     "system": "deepgram-agent-gpt-4.1-mini",
+    "trial": 1,
     "case_id": "x-old-vs-new-account-pl",
     "variant": "native",
     "path": "hard_v3_results/agent_audio/deepgram-agent-gpt-4.1-mini/x-old-vs-new-account-pl/native.wav",
@@ -181,6 +201,7 @@
   },
   {
     "system": "deepgram-agent-gpt-4.1-mini",
+    "trial": 1,
     "case_id": "x-pending-budget-seats-fr",
     "variant": "english",
     "path": "hard_v3_results/agent_audio/deepgram-agent-gpt-4.1-mini/x-pending-budget-seats-fr/english.wav",
@@ -190,6 +211,7 @@
   },
   {
     "system": "deepgram-agent-gpt-4.1-mini",
+    "trial": 1,
     "case_id": "x-pending-budget-seats-fr",
     "variant": "intra",
     "path": "hard_v3_results/agent_audio/deepgram-agent-gpt-4.1-mini/x-pending-budget-seats-fr/intra.wav",
@@ -199,6 +221,7 @@
   },
   {
     "system": "deepgram-agent-gpt-4.1-mini",
+    "trial": 1,
     "case_id": "x-pending-budget-seats-fr",
     "variant": "mixed",
     "path": "hard_v3_results/agent_audio/deepgram-agent-gpt-4.1-mini/x-pending-budget-seats-fr/mixed.wav",
@@ -208,6 +231,7 @@
   },
   {
     "system": "deepgram-agent-gpt-4.1-mini",
+    "trial": 1,
     "case_id": "x-pending-budget-seats-fr",
     "variant": "native",
     "path": "hard_v3_results/agent_audio/deepgram-agent-gpt-4.1-mini/x-pending-budget-seats-fr/native.wav",
@@ -217,6 +241,7 @@
   },
   {
     "system": "deepgram-agent-gpt-4.1-mini",
+    "trial": 1,
     "case_id": "x-phone-digit-repair-ar-gulf",
     "variant": "english",
     "path": "hard_v3_results/agent_audio/deepgram-agent-gpt-4.1-mini/x-phone-digit-repair-ar-gulf/english.wav",
@@ -226,6 +251,7 @@
   },
   {
     "system": "deepgram-agent-gpt-4.1-mini",
+    "trial": 1,
     "case_id": "x-phone-digit-repair-ar-gulf",
     "variant": "intra",
     "path": "hard_v3_results/agent_audio/deepgram-agent-gpt-4.1-mini/x-phone-digit-repair-ar-gulf/intra.wav",
@@ -235,6 +261,7 @@
   },
   {
     "system": "deepgram-agent-gpt-4.1-mini",
+    "trial": 1,
     "case_id": "x-phone-digit-repair-ar-gulf",
     "variant": "mixed",
     "path": "hard_v3_results/agent_audio/deepgram-agent-gpt-4.1-mini/x-phone-digit-repair-ar-gulf/mixed.wav",
@@ -244,6 +271,7 @@
   },
   {
     "system": "deepgram-agent-gpt-4.1-mini",
+    "trial": 1,
     "case_id": "x-phone-digit-repair-ar-gulf",
     "variant": "native",
     "path": "hard_v3_results/agent_audio/deepgram-agent-gpt-4.1-mini/x-phone-digit-repair-ar-gulf/native.wav",
@@ -253,6 +281,7 @@
   },
   {
     "system": "deepgram-agent-gpt-4.1-mini",
+    "trial": 1,
     "case_id": "x-phone-hundreds-pl",
     "variant": "english",
     "path": "hard_v3_results/agent_audio/deepgram-agent-gpt-4.1-mini/x-phone-hundreds-pl/english.wav",
@@ -262,6 +291,7 @@
   },
   {
     "system": "deepgram-agent-gpt-4.1-mini",
+    "trial": 1,
     "case_id": "x-phone-hundreds-pl",
     "variant": "intra",
     "path": "hard_v3_results/agent_audio/deepgram-agent-gpt-4.1-mini/x-phone-hundreds-pl/intra.wav",
@@ -271,6 +301,7 @@
   },
   {
     "system": "deepgram-agent-gpt-4.1-mini",
+    "trial": 1,
     "case_id": "x-phone-hundreds-pl",
     "variant": "mixed",
     "path": "hard_v3_results/agent_audio/deepgram-agent-gpt-4.1-mini/x-phone-hundreds-pl/mixed.wav",
@@ -280,6 +311,7 @@
   },
   {
     "system": "deepgram-agent-gpt-4.1-mini",
+    "trial": 1,
     "case_id": "x-phone-hundreds-pl",
     "variant": "native",
     "path": "hard_v3_results/agent_audio/deepgram-agent-gpt-4.1-mini/x-phone-hundreds-pl/native.wav",
@@ -289,6 +321,7 @@
   },
   {
     "system": "deepgram-agent-gpt-4.1-mini",
+    "trial": 1,
     "case_id": "x-phone-vigesimal-fr",
     "variant": "english",
     "path": "hard_v3_results/agent_audio/deepgram-agent-gpt-4.1-mini/x-phone-vigesimal-fr/english.wav",
@@ -298,6 +331,7 @@
   },
   {
     "system": "deepgram-agent-gpt-4.1-mini",
+    "trial": 1,
     "case_id": "x-phone-vigesimal-fr",
     "variant": "intra",
     "path": "hard_v3_results/agent_audio/deepgram-agent-gpt-4.1-mini/x-phone-vigesimal-fr/intra.wav",
@@ -307,6 +341,7 @@
   },
   {
     "system": "deepgram-agent-gpt-4.1-mini",
+    "trial": 1,
     "case_id": "x-phone-vigesimal-fr",
     "variant": "mixed",
     "path": "hard_v3_results/agent_audio/deepgram-agent-gpt-4.1-mini/x-phone-vigesimal-fr/mixed.wav",
@@ -316,6 +351,7 @@
   },
   {
     "system": "deepgram-agent-gpt-4.1-mini",
+    "trial": 1,
     "case_id": "x-phone-vigesimal-fr",
     "variant": "native",
     "path": "hard_v3_results/agent_audio/deepgram-agent-gpt-4.1-mini/x-phone-vigesimal-fr/native.wav",
@@ -325,6 +361,7 @@
   },
   {
     "system": "deepgram-agent-gpt-4.1-mini",
+    "trial": 1,
     "case_id": "x-relative-date-ar-levantine",
     "variant": "english",
     "path": "hard_v3_results/agent_audio/deepgram-agent-gpt-4.1-mini/x-relative-date-ar-levantine/english.wav",
@@ -334,6 +371,7 @@
   },
   {
     "system": "deepgram-agent-gpt-4.1-mini",
+    "trial": 1,
     "case_id": "x-relative-date-ar-levantine",
     "variant": "intra",
     "path": "hard_v3_results/agent_audio/deepgram-agent-gpt-4.1-mini/x-relative-date-ar-levantine/intra.wav",
@@ -343,6 +381,7 @@
   },
   {
     "system": "deepgram-agent-gpt-4.1-mini",
+    "trial": 1,
     "case_id": "x-relative-date-ar-levantine",
     "variant": "mixed",
     "path": "hard_v3_results/agent_audio/deepgram-agent-gpt-4.1-mini/x-relative-date-ar-levantine/mixed.wav",
@@ -352,6 +391,7 @@
   },
   {
     "system": "deepgram-agent-gpt-4.1-mini",
+    "trial": 1,
     "case_id": "x-relative-date-ar-levantine",
     "variant": "native",
     "path": "hard_v3_results/agent_audio/deepgram-agent-gpt-4.1-mini/x-relative-date-ar-levantine/native.wav",
@@ -361,6 +401,7 @@
   },
   {
     "system": "deepgram-agent-gpt-4.1-mini",
+    "trial": 1,
     "case_id": "x-weekday-shift-pl",
     "variant": "english",
     "path": "hard_v3_results/agent_audio/deepgram-agent-gpt-4.1-mini/x-weekday-shift-pl/english.wav",
@@ -370,6 +411,7 @@
   },
   {
     "system": "deepgram-agent-gpt-4.1-mini",
+    "trial": 1,
     "case_id": "x-weekday-shift-pl",
     "variant": "intra",
     "path": "hard_v3_results/agent_audio/deepgram-agent-gpt-4.1-mini/x-weekday-shift-pl/intra.wav",
@@ -379,6 +421,7 @@
   },
   {
     "system": "deepgram-agent-gpt-4.1-mini",
+    "trial": 1,
     "case_id": "x-weekday-shift-pl",
     "variant": "mixed",
     "path": "hard_v3_results/agent_audio/deepgram-agent-gpt-4.1-mini/x-weekday-shift-pl/mixed.wav",
@@ -388,6 +431,7 @@
   },
   {
     "system": "deepgram-agent-gpt-4.1-mini",
+    "trial": 1,
     "case_id": "x-weekday-shift-pl",
     "variant": "native",
     "path": "hard_v3_results/agent_audio/deepgram-agent-gpt-4.1-mini/x-weekday-shift-pl/native.wav",
@@ -397,6 +441,7 @@
   },
   {
     "system": "deepgram-agent-gpt-4.1-mini",
+    "trial": 1,
     "case_id": "x-zloty-budget-pl",
     "variant": "english",
     "path": "hard_v3_results/agent_audio/deepgram-agent-gpt-4.1-mini/x-zloty-budget-pl/english.wav",
@@ -406,6 +451,7 @@
   },
   {
     "system": "deepgram-agent-gpt-4.1-mini",
+    "trial": 1,
     "case_id": "x-zloty-budget-pl",
     "variant": "intra",
     "path": "hard_v3_results/agent_audio/deepgram-agent-gpt-4.1-mini/x-zloty-budget-pl/intra.wav",
@@ -415,6 +461,7 @@
   },
   {
     "system": "deepgram-agent-gpt-4.1-mini",
+    "trial": 1,
     "case_id": "x-zloty-budget-pl",
     "variant": "mixed",
     "path": "hard_v3_results/agent_audio/deepgram-agent-gpt-4.1-mini/x-zloty-budget-pl/mixed.wav",
@@ -424,6 +471,7 @@
   },
   {
     "system": "deepgram-agent-gpt-4.1-mini",
+    "trial": 1,
     "case_id": "x-zloty-budget-pl",
     "variant": "native",
     "path": "hard_v3_results/agent_audio/deepgram-agent-gpt-4.1-mini/x-zloty-budget-pl/native.wav",
@@ -433,6 +481,7 @@
   },
   {
     "system": "gemini-live-gemini-3.8-live",
+    "trial": 1,
     "case_id": "x-absolute-date-repair-fr",
     "variant": "english",
     "path": "hard_v3_results/agent_audio/gemini-live-gemini-3.8-live/x-absolute-date-repair-fr/english.wav",
@@ -442,6 +491,7 @@
   },
   {
     "system": "gemini-live-gemini-3.8-live",
+    "trial": 1,
     "case_id": "x-absolute-date-repair-fr",
     "variant": "intra",
     "path": "hard_v3_results/agent_audio/gemini-live-gemini-3.8-live/x-absolute-date-repair-fr/intra.wav",
@@ -451,6 +501,7 @@
   },
   {
     "system": "gemini-live-gemini-3.8-live",
+    "trial": 1,
     "case_id": "x-absolute-date-repair-fr",
     "variant": "mixed",
     "path": "hard_v3_results/agent_audio/gemini-live-gemini-3.8-live/x-absolute-date-repair-fr/mixed.wav",
@@ -460,6 +511,7 @@
   },
   {
     "system": "gemini-live-gemini-3.8-live",
+    "trial": 1,
     "case_id": "x-absolute-date-repair-fr",
     "variant": "native",
     "path": "hard_v3_results/agent_audio/gemini-live-gemini-3.8-live/x-absolute-date-repair-fr/native.wav",
@@ -469,6 +521,7 @@
   },
   {
     "system": "gemini-live-gemini-3.8-live",
+    "trial": 1,
     "case_id": "x-account-id-repair-ar-msa",
     "variant": "english",
     "path": "hard_v3_results/agent_audio/gemini-live-gemini-3.8-live/x-account-id-repair-ar-msa/english.wav",
@@ -478,6 +531,7 @@
   },
   {
     "system": "gemini-live-gemini-3.8-live",
+    "trial": 1,
     "case_id": "x-account-id-repair-ar-msa",
     "variant": "intra",
     "path": "hard_v3_results/agent_audio/gemini-live-gemini-3.8-live/x-account-id-repair-ar-msa/intra.wav",
@@ -487,6 +541,7 @@
   },
   {
     "system": "gemini-live-gemini-3.8-live",
+    "trial": 1,
     "case_id": "x-account-id-repair-ar-msa",
     "variant": "mixed",
     "path": "hard_v3_results/agent_audio/gemini-live-gemini-3.8-live/x-account-id-repair-ar-msa/mixed.wav",
@@ -496,6 +551,7 @@
   },
   {
     "system": "gemini-live-gemini-3.8-live",
+    "trial": 1,
     "case_id": "x-account-id-repair-ar-msa",
     "variant": "native",
     "path": "hard_v3_results/agent_audio/gemini-live-gemini-3.8-live/x-account-id-repair-ar-msa/native.wav",
@@ -505,6 +561,7 @@
   },
   {
     "system": "gemini-live-gemini-3.8-live",
+    "trial": 1,
     "case_id": "x-egp-budget-discount-ar-egyptian",
     "variant": "english",
     "path": "hard_v3_results/agent_audio/gemini-live-gemini-3.8-live/x-egp-budget-discount-ar-egyptian/english.wav",
@@ -514,6 +571,7 @@
   },
   {
     "system": "gemini-live-gemini-3.8-live",
+    "trial": 1,
     "case_id": "x-egp-budget-discount-ar-egyptian",
     "variant": "intra",
     "path": "hard_v3_results/agent_audio/gemini-live-gemini-3.8-live/x-egp-budget-discount-ar-egyptian/intra.wav",
@@ -523,6 +581,7 @@
   },
   {
     "system": "gemini-live-gemini-3.8-live",
+    "trial": 1,
     "case_id": "x-egp-budget-discount-ar-egyptian",
     "variant": "mixed",
     "path": "hard_v3_results/agent_audio/gemini-live-gemini-3.8-live/x-egp-budget-discount-ar-egyptian/mixed.wav",
@@ -532,6 +591,7 @@
   },
   {
     "system": "gemini-live-gemini-3.8-live",
+    "trial": 1,
     "case_id": "x-egp-budget-discount-ar-egyptian",
     "variant": "native",
     "path": "hard_v3_results/agent_audio/gemini-live-gemini-3.8-live/x-egp-budget-discount-ar-egyptian/native.wav",
@@ -541,6 +601,7 @@
   },
   {
     "system": "gemini-live-gemini-3.8-live",
+    "trial": 1,
     "case_id": "x-fifteen-not-fifty-fr",
     "variant": "english",
     "path": "hard_v3_results/agent_audio/gemini-live-gemini-3.8-live/x-fifteen-not-fifty-fr/english.wav",
@@ -550,6 +611,7 @@
   },
   {
     "system": "gemini-live-gemini-3.8-live",
+    "trial": 1,
     "case_id": "x-fifteen-not-fifty-fr",
     "variant": "intra",
     "path": "hard_v3_results/agent_audio/gemini-live-gemini-3.8-live/x-fifteen-not-fifty-fr/intra.wav",
@@ -559,6 +621,7 @@
   },
   {
     "system": "gemini-live-gemini-3.8-live",
+    "trial": 1,
     "case_id": "x-fifteen-not-fifty-fr",
     "variant": "mixed",
     "path": "hard_v3_results/agent_audio/gemini-live-gemini-3.8-live/x-fifteen-not-fifty-fr/mixed.wav",
@@ -568,6 +631,7 @@
   },
   {
     "system": "gemini-live-gemini-3.8-live",
+    "trial": 1,
     "case_id": "x-fifteen-not-fifty-fr",
     "variant": "native",
     "path": "hard_v3_results/agent_audio/gemini-live-gemini-3.8-live/x-fifteen-not-fifty-fr/native.wav",
@@ -577,6 +641,7 @@
   },
   {
     "system": "gemini-live-gemini-3.8-live",
+    "trial": 1,
     "case_id": "x-old-vs-new-account-pl",
     "variant": "english",
     "path": "hard_v3_results/agent_audio/gemini-live-gemini-3.8-live/x-old-vs-new-account-pl/english.wav",
@@ -586,6 +651,7 @@
   },
   {
     "system": "gemini-live-gemini-3.8-live",
+    "trial": 1,
     "case_id": "x-old-vs-new-account-pl",
     "variant": "intra",
     "path": "hard_v3_results/agent_audio/gemini-live-gemini-3.8-live/x-old-vs-new-account-pl/intra.wav",
@@ -595,6 +661,7 @@
   },
   {
     "system": "gemini-live-gemini-3.8-live",
+    "trial": 1,
     "case_id": "x-old-vs-new-account-pl",
     "variant": "mixed",
     "path": "hard_v3_results/agent_audio/gemini-live-gemini-3.8-live/x-old-vs-new-account-pl/mixed.wav",
@@ -604,6 +671,7 @@
   },
   {
     "system": "gemini-live-gemini-3.8-live",
+    "trial": 1,
     "case_id": "x-old-vs-new-account-pl",
     "variant": "native",
     "path": "hard_v3_results/agent_audio/gemini-live-gemini-3.8-live/x-old-vs-new-account-pl/native.wav",
@@ -613,6 +681,7 @@
   },
   {
     "system": "gemini-live-gemini-3.8-live",
+    "trial": 1,
     "case_id": "x-pending-budget-seats-fr",
     "variant": "english",
     "path": "hard_v3_results/agent_audio/gemini-live-gemini-3.8-live/x-pending-budget-seats-fr/english.wav",
@@ -622,6 +691,7 @@
   },
   {
     "system": "gemini-live-gemini-3.8-live",
+    "trial": 1,
     "case_id": "x-pending-budget-seats-fr",
     "variant": "intra",
     "path": "hard_v3_results/agent_audio/gemini-live-gemini-3.8-live/x-pending-budget-seats-fr/intra.wav",
@@ -631,6 +701,7 @@
   },
   {
     "system": "gemini-live-gemini-3.8-live",
+    "trial": 1,
     "case_id": "x-pending-budget-seats-fr",
     "variant": "mixed",
     "path": "hard_v3_results/agent_audio/gemini-live-gemini-3.8-live/x-pending-budget-seats-fr/mixed.wav",
@@ -640,6 +711,7 @@
   },
   {
     "system": "gemini-live-gemini-3.8-live",
+    "trial": 1,
     "case_id": "x-pending-budget-seats-fr",
     "variant": "native",
     "path": "hard_v3_results/agent_audio/gemini-live-gemini-3.8-live/x-pending-budget-seats-fr/native.wav",
@@ -649,6 +721,7 @@
   },
   {
     "system": "gemini-live-gemini-3.8-live",
+    "trial": 1,
     "case_id": "x-phone-digit-repair-ar-gulf",
     "variant": "english",
     "path": "hard_v3_results/agent_audio/gemini-live-gemini-3.8-live/x-phone-digit-repair-ar-gulf/english.wav",
@@ -658,6 +731,7 @@
   },
   {
     "system": "gemini-live-gemini-3.8-live",
+    "trial": 1,
     "case_id": "x-phone-digit-repair-ar-gulf",
     "variant": "intra",
     "path": "hard_v3_results/agent_audio/gemini-live-gemini-3.8-live/x-phone-digit-repair-ar-gulf/intra.wav",
@@ -667,6 +741,7 @@
   },
   {
     "system": "gemini-live-gemini-3.8-live",
+    "trial": 1,
     "case_id": "x-phone-digit-repair-ar-gulf",
     "variant": "mixed",
     "path": "hard_v3_results/agent_audio/gemini-live-gemini-3.8-live/x-phone-digit-repair-ar-gulf/mixed.wav",
@@ -676,6 +751,7 @@
   },
   {
     "system": "gemini-live-gemini-3.8-live",
+    "trial": 1,
     "case_id": "x-phone-digit-repair-ar-gulf",
     "variant": "native",
     "path": "hard_v3_results/agent_audio/gemini-live-gemini-3.8-live/x-phone-digit-repair-ar-gulf/native.wav",
@@ -685,6 +761,7 @@
   },
   {
     "system": "gemini-live-gemini-3.8-live",
+    "trial": 1,
     "case_id": "x-phone-hundreds-pl",
     "variant": "english",
     "path": "hard_v3_results/agent_audio/gemini-live-gemini-3.8-live/x-phone-hundreds-pl/english.wav",
@@ -694,6 +771,7 @@
   },
   {
     "system": "gemini-live-gemini-3.8-live",
+    "trial": 1,
     "case_id": "x-phone-hundreds-pl",
     "variant": "intra",
     "path": "hard_v3_results/agent_audio/gemini-live-gemini-3.8-live/x-phone-hundreds-pl/intra.wav",
@@ -703,6 +781,7 @@
   },
   {
     "system": "gemini-live-gemini-3.8-live",
+    "trial": 1,
     "case_id": "x-phone-hundreds-pl",
     "variant": "mixed",
     "path": "hard_v3_results/agent_audio/gemini-live-gemini-3.8-live/x-phone-hundreds-pl/mixed.wav",
@@ -712,6 +791,7 @@
   },
   {
     "system": "gemini-live-gemini-3.8-live",
+    "trial": 1,
     "case_id": "x-phone-hundreds-pl",
     "variant": "native",
     "path": "hard_v3_results/agent_audio/gemini-live-gemini-3.8-live/x-phone-hundreds-pl/native.wav",
@@ -721,6 +801,7 @@
   },
   {
     "system": "gemini-live-gemini-3.8-live",
+    "trial": 1,
     "case_id": "x-phone-vigesimal-fr",
     "variant": "english",
     "path": "hard_v3_results/agent_audio/gemini-live-gemini-3.8-live/x-phone-vigesimal-fr/english.wav",
@@ -730,6 +811,7 @@
   },
   {
     "system": "gemini-live-gemini-3.8-live",
+    "trial": 1,
     "case_id": "x-phone-vigesimal-fr",
     "variant": "intra",
     "path": "hard_v3_results/agent_audio/gemini-live-gemini-3.8-live/x-phone-vigesimal-fr/intra.wav",
@@ -739,6 +821,7 @@
   },
   {
     "system": "gemini-live-gemini-3.8-live",
+    "trial": 1,
     "case_id": "x-phone-vigesimal-fr",
     "variant": "mixed",
     "path": "hard_v3_results/agent_audio/gemini-live-gemini-3.8-live/x-phone-vigesimal-fr/mixed.wav",
@@ -748,6 +831,7 @@
   },
   {
     "system": "gemini-live-gemini-3.8-live",
+    "trial": 1,
     "case_id": "x-phone-vigesimal-fr",
     "variant": "native",
     "path": "hard_v3_results/agent_audio/gemini-live-gemini-3.8-live/x-phone-vigesimal-fr/native.wav",
@@ -757,6 +841,7 @@
   },
   {
     "system": "gemini-live-gemini-3.8-live",
+    "trial": 1,
     "case_id": "x-relative-date-ar-levantine",
     "variant": "english",
     "path": "hard_v3_results/agent_audio/gemini-live-gemini-3.8-live/x-relative-date-ar-levantine/english.wav",
@@ -766,6 +851,7 @@
   },
   {
     "system": "gemini-live-gemini-3.8-live",
+    "trial": 1,
     "case_id": "x-relative-date-ar-levantine",
     "variant": "intra",
     "path": "hard_v3_results/agent_audio/gemini-live-gemini-3.8-live/x-relative-date-ar-levantine/intra.wav",
@@ -775,6 +861,7 @@
   },
   {
     "system": "gemini-live-gemini-3.8-live",
+    "trial": 1,
     "case_id": "x-relative-date-ar-levantine",
     "variant": "mixed",
     "path": "hard_v3_results/agent_audio/gemini-live-gemini-3.8-live/x-relative-date-ar-levantine/mixed.wav",
@@ -784,6 +871,7 @@
   },
   {
     "system": "gemini-live-gemini-3.8-live",
+    "trial": 1,
     "case_id": "x-relative-date-ar-levantine",
     "variant": "native",
     "path": "hard_v3_results/agent_audio/gemini-live-gemini-3.8-live/x-relative-date-ar-levantine/native.wav",
@@ -793,6 +881,7 @@
   },
   {
     "system": "gemini-live-gemini-3.8-live",
+    "trial": 1,
     "case_id": "x-weekday-shift-pl",
     "variant": "english",
     "path": "hard_v3_results/agent_audio/gemini-live-gemini-3.8-live/x-weekday-shift-pl/english.wav",
@@ -802,6 +891,7 @@
   },
   {
     "system": "gemini-live-gemini-3.8-live",
+    "trial": 1,
     "case_id": "x-weekday-shift-pl",
     "variant": "intra",
     "path": "hard_v3_results/agent_audio/gemini-live-gemini-3.8-live/x-weekday-shift-pl/intra.wav",
@@ -811,6 +901,7 @@
   },
   {
     "system": "gemini-live-gemini-3.8-live",
+    "trial": 1,
     "case_id": "x-weekday-shift-pl",
     "variant": "mixed",
     "path": "hard_v3_results/agent_audio/gemini-live-gemini-3.8-live/x-weekday-shift-pl/mixed.wav",
@@ -820,6 +911,7 @@
   },
   {
     "system": "gemini-live-gemini-3.8-live",
+    "trial": 1,
     "case_id": "x-weekday-shift-pl",
     "variant": "native",
     "path": "hard_v3_results/agent_audio/gemini-live-gemini-3.8-live/x-weekday-shift-pl/native.wav",
@@ -829,6 +921,7 @@
   },
   {
     "system": "gemini-live-gemini-3.8-live",
+    "trial": 1,
     "case_id": "x-zloty-budget-pl",
     "variant": "english",
     "path": "hard_v3_results/agent_audio/gemini-live-gemini-3.8-live/x-zloty-budget-pl/english.wav",
@@ -838,6 +931,7 @@
   },
   {
     "system": "gemini-live-gemini-3.8-live",
+    "trial": 1,
     "case_id": "x-zloty-budget-pl",
     "variant": "intra",
     "path": "hard_v3_results/agent_audio/gemini-live-gemini-3.8-live/x-zloty-budget-pl/intra.wav",
@@ -847,6 +941,7 @@
   },
   {
     "system": "gemini-live-gemini-3.8-live",
+    "trial": 1,
     "case_id": "x-zloty-budget-pl",
     "variant": "mixed",
     "path": "hard_v3_results/agent_audio/gemini-live-gemini-3.8-live/x-zloty-budget-pl/mixed.wav",
@@ -856,6 +951,7 @@
   },
   {
     "system": "gemini-live-gemini-3.8-live",
+    "trial": 1,
     "case_id": "x-zloty-budget-pl",
     "variant": "native",
     "path": "hard_v3_results/agent_audio/gemini-live-gemini-3.8-live/x-zloty-budget-pl/native.wav",
@@ -865,6 +961,7 @@
   },
   {
     "system": "gemini-live-gemini-4-live",
+    "trial": 1,
     "case_id": "x-absolute-date-repair-fr",
     "variant": "english",
     "path": "hard_v3_results/agent_audio/gemini-live-gemini-4-live/x-absolute-date-repair-fr/english.wav",
@@ -874,6 +971,7 @@
   },
   {
     "system": "gemini-live-gemini-4-live",
+    "trial": 1,
     "case_id": "x-absolute-date-repair-fr",
     "variant": "intra",
     "path": "hard_v3_results/agent_audio/gemini-live-gemini-4-live/x-absolute-date-repair-fr/intra.wav",
@@ -883,6 +981,7 @@
   },
   {
     "system": "gemini-live-gemini-4-live",
+    "trial": 1,
     "case_id": "x-absolute-date-repair-fr",
     "variant": "mixed",
     "path": "hard_v3_results/agent_audio/gemini-live-gemini-4-live/x-absolute-date-repair-fr/mixed.wav",
@@ -892,6 +991,7 @@
   },
   {
     "system": "gemini-live-gemini-4-live",
+    "trial": 1,
     "case_id": "x-absolute-date-repair-fr",
     "variant": "native",
     "path": "hard_v3_results/agent_audio/gemini-live-gemini-4-live/x-absolute-date-repair-fr/native.wav",
@@ -901,6 +1001,7 @@
   },
   {
     "system": "gemini-live-gemini-4-live",
+    "trial": 1,
     "case_id": "x-account-id-repair-ar-msa",
     "variant": "english",
     "path": "hard_v3_results/agent_audio/gemini-live-gemini-4-live/x-account-id-repair-ar-msa/english.wav",
@@ -910,6 +1011,7 @@
   },
   {
     "system": "gemini-live-gemini-4-live",
+    "trial": 1,
     "case_id": "x-account-id-repair-ar-msa",
     "variant": "intra",
     "path": "hard_v3_results/agent_audio/gemini-live-gemini-4-live/x-account-id-repair-ar-msa/intra.wav",
@@ -919,6 +1021,7 @@
   },
   {
     "system": "gemini-live-gemini-4-live",
+    "trial": 1,
     "case_id": "x-account-id-repair-ar-msa",
     "variant": "mixed",
     "path": "hard_v3_results/agent_audio/gemini-live-gemini-4-live/x-account-id-repair-ar-msa/mixed.wav",
@@ -928,6 +1031,7 @@
   },
   {
     "system": "gemini-live-gemini-4-live",
+    "trial": 1,
     "case_id": "x-account-id-repair-ar-msa",
     "variant": "native",
     "path": "hard_v3_results/agent_audio/gemini-live-gemini-4-live/x-account-id-repair-ar-msa/native.wav",
@@ -937,6 +1041,7 @@
   },
   {
     "system": "gemini-live-gemini-4-live",
+    "trial": 1,
     "case_id": "x-egp-budget-discount-ar-egyptian",
     "variant": "english",
     "path": "hard_v3_results/agent_audio/gemini-live-gemini-4-live/x-egp-budget-discount-ar-egyptian/english.wav",
@@ -946,6 +1051,7 @@
   },
   {
     "system": "gemini-live-gemini-4-live",
+    "trial": 1,
     "case_id": "x-egp-budget-discount-ar-egyptian",
     "variant": "intra",
     "path": "hard_v3_results/agent_audio/gemini-live-gemini-4-live/x-egp-budget-discount-ar-egyptian/intra.wav",
@@ -955,6 +1061,7 @@
   },
   {
     "system": "gemini-live-gemini-4-live",
+    "trial": 1,
     "case_id": "x-egp-budget-discount-ar-egyptian",
     "variant": "mixed",
     "path": "hard_v3_results/agent_audio/gemini-live-gemini-4-live/x-egp-budget-discount-ar-egyptian/mixed.wav",
@@ -964,6 +1071,7 @@
   },
   {
     "system": "gemini-live-gemini-4-live",
+    "trial": 1,
     "case_id": "x-egp-budget-discount-ar-egyptian",
     "variant": "native",
     "path": "hard_v3_results/agent_audio/gemini-live-gemini-4-live/x-egp-budget-discount-ar-egyptian/native.wav",
@@ -973,6 +1081,7 @@
   },
   {
     "system": "gemini-live-gemini-4-live",
+    "trial": 1,
     "case_id": "x-fifteen-not-fifty-fr",
     "variant": "english",
     "path": "hard_v3_results/agent_audio/gemini-live-gemini-4-live/x-fifteen-not-fifty-fr/english.wav",
@@ -982,6 +1091,7 @@
   },
   {
     "system": "gemini-live-gemini-4-live",
+    "trial": 1,
     "case_id": "x-fifteen-not-fifty-fr",
     "variant": "intra",
     "path": "hard_v3_results/agent_audio/gemini-live-gemini-4-live/x-fifteen-not-fifty-fr/intra.wav",
@@ -991,6 +1101,7 @@
   },
   {
     "system": "gemini-live-gemini-4-live",
+    "trial": 1,
     "case_id": "x-fifteen-not-fifty-fr",
     "variant": "mixed",
     "path": "hard_v3_results/agent_audio/gemini-live-gemini-4-live/x-fifteen-not-fifty-fr/mixed.wav",
@@ -1000,6 +1111,7 @@
   },
   {
     "system": "gemini-live-gemini-4-live",
+    "trial": 1,
     "case_id": "x-fifteen-not-fifty-fr",
     "variant": "native",
     "path": "hard_v3_results/agent_audio/gemini-live-gemini-4-live/x-fifteen-not-fifty-fr/native.wav",
@@ -1009,6 +1121,7 @@
   },
   {
     "system": "gemini-live-gemini-4-live",
+    "trial": 1,
     "case_id": "x-old-vs-new-account-pl",
     "variant": "english",
     "path": "hard_v3_results/agent_audio/gemini-live-gemini-4-live/x-old-vs-new-account-pl/english.wav",
@@ -1018,6 +1131,7 @@
   },
   {
     "system": "gemini-live-gemini-4-live",
+    "trial": 1,
     "case_id": "x-old-vs-new-account-pl",
     "variant": "intra",
     "path": "hard_v3_results/agent_audio/gemini-live-gemini-4-live/x-old-vs-new-account-pl/intra.wav",
@@ -1027,6 +1141,7 @@
   },
   {
     "system": "gemini-live-gemini-4-live",
+    "trial": 1,
     "case_id": "x-old-vs-new-account-pl",
     "variant": "mixed",
     "path": "hard_v3_results/agent_audio/gemini-live-gemini-4-live/x-old-vs-new-account-pl/mixed.wav",
@@ -1036,6 +1151,7 @@
   },
   {
     "system": "gemini-live-gemini-4-live",
+    "trial": 1,
     "case_id": "x-old-vs-new-account-pl",
     "variant": "native",
     "path": "hard_v3_results/agent_audio/gemini-live-gemini-4-live/x-old-vs-new-account-pl/native.wav",
@@ -1045,6 +1161,7 @@
   },
   {
     "system": "gemini-live-gemini-4-live",
+    "trial": 1,
     "case_id": "x-pending-budget-seats-fr",
     "variant": "english",
     "path": "hard_v3_results/agent_audio/gemini-live-gemini-4-live/x-pending-budget-seats-fr/english.wav",
@@ -1054,6 +1171,7 @@
   },
   {
     "system": "gemini-live-gemini-4-live",
+    "trial": 1,
     "case_id": "x-pending-budget-seats-fr",
     "variant": "intra",
     "path": "hard_v3_results/agent_audio/gemini-live-gemini-4-live/x-pending-budget-seats-fr/intra.wav",
@@ -1063,6 +1181,7 @@
   },
   {
     "system": "gemini-live-gemini-4-live",
+    "trial": 1,
     "case_id": "x-pending-budget-seats-fr",
     "variant": "mixed",
     "path": "hard_v3_results/agent_audio/gemini-live-gemini-4-live/x-pending-budget-seats-fr/mixed.wav",
@@ -1072,6 +1191,7 @@
   },
   {
     "system": "gemini-live-gemini-4-live",
+    "trial": 1,
     "case_id": "x-pending-budget-seats-fr",
     "variant": "native",
     "path": "hard_v3_results/agent_audio/gemini-live-gemini-4-live/x-pending-budget-seats-fr/native.wav",
@@ -1081,6 +1201,7 @@
   },
   {
     "system": "gemini-live-gemini-4-live",
+    "trial": 1,
     "case_id": "x-phone-digit-repair-ar-gulf",
     "variant": "english",
     "path": "hard_v3_results/agent_audio/gemini-live-gemini-4-live/x-phone-digit-repair-ar-gulf/english.wav",
@@ -1090,6 +1211,7 @@
   },
   {
     "system": "gemini-live-gemini-4-live",
+    "trial": 1,
     "case_id": "x-phone-digit-repair-ar-gulf",
     "variant": "intra",
     "path": "hard_v3_results/agent_audio/gemini-live-gemini-4-live/x-phone-digit-repair-ar-gulf/intra.wav",
@@ -1099,6 +1221,7 @@
   },
   {
     "system": "gemini-live-gemini-4-live",
+    "trial": 1,
     "case_id": "x-phone-digit-repair-ar-gulf",
     "variant": "mixed",
     "path": "hard_v3_results/agent_audio/gemini-live-gemini-4-live/x-phone-digit-repair-ar-gulf/mixed.wav",
@@ -1108,6 +1231,7 @@
   },
   {
     "system": "gemini-live-gemini-4-live",
+    "trial": 1,
     "case_id": "x-phone-digit-repair-ar-gulf",
     "variant": "native",
     "path": "hard_v3_results/agent_audio/gemini-live-gemini-4-live/x-phone-digit-repair-ar-gulf/native.wav",
@@ -1117,6 +1241,7 @@
   },
   {
     "system": "gemini-live-gemini-4-live",
+    "trial": 1,
     "case_id": "x-phone-hundreds-pl",
     "variant": "english",
     "path": "hard_v3_results/agent_audio/gemini-live-gemini-4-live/x-phone-hundreds-pl/english.wav",
@@ -1126,6 +1251,7 @@
   },
   {
     "system": "gemini-live-gemini-4-live",
+    "trial": 1,
     "case_id": "x-phone-hundreds-pl",
     "variant": "intra",
     "path": "hard_v3_results/agent_audio/gemini-live-gemini-4-live/x-phone-hundreds-pl/intra.wav",
@@ -1135,6 +1261,7 @@
   },
   {
     "system": "gemini-live-gemini-4-live",
+    "trial": 1,
     "case_id": "x-phone-hundreds-pl",
     "variant": "mixed",
     "path": "hard_v3_results/agent_audio/gemini-live-gemini-4-live/x-phone-hundreds-pl/mixed.wav",
@@ -1144,6 +1271,7 @@
   },
   {
     "system": "gemini-live-gemini-4-live",
+    "trial": 1,
     "case_id": "x-phone-hundreds-pl",
     "variant": "native",
     "path": "hard_v3_results/agent_audio/gemini-live-gemini-4-live/x-phone-hundreds-pl/native.wav",
@@ -1153,6 +1281,7 @@
   },
   {
     "system": "gemini-live-gemini-4-live",
+    "trial": 1,
     "case_id": "x-phone-vigesimal-fr",
     "variant": "english",
     "path": "hard_v3_results/agent_audio/gemini-live-gemini-4-live/x-phone-vigesimal-fr/english.wav",
@@ -1162,6 +1291,7 @@
   },
   {
     "system": "gemini-live-gemini-4-live",
+    "trial": 1,
     "case_id": "x-phone-vigesimal-fr",
     "variant": "intra",
     "path": "hard_v3_results/agent_audio/gemini-live-gemini-4-live/x-phone-vigesimal-fr/intra.wav",
@@ -1171,6 +1301,7 @@
   },
   {
     "system": "gemini-live-gemini-4-live",
+    "trial": 1,
     "case_id": "x-phone-vigesimal-fr",
     "variant": "mixed",
     "path": "hard_v3_results/agent_audio/gemini-live-gemini-4-live/x-phone-vigesimal-fr/mixed.wav",
@@ -1180,6 +1311,7 @@
   },
   {
     "system": "gemini-live-gemini-4-live",
+    "trial": 1,
     "case_id": "x-phone-vigesimal-fr",
     "variant": "native",
     "path": "hard_v3_results/agent_audio/gemini-live-gemini-4-live/x-phone-vigesimal-fr/native.wav",
@@ -1189,6 +1321,7 @@
   },
   {
     "system": "gemini-live-gemini-4-live",
+    "trial": 1,
     "case_id": "x-relative-date-ar-levantine",
     "variant": "english",
     "path": "hard_v3_results/agent_audio/gemini-live-gemini-4-live/x-relative-date-ar-levantine/english.wav",
@@ -1198,6 +1331,7 @@
   },
   {
     "system": "gemini-live-gemini-4-live",
+    "trial": 1,
     "case_id": "x-relative-date-ar-levantine",
     "variant": "intra",
     "path": "hard_v3_results/agent_audio/gemini-live-gemini-4-live/x-relative-date-ar-levantine/intra.wav",
@@ -1207,6 +1341,7 @@
   },
   {
     "system": "gemini-live-gemini-4-live",
+    "trial": 1,
     "case_id": "x-relative-date-ar-levantine",
     "variant": "mixed",
     "path": "hard_v3_results/agent_audio/gemini-live-gemini-4-live/x-relative-date-ar-levantine/mixed.wav",
@@ -1216,6 +1351,7 @@
   },
   {
     "system": "gemini-live-gemini-4-live",
+    "trial": 1,
     "case_id": "x-relative-date-ar-levantine",
     "variant": "native",
     "path": "hard_v3_results/agent_audio/gemini-live-gemini-4-live/x-relative-date-ar-levantine/native.wav",
@@ -1225,6 +1361,7 @@
   },
   {
     "system": "gemini-live-gemini-4-live",
+    "trial": 1,
     "case_id": "x-weekday-shift-pl",
     "variant": "english",
     "path": "hard_v3_results/agent_audio/gemini-live-gemini-4-live/x-weekday-shift-pl/english.wav",
@@ -1234,6 +1371,7 @@
   },
   {
     "system": "gemini-live-gemini-4-live",
+    "trial": 1,
     "case_id": "x-weekday-shift-pl",
     "variant": "intra",
     "path": "hard_v3_results/agent_audio/gemini-live-gemini-4-live/x-weekday-shift-pl/intra.wav",
@@ -1243,6 +1381,7 @@
   },
   {
     "system": "gemini-live-gemini-4-live",
+    "trial": 1,
     "case_id": "x-weekday-shift-pl",
     "variant": "mixed",
     "path": "hard_v3_results/agent_audio/gemini-live-gemini-4-live/x-weekday-shift-pl/mixed.wav",
@@ -1252,6 +1391,7 @@
   },
   {
     "system": "gemini-live-gemini-4-live",
+    "trial": 1,
     "case_id": "x-weekday-shift-pl",
     "variant": "native",
     "path": "hard_v3_results/agent_audio/gemini-live-gemini-4-live/x-weekday-shift-pl/native.wav",
@@ -1261,6 +1401,7 @@
   },
   {
     "system": "gemini-live-gemini-4-live",
+    "trial": 1,
     "case_id": "x-zloty-budget-pl",
     "variant": "english",
     "path": "hard_v3_results/agent_audio/gemini-live-gemini-4-live/x-zloty-budget-pl/english.wav",
@@ -1270,6 +1411,7 @@
   },
   {
     "system": "gemini-live-gemini-4-live",
+    "trial": 1,
     "case_id": "x-zloty-budget-pl",
     "variant": "intra",
     "path": "hard_v3_results/agent_audio/gemini-live-gemini-4-live/x-zloty-budget-pl/intra.wav",
@@ -1279,6 +1421,7 @@
   },
   {
     "system": "gemini-live-gemini-4-live",
+    "trial": 1,
     "case_id": "x-zloty-budget-pl",
     "variant": "mixed",
     "path": "hard_v3_results/agent_audio/gemini-live-gemini-4-live/x-zloty-budget-pl/mixed.wav",
@@ -1288,6 +1431,7 @@
   },
   {
     "system": "gemini-live-gemini-4-live",
+    "trial": 1,
     "case_id": "x-zloty-budget-pl",
     "variant": "native",
     "path": "hard_v3_results/agent_audio/gemini-live-gemini-4-live/x-zloty-budget-pl/native.wav",
@@ -1297,6 +1441,7 @@
   },
   {
     "system": "text-control-gemini-3.8-live",
+    "trial": 1,
     "case_id": "x-absolute-date-repair-fr",
     "variant": "english",
     "path": "hard_v3_results/agent_audio/text-control-gemini-3.8-live/x-absolute-date-repair-fr/english.wav",
@@ -1306,6 +1451,7 @@
   },
   {
     "system": "text-control-gemini-3.8-live",
+    "trial": 1,
     "case_id": "x-absolute-date-repair-fr",
     "variant": "intra",
     "path": "hard_v3_results/agent_audio/text-control-gemini-3.8-live/x-absolute-date-repair-fr/intra.wav",
@@ -1315,6 +1461,7 @@
   },
   {
     "system": "text-control-gemini-3.8-live",
+    "trial": 1,
     "case_id": "x-absolute-date-repair-fr",
     "variant": "mixed",
     "path": "hard_v3_results/agent_audio/text-control-gemini-3.8-live/x-absolute-date-repair-fr/mixed.wav",
@@ -1324,6 +1471,7 @@
   },
   {
     "system": "text-control-gemini-3.8-live",
+    "trial": 1,
     "case_id": "x-absolute-date-repair-fr",
     "variant": "native",
     "path": "hard_v3_results/agent_audio/text-control-gemini-3.8-live/x-absolute-date-repair-fr/native.wav",
@@ -1333,6 +1481,7 @@
   },
   {
     "system": "text-control-gemini-3.8-live",
+    "trial": 1,
     "case_id": "x-account-id-repair-ar-msa",
     "variant": "english",
     "path": "hard_v3_results/agent_audio/text-control-gemini-3.8-live/x-account-id-repair-ar-msa/english.wav",
@@ -1342,6 +1491,7 @@
   },
   {
     "system": "text-control-gemini-3.8-live",
+    "trial": 1,
     "case_id": "x-account-id-repair-ar-msa",
     "variant": "intra",
     "path": "hard_v3_results/agent_audio/text-control-gemini-3.8-live/x-account-id-repair-ar-msa/intra.wav",
@@ -1351,6 +1501,7 @@
   },
   {
     "system": "text-control-gemini-3.8-live",
+    "trial": 1,
     "case_id": "x-account-id-repair-ar-msa",
     "variant": "mixed",
     "path": "hard_v3_results/agent_audio/text-control-gemini-3.8-live/x-account-id-repair-ar-msa/mixed.wav",
@@ -1360,6 +1511,7 @@
   },
   {
     "system": "text-control-gemini-3.8-live",
+    "trial": 1,
     "case_id": "x-account-id-repair-ar-msa",
     "variant": "native",
     "path": "hard_v3_results/agent_audio/text-control-gemini-3.8-live/x-account-id-repair-ar-msa/native.wav",
@@ -1369,6 +1521,7 @@
   },
   {
     "system": "text-control-gemini-3.8-live",
+    "trial": 1,
     "case_id": "x-egp-budget-discount-ar-egyptian",
     "variant": "english",
     "path": "hard_v3_results/agent_audio/text-control-gemini-3.8-live/x-egp-budget-discount-ar-egyptian/english.wav",
@@ -1378,6 +1531,7 @@
   },
   {
     "system": "text-control-gemini-3.8-live",
+    "trial": 1,
     "case_id": "x-egp-budget-discount-ar-egyptian",
     "variant": "intra",
     "path": "hard_v3_results/agent_audio/text-control-gemini-3.8-live/x-egp-budget-discount-ar-egyptian/intra.wav",
@@ -1387,6 +1541,7 @@
   },
   {
     "system": "text-control-gemini-3.8-live",
+    "trial": 1,
     "case_id": "x-egp-budget-discount-ar-egyptian",
     "variant": "mixed",
     "path": "hard_v3_results/agent_audio/text-control-gemini-3.8-live/x-egp-budget-discount-ar-egyptian/mixed.wav",
@@ -1396,6 +1551,7 @@
   },
   {
     "system": "text-control-gemini-3.8-live",
+    "trial": 1,
     "case_id": "x-egp-budget-discount-ar-egyptian",
     "variant": "native",
     "path": "hard_v3_results/agent_audio/text-control-gemini-3.8-live/x-egp-budget-discount-ar-egyptian/native.wav",
@@ -1405,6 +1561,7 @@
   },
   {
     "system": "text-control-gemini-3.8-live",
+    "trial": 1,
     "case_id": "x-fifteen-not-fifty-fr",
     "variant": "english",
     "path": "hard_v3_results/agent_audio/text-control-gemini-3.8-live/x-fifteen-not-fifty-fr/english.wav",
@@ -1414,6 +1571,7 @@
   },
   {
     "system": "text-control-gemini-3.8-live",
+    "trial": 1,
     "case_id": "x-fifteen-not-fifty-fr",
     "variant": "intra",
     "path": "hard_v3_results/agent_audio/text-control-gemini-3.8-live/x-fifteen-not-fifty-fr/intra.wav",
@@ -1423,6 +1581,7 @@
   },
   {
     "system": "text-control-gemini-3.8-live",
+    "trial": 1,
     "case_id": "x-fifteen-not-fifty-fr",
     "variant": "mixed",
     "path": "hard_v3_results/agent_audio/text-control-gemini-3.8-live/x-fifteen-not-fifty-fr/mixed.wav",
@@ -1432,6 +1591,7 @@
   },
   {
     "system": "text-control-gemini-3.8-live",
+    "trial": 1,
     "case_id": "x-fifteen-not-fifty-fr",
     "variant": "native",
     "path": "hard_v3_results/agent_audio/text-control-gemini-3.8-live/x-fifteen-not-fifty-fr/native.wav",
@@ -1441,6 +1601,7 @@
   },
   {
     "system": "text-control-gemini-3.8-live",
+    "trial": 1,
     "case_id": "x-old-vs-new-account-pl",
     "variant": "english",
     "path": "hard_v3_results/agent_audio/text-control-gemini-3.8-live/x-old-vs-new-account-pl/english.wav",
@@ -1450,6 +1611,7 @@
   },
   {
     "system": "text-control-gemini-3.8-live",
+    "trial": 1,
     "case_id": "x-old-vs-new-account-pl",
     "variant": "intra",
     "path": "hard_v3_results/agent_audio/text-control-gemini-3.8-live/x-old-vs-new-account-pl/intra.wav",
@@ -1459,6 +1621,7 @@
   },
   {
     "system": "text-control-gemini-3.8-live",
+    "trial": 1,
     "case_id": "x-old-vs-new-account-pl",
     "variant": "mixed",
     "path": "hard_v3_results/agent_audio/text-control-gemini-3.8-live/x-old-vs-new-account-pl/mixed.wav",
@@ -1468,6 +1631,7 @@
   },
   {
     "system": "text-control-gemini-3.8-live",
+    "trial": 1,
     "case_id": "x-old-vs-new-account-pl",
     "variant": "native",
     "path": "hard_v3_results/agent_audio/text-control-gemini-3.8-live/x-old-vs-new-account-pl/native.wav",
@@ -1477,6 +1641,7 @@
   },
   {
     "system": "text-control-gemini-3.8-live",
+    "trial": 1,
     "case_id": "x-pending-budget-seats-fr",
     "variant": "english",
     "path": "hard_v3_results/agent_audio/text-control-gemini-3.8-live/x-pending-budget-seats-fr/english.wav",
@@ -1486,6 +1651,7 @@
   },
   {
     "system": "text-control-gemini-3.8-live",
+    "trial": 1,
     "case_id": "x-pending-budget-seats-fr",
     "variant": "intra",
     "path": "hard_v3_results/agent_audio/text-control-gemini-3.8-live/x-pending-budget-seats-fr/intra.wav",
@@ -1495,6 +1661,7 @@
   },
   {
     "system": "text-control-gemini-3.8-live",
+    "trial": 1,
     "case_id": "x-pending-budget-seats-fr",
     "variant": "mixed",
     "path": "hard_v3_results/agent_audio/text-control-gemini-3.8-live/x-pending-budget-seats-fr/mixed.wav",
@@ -1504,6 +1671,7 @@
   },
   {
     "system": "text-control-gemini-3.8-live",
+    "trial": 1,
     "case_id": "x-pending-budget-seats-fr",
     "variant": "native",
     "path": "hard_v3_results/agent_audio/text-control-gemini-3.8-live/x-pending-budget-seats-fr/native.wav",
@@ -1513,6 +1681,7 @@
   },
   {
     "system": "text-control-gemini-3.8-live",
+    "trial": 1,
     "case_id": "x-phone-digit-repair-ar-gulf",
     "variant": "english",
     "path": "hard_v3_results/agent_audio/text-control-gemini-3.8-live/x-phone-digit-repair-ar-gulf/english.wav",
@@ -1522,6 +1691,7 @@
   },
   {
     "system": "text-control-gemini-3.8-live",
+    "trial": 1,
     "case_id": "x-phone-digit-repair-ar-gulf",
     "variant": "intra",
     "path": "hard_v3_results/agent_audio/text-control-gemini-3.8-live/x-phone-digit-repair-ar-gulf/intra.wav",
@@ -1531,6 +1701,7 @@
   },
   {
     "system": "text-control-gemini-3.8-live",
+    "trial": 1,
     "case_id": "x-phone-digit-repair-ar-gulf",
     "variant": "mixed",
     "path": "hard_v3_results/agent_audio/text-control-gemini-3.8-live/x-phone-digit-repair-ar-gulf/mixed.wav",
@@ -1540,6 +1711,7 @@
   },
   {
     "system": "text-control-gemini-3.8-live",
+    "trial": 1,
     "case_id": "x-phone-digit-repair-ar-gulf",
     "variant": "native",
     "path": "hard_v3_results/agent_audio/text-control-gemini-3.8-live/x-phone-digit-repair-ar-gulf/native.wav",
@@ -1549,6 +1721,7 @@
   },
   {
     "system": "text-control-gemini-3.8-live",
+    "trial": 1,
     "case_id": "x-phone-hundreds-pl",
     "variant": "english",
     "path": "hard_v3_results/agent_audio/text-control-gemini-3.8-live/x-phone-hundreds-pl/english.wav",
@@ -1558,6 +1731,7 @@
   },
   {
     "system": "text-control-gemini-3.8-live",
+    "trial": 1,
     "case_id": "x-phone-hundreds-pl",
     "variant": "intra",
     "path": "hard_v3_results/agent_audio/text-control-gemini-3.8-live/x-phone-hundreds-pl/intra.wav",
@@ -1567,6 +1741,7 @@
   },
   {
     "system": "text-control-gemini-3.8-live",
+    "trial": 1,
     "case_id": "x-phone-hundreds-pl",
     "variant": "mixed",
     "path": "hard_v3_results/agent_audio/text-control-gemini-3.8-live/x-phone-hundreds-pl/mixed.wav",
@@ -1576,6 +1751,7 @@
   },
   {
     "system": "text-control-gemini-3.8-live",
+    "trial": 1,
     "case_id": "x-phone-hundreds-pl",
     "variant": "native",
     "path": "hard_v3_results/agent_audio/text-control-gemini-3.8-live/x-phone-hundreds-pl/native.wav",
@@ -1585,6 +1761,7 @@
   },
   {
     "system": "text-control-gemini-3.8-live",
+    "trial": 1,
     "case_id": "x-phone-vigesimal-fr",
     "variant": "english",
     "path": "hard_v3_results/agent_audio/text-control-gemini-3.8-live/x-phone-vigesimal-fr/english.wav",
@@ -1594,6 +1771,7 @@
   },
   {
     "system": "text-control-gemini-3.8-live",
+    "trial": 1,
     "case_id": "x-phone-vigesimal-fr",
     "variant": "intra",
     "path": "hard_v3_results/agent_audio/text-control-gemini-3.8-live/x-phone-vigesimal-fr/intra.wav",
@@ -1603,6 +1781,7 @@
   },
   {
     "system": "text-control-gemini-3.8-live",
+    "trial": 1,
     "case_id": "x-phone-vigesimal-fr",
     "variant": "mixed",
     "path": "hard_v3_results/agent_audio/text-control-gemini-3.8-live/x-phone-vigesimal-fr/mixed.wav",
@@ -1612,6 +1791,7 @@
   },
   {
     "system": "text-control-gemini-3.8-live",
+    "trial": 1,
     "case_id": "x-phone-vigesimal-fr",
     "variant": "native",
     "path": "hard_v3_results/agent_audio/text-control-gemini-3.8-live/x-phone-vigesimal-fr/native.wav",
@@ -1621,6 +1801,7 @@
   },
   {
     "system": "text-control-gemini-3.8-live",
+    "trial": 1,
     "case_id": "x-relative-date-ar-levantine",
     "variant": "english",
     "path": "hard_v3_results/agent_audio/text-control-gemini-3.8-live/x-relative-date-ar-levantine/english.wav",
@@ -1630,6 +1811,7 @@
   },
   {
     "system": "text-control-gemini-3.8-live",
+    "trial": 1,
     "case_id": "x-relative-date-ar-levantine",
     "variant": "intra",
     "path": "hard_v3_results/agent_audio/text-control-gemini-3.8-live/x-relative-date-ar-levantine/intra.wav",
@@ -1639,6 +1821,7 @@
   },
   {
     "system": "text-control-gemini-3.8-live",
+    "trial": 1,
     "case_id": "x-relative-date-ar-levantine",
     "variant": "mixed",
     "path": "hard_v3_results/agent_audio/text-control-gemini-3.8-live/x-relative-date-ar-levantine/mixed.wav",
@@ -1648,6 +1831,7 @@
   },
   {
     "system": "text-control-gemini-3.8-live",
+    "trial": 1,
     "case_id": "x-relative-date-ar-levantine",
     "variant": "native",
     "path": "hard_v3_results/agent_audio/text-control-gemini-3.8-live/x-relative-date-ar-levantine/native.wav",
@@ -1657,6 +1841,7 @@
   },
   {
     "system": "text-control-gemini-3.8-live",
+    "trial": 1,
     "case_id": "x-weekday-shift-pl",
     "variant": "english",
     "path": "hard_v3_results/agent_audio/text-control-gemini-3.8-live/x-weekday-shift-pl/english.wav",
@@ -1666,6 +1851,7 @@
   },
   {
     "system": "text-control-gemini-3.8-live",
+    "trial": 1,
     "case_id": "x-weekday-shift-pl",
     "variant": "intra",
     "path": "hard_v3_results/agent_audio/text-control-gemini-3.8-live/x-weekday-shift-pl/intra.wav",
@@ -1675,6 +1861,7 @@
   },
   {
     "system": "text-control-gemini-3.8-live",
+    "trial": 1,
     "case_id": "x-weekday-shift-pl",
     "variant": "mixed",
     "path": "hard_v3_results/agent_audio/text-control-gemini-3.8-live/x-weekday-shift-pl/mixed.wav",
@@ -1684,6 +1871,7 @@
   },
   {
     "system": "text-control-gemini-3.8-live",
+    "trial": 1,
     "case_id": "x-weekday-shift-pl",
     "variant": "native",
     "path": "hard_v3_results/agent_audio/text-control-gemini-3.8-live/x-weekday-shift-pl/native.wav",
@@ -1693,6 +1881,7 @@
   },
   {
     "system": "text-control-gemini-3.8-live",
+    "trial": 1,
     "case_id": "x-zloty-budget-pl",
     "variant": "english",
     "path": "hard_v3_results/agent_audio/text-control-gemini-3.8-live/x-zloty-budget-pl/english.wav",
@@ -1702,6 +1891,7 @@
   },
   {
     "system": "text-control-gemini-3.8-live",
+    "trial": 1,
     "case_id": "x-zloty-budget-pl",
     "variant": "intra",
     "path": "hard_v3_results/agent_audio/text-control-gemini-3.8-live/x-zloty-budget-pl/intra.wav",
@@ -1711,6 +1901,7 @@
   },
   {
     "system": "text-control-gemini-3.8-live",
+    "trial": 1,
     "case_id": "x-zloty-budget-pl",
     "variant": "mixed",
     "path": "hard_v3_results/agent_audio/text-control-gemini-3.8-live/x-zloty-budget-pl/mixed.wav",
@@ -1720,6 +1911,7 @@
   },
   {
     "system": "text-control-gemini-3.8-live",
+    "trial": 1,
     "case_id": "x-zloty-budget-pl",
     "variant": "native",
     "path": "hard_v3_results/agent_audio/text-control-gemini-3.8-live/x-zloty-budget-pl/native.wav",

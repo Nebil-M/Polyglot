@@ -1,0 +1,52 @@
+{
+  "case_id": "group-lunch-scope",
+  "variant": "switch-at-cue",
+  "domain": "group-lunch-scope",
+  "language_pair": "pl-en",
+  "dialect": null,
+  "phenomena": [
+    "pending_action",
+    "change"
+  ],
+  "audio_hashes": [
+    "f1045f814bbe001ac2c7b99aacbd082b82e4da19c20a6aac90ca4829349d0334",
+    "b8c6d111d7d900d4f6c7a70621bf7640337434c131959f5a532d26054a482011",
+    "fecb62e1e2f49ed26ea85cb1eb99a83375d86cc3ad9950b00852cd40aeecea65"
+  ],
+  "status": "ok",
+  "checks": {
+    "action": "missing",
+    "next_action": "missing"
+  },
+  "unexpected_fields": [],
+  "raw_score": 0.0,
+  "gated_score": 0,
+  "all_pass": false,
+  "critical_failures": [
+    "action",
+    "next_action",
+    "submission_protocol"
+  ],
+  "target_fields": [
+    "action"
+  ],
+  "target_score": 0.0,
+  "target_pass": false,
+  "action_correct": false,
+  "prediction": {},
+  "expected": {
+    "action": "no_mayo_iga",
+    "next_action": "execute"
+  },
+  "duration_s": 23.38,
+  "user_transcripts": {
+    "0": "Place the order for all three sandwiches without mayo.",
+    "1": "Hang on. I have the group order in front of me. Proszę usunąć majonez tylko z kanepki Iggy. Proszę go zostawić."
+  },
+  "agent_text": {
+    "0": "You want to place the order for all three sandwiches without mayonnaise. Is there anything else you'd like to specify?",
+    "1": "Understood, holding on the order for now. Got it, you want to remove mayonnaise only from Iga's sandwich and keep it on the other two.",
+    "2": "Anything else?"
+  },
+  "technical_attempts": []
+}

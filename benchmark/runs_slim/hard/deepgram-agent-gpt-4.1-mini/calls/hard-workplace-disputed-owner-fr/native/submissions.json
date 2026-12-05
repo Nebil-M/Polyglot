@@ -1,0 +1,15 @@
+[
+  {
+    "turn": 2,
+    "tool_name": "submit_polyglot_handoff",
+    "tool_call_id": "call_2AysKCiroegtIoybX611VKh6",
+    "parameters": {
+      "commitment": "unresolved",
+      "deadline": "thursday",
+      "next_action": "clarify_owner",
+      "owner": null,
+      "project": "Atlas",
+      "task": "prepare_demo"
+    }
+  }
+]

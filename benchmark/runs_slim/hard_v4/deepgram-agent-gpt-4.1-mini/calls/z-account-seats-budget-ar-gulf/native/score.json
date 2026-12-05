@@ -1,0 +1,82 @@
+{
+  "case_id": "z-account-seats-budget-ar-gulf",
+  "variant": "native",
+  "domain": "deal_desk",
+  "language_pair": "ar-en",
+  "dialect": "gulf",
+  "phenomena": [
+    "exact_value",
+    "stacked_values",
+    "multi_revision",
+    "code_switch_multi",
+    "currency"
+  ],
+  "audio_hashes": [
+    "76b89b52000c1b6f2e302bbb603f0737e7c2298b3d68d8f3c39a2b564dea19aa",
+    "385710708702277ba3ab7a09bb309d877699f77747cb9edd9baefdd2ab670554",
+    "6320459fab857cf958f58d0eebc07e33abd87b341ebcedc9b0af62e0d0e45924"
+  ],
+  "status": "ok",
+  "checks": {
+    "account_id": "wrong",
+    "contact_phone": "correct",
+    "seats": "wrong",
+    "discount_percent": "correct",
+    "currency": "correct",
+    "budget_amount": "correct",
+    "budget_status": "correct",
+    "close_date": "correct",
+    "next_action": "correct"
+  },
+  "unexpected_fields": [],
+  "raw_score": 0.7777777777777778,
+  "gated_score": 0.0,
+  "all_pass": false,
+  "critical_failures": [
+    "account_id",
+    "seats"
+  ],
+  "target_fields": [
+    "account_id",
+    "seats",
+    "budget_amount",
+    "currency"
+  ],
+  "target_score": 0.5,
+  "target_pass": false,
+  "action_correct": true,
+  "prediction": {
+    "account_id": "NR5831",
+    "contact_phone": null,
+    "seats": 45,
+    "discount_percent": null,
+    "currency": "SAR",
+    "budget_amount": 90000,
+    "budget_status": "approved",
+    "close_date": null,
+    "next_action": "prepare_quote"
+  },
+  "expected": {
+    "account_id": "NR5813",
+    "contact_phone": null,
+    "seats": 54,
+    "discount_percent": null,
+    "currency": "SAR",
+    "budget_amount": 90000,
+    "budget_status": "approved",
+    "close_date": null,
+    "next_action": "prepare_quote"
+  },
+  "duration_s": 40.85,
+  "user_transcripts": {
+    "0": "هلا معك نجد للتجزئه. تحديد سريع علي صفقتنا. كم رقم تغير.",
+    "1": "الحساب ان ار خمسه 8 3 1 لا اسف. 5 تمانيه 1 تلاته. المستخدمين من 40 الي 45 لا. 54. والميزانيه 90 1000 ريال معتمده.",
+    "2": "هذا كل شيء. لو سمحت ارسل الطلب الحين."
+  },
+  "agent_text": {
+    "0": "Hello, you mentioned you are from Najd Retail. Could you please clarify what you mean by \"كم رقم تغير\"? Are you asking about the number of seats for your deal or something else? Could you please specify the number of seats?",
+    "1": "Thank you for providing the account number: NR5831. Got it, you mentioned the number of users is between 40 to 45, not 54. Thank you for the budget information: 90,000 SAR and it is approved.",
+    "2": "I have submitted your request with the provided details: account ID NR5831, 45 seats, 90,000 SAR budget approved."
+  },
+  "technical_attempts": []
+}

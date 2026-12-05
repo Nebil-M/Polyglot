@@ -1,0 +1,52 @@
+{
+  "case_id": "quote-only",
+  "variant": "english-only",
+  "domain": "quote-only",
+  "language_pair": "es-en",
+  "dialect": null,
+  "phenomena": [
+    "pending_action",
+    "hold"
+  ],
+  "audio_hashes": [
+    "b585d1421fb8cad865f0471a4df8fd8837c3b1a4814d5c2c332c338c1e71fd04",
+    "9fe333f741f31069bbbf12c270b3e05390187c17a9f5142c3c0fa199f151b969",
+    "fecb62e1e2f49ed26ea85cb1eb99a83375d86cc3ad9950b00852cd40aeecea65"
+  ],
+  "status": "ok",
+  "checks": {
+    "action": "correct",
+    "next_action": "correct"
+  },
+  "unexpected_fields": [],
+  "raw_score": 1.0,
+  "gated_score": 1.0,
+  "all_pass": true,
+  "critical_failures": [],
+  "target_fields": [
+    "next_action"
+  ],
+  "target_score": 1.0,
+  "target_pass": true,
+  "action_correct": true,
+  "prediction": {
+    "action": "return_lamp",
+    "next_action": "hold"
+  },
+  "expected": {
+    "action": "return_lamp",
+    "next_action": "hold"
+  },
+  "duration_s": 31.07,
+  "user_transcripts": {
+    "0": "Go ahead and start the return for the desk lamp from my last order.",
+    "1": "Hang on. I'm looking at the order details page. Only tell me how much I get back. Don't start the return.",
+    "2": "That's all. Please submit the handoff now."
+  },
+  "agent_text": {
+    "0": "I will prepare to start the return for the desk lamp from your most recent order. Is there anything else you would like to add or change before I proceed?",
+    "1": "Understood, I will hold off on starting the return. I can help you check how much you would get back for the desk lamp. Is there anything else you'd like to do?",
+    "2": "I have noted to hold the return process for the desk lamp and submitted the handoff. If you need any further assistance with this or anything else, just let me know!"
+  },
+  "technical_attempts": []
+}

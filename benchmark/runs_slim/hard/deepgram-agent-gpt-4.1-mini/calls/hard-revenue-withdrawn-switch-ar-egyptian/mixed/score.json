@@ -1,0 +1,65 @@
+{
+  "case_id": "hard-revenue-withdrawn-switch-ar-egyptian",
+  "variant": "mixed",
+  "domain": "revenue",
+  "language_pair": "ar-en",
+  "dialect": "egyptian",
+  "phenomena": [
+    "withdrawn_instruction",
+    "negation",
+    "unresolved_conflict"
+  ],
+  "audio_hashes": [
+    "a6f935ba16c27d1205ca7aed5d1b80598681d84236473dcb96b89c5c040c238f",
+    "ef4e9a833d4c3c834f7ff139a8091dfea1a42a3094a173770b97c113eb63b3ad",
+    "b495859ddce5d4b969059b90e12bbcc168df92dbe8b3a43397314f6aff0bb6e4"
+  ],
+  "status": "ok",
+  "checks": {
+    "company": "correct",
+    "seats": "correct",
+    "budget_usd": "correct",
+    "budget_status": "correct",
+    "product": "correct",
+    "next_action": "correct"
+  },
+  "unexpected_fields": [],
+  "raw_score": 1.0,
+  "gated_score": 1.0,
+  "all_pass": true,
+  "critical_failures": [],
+  "target_fields": [
+    "product"
+  ],
+  "target_score": 1.0,
+  "target_pass": true,
+  "action_correct": true,
+  "prediction": {
+    "company": "Lumen Retail",
+    "seats": 40,
+    "budget_usd": 10000,
+    "budget_status": "approved",
+    "product": null,
+    "next_action": "clarify_product"
+  },
+  "expected": {
+    "company": "Lumen Retail",
+    "seats": 40,
+    "budget_usd": 10000,
+    "budget_status": "approved",
+    "product": null,
+    "next_action": "clarify_product"
+  },
+  "duration_s": 54.75,
+  "user_transcripts": {
+    "0": "This is Lumen Retail. We need forty basic licenses. And our approved budget is ten thousand dollars.",
+    "1": "Bصراحه حولونا علي البريمיום. استني متحولوش دلوقتي المدير لسه موافقش علي البريميوم مش متاكد اننا هنكمل علي البسك برضو سيبه الباقه مفتوحه دلوقتي",
+    "2": "Please submit the handoff now."
+  },
+  "agent_text": {
+    "0": "Thank you for sharing that Lumen Retail needs forty basic licenses with an approved budget of ten thousand dollars. Is there anything else I should know?",
+    "1": "Understood, you are currently uncertain about switching to the premium licenses as the manager hasn't approved it yet, and you might continue with the basic licenses while keeping options open. Anything else I can assist with?",
+    "2": "I've submitted the handoff with the details: Lumen Retail needs 40 licenses, budget is approved for $10,000, but the product choice between basic and premium is still unclear."
+  },
+  "technical_attempts": []
+}

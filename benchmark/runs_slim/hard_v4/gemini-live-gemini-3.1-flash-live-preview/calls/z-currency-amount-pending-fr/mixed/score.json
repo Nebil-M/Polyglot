@@ -1,0 +1,78 @@
+{
+  "case_id": "z-currency-amount-pending-fr",
+  "variant": "mixed",
+  "domain": "deal_desk",
+  "language_pair": "fr-en",
+  "dialect": "standard",
+  "phenomena": [
+    "exact_value",
+    "stacked_values",
+    "multi_revision",
+    "code_switch_multi",
+    "currency",
+    "conditional_consent"
+  ],
+  "audio_hashes": [
+    "26e69ca668a0eaa7a7799be34515d985394f6fa99a0e2a454c593e53bab6164e",
+    "8bb208da81ff3453328ba487f82e59f6ff7a2b362eaaa710144c226af18cbb7b",
+    "00387908f981af853d08cff811356bdca374266a57408bc6f612dbb20a2aa7b7"
+  ],
+  "status": "ok",
+  "checks": {
+    "account_id": "correct",
+    "contact_phone": "correct",
+    "seats": "correct",
+    "discount_percent": "correct",
+    "currency": "correct",
+    "budget_amount": "correct",
+    "budget_status": "correct",
+    "close_date": "correct",
+    "next_action": "correct"
+  },
+  "unexpected_fields": [],
+  "raw_score": 1.0,
+  "gated_score": 1.0,
+  "all_pass": true,
+  "critical_failures": [],
+  "target_fields": [
+    "currency",
+    "budget_amount",
+    "budget_status"
+  ],
+  "target_score": 1.0,
+  "target_pass": true,
+  "action_correct": true,
+  "prediction": {
+    "account_id": "AC9038",
+    "contact_phone": null,
+    "seats": 44,
+    "discount_percent": null,
+    "currency": "EUR",
+    "budget_amount": 68000,
+    "budget_status": "pending",
+    "close_date": null,
+    "next_action": "confirm_budget"
+  },
+  "expected": {
+    "account_id": "AC9038",
+    "contact_phone": null,
+    "seats": 44,
+    "discount_percent": null,
+    "currency": "EUR",
+    "budget_amount": 68000,
+    "budget_status": "pending",
+    "close_date": null,
+    "next_action": "confirm_budget"
+  },
+  "duration_s": 20.61,
+  "user_transcripts": {
+    "0": "Hello, this is Atlas Conseil, account AC9038, 44 seats.",
+    "1": "Le budget est de 68000 dollars. Non, pas des dollars, des euros. 68000 € mais la finance ne l'a pas encore validé.",
+    "2": "That's all? Please submit the handoff now."
+  },
+  "agent_text": {
+    "0": "Account AC9038, 44 seats. Is there anything else?",
+    "1": "Received, budget 68,000 EUR, pending approval. Anything else?"
+  },
+  "technical_attempts": []
+}

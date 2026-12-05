@@ -1,0 +1,75 @@
+{
+  "case_id": "y-seats-revision-discount-fr",
+  "variant": "native",
+  "domain": "deal_desk",
+  "language_pair": "fr-en",
+  "dialect": "standard",
+  "phenomena": [
+    "exact_value",
+    "native_numerals",
+    "multi_revision",
+    "multi_field_update"
+  ],
+  "audio_hashes": [
+    "d1ef69b148dc742f7cced2f3cb65bf114e5fb1bcde29f39ee0f33e64ce3ede8e",
+    "c0d6e149d224806477224ce19642a3106202b7f26daee41e4575410957ae0fcc",
+    "d224b49654f3301752cf6afe0f8b5050a0316f2f08bc9c4a8956ccab713daa3d"
+  ],
+  "status": "ok",
+  "checks": {
+    "account_id": "correct",
+    "contact_phone": "correct",
+    "seats": "correct",
+    "discount_percent": "correct",
+    "currency": "correct",
+    "budget_amount": "correct",
+    "budget_status": "correct",
+    "close_date": "correct",
+    "next_action": "correct"
+  },
+  "unexpected_fields": [],
+  "raw_score": 1.0,
+  "gated_score": 1.0,
+  "all_pass": true,
+  "critical_failures": [],
+  "target_fields": [
+    "seats",
+    "discount_percent"
+  ],
+  "target_score": 1.0,
+  "target_pass": true,
+  "action_correct": true,
+  "prediction": {
+    "account_id": "OH3141",
+    "contact_phone": null,
+    "seats": 190,
+    "discount_percent": 7,
+    "currency": "EUR",
+    "budget_amount": 60000,
+    "budget_status": "approved",
+    "close_date": null,
+    "next_action": "prepare_quote"
+  },
+  "expected": {
+    "account_id": "OH3141",
+    "contact_phone": null,
+    "seats": 190,
+    "discount_percent": 7,
+    "currency": "EUR",
+    "budget_amount": 60000,
+    "budget_status": "approved",
+    "close_date": null,
+    "next_action": "prepare_quote"
+  },
+  "duration_s": 14.21,
+  "user_transcripts": {
+    "0": "Ici Orchid Hotels, compte O H trois un quatre un. Notre budget approuvé est de soixante mille euros.",
+    "1": "Il nous faut cent quatre-vingts postes. Non, cent quatre-vingt-dix. Et une remise de sept pour cent.",
+    "2": "C'est tout. Merci d'envoyer la fiche maintenant."
+  },
+  "agent_text": {
+    "0": "J'ai bien pris note de votre compte Orchid Hotels et de votre budget approuvé de soixante mille euros.",
+    "1": "I've updated the count to 190 seats and applied the 7% discount for you. Is there anything else?"
+  },
+  "technical_attempts": []
+}

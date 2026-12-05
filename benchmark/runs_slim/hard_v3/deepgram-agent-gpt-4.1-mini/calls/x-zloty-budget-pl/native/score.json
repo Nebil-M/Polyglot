@@ -1,0 +1,76 @@
+{
+  "case_id": "x-zloty-budget-pl",
+  "variant": "native",
+  "domain": "deal_desk",
+  "language_pair": "pl-en",
+  "dialect": "standard",
+  "phenomena": [
+    "exact_value",
+    "currency",
+    "native_numerals",
+    "negation"
+  ],
+  "audio_hashes": [
+    "a0f66df69f9095681d891362abe226f673af078806da7401bebb00cdd8950417",
+    "bb7f74eefb6d03363126247ddf450ad4896069d3d2b6921c05871bb8b45821cf",
+    "620fb6a2b50b504eb5460eff67dc3fdbb5c876ca38af755b5833c1106481086f"
+  ],
+  "status": "ok",
+  "checks": {
+    "account_id": "correct",
+    "contact_phone": "correct",
+    "seats": "correct",
+    "discount_percent": "correct",
+    "currency": "correct",
+    "budget_amount": "correct",
+    "budget_status": "correct",
+    "close_date": "correct",
+    "next_action": "correct"
+  },
+  "unexpected_fields": [],
+  "raw_score": 1.0,
+  "gated_score": 1.0,
+  "all_pass": true,
+  "critical_failures": [],
+  "target_fields": [
+    "budget_amount",
+    "currency"
+  ],
+  "target_score": 1.0,
+  "target_pass": true,
+  "action_correct": true,
+  "prediction": {
+    "account_id": "GL3881",
+    "contact_phone": null,
+    "seats": 80,
+    "discount_percent": null,
+    "currency": "PLN",
+    "budget_amount": 42500,
+    "budget_status": "approved",
+    "close_date": null,
+    "next_action": "prepare_quote"
+  },
+  "expected": {
+    "account_id": "GL3881",
+    "contact_phone": null,
+    "seats": 80,
+    "discount_percent": null,
+    "currency": "PLN",
+    "budget_amount": 42500,
+    "budget_status": "approved",
+    "close_date": null,
+    "next_action": "prepare_quote"
+  },
+  "duration_s": 46.36,
+  "user_transcripts": {
+    "0": "Tu Granit Logistics, konto GL trzy osiem osiem jeden. Potrzebujemy osiemdziesiąt licencji, a budżet zaraz podam.",
+    "1": "Zatwierdzony budżet to czterdzieści dwa tysiące pięćset złotych.",
+    "2": "To wszystko, proszę teraz wysłać zgłoszenie."
+  },
+  "agent_text": {
+    "0": "Thank you for the information. You mentioned the account is \"GL3881\" and you need 80 licenses. Could you please provide the budget amount and the currency? Is there anything else I should know?",
+    "1": "Thanks for the update. So the budget is approved for 42,500 PLN. Anything else you'd like to add?",
+    "2": "The handoff has been sent with the details: account ID GL3881, 80 seats, approved budget of 42,500 PLN. If you need anything else, just let me know!"
+  },
+  "technical_attempts": []
+}

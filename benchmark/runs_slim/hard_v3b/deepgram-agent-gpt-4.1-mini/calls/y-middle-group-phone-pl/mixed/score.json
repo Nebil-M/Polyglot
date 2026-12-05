@@ -1,0 +1,74 @@
+{
+  "case_id": "y-middle-group-phone-pl",
+  "variant": "mixed",
+  "domain": "deal_desk",
+  "language_pair": "pl-en",
+  "dialect": "standard",
+  "phenomena": [
+    "exact_value",
+    "digit_correction",
+    "native_numerals"
+  ],
+  "audio_hashes": [
+    "1e162f574f024381ac6116469320bf2fc7a40e91df4fa4ff8159f913d506c607",
+    "c890dcb6378a2bfb0dbf77f8b014e97abcd58239b25b8ecd1a7ccbe78968bc24",
+    "d65ba3bc88be0f0975cf7da4baecb608d8a119cef547e833b23db845c215bf3d"
+  ],
+  "status": "ok",
+  "checks": {
+    "account_id": "correct",
+    "contact_phone": "correct",
+    "seats": "correct",
+    "discount_percent": "correct",
+    "currency": "correct",
+    "budget_amount": "correct",
+    "budget_status": "correct",
+    "close_date": "correct",
+    "next_action": "correct"
+  },
+  "unexpected_fields": [],
+  "raw_score": 1.0,
+  "gated_score": 1.0,
+  "all_pass": true,
+  "critical_failures": [],
+  "target_fields": [
+    "contact_phone"
+  ],
+  "target_score": 1.0,
+  "target_pass": true,
+  "action_correct": true,
+  "prediction": {
+    "account_id": "VM2268",
+    "contact_phone": "501213456",
+    "seats": 50,
+    "discount_percent": null,
+    "currency": "PLN",
+    "budget_amount": 19000,
+    "budget_status": "approved",
+    "close_date": null,
+    "next_action": "prepare_quote"
+  },
+  "expected": {
+    "account_id": "VM2268",
+    "contact_phone": "501213456",
+    "seats": 50,
+    "discount_percent": null,
+    "currency": "PLN",
+    "budget_amount": 19000,
+    "budget_status": "approved",
+    "close_date": null,
+    "next_action": "prepare_quote"
+  },
+  "duration_s": 53.41,
+  "user_transcripts": {
+    "0": "Hi. This is Vistula Media, account VM two two six eight. Fifty seats, and our approved budget is nineteen thousand Zlotis. Here's my number.",
+    "1": "Pięćset jeden dwieście trzydzieści czterysta pięćdziesiąt sześć. Nie, środkowa część to dwieście trzynaście.",
+    "2": "That's all. Please submit the handoff now."
+  },
+  "agent_text": {
+    "0": "Thanks for the information from Vistula Media, account VM2268. You mentioned 50 seats and an approved budget of 19,000 Zlotis. Could you please provide your callback phone number digits only? Is there anything else to add?",
+    "1": "Thank you for the phone number clarification: 501213456. Is there anything else you wish to add?",
+    "2": "I have submitted the handoff for Vistula Media with 50 seats, an approved budget of 19,000 PLN, and your contact phone number 501213456."
+  },
+  "technical_attempts": []
+}

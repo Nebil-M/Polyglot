@@ -1,0 +1,81 @@
+{
+  "case_id": "z-budget-discount-date-pl",
+  "variant": "intra",
+  "domain": "deal_desk",
+  "language_pair": "pl-en",
+  "dialect": "standard",
+  "phenomena": [
+    "exact_value",
+    "stacked_values",
+    "multi_revision",
+    "code_switch_multi",
+    "date",
+    "native_numerals"
+  ],
+  "audio_hashes": [
+    "85a68923d584fdf64de8bc361160991e0ca473cdfc9584ba2c5980acc7cb8a6b",
+    "125820c6f3f8c5d31c95d8d035aa82f911294d5a96e39e808fbabc4da09b8c0a",
+    "a495f2834323865e2e3dc1e7c7f7fa943490bbc1cdc03d7e3079e13bc1fd020b"
+  ],
+  "status": "ok",
+  "checks": {
+    "account_id": "correct",
+    "contact_phone": "correct",
+    "seats": "correct",
+    "discount_percent": "correct",
+    "currency": "correct",
+    "budget_amount": "correct",
+    "budget_status": "correct",
+    "close_date": "wrong",
+    "next_action": "correct"
+  },
+  "unexpected_fields": [],
+  "raw_score": 0.8888888888888888,
+  "gated_score": 0.0,
+  "all_pass": false,
+  "critical_failures": [
+    "close_date"
+  ],
+  "target_fields": [
+    "budget_amount",
+    "discount_percent",
+    "close_date"
+  ],
+  "target_score": 0.6666666666666666,
+  "target_pass": false,
+  "action_correct": true,
+  "prediction": {
+    "account_id": "gs8816",
+    "contact_phone": null,
+    "seats": 90,
+    "discount_percent": 19,
+    "currency": "PLN",
+    "budget_amount": 253000,
+    "budget_status": "approved",
+    "close_date": "2027-06-21",
+    "next_action": "prepare_quote"
+  },
+  "expected": {
+    "account_id": "GS8816",
+    "contact_phone": null,
+    "seats": 90,
+    "discount_percent": 19,
+    "currency": "PLN",
+    "budget_amount": 253000,
+    "budget_status": "approved",
+    "close_date": "2027-06-12",
+    "next_action": "prepare_quote"
+  },
+  "duration_s": 45.35,
+  "user_transcripts": {
+    "0": "Hello. This is Dansk Shipyards, account g s eight eight one six. Ninety seats.",
+    "1": "The budget is dwieście pięćdziesiąt trzy tysiące złotych. Approved. Discount dziewięć procent. Przepraszam. Dziewiętnaście we sign on dwadzieścia jeden czerwca nie dwanaście",
+    "2": "That's all. Please submit the handoff now."
+  },
+  "agent_text": {
+    "0": "Thank you for the information from Dansk Shipyards, account gs8816, with ninety seats. Is there anything else you'd like to provide?",
+    "1": "Understood. The budget is 253,000 PLN, approved, with a 19% discount. The expected signing date is June 21, 2027. Is there anything else you'd like to add?",
+    "2": "The handoff has been submitted with the details provided. If you need further assistance, feel free to ask."
+  },
+  "technical_attempts": []
+}

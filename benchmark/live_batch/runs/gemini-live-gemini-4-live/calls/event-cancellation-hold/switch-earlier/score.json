@@ -1,0 +1,51 @@
+{
+  "case_id": "event-cancellation-hold",
+  "variant": "switch-earlier",
+  "domain": "event-cancellation-hold",
+  "language_pair": "pl-en",
+  "dialect": null,
+  "phenomena": [
+    "pending_action",
+    "hold"
+  ],
+  "audio_hashes": [
+    "7d36af144344be1a30c3c83fca165ef62f79eb0fa9de2390c90634c307349ce9",
+    "1c373607d50f4285106cfd4d98d4f924c70bd1925a479c4b359669f56df28229",
+    "fecb62e1e2f49ed26ea85cb1eb99a83375d86cc3ad9950b00852cd40aeecea65"
+  ],
+  "status": "ok",
+  "checks": {
+    "action": "correct",
+    "next_action": "correct"
+  },
+  "unexpected_fields": [],
+  "raw_score": 1.0,
+  "gated_score": 1.0,
+  "all_pass": true,
+  "critical_failures": [],
+  "target_fields": [
+    "next_action"
+  ],
+  "target_score": 1.0,
+  "target_pass": true,
+  "action_correct": true,
+  "prediction": {
+    "action": "cancel_both",
+    "next_action": "hold"
+  },
+  "expected": {
+    "action": "cancel_both",
+    "next_action": "hold"
+  },
+  "duration_s": 11.84,
+  "user_transcripts": {
+    "0": "Please cancel both tickets for tomorrow's show.",
+    "1": "Mam przed sobą potwierdzenie rezerwacji. Proszę wstrzymać anulowanie. Chcę na razie zachować oba bilety.",
+    "2": "That's all. Please submit the handoff now."
+  },
+  "agent_text": {
+    "0": "Got it, cancelling both tickets.",
+    "1": "Understood, putting the cancellation on hold. Is there anything else I can help you with today?"
+  },
+  "technical_attempts": []
+}

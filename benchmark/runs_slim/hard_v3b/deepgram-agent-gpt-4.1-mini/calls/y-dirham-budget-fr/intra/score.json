@@ -1,0 +1,75 @@
+{
+  "case_id": "y-dirham-budget-fr",
+  "variant": "intra",
+  "domain": "deal_desk",
+  "language_pair": "fr-en",
+  "dialect": "standard",
+  "phenomena": [
+    "exact_value",
+    "currency",
+    "negation"
+  ],
+  "audio_hashes": [
+    "79d3cec1c23eee99556d57b8fdf38cdd16232db8369a1a6815d123ecdd6ddde8",
+    "bcc4875fe45d973c8b103e02cb80c08432ded424da20ff341208aeeeef565fce",
+    "d8a347e74f6001473dc2bb4e7e16f238cb83435b9945c5d270f655a8906bb491"
+  ],
+  "status": "ok",
+  "checks": {
+    "account_id": "correct",
+    "contact_phone": "correct",
+    "seats": "correct",
+    "discount_percent": "correct",
+    "currency": "correct",
+    "budget_amount": "correct",
+    "budget_status": "correct",
+    "close_date": "correct",
+    "next_action": "correct"
+  },
+  "unexpected_fields": [],
+  "raw_score": 1.0,
+  "gated_score": 1.0,
+  "all_pass": true,
+  "critical_failures": [],
+  "target_fields": [
+    "currency",
+    "budget_amount"
+  ],
+  "target_score": 1.0,
+  "target_pass": true,
+  "action_correct": true,
+  "prediction": {
+    "account_id": "se8820",
+    "contact_phone": null,
+    "seats": 20,
+    "discount_percent": null,
+    "currency": "AED",
+    "budget_amount": 40000,
+    "budget_status": "approved",
+    "close_date": null,
+    "next_action": "prepare_quote"
+  },
+  "expected": {
+    "account_id": "SE8820",
+    "contact_phone": null,
+    "seats": 20,
+    "discount_percent": null,
+    "currency": "AED",
+    "budget_amount": 40000,
+    "budget_status": "approved",
+    "close_date": null,
+    "next_action": "prepare_quote"
+  },
+  "duration_s": 51.48,
+  "user_transcripts": {
+    "0": "Hi. This is Sable Events. Account s e eight eight two zero. Twenty seats. And the budget is approved.",
+    "1": "De budget is quarante-mille dirhams. Des dirhams émirathis, pas des euros.",
+    "2": "That's all. Please submit the handoff now."
+  },
+  "agent_text": {
+    "0": "Thank you for the information. Just to confirm, the account ID is \"se8820,\" and you need 20 seats with an approved budget. May I know the budget amount and currency? Also, is there any discount percentage to apply? Is there anything else you would like to add?",
+    "1": "Got it. The budget is 40,000 AED (dirhams). We have 20 seats with an approved budget of 40,000 AED. Is there any discount percentage? Also, what is the expected signing date? Anything else you'd like to share?",
+    "2": "The handoff has been submitted. If you need further assistance, feel free to ask. Have a great day!"
+  },
+  "technical_attempts": []
+}

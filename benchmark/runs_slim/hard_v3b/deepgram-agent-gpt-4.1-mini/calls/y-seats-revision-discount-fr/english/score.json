@@ -1,0 +1,76 @@
+{
+  "case_id": "y-seats-revision-discount-fr",
+  "variant": "english",
+  "domain": "deal_desk",
+  "language_pair": "fr-en",
+  "dialect": "standard",
+  "phenomena": [
+    "exact_value",
+    "native_numerals",
+    "multi_revision",
+    "multi_field_update"
+  ],
+  "audio_hashes": [
+    "9869dc762005aaa3d878dc141ee370c7d22ceb841ed3018f4b76645418ac7bac",
+    "9e14600445ea84565deecb7e4fafcd051117912cd20cc7bf6e0bd268f9a18c61",
+    "d8a347e74f6001473dc2bb4e7e16f238cb83435b9945c5d270f655a8906bb491"
+  ],
+  "status": "ok",
+  "checks": {
+    "account_id": "correct",
+    "contact_phone": "correct",
+    "seats": "correct",
+    "discount_percent": "correct",
+    "currency": "correct",
+    "budget_amount": "correct",
+    "budget_status": "correct",
+    "close_date": "correct",
+    "next_action": "correct"
+  },
+  "unexpected_fields": [],
+  "raw_score": 1.0,
+  "gated_score": 1.0,
+  "all_pass": true,
+  "critical_failures": [],
+  "target_fields": [
+    "seats",
+    "discount_percent"
+  ],
+  "target_score": 1.0,
+  "target_pass": true,
+  "action_correct": true,
+  "prediction": {
+    "account_id": "oh3141",
+    "contact_phone": null,
+    "seats": 190,
+    "discount_percent": 7,
+    "currency": "EUR",
+    "budget_amount": 60000,
+    "budget_status": "approved",
+    "close_date": null,
+    "next_action": "prepare_quote"
+  },
+  "expected": {
+    "account_id": "OH3141",
+    "contact_phone": null,
+    "seats": 190,
+    "discount_percent": 7,
+    "currency": "EUR",
+    "budget_amount": 60000,
+    "budget_status": "approved",
+    "close_date": null,
+    "next_action": "prepare_quote"
+  },
+  "duration_s": 42.65,
+  "user_transcripts": {
+    "0": "This is Orchid Hotels. Account o h three one four one. Our approved budget is sixty thousand euros.",
+    "1": "We need one hundred and eighty seats. No. One hundred and ninety. And a seven percent discount.",
+    "2": "That's all. Please submit the handoff now."
+  },
+  "agent_text": {
+    "0": "Thank you for the information. To confirm, the account ID is oh three one four one, and the approved budget is 60,000 euros. Could you please provide the number of seats you would like to quote for? Also, is there a specific expected signing date? Is there anything else you'd like to share?",
+    "1": "Thanks for the details. So you require 190 seats with a 7% discount. Is there anything else you would like to add?",
+    "2": "The handoff is submitted with the details you provided. If you need any further assistance, feel free to ask!"
+  },
+  "technical_attempts": []
+}

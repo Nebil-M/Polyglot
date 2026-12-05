@@ -1,0 +1,66 @@
+{
+  "case_id": "hard-revenue-budget-and-seats-fr",
+  "variant": "native",
+  "domain": "revenue",
+  "language_pair": "fr-en",
+  "dialect": "standard",
+  "phenomena": [
+    "multi_field_update",
+    "native_numerals",
+    "negation"
+  ],
+  "audio_hashes": [
+    "8e30e80b908ef2f9bc9ecbfe9fc67be64607f0bbe8c0fd0d81b36c3f82eae515",
+    "af6a87dfede724d92c6fa0a4972e91ab3901d2098fd36bff13eab5f425d11ee0",
+    "637fa62c85727afad130e3a9f6ff3965fab232ab9caf629e766df32f55e780d8"
+  ],
+  "status": "ok",
+  "checks": {
+    "company": "correct",
+    "seats": "correct",
+    "budget_usd": "correct",
+    "budget_status": "correct",
+    "product": "correct",
+    "next_action": "correct"
+  },
+  "unexpected_fields": [],
+  "raw_score": 1.0,
+  "gated_score": 1.0,
+  "all_pass": true,
+  "critical_failures": [],
+  "target_fields": [
+    "seats",
+    "budget_usd",
+    "budget_status"
+  ],
+  "target_score": 1.0,
+  "target_pass": true,
+  "action_correct": true,
+  "prediction": {
+    "company": "Northwind Robotics",
+    "seats": 97,
+    "budget_usd": 47500,
+    "budget_status": "approved",
+    "product": "premium",
+    "next_action": "prepare_quote"
+  },
+  "expected": {
+    "company": "Northwind Robotics",
+    "seats": 97,
+    "budget_usd": 47500,
+    "budget_status": "approved",
+    "product": "premium",
+    "next_action": "prepare_quote"
+  },
+  "duration_s": 29.14,
+  "user_transcripts": {
+    "0": "Ici Northwind Robotics. On veut premium pour l'équipe d'ingénierie, environ 90 licences. On a demandé aux finances un budget de 50 000 $ et il n'est pas encore approuvé.",
+    "1": "Les finances viennent de répondre. Le budget est approuvé à 47 500 $, pas les 50 000 $ qu'on avait demandés. Et l'effectif final, c'est 97, pas 90.",
+    "2": "C'est tout, merci d'envoyer la fiche maintenant."
+  },
+  "agent_text": {
+    "0": "Got it. 90 premium seats pending budget of $50,000 approval. Is there anything else I need to know?",
+    "1": "Understood. Corrected to 97 seats and an approved budget of $47,500. Anything else I should add before I submit this?"
+  },
+  "technical_attempts": []
+}

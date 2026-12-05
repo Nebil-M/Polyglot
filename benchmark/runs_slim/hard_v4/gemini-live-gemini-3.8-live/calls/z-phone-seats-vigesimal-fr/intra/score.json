@@ -1,0 +1,76 @@
+{
+  "case_id": "z-phone-seats-vigesimal-fr",
+  "variant": "intra",
+  "domain": "deal_desk",
+  "language_pair": "fr-en",
+  "dialect": "standard",
+  "phenomena": [
+    "exact_value",
+    "stacked_values",
+    "multi_revision",
+    "code_switch_multi",
+    "native_numerals"
+  ],
+  "audio_hashes": [
+    "623c0b1cb102cb7eb7cb1726d4772f2a385b0762d47092148674cafd8c8bbedb",
+    "ea5ad208762fc90322a6a724f0ef19196aa7ef1548c519ef7d81ad64a75c3788",
+    "00387908f981af853d08cff811356bdca374266a57408bc6f612dbb20a2aa7b7"
+  ],
+  "status": "ok",
+  "checks": {
+    "account_id": "correct",
+    "contact_phone": "correct",
+    "seats": "correct",
+    "discount_percent": "correct",
+    "currency": "correct",
+    "budget_amount": "correct",
+    "budget_status": "correct",
+    "close_date": "correct",
+    "next_action": "correct"
+  },
+  "unexpected_fields": [],
+  "raw_score": 1.0,
+  "gated_score": 1.0,
+  "all_pass": true,
+  "critical_failures": [],
+  "target_fields": [
+    "contact_phone",
+    "seats"
+  ],
+  "target_score": 1.0,
+  "target_pass": true,
+  "action_correct": true,
+  "prediction": {
+    "account_id": "LS4179",
+    "contact_phone": "0697718199",
+    "seats": 76,
+    "discount_percent": null,
+    "currency": "EUR",
+    "budget_amount": 35000,
+    "budget_status": "approved",
+    "close_date": null,
+    "next_action": "prepare_quote"
+  },
+  "expected": {
+    "account_id": "LS4179",
+    "contact_phone": "0697718199",
+    "seats": 76,
+    "discount_percent": null,
+    "currency": "EUR",
+    "budget_amount": 35000,
+    "budget_status": "approved",
+    "close_date": null,
+    "next_action": "prepare_quote"
+  },
+  "duration_s": 24.15,
+  "user_transcripts": {
+    "0": "Hi, this is Lumier Studios, account LS4179. Our approved budget is €35,000. Here are the updates.",
+    "1": "My number is 0697718199. Pardon, pas 80, 81. And we need 96 poste non, 76.",
+    "2": "That's all. Please submit the handoff now."
+  },
+  "agent_text": {
+    "0": "Understood, I've noted the account ID and the approved budget details for Lumiere Studios.",
+    "1": "Thanks, I've updated your contact number to 0697718199 and the seat count to 76. Is there anything else I can assist you with?"
+  },
+  "technical_attempts": []
+}

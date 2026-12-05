@@ -1,0 +1,74 @@
+{
+  "case_id": "x-weekday-shift-pl",
+  "variant": "english",
+  "domain": "deal_desk",
+  "language_pair": "pl-en",
+  "dialect": "standard",
+  "phenomena": [
+    "exact_value",
+    "relative_date",
+    "negation"
+  ],
+  "audio_hashes": [
+    "484523eade3709b4fef242bb09c4fdb6404d624c50bb5477f36acbf25ebd6dee",
+    "f73c71a129c9e87f135939017cc83d6e98e7e226b18ec69f511b7d6b201b4694",
+    "fa3618783a8908087d974fe925eb3ae85978e1cc86202192e5fbcbafb09345c7"
+  ],
+  "status": "ok",
+  "checks": {
+    "account_id": "correct",
+    "contact_phone": "correct",
+    "seats": "correct",
+    "discount_percent": "correct",
+    "currency": "correct",
+    "budget_amount": "correct",
+    "budget_status": "correct",
+    "close_date": "correct",
+    "next_action": "correct"
+  },
+  "unexpected_fields": [],
+  "raw_score": 1.0,
+  "gated_score": 1.0,
+  "all_pass": true,
+  "critical_failures": [],
+  "target_fields": [
+    "close_date"
+  ],
+  "target_score": 1.0,
+  "target_pass": true,
+  "action_correct": true,
+  "prediction": {
+    "account_id": "AM7702",
+    "contact_phone": null,
+    "seats": 45,
+    "discount_percent": null,
+    "currency": "USD",
+    "budget_amount": 11000,
+    "budget_status": "approved",
+    "close_date": "2027-03-25",
+    "next_action": "prepare_quote"
+  },
+  "expected": {
+    "account_id": "AM7702",
+    "contact_phone": null,
+    "seats": 45,
+    "discount_percent": null,
+    "currency": "USD",
+    "budget_amount": 11000,
+    "budget_status": "approved",
+    "close_date": "2027-03-25",
+    "next_action": "prepare_quote"
+  },
+  "duration_s": 43.22,
+  "user_transcripts": {
+    "0": "Hi. Aurora Media here. Account AM seven seven zero two. Forty five seats, and our approved budget is eleven thousand dollars.",
+    "1": "We'll sign this Thursday. No. Not this Thursday. A week later.",
+    "2": "That's all. Please submit the handoff now."
+  },
+  "agent_text": {
+    "0": "Thanks for the information from Aurora Media. You mentioned 45 seats and an approved budget of 11,000 USD. Is there anything else you'd like to add or clarify?",
+    "1": "Got it. The expected signing date is a week after this Thursday, so that would be March 25, 2027. Anything else you'd like to update or add?",
+    "2": "I have submitted the handoff with 45 seats, an approved budget of $11,000 USD, and an expected close date of March 25, 2027. Let me know if you need anything else."
+  },
+  "technical_attempts": []
+}
