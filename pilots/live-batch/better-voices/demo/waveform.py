@@ -45,12 +45,20 @@ class Card:
 
 
 @dataclass(frozen=True)
+class Outcome:
+    request: str
+    action: str
+    correct: bool
+
+
+@dataclass(frozen=True)
 class Scene:
     title: str
     context: str
     cards: tuple[Card, ...] = ()
     footer: str = ""
     note: str = ""
+    outcome: Outcome | None = None
 
 
 @dataclass(frozen=True)
@@ -128,15 +136,28 @@ def graphics(scene, template):
         draw.text((x + 24, 450), card.detail, WHITE, FONT["small"])
     if scene.footer:
         draw.text((WIDTH / 2, 534), scene.footer, MUTED, FONT["body"], anchor="mm")
+    if scene.outcome:
+        outcome = scene.outcome
+        accent = AQUA if outcome.correct else CORAL
+        fill = "#102B2B" if outcome.correct else "#401B27"
+        status = "CORRECT ACTION" if outcome.correct else "WRONG ACTION"
+        draw.rounded_rectangle((1014, 123, 1204, 167), radius=9, fill=fill, outline=accent)
+        draw.text((1109, 145), status, accent, FONT["mono"], anchor="mm")
+        draw.rounded_rectangle((76, 433, 1204, 536), radius=12, fill=fill, outline=accent)
+        draw.line((640, 452, 640, 517), fill=accent)
+        draw.text((100, 451), "CALLER ASKED", MUTED, FONT["mono"])
+        draw.text((100, 477), outcome.request, WHITE, FONT["panel"])
+        draw.text((664, 451), "ACTION LOG", accent, FONT["mono"])
+        draw.text((664, 477), outcome.action, accent, FONT["panel"])
     return image
 
 
-def base_background():
-    dark = np.array([13, 19, 28])
-    blue = np.array([18, 31, 44])
+def base_background(*, failure=False):
+    dark = np.array([29, 13, 23] if failure else [13, 19, 28])
+    glow = np.array([68, 24, 37] if failure else [18, 31, 44])
     x, y = np.meshgrid(np.arange(WIDTH), np.arange(HEIGHT))
     spot = np.exp(-(((x - 610) / 670) ** 2 + ((y - 301) / 172) ** 2))
-    image = Image.fromarray((dark + spot[:, :, None] * (blue - dark)).astype(np.uint8))
+    image = Image.fromarray((dark + spot[:, :, None] * (glow - dark)).astype(np.uint8))
     draw = ImageDraw.Draw(image)
     for x, span in zip(range(76, 105, 7), (7, 13, 20, 12, 6)):
         draw.line((x, 54 - span / 2, x, 54 + span / 2), AQUA, 3)
@@ -222,7 +243,11 @@ def render(timeline, media_path, subtitle_path):
                    (0, -len(mixed) % quantum)).reshape(-1, quantum)
     energy = np.clip(np.sqrt(np.mean(power ** 2, axis=1)) * 4.8, 0, 1)
     visual = base_background()
-    cached = {scene: graphics(scene, visual) for _, scene in timeline.scenes}
+    failure_visual = base_background(failure=True)
+    cached = {
+        scene: graphics(scene, failure_visual if scene.outcome and not scene.outcome.correct else visual)
+        for _, scene in timeline.scenes
+    }
     scenes = [start for start, _ in timeline.scenes] + [timeline.frames]
     trace_ends = []
     last_dialogue_end = 0

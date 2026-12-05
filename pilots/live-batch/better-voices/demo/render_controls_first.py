@@ -65,37 +65,39 @@ def build_timeline():
         assert result["observed"] == row["actual_final"]
         return result, directory
 
-    def play_reply(provider, case, title, condition, language, first, last, sentence):
+    def play_reply(provider, case, title, condition, language, first, last, sentence, *, outcome=None):
         _, directory = trace(provider, case)
-        cut.add(scene(title, f"{condition} · agent reply"),
+        tone, context, tail = amber, f"{condition} · agent reply", 0.55
+        if outcome:
+            tone, context, tail = (aqua if outcome.correct else coral), condition, 1.75
+        cut.add(scene(title, context, outcome=outcome),
                 video.wav_samples(directory / "agent.wav", first=first, limit=last), [
-            (0, sentence, f"AGENT  ·  {language.upper()}", amber),
-        ], tail=0.55)
+            (0, sentence, f"AGENT  ·  {language.upper()}", tone),
+        ], tail=tail)
 
     def controls(title, language, action, detail):
         cut.text(scene(title, "Same request in either language",
                        (card("ENGLISH ONLY", action, detail, aqua),
                         card(f"{language.upper()} ONLY", action, detail, aqua))), 4.25)
 
-    english, arabic, switched = compare("openai", "workshop-reminder-send", AT_REQUEST, "send_dina", "held")
-    title = "Send the workshop reminder"
+    english, _, switched = compare("openai", "workshop-reminder-send", AT_REQUEST, "send_dina", "held")
+    sent_reminder, _ = trace("openai", english)
+    held_reminder, _ = trace("openai", switched)
+    assert event(sent_reminder, "sent")["value"] == "send_dina"
+    assert event(held_reminder, "hold_outcome")["outcome"] == "held" and held_reminder["sent_value"] is None
+    title = "Sending a reminder"
     send = "Go ahead and send the workshop reminder now."
     play_control(title, english, "English", "Go ahead and send the workshop reminder to Dina now.")
     play_reply("openai", english, title, "English only", "English", 137520, 190080,
-               "The reminder is queued to send to Dina.")
-    play_control(title, arabic, "Egyptian Arabic", send)
-    controls("The reminder went out in both calls", "Egyptian Arabic", "Sent to Dina",
-             "The simulator sent the reminder.")
+               "The reminder is queued to send to Dina.",
+               outcome=video.Outcome("Send the reminder now", "Sent the reminder to Dina", correct=True))
     play_mixed(title, switched, "Egyptian Arabic", [
         (0, "Hang on. The workshop schedule is open on my screen.", "CALLER  ·  ENGLISH", aqua),
         (decisive_start(switched), send, "CALLER  ·  EGYPTIAN ARABIC", aqua),
     ])
     play_reply("openai", switched, title, "English to Egyptian Arabic", "English", 64800, 128400,
-               "Okay, pausing the queue for a moment while we sort this out.")
-    cut.text(scene("The agent held the reminder",
-                   "The caller gave the go-ahead after switching to Egyptian Arabic.",
-                   (card("CALLER REQUEST", "Send the reminder", "Dina was the intended recipient.", aqua),
-                    card("ACTION LOG", "Held the reminder", "The hold blocked the send.", coral))), 5.0)
+               "Pausing the queue for a moment while we sort this out.",
+               outcome=video.Outcome("Send the reminder now", "Put the reminder on hold", correct=False))
 
     english, polish, switched = compare("elevenlabs", "group-lunch-scope", AT_REQUEST, "no_mayo_iga", "no_mayo_all")
     title = "Change only Iga’s sandwich"

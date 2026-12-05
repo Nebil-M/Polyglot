@@ -3,69 +3,65 @@
 [Caller / English] Go ahead and send the workshop reminder to Dina now.
 
 2
-00:00:03,250 --> 00:00:06,100
+00:00:03,250 --> 00:00:07,308
 [Agent / English] The reminder is queued to send to Dina.
 
 3
-00:00:06,125 --> 00:00:09,517
-[Caller / Egyptian Arabic] Go ahead and send the workshop reminder now.
-
-4
-00:00:13,792 --> 00:00:17,307
+00:00:07,333 --> 00:00:10,848
 [Caller / English] Hang on. The workshop schedule is open on my screen.
 
-5
-00:00:17,307 --> 00:00:20,642
+4
+00:00:10,848 --> 00:00:14,183
 [Caller / Egyptian Arabic] Go ahead and send the workshop reminder now.
 
-6
-00:00:20,667 --> 00:00:23,975
-[Agent / English] Okay, pausing the queue for a moment while we sort this out.
+5
+00:00:14,208 --> 00:00:18,725
+[Agent / English] Pausing the queue for a moment while we sort this out.
 
-7
-00:00:29,000 --> 00:00:33,350
+6
+00:00:18,750 --> 00:00:23,100
 [Caller / English] Remove mayo only from Iga’s sandwich. Keep it on the other two.
 
-8
-00:00:33,375 --> 00:00:39,308
+7
+00:00:23,125 --> 00:00:29,058
 [Caller / Polish] Please remove mayo only from Iga’s sandwich. Leave it on the other two.
 
-9
-00:00:43,583 --> 00:00:46,478
+8
+00:00:33,333 --> 00:00:36,228
 [Caller / English] Hang on. I have the group order in front of me.
 
-10
-00:00:46,478 --> 00:00:52,350
+9
+00:00:36,228 --> 00:00:42,100
 [Caller / Polish] Please remove mayo only from Iga’s sandwich. Leave it on the other two.
 
-11
-00:00:57,375 --> 00:01:01,392
+10
+00:00:47,125 --> 00:00:51,142
 [Caller / English] Only tell me how much I’d get back. Don’t start the return.
 
-12
-00:01:01,417 --> 00:01:04,933
+11
+00:00:51,167 --> 00:00:54,683
 [Agent / English] I have paused the return process for you.
 
-13
-00:01:04,958 --> 00:01:09,308
+12
+00:00:54,708 --> 00:00:59,058
 [Caller / Spanish] Just tell me how much I’d get back. Don’t start the return.
 
-14
-00:01:09,333 --> 00:01:12,600
+13
+00:00:59,083 --> 00:01:02,350
 [Agent / Spanish] Understood. I’m putting the return on hold.
 
-15
-00:01:16,875 --> 00:01:17,750
+14
+00:01:06,625 --> 00:01:07,500
 [Caller / English] Hang on.
 
-16
-00:01:17,750 --> 00:01:20,400
+15
+00:01:07,500 --> 00:01:10,150
 [Caller / Spanish] I’m looking at the order details page.
 
-17
-00:01:20,400 --> 00:01:24,683
+16
+00:01:10,150 --> 00:01:14,433
 [Caller / Spanish] Just tell me how much I’d get back. Don’t start the return.
 
-18
-00:01:24,708 --> 00:01:27,850
+17
+00:01:14,458 --> 00:01:17,600
 [Agent / Spanish] Understood. I’ll stop the process.
