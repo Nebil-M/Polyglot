@@ -4,7 +4,7 @@
 
 Bilingual callers code-switch exactly when it counts. They correct a phone number in Gulf Arabic, read an account ID in French, or withdraw an approval in Polish. Polyglot gives voice agents short, realistic calls in which the task-critical meaning arrives under four matched language conditions. It then grades the **action the agent takes** (the tool call or the final CRM state) in code.
 
-[Write-up](WRITEUP.md) · [Related work](benchmark/RELATED_WORK.md) · [Full leaderboard](benchmark/leaderboard/REPORT.md) · [Grader audit](benchmark/grader_audit/REPORT.md)
+[Write-up](WRITEUP.md) · [Related work](docs/related-work.md) · [Full leaderboard](benchmark/leaderboard/REPORT.md) · [Grader audit](benchmark/grader_audit/REPORT.md)
 
 ## Leaderboard
 
@@ -98,7 +98,7 @@ Polyglot combines what these lack:
 - grading of the resulting action and CRM state;
 - a same-model text control.
 
-Side-by-side comparison: [RELATED_WORK.md](benchmark/RELATED_WORK.md).
+Side-by-side comparison: [docs/related-work.md](docs/related-work.md).
 
 ## Reproduce
 
@@ -122,16 +122,17 @@ Hosted run `cb569e9b-0786-4471-a5d4-068ed0dbc975` reproduced the local result wi
 | Path | What it is |
 |---|---|
 | `benchmark/` | The Polyglot benchmark: tasks (`hard*/cases.json`, `revenue_state.py`), caller audio, runners, graders, reports, leaderboard, grader audit |
+| `docs/` | Related work, linguistic review, the spoken-answer harness guide, original idea spec, and archived v1 notes |
 | `reproduce.sh` | One command that rebuilds every report and figure from the tracked results |
 | `valkyrie/` | Hosted packaging for Vals AI Valkyrie (task export, agent, vendored grader, metric) |
 | `polyglot/`, `situations/`, `scripts/`, `tests/` | Spoken-answer harness (Nebil): the model answers a follow-up question out loud, and an LLM extracts the fields, which are graded against an answer key; hospital situation. See [docs/spoken-answer-harness.md](docs/spoken-answer-harness.md) |
-| `pilots/`, `case-bank/` | Live pilots (Alex): live barge-in action batch, Egyptian Arabic / Polish correction pilots, voice-model comparison, case bank and prior art |
+| `pilots/` | Live pilots (Alex): live barge-in action batch, Egyptian Arabic / Polish correction pilots, voice-model comparison, case bank and prior art (`pilots/case-bank/`). See [pilots/README.md](pilots/README.md) |
 | `revenue/` | Revenue CRM simulator and scorer used by the CRM tasks |
 
 ## Limitations
 
 - **Synthetic speech.** Callers are ElevenLabs voices chosen per dialect. That is cleaner than real phone audio, and the dialect sound depends on the voice. Real bilingual recordings are the next step.
-- **Scripts.** All scripts were written for this benchmark. A model-based review found no gold-label errors and led to dialect fixes ([LINGUISTIC_REVIEW.md](benchmark/LINGUISTIC_REVIEW.md)), and native speakers reviewed a sample during the grader audit. A full native-speaker pass on every script is still to do.
+- **Scripts.** All scripts were written for this benchmark. A model-based review found no gold-label errors and led to dialect fixes ([linguistic review](docs/linguistic-review.md)), and native speakers reviewed a sample during the grader audit. A full native-speaker pass on every script is still to do.
 - **Sample size.** With 52 tasks, intervals are wide, so we lead with mechanisms you can check in each call's transcript and audio.
 - **Turn-taking.** Gemini receives explicit end-of-turn markers, while Deepgram uses its own voice-activity detection. Technical failures are excluded and reported separately.
 - **Two relative-date tasks are excluded for every system.** Their fixed "today" conflicts with the models' real clocks. Raw results are kept.

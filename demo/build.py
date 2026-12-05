@@ -237,7 +237,7 @@ def _count(items):
 
 
 def links():
-    cand = [("WRITEUP", REPO/"WRITEUP.md"), ("Related work", BENCH/"RELATED_WORK.md"),
+    cand = [("WRITEUP", REPO/"WRITEUP.md"), ("Related work", REPO/"docs"/"related-work.md"),
             ("Frozen v1 report", BENCH/"full_results"/"REPORT.md"),
             ("Hard v2 report", BENCH/"hard_results"/"REPORT.md"),
             ("Hard v3 report", BENCH/"hard_v3_results"/"REPORT.md"),

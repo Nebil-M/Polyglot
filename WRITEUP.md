@@ -31,7 +31,7 @@ Arabic is rendered in four named dialects (Gulf, Egyptian, Levantine and MSA) wi
 
 Prior work covers each ingredient separately. Downstream action grading from speech exists in τ-Voice, EVA-Bench and Full-Duplex-Bench v3. Exact spoken values are scored in English ASR transcripts (VoiceCodeBench). Self-repair is tested in English (Audio MultiChallenge, Full-Duplex-Bench v3). Code-switched meaning is studied at the transcript level (CoSE-E, ArzEn, Mixat). CRM state is graded from text (RevBench).
 
-None of these holds the audio fixed while changing only the language of the critical span, so none can say whether a failure was *caused by* the switch. Standard WER also misses the failure mode. With a digit-normalized reference, "2501000" for 250,000 is a single substitution, about 6% WER on that turn. A perfect transcript whose repair the agent then ignores scores 0% WER. [benchmark/RELATED_WORK.md](benchmark/RELATED_WORK.md) has a side-by-side table showing what each existing eval would score on our failures.
+None of these holds the audio fixed while changing only the language of the critical span, so none can say whether a failure was *caused by* the switch. Standard WER also misses the failure mode. With a digit-normalized reference, "2501000" for 250,000 is a single substitution, about 6% WER on that turn. A perfect transcript whose repair the agent then ignores scores 0% WER. [docs/related-work.md](docs/related-work.md) has a side-by-side table showing what each existing eval would score on our failures.
 
 ## Tasks
 
@@ -47,7 +47,7 @@ The task families are task types of the same benchmark. They share the condition
 
 The revenue task type is the Revenue-track angle. It carries the same kinds of spoken corrections, but they must land in CRM state: the right opportunity, the right quote or follow-up, and no write to the namesake account.
 
-Every case has a reference record and named target fields. A model-based linguistic review found no gold mismatches across the 34 v2/v3/v3b cases and led to dialect fixes; the affected audio was re-rendered and those calls rerun ([LINGUISTIC_REVIEW.md](benchmark/LINGUISTIC_REVIEW.md)). Native speakers reviewed a sample of calls during the grader audit; a full native pass on every script is still to do.
+Every case has a reference record and named target fields. A model-based linguistic review found no gold mismatches across the 34 v2/v3/v3b cases and led to dialect fixes; the affected audio was re-rendered and those calls rerun ([linguistic review](docs/linguistic-review.md)). Native speakers reviewed a sample of calls during the grader audit; a full native pass on every script is still to do.
 
 Two v3 relative-date cases are excluded from headline numbers for every system, on design grounds: the policy's fixed "today" conflicts with the models' real clocks (`benchmark/hard_v3/analysis.json`). Their raw results are kept. The exact-value task type therefore has 34 tasks × 4 conditions = 136 calls per system.
 

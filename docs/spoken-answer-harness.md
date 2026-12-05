@@ -1,75 +1,52 @@
-# Polyglot
-Eval framework for voice-first models under code-switching, mixed grammar and noisy speech.
+# Spoken-answer harness (`polyglot/` + `situations/`)
 
-A voice model hears a recorded phone call and a spoken follow-up question, then answers out loud. The answer is transcribed and graded field by field against an answer key. Every task has a code-switched call and a single-language control, so the score gap shows what code-switching costs.
+The main benchmark ([`../benchmark/`](../benchmark/)) grades an agent's tool calls deterministically. This harness covers the other half: the model hears a recorded call plus a spoken follow-up question, answers out loud, and the answer is graded with an LLM extractor plus code checks. It uses the same idea: every task has a code-switched call and a single-language control, and the score gap is the cost of code-switching.
 
 ## Layout
 
 ```
-situations/
-  task_types.yaml              slip-up types, shared by all situations
-  hospital/                    one folder per situation
-    situation.yaml             speakers + voices, model role, follow-up question, catalog of scorable fields
-    tasks/correction-01.yaml   one file per task: task type, scored fields + expected answers, code_switched and control scripts
-    audio/                     call audio: <task>-<variant>.wav
-    grader_cases.yaml          hand-labelled answers the grader must agree with
+situations/task_types.yaml        slip-up types shared by all situations
+situations/hospital/
+  situation.yaml                  speakers, model role, follow-up question, scorable fields
+  tasks/correction-01.yaml        task type, expected answers, code_switched + control scripts
+  audio/<task>-<variant>.wav      call audio
+  grader_cases.yaml               hand-labelled answers the grader must agree with
 polyglot/
-  record.py                    loads situations and tasks into one CallRecord per variant
-  models/                      voice models under test (adapters)
-  tts/                         voice providers that turn task scripts into call audio
-  asr.py                       transcribes the model's spoken answer
-  scoring.py                   structured grading
-  runner.py, cli.py            local runs
-  valkyrie_agent.py, valkyrie_grader.py   the same pipeline as a Valkyrie agent and verifier
-scripts/build_valkyrie.py      writes the Valkyrie dataset and agent
-valkyrie/metric.py             Valkyrie metric: accuracy per variant, situation, task type and field, plus code_switch_gap
+  record.py                       loads tasks into one record per variant
+  models/  tts/                   voice models under test; TTS for call audio
+  asr.py  scoring.py              transcribe the spoken answer; grade it
+  cli.py  runner.py               local runs (`polyglot` command)
+  valkyrie_agent.py  valkyrie_grader.py   same pipeline as a Valkyrie agent + verifier
+scripts/build_valkyrie.py         writes the Valkyrie dataset and agent to build/valkyrie/
+valkyrie/metric.py                accuracy per variant/situation/task type/field + code_switch_gap
 ```
 
-## Add things
+To add a task, copy [`../situations/hospital/tasks/correction-01.yaml`](../situations/hospital/tasks/correction-01.yaml), edit it and run `polyglot audio --task <name>`. New slip-up types go in [`../situations/task_types.yaml`](../situations/task_types.yaml); new voice models are adapters in `polyglot/models/` wired into `get_model`.
 
-| To add | Do this |
-| --- | --- |
-| A task in an existing situation | Copy `situations/hospital/tasks/correction-01.yaml` to a new name, edit it, run `polyglot audio --task <name>` |
-| A new slip-up type | Add a line to `situations/task_types.yaml`, then use it as `task_type` in a task |
-| A new situation | Make `situations/<name>/` with a `situation.yaml` (copy hospital's) and a `tasks/` folder |
-| A scorable field | Add it to the situation's `fields`. Parts are `text`, `list` or a list of allowed values |
-| A voice model | Add an adapter in `polyglot/models/` and a branch in `get_model` |
-| Real recordings | Put the WAV/MP3 at `audio/<task>-<variant>.wav`, or set `audio:` on the variant |
+## Run
 
-- Each task scores only the fields listed in its `expected`.
-- `settled_value` and `tentative_of` on a field turn "committed too early" into the `settled_too_early` label.
-- `allow_extra` lists list parts where extra items are fine, such as extra clarifying questions.
+```bash
+python -m venv .venv && .venv/bin/pip install -e '.[dev]'
+cp .env.example .env                          # API keys
+.venv/bin/polyglot list                       # every call (task variant)
+.venv/bin/polyglot audio --overwrite          # ElevenLabs TTS; --tts espeak for offline audio
+.venv/bin/polyglot run --model mock           # offline check: mock reads out the answer key
+.venv/bin/polyglot run --model openai_realtime:openai/gpt-realtime-2
+.venv/bin/polyglot check-grader               # grader vs grader_cases.yaml
+```
+
+Model specs: `openai_realtime:<model>`, `openai_audio:<model>`, `gemini_live:<model>` (raw audio end to end), `elevenlabs_agent:<llm>` (Scribe -> LLM -> TTS; `eleven_realtime_*` uses ElevenLabs' realtime model), `mock`. Useful flags on `run`: `--judge-model` (default `openai/gpt-5-mini`, `none` skips grading), `--judge-runs`, `--asr-model`, `--output-dir` (default `outputs/`). `list`, `audio` and `run` accept `--situation` and `--task`; `check-grader` accepts `--situation`.
 
 ## Grading
 
 1. ElevenLabs Scribe transcribes the spoken answer.
-2. An LLM fills the task's fields as JSON from the transcript only, quoting the words behind every value. It never sees the answer key. Values whose quote is not in the transcript are dropped.
-3. Code compares choice values exactly. An LLM only decides whether two free-text values mean the same thing.
-4. Each field is labelled `correct`, `partial`, `missed`, `wrong` or `settled_too_early`. Grading runs twice, and any disagreement sets `needs_review`.
+2. An LLM fills the task's fields as JSON from the transcript only, quoting the words behind each value. It never sees the answer key; values whose quote is not in the transcript are dropped.
+3. Code compares choice values exactly; an LLM only judges whether two free-text values mean the same thing.
+4. Each field is `correct`, `partial`, `missed`, `wrong` or `settled_too_early`. Grading runs twice (`--judge-runs 2`) and any disagreement sets `needs_review`.
 
-Check the grader against hand labels with `polyglot check-grader --judge-model openai/gpt-5-mini`.
+Only fields listed in a task's `expected` are scored.
 
-## First run
-
-```bash
-python -m venv .venv && .venv/bin/pip install -e '.[dev]'
-cp .env.example .env                       # paste your keys
-.venv/bin/polyglot list
-.venv/bin/polyglot audio --overwrite       # ElevenLabs call audio; --tts espeak for offline robotic audio
-.venv/bin/polyglot run --model elevenlabs_agent:eleven_realtime_v1_max
-.venv/bin/polyglot run --model gemini_live:gemini-4-live --judge-model google/gemini-3.8-flash
-```
-
-| Model spec | What the model hears |
-| --- | --- |
-| `openai_realtime:<model>`, `openai_audio:<model>`, `gemini_live:<model>` | Raw call audio, end to end |
-| `elevenlabs_agent:eleven_realtime_v1_max` / `_mini` | Raw audio into ElevenLabs' Realtime model (ASR, LLM and TTS tuned as one system) |
-| `elevenlabs_agent:<llm>` | A pipeline: Scribe transcript, then the LLM, then TTS |
-| `mock` | Reads out the answer key, for offline checks |
-
-Use `--judge-model none` to skip grading and review answers by hand.
-
-## Run on Valkyrie
+## Valkyrie
 
 ```bash
 .venv/bin/python scripts/build_valkyrie.py --situation hospital
