@@ -20,4 +20,6 @@ class MockModel(VoiceModel):
             calls = [{"turn": last, "name": name, "fields": args} for name, args in crm.gold_calls(record.expected)]
             return CallResult(calls, replies, b"", self.name)
         fields = {k: v for k, v in record.expected.items() if v is not None} if record else {}
+        if not tool:
+            return CallResult([], ["Okay."] * last + ["; ".join(f"{k}: {v}" for k, v in fields.items())], b"", self.name)
         return CallResult([{"turn": last, "name": "submit_handoff", "fields": fields}], replies, b"", self.name)

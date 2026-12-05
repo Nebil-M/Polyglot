@@ -8,13 +8,14 @@ TOOL_NAME = "submit_handoff"
 TOOL_RESULT = "Handoff received."
 
 
-def instructions_for(role: str, policy: str = "") -> str:
+def instructions_for(role: str, policy: str = "", ending: Optional[str] = None) -> str:
+    ending = ending or f"Only when the caller asks you to submit the handoff, call `{TOOL_NAME}` exactly once."
     return (
         f"{role} You are on a live phone call with the caller. After each thing the caller says, reply briefly in English. "
         "The caller may switch languages: understand every language and never ask them to translate. "
         "Later corrections replace earlier facts. Keep uncertain or conflicting details unresolved, "
         "and leave a field empty when its value is unknown. Do not invent facts or take real-world actions. "
-        f"{policy} Only when the caller asks you to submit the handoff, call `{TOOL_NAME}` exactly once."
+        f"{policy} {ending}"
     ).replace("  ", " ")
 
 
@@ -39,8 +40,13 @@ def tool_list(tool) -> List[dict]:
     return tool if isinstance(tool, list) else [tool]
 
 
-def setup_for(record: CallRecord):
-    """The instructions and tool (or tools) a model gets for this call."""
+def setup_for(record: CallRecord, answer: str = "form"):
+    """The instructions and tool (or tools) a model gets for this call. With `answer="spoken"` a form task gets no tool:
+    the model says the handoff out loud instead."""
+    if record.mode == "form" and answer == "spoken":
+        from polyglot.judge import spoken_instructions
+
+        return instructions_for(record.role, record.policy, spoken_instructions(record)), []
     if record.mode == "crm":
         from polyglot import crm
 

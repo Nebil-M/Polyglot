@@ -37,7 +37,7 @@ class OpenAIAudioModel(VoiceModel):
                 store=False,
                 modalities=["text", "audio"],
                 audio={"voice": self.voice, "format": "wav"},
-                tools=[{"type": "function", "function": spec} for spec in tool_list(tool)],
+                **({"tools": [{"type": "function", "function": spec} for spec in tool_list(tool)]} if tool_list(tool) else {}),
                 messages=messages,
             )
             message = response.choices[0].message

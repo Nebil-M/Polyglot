@@ -5,6 +5,7 @@ import os
 import re
 from pathlib import Path
 
+from polyglot.judge import DEFAULT_JUDGE
 from polyglot.record import load_records
 
 ENV_KEYS = ("OPENAI_API_KEY", "GEMINI_API_KEY", "ELEVENLABS_API_KEY", "AI_GATEWAY_API_KEY")
@@ -62,6 +63,9 @@ def main() -> None:
     p.add_argument("--model", default="openai_realtime:openai/gpt-realtime-2")
     p.add_argument("--output-dir", type=Path, default=Path("outputs"))
     p.add_argument("--run-id")
+    p.add_argument("--answer", choices=["form", "spoken"], default="form", help="form: the model submits the handoff form. spoken: free response, the model says the handoff out loud")
+    p.add_argument("--judge-model", default=DEFAULT_JUDGE, help="LLM that reads the form off a spoken handoff (or mock)")
+    p.add_argument("--no-judge", action="store_true", help="Spoken answers only: skip the LLM judge and save the answers for grading by hand")
     p = sub.add_parser("interrupt", help="Interruption mode: the caller cuts in mid-reply and a timed mock service commits the action")
     p.add_argument("--model", required=True, help="gemini, openai, elevenlabs or mock, optionally with :model-name")
     p.add_argument("--set", default="better-voices", help="Folder under interruptions/ with the caller audio and manifest")
@@ -103,6 +107,8 @@ def main() -> None:
             model=get_model(args.model),
             output_dir=args.output_dir,
             run_id=args.run_id,
+            answer=args.answer,
+            judge_model=None if args.no_judge else args.judge_model,
         )
         print(json.dumps(json.loads((run_dir / "summary.json").read_text()), indent=2))
         print(f"Outputs: {run_dir}")

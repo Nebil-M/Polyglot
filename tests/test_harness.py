@@ -269,3 +269,26 @@ def test_archived_form_and_crm_calls_rescore_to_the_published_leaderboard():
         "deepgram-agent-gpt-4.1-mini": (0.25, 0.572),
         "text-control-gemini-3.8-live": (0.804, 0.935),
     }
+
+
+def test_spoken_answers_are_read_by_the_judge_and_graded_like_forms(tmp_path):
+    import asyncio
+
+    from polyglot.judge import read_form
+    from polyglot.models import get_model
+    from polyglot.runner import run_sync
+
+    record = next(r for r in load_records(SITUATIONS, ["revenue"]) if r.id == "revenue-ar-en-capture-code_switched")
+
+    async def ask(prompt):
+        assert "Acme" not in prompt.split("Spoken handoff")[0]  # the judge never sees the answer key
+        return {"seats": {"value": 120, "quote": "one hundred twenty seats"}, "budget_status": {"value": "approved", "quote": "not in the answer"}}
+
+    form, dropped = asyncio.run(read_form(record, "They want one hundred twenty seats.", "any", ask))
+    assert form == {"seats": 120} and dropped[0]["reason"] == "quote not in answer"
+
+    records = load_records(SITUATIONS, ["revenue"], ["ar-en-capture"])
+    judged = run_sync(records=records, model=get_model("mock"), output_dir=tmp_path, run_id="judged", answer="spoken", judge_model="mock")
+    assert all(row["score"] == 1.0 for row in json.loads((judged / "summary.json").read_text()).values())
+    by_hand = run_sync(records=records, model=get_model("mock"), output_dir=tmp_path, run_id="hand", answer="spoken", judge_model=None)
+    assert all(row["needs_hand_grading"] and row["score"] == 0.0 for row in json.loads((by_hand / "summary.json").read_text()).values())

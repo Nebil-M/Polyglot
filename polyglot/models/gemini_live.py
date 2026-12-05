@@ -31,8 +31,9 @@ class GeminiLiveModel(VoiceModel):
             "system_instruction": instructions,
             "output_audio_transcription": {},
             "realtime_input_config": {"automatic_activity_detection": {"disabled": True}},
-            "tools": [{"function_declarations": tool_list(tool)}],
         }
+        if tool_list(tool):
+            config["tools"] = [{"function_declarations": tool_list(tool)}]
         audio, replies, submissions = bytearray(), [], []
         started = time.monotonic()
         client = genai.Client(api_key=os.environ["GEMINI_API_KEY"], http_options={"api_version": "v1beta"})
