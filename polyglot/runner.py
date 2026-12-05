@@ -52,6 +52,7 @@ async def run_record(
                 result["asr_error"] = f"{type(error).__name__}: {error}"[:500]
 
     if judge_model and answer_text and not answer.error:
+        result["answer_source"] = "asr" if "asr_transcript" in result else "model_transcript"
         scores = await judge(record, answer_text, judge_model)
         result["scores"] = {k: v.model_dump() for k, v in scores.fields.items()}
         result["correct_fraction"] = scores.correct_fraction
@@ -82,7 +83,7 @@ async def run(
             await run_record(record, model, follow_up_pcm, data_dir, run_dir / "records" / record.id, judge_model)
         )
     summary = {
-        r["record_id"]: {k: r.get(k) for k in ("variant", "correct_fraction", "error")} for r in results
+        r["record_id"]: {k: r.get(k) for k in ("variant", "correct_fraction", "answer_source", "asr_error", "error")} for r in results
     }
     (run_dir / "summary.json").write_text(json.dumps(summary, indent=2))
     return run_dir
