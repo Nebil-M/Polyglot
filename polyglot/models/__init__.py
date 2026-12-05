@@ -1,10 +1,10 @@
 from polyglot.models.base import ModelAnswer, VoiceModel
 
-PROVIDERS = ("openai_realtime", "openai_audio", "gemini_live", "mock")
+PROVIDERS = ("openai_realtime", "openai_audio", "gemini_live", "elevenlabs_agent", "mock")
 
 
 def get_model(spec: str) -> VoiceModel:
-    """Build a model from `provider[:model_name]`, e.g. `openai_realtime:gpt-realtime-2`, `openai_audio:gpt-audio-1.5`, `gemini_live:gemini-4-live` or `mock`. A bare gateway ID means realtime."""
+    """Build a model from `provider[:model_name]`, e.g. `openai_realtime:gpt-realtime-2`, `openai_audio:gpt-audio-1.5`, `gemini_live:gemini-4-live`, `elevenlabs_agent:gemini-3.8-flash` or `mock`. A bare gateway ID means realtime."""
     if ":" not in spec and spec not in PROVIDERS:
         spec = f"openai_realtime:{spec}"
     provider, _, name = spec.partition(":")
@@ -20,6 +20,10 @@ def get_model(spec: str) -> VoiceModel:
         from polyglot.models.gemini_live import GeminiLiveModel
 
         return GeminiLiveModel(model=name or "gemini-4-live")
+    if provider == "elevenlabs_agent":
+        from polyglot.models.elevenlabs_agent import ElevenLabsAgentModel
+
+        return ElevenLabsAgentModel(llm=name or "gemini-3.8-flash")
     if provider == "mock":
         from polyglot.models.mock import MockModel
 

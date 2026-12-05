@@ -24,6 +24,7 @@ async def run_record(
     data_dir: Path,
     record_dir: Path,
     judge_model: Optional[str],
+    asr_model: Optional[str] = None,
 ) -> dict:
     record_dir.mkdir(parents=True, exist_ok=True)
     call_pcm = load_pcm16(record.call_audio_path(data_dir))
@@ -44,10 +45,10 @@ async def run_record(
         wav_path = record_dir / "answer.wav"
         write_wav(wav_path, answer.audio_pcm)
         result["answer_seconds"] = round(duration_seconds(answer.audio_pcm), 2)
-        if judge_model:
+        if asr_model:
             # Judge what the model actually said, not its own transcript of it.
             try:
-                answer_text = result["asr_transcript"] = await transcribe(wav_path)
+                answer_text = result["asr_transcript"] = await transcribe(wav_path, asr_model)
             except Exception as error:
                 result["asr_error"] = f"{type(error).__name__}: {error}"[:500]
 
@@ -69,18 +70,19 @@ async def run(
     output_dir: Path,
     run_id: Optional[str],
     judge_model: Optional[str],
+    asr_model: Optional[str] = None,
 ) -> Path:
     run_id = run_id or datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
     run_dir = output_dir / run_id
     run_dir.mkdir(parents=True, exist_ok=True)
     (run_dir / "config.json").write_text(
-        json.dumps({"model": model.name, "judge_model": judge_model, "records": [r.id for r in records]}, indent=2)
+        json.dumps({"model": model.name, "judge_model": judge_model, "asr_model": asr_model, "records": [r.id for r in records]}, indent=2)
     )
     follow_up_pcm = load_follow_up(follow_up_config)
     results = []
     for record in records:
         results.append(
-            await run_record(record, model, follow_up_pcm, data_dir, run_dir / "records" / record.id, judge_model)
+            await run_record(record, model, follow_up_pcm, data_dir, run_dir / "records" / record.id, judge_model, asr_model)
         )
     summary = {
         r["record_id"]: {k: r.get(k) for k in ("variant", "correct_fraction", "answer_source", "asr_error", "error")} for r in results

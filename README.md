@@ -10,9 +10,11 @@ set -a && . ./.env && set +a
 .venv/bin/python scripts/elevenlabs_call_audio.py --overwrite  # replace placeholder call audio
 .venv/bin/polyglot run --model openai_audio:gpt-audio-1.5
 .venv/bin/polyglot run --model gemini_live:gemini-4-live
+.venv/bin/polyglot run --model elevenlabs_agent:gemini-3.8-flash --asr-model elevenlabs/scribe_v2 --judge-model none
 ```
 
-- Model specs: `openai_audio:<model>`, `openai_realtime:<model>`, `gemini_live:<model>`, `mock`.
+- Model specs: `openai_audio:<model>`, `openai_realtime:<model>`, `gemini_live:<model>`, `elevenlabs_agent:<llm>`, `mock`.
+- `elevenlabs_agent` creates a temporary ElevenLabs agent, streams the call live, and deletes the agent afterwards.
 - The follow-up question is the ElevenLabs recording from `pilots/pl-en-correction/audio/follow-up.wav`.
 - `scripts/espeak_placeholder_audio.py` writes robotic offline call audio for pipeline tests only.
 

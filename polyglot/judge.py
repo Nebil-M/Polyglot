@@ -72,9 +72,28 @@ TRANSCRIBE_MODEL = "openai/gpt-audio-mini"
 TRANSCRIBE_PROMPT = "Transcribe this audio verbatim in the language spoken. Output only the transcript."
 
 
+async def transcribe_elevenlabs(wav_path, model: str = "scribe_v2") -> str:
+    import os
+
+    import httpx
+
+    async with httpx.AsyncClient(timeout=120) as http:
+        with open(wav_path, "rb") as f:
+            response = await http.post(
+                "https://api.elevenlabs.io/v1/speech-to-text",
+                headers={"xi-api-key": os.environ["ELEVENLABS_API_KEY"]},
+                data={"model_id": model},
+                files={"file": ("answer.wav", f, "audio/wav")},
+            )
+    response.raise_for_status()
+    return response.json()["text"]
+
+
 async def transcribe(wav_path, model: str = TRANSCRIBE_MODEL) -> str:
     """Speech-to-text. Dedicated ASR models use /audio/transcriptions; audio-input chat models (the only option on
     Vercel AI Gateway, which has no transcription endpoint) get the WAV as an `input_audio` message."""
+    if model.startswith("elevenlabs/"):
+        return await transcribe_elevenlabs(wav_path, model.split("/", 1)[1])
     client = async_client()
     if "transcribe" in model or "whisper" in model:
         with open(wav_path, "rb") as f:
